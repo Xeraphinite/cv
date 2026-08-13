@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import type { MDXComponents } from "mdx/types.js";
 import { MarkdownText } from "@/components/ui/markdown-text";

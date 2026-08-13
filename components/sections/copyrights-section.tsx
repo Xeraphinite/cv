@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import { formatToYearMonth } from "@/lib/date-format";
 import { createOwnerNameMatcher } from "./author-name-utils";

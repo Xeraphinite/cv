@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { locales, localeLabels, defaultLocale, type Locale } from "@/i18n";
 import { createLocalizedPath, getLocaleFromPathname } from "@/lib/i18n-utils";
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import { useTransition } from "react";
 
 export default function LocaleSwitcher() {

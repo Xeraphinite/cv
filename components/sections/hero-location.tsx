@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import {

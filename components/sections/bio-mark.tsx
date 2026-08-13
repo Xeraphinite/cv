@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import type { HTMLAttributes } from "react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";

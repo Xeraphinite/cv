@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import clsx from "clsx";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";

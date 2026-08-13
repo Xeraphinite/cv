@@ -1,8 +1,17 @@
 # UI Conventions
 
+Color and spacing decisions come from [Design System](design.md). This file
+defines how those tokens are applied to CV components.
+
 ## Iconography
 - Use `mingcute` icons for CV/UI iconography.
-- Prefer `@iconify/react` with icon IDs in the form `mingcute:*`.
+- Use the local `@/components/ui/icon` wrapper with icon IDs in the form
+  `mingcute:*`; keep icon data bundled so rendering never depends on Iconify's
+  browser API.
+- After adding a new Iconify ID, run `pnpm icons:generate` and commit the updated
+  `components/ui/local-icons.generated.ts` registry.
+- Do not fetch Google favicons for CV/UI iconography; use a bundled Mingcute icon
+  when no brand-specific local asset exists.
 - Do not introduce new `lucide-react` icons in CV/layout features unless explicitly requested.
 - Use `mingcute:arrow-right-up-fill` for external links.
 - Use `mingcute:news-fill` for the News section header.

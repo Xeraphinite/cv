@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Icon, type IconifyIcon } from "@iconify/react";
+import { Icon, type IconifyIcon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import { getResponsiveImageProps } from "@/lib/image-utils";
 import {

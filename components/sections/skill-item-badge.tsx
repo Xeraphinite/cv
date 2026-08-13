@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import { Badge } from "@/components/ui/badge";
 import {
 	Tooltip,
@@ -22,17 +22,14 @@ interface SkillItemBadgeProps {
 	item: SkillItemBadgeData;
 }
 
-function getFaviconUrl(url: string): string | undefined {
-	try {
-		const parsed = new URL(url);
-		return `https://www.google.com/s2/favicons?domain=${parsed.hostname}&sz=64`;
-	} catch {
-		return undefined;
-	}
-}
-
 function SkillBadgeContent({ item }: SkillItemBadgeProps) {
-	const resolvedFavicon = item.url ? getFaviconUrl(item.url) : undefined;
+	const resolvedIcon =
+		item.icon ??
+		(item.code
+			? "mingcute:code-line"
+			: item.url
+				? "mingcute:world-line"
+				: null);
 
 	return (
 		<Badge
@@ -46,19 +43,13 @@ function SkillBadgeContent({ item }: SkillItemBadgeProps) {
 						: "cv-locale-sans",
 			)}
 		>
-			{item.icon ? (
-				<Icon icon={item.icon} className="h-3.5 w-3.5 shrink-0" />
-			) : (
-				resolvedFavicon && (
-					<img
-						src={resolvedFavicon}
-						alt=""
-						aria-hidden="true"
-						className="h-3.5 w-3.5 shrink-0 rounded-sm"
-						loading="lazy"
-					/>
-				)
-			)}
+			{resolvedIcon ? (
+				<Icon
+					icon={resolvedIcon}
+					className="h-3.5 w-3.5 shrink-0"
+					aria-hidden="true"
+				/>
+			) : null}
 			<span>{item.text}</span>
 		</Badge>
 	);

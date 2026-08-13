@@ -4,6 +4,7 @@ This file is now a table of contents for agent instructions. Detailed convention
 
 ## Table Of Contents
 - [Workflow](docs/workflow.md)
+- [Design System](docs/design.md)
 - [UI Conventions](docs/ui-conventions.md)
 - [CV Data And Rendering](docs/cv-data-and-rendering.md)
 - [App Architecture](docs/app-architecture.md)
@@ -16,6 +17,7 @@ This file is now a table of contents for agent instructions. Detailed convention
    - Content/data in `data/cv.toml` and `data/cv.{locale}.toml`.
    - Routing/config/runtime in `lib/config/app-config.ts`, `app/`, and `middleware.ts`.
    - Styling/layout conventions in `app/globals.css` and section components.
+   - Color and spacing decisions in `docs/design.md`.
 3. Implement with project conventions:
    - Use `pnpm`.
    - Prefer semantic `cv-*` helpers and existing shared components.

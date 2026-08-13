@@ -1,7 +1,7 @@
 "use client";
 
 import { evaluateSync } from "@mdx-js/mdx";
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import { useMDXComponents } from "@mdx-js/react";
 import { useLocale } from "next-intl";
 import type { MDXComponents } from "mdx/types.js";
