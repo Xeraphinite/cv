@@ -1,3 +1,3 @@
-xeraphinite.mp3 says /sərɑˈfiənət/. It was synthesized with Piper from the
-phonemes "səɹɑːfˈiːənət" and the en_US-ljspeech-high voice, which is trained on
-the public domain LJ Speech dataset. Replace the file to use another recording.
+xeraphinite.mp3 says /sərɑˈfiənət/. It was synthesized with Kokoro-82M
+(Apache License 2.0, voice af_heart) from the phonemes "sˌəɹɑfˈiənət".
+Replace the file to use another recording.

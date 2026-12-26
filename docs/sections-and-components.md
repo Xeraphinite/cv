@@ -74,7 +74,7 @@
 - In Awards rows, keep the shared item heading and use `text-base` for the institution.
 
 ## Full Text Page
-- `/full` (`app/(cv)/[locale]/full/page.tsx`, `full-cv.tsx`) lists every record as plain text: education, publications, experience, awards, patents, copyrights and skills. Nothing is folded there. The link to it stands under `PDF` in the left column.
+- `/full` (`app/(cv)/[locale]/[page]/page.tsx`, `full-cv.tsx`) lists every record as plain text: education, publications, experience, awards, patents, copyrights and skills. Nothing is folded there. The link to it stands under `PDF` in the left column.
 - The 🥺 end mark closes the right column (`pleading-mark.tsx`). It shows ink dots at rest and its colours on hover, and pressing it goes back to the top.
 - Emoji in the texts print in one ink. Add new ones to `lib/emoji.ts` from Fluent Emoji High Contrast.
 
