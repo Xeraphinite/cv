@@ -20,6 +20,7 @@
 		"publications": "学术成果",
 		"news": "新闻动态",
 		"misc": "杂项",
+		"trivia": "冷知识",
 		"talks": "学术报告",
 		"profileHighlights": "个人亮点",
 		"biography": "个人简介",
@@ -50,7 +51,11 @@
 		"event": "活动",
 		"slides": "幻灯片"
 	},
+	"publications": {
+		"acceptanceRate": "接收率"
+	},
 	"actions": {
+		"note": "注释 {number}",
 		"viewMore": "查看更多",
 		"download": "下载",
 		"print": "打印",
@@ -62,6 +67,7 @@
 		"viewSlides": "查看幻灯片"
 	},
 	"content": {
+		"lab": "媒体动力学实验室",
 		"contact": "联系方式",
 		"yearsOld": "岁",
 		"publications": "发表论文",
@@ -125,5 +131,40 @@
 			"openLink": "打开链接：{label}",
 			"switchLanguage": "切换到 {language}"
 		}
+	},
+	"models": {
+		"role": "可旋转的模型",
+		"assembly": "会自己装配的齿轮箱",
+		"sketch": "铅笔画出一个圆，圆长成零件",
+		"factory": "一座不停出货的小工厂",
+		"clapper": "场记板",
+		"laptop": "正在敲代码的笔记本电脑",
+		"gpu": "风扇转动的显卡",
+		"ship": "海上的集装箱船",
+		"page": "钢笔在浏览器窗口里画曲线",
+		"popn": "九个按钮的 pop'n music 机台",
+		"popkun": "叠在一起左右晃的两个 Pop-kun",
+		"guitar": "GuitarFreaks 吉他控制器",
+		"drums": "DrumMania 鼓组",
+		"decks": "beatmania IIDX 控制台",
+		"panels": "jubeat 的十六个面板",
+		"knobs": "SOUND VOLTEX 控制台",
+		"djmax": "DJMAX RESPECT V 的皇冠徽标",
+		"ez2on": "EZ2ON 立体标志",
+		"tablet": "osu! 的数位板和打击圈",
+		"arcaea": "Arcaea 的轨道和两条音弧",
+		"blocks": "中日韩文字积木",
+		"mark": "{name} 立体标志",
+		"record": "唱机上的唱片",
+		"kirby": "坐在流星上的卡比",
+		"switch2": "Joy-Con 可以拔下的 Nintendo Switch 2",
+		"otome": "有三个选项的乙女游戏画面",
+		"mathis": "躲在书后面的 Mathis Claude"
+	},
+	"full": {
+		"title": "完整文字版",
+		"description": "教育、项目、奖项、专利、软著都在这里。",
+		"back": "返回首页",
+		"top": "回到顶部"
 	}
 }

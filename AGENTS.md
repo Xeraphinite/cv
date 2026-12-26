@@ -14,6 +14,7 @@ This file is now a table of contents for agent instructions. Detailed convention
 1. Align scope first: identify target section/page, locale impact (`en` / `zh` / `ja`), and whether change is UI, content, data, or architecture.
 2. Check source of truth before editing:
    - Content/data in `data/cv.toml` and `data/cv.{locale}.toml`.
+   - The website and Typst PDFs share those files. Use `pnpm cv:pdf` to regenerate all downloads. Keep generated PDFs and the Typst workspace out of Git.
    - Routing/config/runtime in `lib/config/app-config.ts`, `app/`, and `middleware.ts`.
    - Styling/layout conventions in `app/globals.css` and section components.
 3. Implement with project conventions:
@@ -21,6 +22,12 @@ This file is now a table of contents for agent instructions. Detailed convention
    - Prefer semantic `cv-*` helpers and existing shared components.
    - For vertical rhythm, use shared spacing helpers: `cv-sections-stack` for section spacing and `cv-items-stack` for item lists.
    - Keep locale parity and section ordering rules intact.
+   - Keep each [footer preference group](docs/footer-pages-integrations.md#footer) on one row with full labels in every locale.
+   - For the animated name, follow the [hero signature rules](docs/sections-and-components.md#hero-shell-toc) and verify both name forms and theme changes.
+   - Keep the website borderless. Do not use middle dots or bullets as separators. Group items with whitespace, align item headings to the content edge, and keep overlays rounded.
+   - Skills and Trivia are [texts with models](docs/sections-and-components.md#texts-with-models). Run `node scripts/build-marks.mjs` after adding a name to them.
+   - Follow the [Skills layout rules](docs/sections-and-components.md#skills) for local monochrome logos, keyboard and touch behavior.
+   - Follow [UI conventions](docs/ui-conventions.md) for full-width text, local icons and inline punctuation. Preview typeface proposals separately and get the user's approval before adding them to the site. Run `pnpm cv:layout` for typography changes.
 4. Validate locally:
    - Run `pnpm dev` for manual checks.
    - For UI/layout/style changes, verify in browser with Playwright and include an accessibility check.

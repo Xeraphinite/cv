@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";

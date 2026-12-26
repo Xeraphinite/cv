@@ -1,0 +1,45 @@
+import type { Frame, Vec } from "./render";
+
+/**
+ * What a scene shows depends on two numbers. `progress` follows the pointer
+ * from 0 to 1 and back. `clock` counts seconds while the scene is running.
+ */
+export interface Scene {
+	span: number;
+	center: Vec;
+	frame: (progress: number, clock: number) => Frame;
+	/** Seconds after which `clock` may stop with the picture at rest. */
+	period: number;
+	/** Restart on every visit and always play to the end. */
+	once?: boolean;
+}
+
+/** Bare paper in any light. */
+export const paper = -0.45;
+export const white = 0;
+export const grey = 0.24;
+export const black = 0.72;
+/** Printed without a single white dot, for eyes and other marks. */
+export const solid = 2;
+
+export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+export const clamp = (t: number) => Math.min(1, Math.max(0, t));
+export const smooth = (t: number) => clamp(t) ** 2 * (3 - 2 * clamp(t));
+/** The share of a span that has passed, eased at both ends. */
+export const during = (t: number, from: number, to: number) =>
+	smooth((t - from) / (to - from));
+
+export function roundedRectangle(
+	halfWidth: number,
+	halfHeight: number,
+	corner: number,
+) {
+	return [0, 1, 2, 3].flatMap((side) =>
+		[0, 1, 2, 3, 4].map((step): [number, number] => {
+			const angle = ((side + step / 4) * Math.PI) / 2;
+			const x = (halfWidth - corner) * (side === 0 || side === 3 ? 1 : -1);
+			const y = (halfHeight - corner) * (side < 2 ? 1 : -1);
+			return [x + Math.cos(angle) * corner, y + Math.sin(angle) * corner];
+		}),
+	);
+}

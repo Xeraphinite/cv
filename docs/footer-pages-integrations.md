@@ -2,7 +2,7 @@
 
 ## Footer
 - Show `lastUpdated` as locale-aware relative time, not an absolute date.
-- Compute `lastUpdated` from CV source file mtime via `getCVLastUpdated` in `lib/load-cv-data.ts`.
+- Compute `lastUpdated` from the newest mtime of the base CV and the active locale override via `getCVLastUpdated` in `lib/load-cv-data.ts`.
 - Recalculate footer relative time client-side after hydration and keep it refreshing.
 - Do not show a textual prefix before the relative time.
 - Footer body text should stay at `text-sm` unless explicitly requested otherwise.
@@ -17,6 +17,8 @@
 - Footer links should include `For Robots`, linked to the localized `llms.txt`; use `mingcute:robot-line` for its leading icon and do not add RSS or Sitemap links.
 - Footer last-updated text, `For Robots`, `About this website`, and the preference control should expose concise top-positioned tooltips.
 - The preference popover should group language, appearance, and sound choices with visible labels and clear selected states.
+- Keep each preference group's icons and full option labels on one row in all three languages, including on narrow screens.
+- Use the locale from `NextIntlClientProvider` for footer links and the selected language so the initial HTML and client agree.
 - On `lg`, do not show TOC in the first-column bottom area.
 
 ## About This Website And For Robots

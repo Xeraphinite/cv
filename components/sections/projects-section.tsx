@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { MarkdownText } from "@/components/ui/markdown-text";
@@ -45,7 +45,7 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
 								{project.status ? (
 									<Badge
 										variant="secondary"
-										className="cv-locale-sans rounded-full border border-border/60 bg-transparent px-2 py-0 font-medium text-foreground/85 text-sm hover:bg-transparent"
+										className="cv-locale-sans rounded-full border-0 bg-transparent px-2 py-0 font-medium text-foreground/85 text-sm hover:bg-transparent"
 									>
 										{project.status}
 									</Badge>
@@ -77,7 +77,7 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
 											src={image.src}
 											alt={image.alt || `${project.name} preview ${index + 1}`}
 											sizes="(max-width: 639px) 100vw, 50vw"
-											className="h-36 rounded-lg border border-border/60"
+											className="h-36 rounded-lg"
 										/>
 									))}
 								</div>

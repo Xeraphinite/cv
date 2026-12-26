@@ -1,0 +1,202 @@
+"use client";
+
+import type { MDXComponents } from "mdx/types.js";
+import {
+	createContext,
+	type ReactNode,
+	useContext,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
+import { DotModel, isSceneName } from "@/components/ui/dot-model";
+import { Icon, type IconifyIcon } from "@/components/ui/icon";
+import { MarkdownText } from "@/components/ui/markdown-text";
+import { markNames, readMark } from "@/lib/dot-model/marks";
+import signs from "@/lib/skill-icons.generated.json";
+import type { ModelTexts as ModelTextsData } from "@/lib/types/cv";
+import { SkillItemBadge, type SkillItemBadgeData } from "./skill-item-badge";
+
+const TAP_DURATION_MS = 2600;
+/** Long enough to move on to the next name without a detour. */
+const REST_DELAY_MS = 450;
+
+interface Stage {
+	/** Puts the scenes of a name on the stage, or plays what is there. */
+	show: (scenes?: string[]) => void;
+	/** Goes back to the scene that stands for the whole text. */
+	rest: (delay?: number) => void;
+}
+
+const StageContext = createContext<Stage | null>(null);
+const SkillsContext = createContext<Map<string, SkillItemBadgeData>>(new Map());
+
+/** A character cut out of a black tile, from the outline its model uses. */
+function characterIcon(character: string): IconifyIcon | undefined {
+	const name = markNames.find((mark) => mark === character);
+	if (!name) return;
+	const loops = readMark(name)
+		.flat()
+		.map((loop) =>
+			loop.map(([x, y]) => [12 + x * 6.7, 12 - y * 6.7].join(" ")).join("L"),
+		);
+	return {
+		width: 24,
+		height: 24,
+		body: `<path fill="currentColor" fill-rule="evenodd" d="M5 1.5H19A3.5 3.5 0 0 1 22.5 5V19A3.5 3.5 0 0 1 19 22.5H5A3.5 3.5 0 0 1 1.5 19V5A3.5 3.5 0 0 1 5 1.5ZM${loops.join("ZM")}Z"/>`,
+	};
+}
+
+/** Every name in the text carries a small sign, like the skills do. */
+function signOf(scene: string) {
+	return scene.startsWith("mark:")
+		? characterIcon(scene.slice(5))
+		: Object.hasOwn(signs, scene)
+			? (signs as Record<string, IconifyIcon>)[scene]
+			: undefined;
+}
+
+/** The first word or character, which stays on one line with the sign. */
+const HEAD =
+	/^([\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]|\S+)([^]*)$/u;
+
+/**
+ * A name in the text that puts its own model on the stage beside it:
+ * `<Toy show="decks">beatmania IIDX</Toy>`. Two scenes stand side by side.
+ * It is inline text, so that long names wrap and punctuation stays tight.
+ */
+function Toy({ children, show }: { children: string; show: string }) {
+	const stage = useContext(StageContext);
+	const scenes = show.split(" ");
+	const sign = signOf(scenes[0]);
+	const [, head, rest] = HEAD.exec(children) ?? [null, children, ""];
+
+	const startForTap = () => {
+		stage?.show(scenes);
+		stage?.rest(TAP_DURATION_MS);
+	};
+
+	return (
+		<span
+			role="button"
+			tabIndex={0}
+			className="cv-toy cv-word cv-locale-sans font-medium"
+			onPointerEnter={(event) =>
+				event.pointerType === "mouse" && stage?.show(scenes)
+			}
+			onPointerLeave={(event) => event.pointerType === "mouse" && stage?.rest()}
+			onFocus={(event) =>
+				event.currentTarget.matches(":focus-visible") && stage?.show(scenes)
+			}
+			onBlur={() => stage?.rest()}
+			onClick={startForTap}
+			onKeyDown={(event) => {
+				if (event.key !== "Enter" && event.key !== " ") return;
+				event.preventDefault();
+				startForTap();
+			}}
+		>
+			<span className="whitespace-nowrap">
+				{sign ? <Icon icon={sign} aria-hidden="true" /> : null}
+				{head}
+			</span>
+			{rest}
+		</span>
+	);
+}
+
+/** A skill in a sentence: `<Skill name="Python" />`. An unlisted one brings its `url`. */
+function Skill({ name, url }: { name: string; url?: string }) {
+	const stage = useContext(StageContext);
+	const skill = useContext(SkillsContext).get(name) ?? { text: name, url };
+	const scene = `mark:${name}`;
+
+	const start = () => stage?.show(isSceneName(scene) ? [scene] : undefined);
+
+	// The skill is a link or a button, so this only listens to it.
+	return (
+		<span
+			onPointerEnter={start}
+			onPointerLeave={(event) =>
+				stage?.rest(event.pointerType === "mouse" ? undefined : TAP_DURATION_MS)
+			}
+			onFocus={(event) => event.target.matches(":focus-visible") && start()}
+			onBlur={() => stage?.rest(TAP_DURATION_MS)}
+		>
+			<SkillItemBadge item={skill} inline />
+		</span>
+	);
+}
+
+const COMPONENTS: MDXComponents = { Toy, Skill };
+
+function ModelText({ model, text }: { model: string; text: string }) {
+	const [shown, setShown] = useState(() => model.split(" "));
+	const [playing, setPlaying] = useState(false);
+	const timeout = useRef<number | undefined>(undefined);
+	useEffect(() => () => window.clearTimeout(timeout.current), []);
+
+	const stage = useMemo<Stage>(
+		() => ({
+			show(scenes) {
+				window.clearTimeout(timeout.current);
+				if (scenes) setShown(scenes);
+				setPlaying(true);
+			},
+			rest(delay = REST_DELAY_MS) {
+				window.clearTimeout(timeout.current);
+				timeout.current = window.setTimeout(() => {
+					setPlaying(false);
+					setShown(model.split(" "));
+				}, delay);
+			},
+		}),
+		[model],
+	);
+
+	return (
+		<div>
+			<div className="cv-model-stage">
+				{shown.filter(isSceneName).map((scene, index) => (
+					<DotModel
+						// biome-ignore lint/suspicious/noArrayIndexKey: the place on the stage stays while its scene dissolves.
+						key={index}
+						scene={scene}
+						playing={playing}
+					/>
+				))}
+			</div>
+			<StageContext.Provider value={stage}>
+				<MarkdownText content={text} mdxComponents={COMPONENTS} />
+			</StageContext.Provider>
+		</div>
+	);
+}
+
+/** Short texts in two columns, each under a model that answers to its words. */
+export function ModelTexts({
+	data,
+	skills = [],
+}: {
+	data: ModelTextsData;
+	skills?: SkillItemBadgeData[];
+}) {
+	const byName = useMemo(
+		() => new Map(skills.map((skill) => [skill.text, skill])),
+		[skills],
+	);
+
+	return (
+		<SkillsContext.Provider value={byName}>
+			<div className="cv-body text-foreground">
+				{data.intro ? <MarkdownText content={data.intro} /> : null}
+				<div className="mt-2 grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
+					{data.items.map(({ model, text }) => (
+						<ModelText key={model} model={model} text={text} />
+					))}
+				</div>
+			</div>
+		</SkillsContext.Provider>
+	);
+}

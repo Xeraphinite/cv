@@ -13,6 +13,15 @@
 /output/playwright/
 tmp-playwright-*.png
 
+# Generated Typst workspace and CV downloads
+/output/typst/
+/public/files/cv.pdf
+/public/files/cv.zh.pdf
+/public/files/cv.ja.pdf
+/public/files/cv.webp
+/public/files/cv.zh.webp
+/public/files/cv.ja.webp
+
 # next.js
 /.next/
 /out/
@@ -45,3 +54,6 @@ next-env.d.ts
 # generated files (kept for reference, but blur data is now inlined)
 # public/data/blur-data.json
 .env
+
+# Local Artideck samples
+/.artideck/

@@ -1,7 +1,8 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
+import { LinkPreview } from "@/components/ui/link-preview";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { formatToYearMonth } from "@/lib/date-format";
 
@@ -92,19 +93,21 @@ export function NewsSection({ data }: NewsSectionProps) {
 							!containsMarkdownLink(
 								item.summary || item.title || item.outlet,
 							) ? (
-								<a
-									href={item.url}
-									target="_blank"
-									rel="noopener noreferrer"
-									className="order-1 no-underline hover:no-underline"
-								>
-									<MarkdownText
-										content={item.summary || item.title || item.outlet}
-										className="text-foreground/90 text-lg"
-										inline
-										showLinkIcon={false}
-									/>
-								</a>
+								<LinkPreview href={item.url}>
+									<a
+										href={item.url}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="order-1 no-underline hover:no-underline"
+									>
+										<MarkdownText
+											content={item.summary || item.title || item.outlet}
+											className="text-foreground/90 text-lg"
+											inline
+											showLinkIcon={false}
+										/>
+									</a>
+								</LinkPreview>
 							) : (
 								<MarkdownText
 									content={item.summary || item.title || item.outlet}

@@ -2,27 +2,35 @@
 
 ## Iconography
 - Use `mingcute` icons for CV/UI iconography.
-- Prefer `@iconify/react` with icon IDs in the form `mingcute:*`.
+- Use `@/components/ui/icon` with complete Iconify IDs such as `mingcute:book-6-line`. The local subset is rendered in the initial HTML. Keep `lib/icons.generated.json` in Git. Both dev and build refresh it, or run `pnpm icons:build` independently.
 - Do not introduce new `lucide-react` icons in CV/layout features unless explicitly requested.
 - Use `mingcute:arrow-right-up-fill` for external links.
 - Use `mingcute:news-fill` for the News section header.
 - Use `mingcute:medal-fill` for Awards section headers and `mingcute:medal-line` for compact/stat contexts.
 - Use `mingcute:telescope-fill` for the Experience section header.
-- Use `mingcute:at-fill` in Experience item meta.
+- Use `mingcute:at-fill` in Experience item meta. Align its center with the company name's first line, including when the name wraps.
 - Use `mingcute:mortarboard-fill` for school-cap iconography in hero location UI.
 
 ## Typography
 - Use `Spectral` as the default serif family and `IBM Plex Sans` as the default sans family for English (`en`) content.
 - Keep localized sans typography within the IBM Plex family: use self-hosted `Frex Sans GB` for Simplified Chinese glyphs and `IBM Plex Sans JP` for Japanese glyphs, with Latin glyphs resolving to `IBM Plex Sans` first.
-- For non-English serif text (`zh`, `zh-hant`, `ja`, `ko`), use locale-appropriate `Noto Serif` variants as the primary serif stack.
+- Each language has its own serif setting. Chinese body text uses `KingHwa OldSong`. Japanese body text uses `Zen Old Mincho`, with `Zen Antique` for section titles. Latin letters and digits in both come from `Spectral`. `zh-hant` and `ko` keep their `Noto Serif` variants.
+- Run `pnpm fonts:build` after adding Chinese text. `KingHwa OldSong` ships only the characters the site uses, and `pnpm cv:test` fails when one is missing. The author forbids altered glyphs, so subset the file but never edit it.
+- `KingHwa OldSong` and `Zen Antique` have one weight. Bold Chinese text switches to `Frex Sans GB`. Do not let the browser synthesize bold for either face.
+- `getSerifStylesheet` in `app/fonts.ts` loads Google serif families per locale. Add a family only to the locale that uses it.
 - In localized UI copy, prefer `.cv-locale-sans` / `.cv-locale-serif` over raw Tailwind `font-sans` / `font-serif` so `en` stays IBM Plex while CJK locales use the matching Plex sans or locale-specific serif stack consistently.
 - Personal names written in Chinese characters should render in a locale-appropriate serif stack; on the English hero, the secondary Chinese name under the English name should use Chinese serif styling instead of English sans.
-- Do not use `Noto Serif SC` as a cross-locale serif fallback; map locale-specific serif variants (`CJK SC` / `TC` / `JP` / `KR`) per language.
+- Do not use one language's serif as a fallback for another. Characters differ between Chinese and Japanese.
 - Use `Maple Mono` for code-like text.
-- Keep section titles at `text-2xl`.
+- Keep section titles at `text-2xl`. Japanese titles use 1.6875rem because `Zen Antique` looks smaller.
 - Default body and description/detail copy to `text-base`; keep `text-sm` as the minimum size.
 - In rendered Markdown, keep clear paragraph-to-paragraph spacing.
-- Keep prose and inline Markdown links in the normal inline formatting context so Unicode punctuation cannot be stranded at the start or end of a line; attach decorative trailing icons with a word joiner instead of an atomic flex wrapper.
+- Keep prose and inline Markdown links in normal text flow. For trailing icons, wrap the SVG in an ordinary inline `span.cv-inline-icon`. Inline padding reserves its width, and absolute positioning keeps it out of line breaking. A word joiner alone allows a break before an inline SVG in Chromium.
+- Protect meaningful short Chinese units within BioMark. Use `<wbr />` for optional breaks between units. Preserve punctuation and allow long links and paragraphs to wrap naturally. Check the Chinese column from 260 to 940px using `pnpm cv:layout` with the dev server running (set `CV_URL` for a custom origin).
+- Centre an inline icon on the text beside it in every language, on the capitals in English and on the characters in Chinese and Japanese. Each body face sits differently in its line, so measure all three and shift the icon per language with `translate`, which browsers do not round to whole pixels. Keep the text itself aligned to the start: justified lines open wide gaps around names that cannot break.
+- Keep About paragraphs aligned to the right edge of the other sections in every locale. Use the full content column without a second line-length cap.
+- Present typeface changes as separate samples in English, Chinese and Japanese. Wait for the owner's approval before adding fonts or switching site typography. Preserve the original handwritten names independently.
+- Keep Chinese and Japanese publication citations upright on the website and in Typst. Preserve English publication emphasis.
 - Use strict locale-aware line breaking for CJK prose and `text-wrap: pretty` for rendered Markdown.
 - Keep readable contrast for muted UI text; avoid overly faint muted text on badges or dense metadata.
 - Tooltip text should default to `font-sans`.
@@ -32,9 +40,13 @@
 - Prefer sentence case for tooltip copy and omit trailing periods for short fragments.
 
 ## Links, Chips, and Cards
-- Inline URL links rendered in text/Markdown should use a dim dashed underline by default, switch to solid underline on hover/focus, and append trailing `mingcute:arrow-right-up-fill`.
+- Inline URL links rendered in text/Markdown should use a dim dashed underline by default, let a solid rule run over it from left to right on hover/focus, and append trailing `mingcute:arrow-right-up-fill`.
 - Keep non-inline section links unchanged.
-- Keep badges/chips compact by default: small pill padding, small icons, and tight inter-chip spacing.
+- Use no decorative borders, dividing rules or dot separators anywhere on the website, including the footer and hover cards. Separate metadata with spacing in `.cv-inline-meta`. Preserve visible keyboard focus.
+- The light theme is black ink on white paper, without a warm tint. Dark mode keeps its charcoal paper.
+- Add `cv-press` to buttons and chips for the shared press feedback. Switch themes through `fadeTheme` so the page fades instead of snapping. Do not add scroll entrances or a language-switch animation.
+- If a serif changes, set `--cv-rule-lift` again so the link rule keeps its distance from the text.
+- Keep the paper metaphor subtle. Use the existing paper surface, soft rounded highlights, and rounded annotations. Avoid cut paper tabs or separately framed badges.
 - When a roomier badge layout is explicitly requested, increase chip-group gap and slightly widen chip padding.
 - Use `cv-*` semantic helper classes from `app/globals.css`; do not reintroduce legacy helper class prefixes.
 - Keep `.cv-card` top and bottom padding removed by default (`pt-0 pb-0`).
@@ -63,5 +75,5 @@
 - Use the shared `PaperBackground` shader as the full-page surface on CV and secondary pages.
 - Keep the shader static, decorative, pointer-transparent, theme-aware, and resolution-capped; page content must render above it on transparent main surfaces.
 - Keep all page-content surfaces, cards, media frames, and footers transparent so the paper texture remains continuous across the site; reserve filled surfaces for temporary interactive overlays.
-- Render content imagery through the shared `PaperTextureImage` filter while preserving a real image fallback and alt text; exclude tiny favicon-style UI iconography.
+- Render content imagery through the shared `PaperTextureImage` filter while preserving a real image fallback and alt text. The portrait preview has its own photographic print treatment, small icons stay unfiltered, and dot models are already ink on paper.
 - Preserve a solid theme-matched fallback and omit the shader when printing.

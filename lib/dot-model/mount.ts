@@ -1,0 +1,379 @@
+import { render } from "./render";
+import { clamp, type Scene } from "./scene";
+
+const restPitch = 0.45;
+/** Radians per pixel dragged. */
+const drag = 0.012;
+/** How long a tap keeps a model running, in milliseconds. */
+const tapRun = 2600;
+
+/** How long one model takes to dissolve into another, in milliseconds. */
+const dissolve = 260;
+/** A coarse screen that decides which dots change first. */
+const screen = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+
+export interface Model {
+	/** Replace the model, dot by dot. */
+	show: (create: () => Scene) => void;
+	/** Run or rest the scene, as if the pointer were on the model. */
+	play: (on: boolean) => void;
+	remove: () => void;
+}
+
+const near = (value: number, goal: number) => Math.abs(value - goal) < 0.002;
+
+/**
+ * Draws a model on `canvas` and lets `handle` turn it.
+ *
+ * Nothing runs at rest: the picture is drawn once and stays. Pointing at the
+ * model plays its scene, and dragging turns it. When released it swings back,
+ * so the page always comes to rest at the same view.
+ */
+export function mountModel(
+	handle: HTMLElement,
+	canvas: HTMLCanvasElement,
+	create: () => Scene,
+): Model | undefined {
+	let scene = create();
+	const context = canvas.getContext("2d");
+	if (!context) {
+		return;
+	}
+	const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+	const listeners = new AbortController();
+	const { signal } = listeners;
+
+	let image = new ImageData(1, 1);
+	let pixels = new Uint32Array(1);
+	let ink = 0;
+	let dark = false;
+
+	let yaw = 0;
+	let yawSpeed = 0;
+	let yawRest = 0;
+	let pitch = restPitch;
+	let pitchSpeed = 0;
+	let pitchRest = restPitch;
+	let progress = 0;
+	let progressSpeed = 0;
+	let clock = 0;
+	let active = false;
+	let finished = false;
+	let grabbed = false;
+	let request = 0;
+	let before = 0;
+	let tap = 0;
+	let previous: Uint32Array | undefined;
+	let changed = 0;
+
+	const draw = () => {
+		render(
+			scene.frame(progress, clock),
+			{
+				width: canvas.width,
+				height: canvas.height,
+				span: scene.span,
+				center: scene.center,
+				yaw,
+				pitch,
+				dark,
+			},
+			ink,
+			pixels,
+		);
+		if (previous) {
+			const share = clamp((performance.now() - changed) / dissolve);
+			const { width } = canvas;
+			for (let i = 0; i < pixels.length; i++) {
+				const row = Math.floor(i / width);
+				if (screen[(row % 4) * 4 + ((i % width) % 4)] >= share * 16) {
+					pixels[i] = previous[i];
+				}
+			}
+			if (share === 1) {
+				previous = undefined;
+			}
+		}
+		context.putImageData(image, 0, 0);
+	};
+
+	const announce = (angle: number) => {
+		const degrees = Math.round((angle * 180) / Math.PI);
+		const value = ((degrees % 360) + 360) % 360;
+		handle.setAttribute("aria-valuenow", String(value));
+		handle.setAttribute("aria-valuetext", `${value}°`);
+	};
+
+	const step = (now: number) => {
+		// The first frame can carry a time from just before it was requested.
+		const seconds = Math.min(0.04, Math.max(0, now - before) / 1000);
+		before = now;
+		const goal = active ? 1 : 0;
+		progressSpeed += ((goal - progress) * 64 - progressSpeed * 16) * seconds;
+		progress += progressSpeed * seconds;
+
+		// A model without a period winds down. Others play on to their rest frame.
+		if (scene.period === 0) {
+			clock += seconds * Math.max(0, progress);
+		} else if (active ? !finished : clock > 0) {
+			const next = clock + seconds;
+			const laps = Math.floor(next / scene.period);
+			const ends = laps > Math.floor(clock / scene.period);
+			if (ends && (scene.once || !active)) {
+				clock = 0;
+				finished = true;
+			} else {
+				clock = next;
+			}
+		}
+
+		if (!grabbed) {
+			yawSpeed += ((yawRest - yaw) * 14 - yawSpeed * 5.6) * seconds;
+			yaw += yawSpeed * seconds;
+			pitchSpeed += ((pitchRest - pitch) * 14 - pitchSpeed * 5.6) * seconds;
+			pitch += pitchSpeed * seconds;
+		}
+
+		const still =
+			!grabbed &&
+			!previous &&
+			near(yaw, yawRest) &&
+			near(yawSpeed, 0) &&
+			near(pitch, pitchRest) &&
+			near(progress, goal) &&
+			(active ? finished : scene.period === 0 || clock === 0);
+		if (still) {
+			yaw = yawRest;
+			pitch = pitchRest;
+			progress = goal;
+			yawSpeed = 0;
+			pitchSpeed = 0;
+			progressSpeed = 0;
+		}
+		draw();
+		request = still ? 0 : requestAnimationFrame(step);
+	};
+	const wake = () => {
+		if (calm.matches) {
+			progress = active && scene.period === 0 ? 1 : 0;
+			clock = 0;
+			yaw = grabbed ? yaw : yawRest;
+			pitch = grabbed ? pitch : pitchRest;
+			draw();
+		} else if (!request) {
+			before = performance.now();
+			request = requestAnimationFrame(step);
+		}
+	};
+	const play = (on: boolean) => {
+		window.clearTimeout(tap);
+		if (on !== active) {
+			active = on;
+			finished = on ? false : finished;
+			wake();
+		}
+	};
+	const show = (next: () => Scene) => {
+		scene = next();
+		clock = 0;
+		finished = false;
+		if (pixels.length > 1 && !calm.matches) {
+			previous = pixels.slice();
+			changed = performance.now();
+		}
+		wake();
+	};
+	const playForTap = () => {
+		play(true);
+		tap = window.setTimeout(() => play(false), tapRun);
+	};
+
+	const fit = () => {
+		const density = window.devicePixelRatio || 1;
+		// Whole screen pixels per dot keep the screen even at any zoom.
+		const size = Math.max(1, Math.floor(density + 0.4));
+		const width = Math.round((handle.clientWidth * density) / size);
+		const height = Math.round((handle.clientHeight * density) / size);
+		if (!width || !height) {
+			return;
+		}
+		if (width !== canvas.width || height !== canvas.height) {
+			canvas.width = width;
+			canvas.height = height;
+			image = context.createImageData(width, height);
+			pixels = new Uint32Array(image.data.buffer);
+			previous = undefined;
+		}
+		draw();
+	};
+	/** Reads the page colours and reports whether they changed. */
+	const recolor = () => {
+		const previous = ink;
+		const [red, green, blue] = (
+			getComputedStyle(handle).color.match(/[\d.]+/g) ?? ["0", "0", "0"]
+		).map(Number);
+		ink = ((255 << 24) | (blue << 16) | (green << 8) | red) >>> 0;
+		dark = document.documentElement.classList.contains("dark");
+		return ink !== previous;
+	};
+
+	let lastX = 0;
+	let lastY = 0;
+	let lastTime = 0;
+	let travelled = 0;
+	handle.addEventListener(
+		"pointerdown",
+		(event) => {
+			if (event.button !== 0) {
+				return;
+			}
+			handle.setPointerCapture(event.pointerId);
+			grabbed = true;
+			handle.dataset.grabbed = "";
+			lastX = event.clientX;
+			lastY = event.clientY;
+			lastTime = event.timeStamp;
+			travelled = 0;
+			yawSpeed = 0;
+			pitchSpeed = 0;
+			wake();
+		},
+		{ signal },
+	);
+	handle.addEventListener(
+		"pointermove",
+		(event) => {
+			if (!grabbed) {
+				return;
+			}
+			const x = event.clientX - lastX;
+			const y = event.pointerType === "touch" ? 0 : event.clientY - lastY;
+			const seconds = Math.max(0.004, (event.timeStamp - lastTime) / 1000);
+			travelled += Math.abs(x) + Math.abs(y);
+			yaw += x * drag;
+			pitch = Math.min(1.2, Math.max(0.12, pitch + y * drag * 0.7));
+			yawSpeed = yawSpeed * 0.6 + ((x * drag) / seconds) * 0.4;
+			lastX = event.clientX;
+			lastY = event.clientY;
+			lastTime = event.timeStamp;
+			if (event.pointerType === "touch" && travelled > 6 && !active) {
+				play(true);
+			}
+			announce(yaw);
+			wake();
+		},
+		{ signal },
+	);
+	const release = (event: PointerEvent) => {
+		if (!grabbed) {
+			return;
+		}
+		grabbed = false;
+		delete handle.dataset.grabbed;
+		if (event.timeStamp - lastTime > 90) {
+			yawSpeed = 0;
+		}
+		yawSpeed = Math.min(14, Math.max(-14, yawSpeed));
+		// A throw may carry the model through whole turns before it settles.
+		const turn = Math.PI * 2;
+		if (calm.matches) {
+			// Swinging back is motion, so the model stays where it was left.
+			yawRest = yaw;
+			pitchRest = pitch;
+		} else {
+			yawRest = Math.round((yaw + yawSpeed * 0.22) / turn) * turn;
+			pitchRest = restPitch;
+		}
+		announce(yawRest);
+		if (event.pointerType === "touch" && event.type === "pointerup") {
+			playForTap();
+		} else if (event.pointerType === "touch") {
+			play(false);
+		}
+		wake();
+	};
+	handle.addEventListener("pointerup", release, { signal });
+	handle.addEventListener("pointercancel", release, { signal });
+	handle.addEventListener(
+		"pointerenter",
+		(event) => event.pointerType !== "touch" && play(true),
+		{ signal },
+	);
+	handle.addEventListener(
+		"pointerleave",
+		(event) => event.pointerType !== "touch" && play(false),
+		{ signal },
+	);
+	handle.addEventListener(
+		"focus",
+		() => handle.matches(":focus-visible") && play(true),
+		{ signal },
+	);
+	handle.addEventListener(
+		"blur",
+		() => {
+			if (!calm.matches) {
+				yawRest = Math.round(yawRest / (Math.PI * 2)) * Math.PI * 2;
+				pitchRest = restPitch;
+				announce(yawRest);
+			}
+			play(false);
+			wake();
+		},
+		{ signal },
+	);
+	handle.addEventListener(
+		"keydown",
+		(event) => {
+			const quarter = Math.PI / 12;
+			if (event.key === "ArrowLeft") {
+				yawRest -= quarter;
+			} else if (event.key === "ArrowRight") {
+				yawRest += quarter;
+			} else if (event.key === "ArrowUp") {
+				pitchRest = Math.min(1.2, pitchRest + 0.15);
+			} else if (event.key === "ArrowDown") {
+				pitchRest = Math.max(0.12, pitchRest - 0.15);
+			} else if (event.key === "Home") {
+				yawRest = 0;
+				pitchRest = restPitch;
+			} else {
+				return;
+			}
+			event.preventDefault();
+			announce(yawRest);
+			wake();
+		},
+		{ signal },
+	);
+	window.addEventListener("resize", fit, { signal });
+
+	recolor();
+	const sized = new ResizeObserver(fit);
+	// The first print waits until the model is close to the viewport.
+	const seen = new IntersectionObserver(
+		(entries) => {
+			if (entries.some((entry) => entry.isIntersecting)) {
+				seen.disconnect();
+				sized.observe(handle);
+			}
+		},
+		{ rootMargin: "400px" },
+	);
+	seen.observe(handle);
+	const themed = new MutationObserver(() => {
+		if (recolor() && pixels.length > 1) {
+			draw();
+		}
+	});
+	themed.observe(document.documentElement, { attributeFilter: ["class"] });
+	const remove = () => {
+		listeners.abort();
+		seen.disconnect();
+		sized.disconnect();
+		themed.disconnect();
+		window.clearTimeout(tap);
+		cancelAnimationFrame(request);
+	};
+	return { show, play, remove };
+}

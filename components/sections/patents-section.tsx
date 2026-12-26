@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import { formatToYearMonth } from "@/lib/date-format";
 import { createOwnerNameMatcher } from "./author-name-utils";
@@ -111,23 +111,21 @@ export function PatentsSection({
 						className="cv-body text-foreground leading-relaxed"
 					>
 						<div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5">
-							<span className="cv-locale-sans order-2 justify-self-end whitespace-nowrap text-right font-bold text-base text-foreground/80">
+							<span className="cv-meta cv-meta-strong cv-locale-sans order-2 justify-self-end whitespace-nowrap text-right text-foreground/80 leading-tight">
 								{renderYearMonthWithSup(patent.filed)}
 							</span>
 							<div className="order-1 min-w-0 [&>*:not(:last-child)]:mb-0.5">
-								<h3 className="cv-locale-sans font-semibold text-lg">
-									{patent.title}
-								</h3>
+								<h3 className="cv-locale-sans cv-subtitle">{patent.title}</h3>
 								{patent.inventors?.length ? (
 									<p className="cv-locale-serif text-base text-foreground/80">
 										{formatAuthors(patent.inventors)}
 									</p>
 								) : null}
-								<p className="cv-locale-serif text-base text-foreground/80">
-									{patent.status}
-									{formatPatentNumber(patent.country, patent.number)
-										? ` · ${formatPatentNumber(patent.country, patent.number)}`
-										: ""}
+								<p className="cv-inline-meta cv-locale-serif text-base text-foreground/80">
+									<span>{patent.status}</span>
+									<span>
+										{formatPatentNumber(patent.country, patent.number)}
+									</span>
 								</p>
 							</div>
 						</div>

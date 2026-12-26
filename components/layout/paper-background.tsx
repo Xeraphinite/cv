@@ -12,8 +12,8 @@ const webGlContextAttributes = {
 
 const themeColors = {
 	light: {
-		back: "#f4f2ec",
-		front: "#d9d5ca",
+		back: "#ffffff",
+		front: "#ebebeb",
 	},
 	dark: {
 		back: "#191817",

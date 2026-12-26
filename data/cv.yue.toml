@@ -1,7 +1,7 @@
 [hero]
 name = "鄭恪悠"
 enName = "Keyou (Key) Zheng"
-location = "廣州，廣東"
+location = "札幌，北海道"
 age = ""
 bio = "新手研究員，初級設計工程師"
 
@@ -83,7 +83,7 @@ status = "已發表"
 title = "榮獲國家獎學金"
 outlet = "中華人民共和國教育部"
 date = "2025.12"
-summary = "我好開心榮獲國家獎學金（前 2%）。"
+summary = "我好開心榮獲國家獎學金（前 1.5%）。"
 url = ""
 
 [[news]]

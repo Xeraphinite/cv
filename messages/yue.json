@@ -20,6 +20,7 @@
 		"publications": "學術發表",
 		"news": "新聞動態",
 		"misc": "雜項",
+		"trivia": "冷知識",
 		"talks": "演講發表",
 		"profileHighlights": "個人亮點",
 		"biography": "個人簡介",
@@ -50,7 +51,11 @@
 		"event": "活動",
 		"slides": "幻燈片"
 	},
+	"publications": {
+		"acceptanceRate": "接收率"
+	},
 	"actions": {
+		"note": "註釋 {number}",
 		"viewMore": "睇更多",
 		"download": "下載",
 		"print": "列印",
@@ -62,6 +67,7 @@
 		"viewSlides": "睇幻燈片"
 	},
 	"content": {
+		"lab": "媒體動力學實驗室",
 		"contact": "聯絡",
 		"yearsOld": "歲",
 		"publications": "發表",
@@ -125,5 +131,40 @@
 			"openLink": "打開連結：{label}",
 			"switchLanguage": "切換去 {language}"
 		}
+	},
+	"models": {
+		"role": "可以轉嘅模型",
+		"assembly": "會自己砌好嘅齒輪箱",
+		"sketch": "鉛筆畫個圓，圓生成零件",
+		"factory": "一間不停出貨嘅小工廠",
+		"clapper": "場記板",
+		"laptop": "打緊程式碼嘅手提電腦",
+		"gpu": "風扇轉緊嘅顯示卡",
+		"ship": "海上嘅貨櫃船",
+		"page": "鋼筆喺瀏覽器視窗入面畫曲線",
+		"popn": "九個掣嘅 pop'n music 機",
+		"popkun": "疊埋一齊左右搖嘅兩個 Pop-kun",
+		"guitar": "GuitarFreaks 結他控制器",
+		"drums": "DrumMania 鼓",
+		"decks": "beatmania IIDX 控制台",
+		"panels": "jubeat 嘅十六塊面板",
+		"knobs": "SOUND VOLTEX 控制台",
+		"djmax": "DJMAX RESPECT V 嘅皇冠徽標",
+		"ez2on": "EZ2ON 立體標誌",
+		"tablet": "osu! 嘅數位板同打擊圈",
+		"arcaea": "Arcaea 嘅軌道同兩條音弧",
+		"blocks": "中日韓文字積木",
+		"mark": "{name} 立體標誌",
+		"record": "唱機上面嘅唱片",
+		"kirby": "坐喺流星上面嘅卡比",
+		"switch2": "Joy-Con 可以拔出嚟嘅 Nintendo Switch 2",
+		"otome": "有三個選項嘅乙女遊戲畫面",
+		"mathis": "匿喺書後面嘅 Mathis Claude"
+	},
+	"full": {
+		"title": "完整文字版",
+		"description": "教育、項目、獎項、專利、軟著都喺呢度。",
+		"back": "返回主頁",
+		"top": "返去頂部"
 	}
 }

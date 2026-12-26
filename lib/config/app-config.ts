@@ -26,3 +26,14 @@ export const appConfig = {
 };
 
 export type SupportedLocale = (typeof appConfig.intl.locales)[number];
+
+export function cvPdfPath(locale?: string, lastUpdated?: string) {
+	const suffix = locale === "zh" || locale === "ja" ? `.${locale}` : "";
+	const version = lastUpdated ? `?v=${encodeURIComponent(lastUpdated)}` : "";
+	return `/files/cv${suffix}.pdf${version}`;
+}
+
+// First page of the same Typst document, written next to its PDF.
+export function cvPreviewPath(locale?: string, lastUpdated?: string) {
+	return cvPdfPath(locale, lastUpdated).replace(".pdf", ".webp");
+}

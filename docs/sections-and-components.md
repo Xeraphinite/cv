@@ -11,33 +11,57 @@
 ## About, News, Publications, Projects
 - Use `text-base` for About content and News row description content.
 - Keep About-section micro-interactions inline, decorative, data-driven through `BioMark`, and safe for reduced-motion preferences.
-- Use `text-base` for Selected Projects titles, Publications titles, and Awards main item lines.
+- Use `cv-locale-sans cv-subtitle` for item headings in Education, Experience, Skills, Awards, Patents and Copyrights.
 - News rows should show only `date` plus description text and sort newest first.
 - For News items with custom link labels, put links directly in `summary` Markdown and leave `url` empty.
 - Do not append trailing external-link icons for URL links inside News rows.
 - Publications should use a concise year-first layout with compact metadata, without heavy card styling.
+- Set paper type, ranking, impact factor and DOI in `.cv-paper-facts`, in the locale sans. They sit in the page margin from 87.5rem (1400px) and fall back to one comma-separated line under the paper. Do not use a monospace font or chips for them.
+- Side notes in About use `<SideNote n="1">…</SideNote>` straight after the phrase. They share that margin, and open under their line on narrower screens. Restate facts that are already in the CV. Typst drops them.
+- Links to a listed paper open `LinkPreview`, set like the paper's first page with title, authors and abstract. It matches on the publication URL, so News links need no extra data. Store the published abstract verbatim in `abstract` in `data/cv.toml`. Keep `tldr` for the PDF. Without an abstract the card shows the paper's figure. Never write a substitute abstract.
+- A listed paper shows a dot model beside its text when `model` names a scene. See [Dot models](#dot-models).
+- Other links show a snapshot only when a real one is registered in `components/ui/link-preview.tsx`.
 - Publication owner-name highlighting should match `profile.aliases` plus normalized full-name and initial-based variants.
 - Render project names in sans and descriptions in serif.
 - Render project status as a compact badge.
 - Render project tech stacks with `SkillItemBadge`.
 
+## Dot Models
+- `lib/dot-model` draws small solids in ink dots with a software renderer. It needs no WebGL and no 3D library. `render.ts` turns a frame into dots, `figures.ts` holds the paper scenes, `toys.ts`, `games.ts`, `gitadora.ts` and `logos.ts` hold the Trivia scenes, `marks.ts` turns traced logos into solids, and `mount.ts` handles input.
+- Show a scene through `components/ui/dot-model.tsx`. Register a new scene in `lib/dot-model/index.ts` and name it under `models` in every message file.
+- Check a new scene in both themes. In the dark, black is the page: the renderer gives black parts a light rim, and a scene made of a logo sets `logo: true` so that its faces turn white.
+- Keep a model still at rest. Hover, focus or a tap plays its scene. Dragging or the arrow keys turn it, and it swings back when released. With reduced motion nothing plays, and the model stays where it was left.
+- Let vertical swipes scroll the page. Take the ink from the text colour so that light and dark themes both work.
+- Keep every scene in the same style: a few plain solids, one light, a one-dot outline and no small text. For game characters and logos, see [Trivia](#trivia).
+
+## Texts With Models
+- Skills and Trivia share `components/sections/model-texts.tsx`. A text stands under one general model. Each name in it has a small sign, and pointing at it, focusing it or tapping it puts its own model on the stage. Leaving the name brings the general model back.
+- Write a name in Trivia as `<Toy show="scene">name</Toy>`. Two scenes with a space between them stand side by side. The sign comes from `signs` in `scripts/build-icons.mjs` by the name of the first scene. `show="mark:粤"` uses a character as both sign and model.
+- Write a skill as `<Skill name="Docker" />`. It keeps its link and note. A tool that is not in the skill list needs a `url`.
+- The model of a skill is its logo as a solid, traced from `lib/skill-icons.generated.json`. Run `node scripts/build-marks.mjs` after adding a `Skill`, a `mark:` or a new logo.
+- Do not put title marks (《》, 『』) around a name with a sign. Leave a space before the sign when the character before it is Chinese or Japanese.
+
+## Trivia
+- `[trivia]` in `data/cv.toml` holds an introduction and four items, each with a scene name and its text. The wording comes from the owner's GitHub profile README. Translate it, and do not add tastes or titles that are not there.
+- Fan drawings of game characters and logos are welcome if they are recognisable at once. Check the real machine or official art before drawing: pop'n music is the cabinet with Pop-kun, IIDX is the 2P side, DrumMania is the arena cabinet, DJMAX is the crowned emblem.
+- Use the official local title of a film or game where one exists. Otherwise keep the original title.
+
 ## Skills
 - Use `components/sections/skill-item-badge.tsx` as the shared skills chip component.
-- Style skills chips like restrained stickers: use a white face in light mode, a black face in dark mode, a bright die-cut rim, and a compact offset shadow.
+- Keep the main paper visible. Use whitespace between categories. Give the interactive target a soft rounded highlight on hover and focus.
 - Before adding or updating skills icon IDs, verify them through the Iconify API and keep only IDs that resolve.
-- If a skill item omits `icon` and has `url`, derive a favicon from the URL host.
-- When `code = true`, render the badge with `font-mono`; otherwise use `font-sans`.
-- Language-skill badges in the main Skills section should use `font-serif`.
-- If `description` exists, show concise hover content via shadcn `Tooltip`.
+- Use local SVG marks without background plates. Resolve explicit icon IDs first, then the technical name in `lib/skill-icons.generated.json`. Use a local link glyph for unknown links. Update the mappings in `scripts/build-icons.mjs` and run `pnpm icons:build`. Keep attribution in `public/skill-icon-licenses.txt`.
+- Use the same locale sans typography and icon size across Skills, project tech lists, and Misc. Technical labels do not switch into a separate code font.
+- Show the same annotation on hover and keyboard focus with `Tooltip`. Use the space to the right of the visible Skills heading when wide enough, falling back to a note beside the link. Keep the link directly usable. On touch devices, tapping a skill reveals a dismissible `Popover` containing its description and original link. The note must not change the row height.
 - Skills tooltip description text should be plain strings in `font-sans` (do not use `MarkdownText`).
-- Main Skills rows use a two-column layout with a fixed-width right-aligned category label and flexible badges.
-- Keep that two-column skills layout on both mobile and larger screens.
-- Category labels in main Skills rows use `font-sans text-lg`.
+- Start each category at the same left edge as Experience and Awards. From `sm` upward, center it vertically against its whole group, including wrapped rows. On phones put the category on its own line above a full-width list.
+- Write each natural language in its own script in every locale: English, 日本語, 中文, 粵語, 한국어.
+- Keep 44px targets with 17px text and 1em icons.
 - Do not show trailing external-direction icons in Skills badges.
-- Keep Interests under `Misc` and render it as a dedicated bottom section.
+- The home page sets Skills like Trivia: `[toolbox]` has four texts, each under a model. See [Texts with models](#texts-with-models). The grouped list (`skill-list-section.tsx`) is on the full text page, with `Misc` as its last group.
 
 ## Education, Experience, Awards
-- For Skills, Awards, Education, Experience, and Misc sections, keep section-title underline/border spacing tight.
+- Keep section headings free of rules, dividers, and frames.
 - In Education, keep inter-item and intra-item spacing compact.
 - In Education, hide detail/highlight bullet lists by default; show core metadata only.
 - Education expected-suffix line splitting is controlled by `sectionConfig.education.splitExpectedLine` and uses locale text from `messages/*` key `labels.expected`.
@@ -47,23 +71,32 @@
 - Keep year-to-item horizontal spacing tight in Awards rows.
 - Awards rows should follow the same per-item card/grid rhythm as Education.
 - Awards date rendering should mirror Education date formatting.
-- In Awards rows, keep award name at `text-base` and institution at `text-sm`.
+- In Awards rows, keep the shared item heading and use `text-base` for the institution.
+
+## Full Text Page
+- `/full` (`app/(cv)/[locale]/full/page.tsx`, `full-cv.tsx`) lists every record as plain text: education, publications, experience, awards, patents, copyrights and skills. Nothing is folded there. The link to it stands under `PDF` in the left column.
+- The 🥺 end mark closes the right column (`pleading-mark.tsx`). It shows ink dots at rest and its colours on hover, and pressing it goes back to the top.
+- Emoji in the texts print in one ink. Add new ones to `lib/emoji.ts` from Fluent Emoji High Contrast.
 
 ## Hero, Shell, TOC
 - Keep the hero section single-column on small and medium screens; switch to a two-column page shell at `lg`.
 - On non-`lg`, use the sticky mobile `CVHeader` behavior for controls.
 - CV page shell is one column by default and two columns at `lg`, with hero in column 1 and all other sections in column 2.
 - Keep second-column vertical padding at `py-2 sm:py-4 lg:py-6`.
-- Right column order is `about` -> `news` -> `education` -> `projects` -> `publications` -> `experience` -> `skills` -> `awards` -> `patents` -> `copyrights` -> `misc`.
+- Right column order on the home page is `about` -> `news` -> `publications` -> `skills` -> `trivia` -> `projects`, then the 🥺 end mark. Everything else is on the [full text page](#full-text-page).
+- Profile links in the About text look like the names in Skills: a small sign and the locale sans. `LINK_SIGNS` in `bio-section.tsx` maps each host to its icon.
 - `section#about` should use the locale `navigation.about` label.
 - On `lg`, keep the first-column sticky panel near full viewport height with minimal outer margin and no extra gap between hero content and footer.
 - Hero card content stays vertically stacked: avatar, name, bio, contacts.
-- Render the hero portrait as a large square illustrated avatar. On hover or keyboard focus, keep the avatar visible and show the original photograph in a rounded preview card.
-- The hero signature uses outlined 壹城ラウラfont glyph artwork: simplified `郑恪悠` in English and Chinese, and Japanese/traditional `鄭恪悠` in Japanese. Separate the Laura outline into disjoint ordered stroke regions using normalized Hanzi Writer medians; do not use another font's stroke outlines as masks. Assign intersections to the later crossing stroke so neighboring fragments never appear early. Show the completed signature initially, play the writing animation on its first pointer hover only, cross-fade the stroke layer into the exact font outline without changing the finished appearance, optically align the first visible brush stroke with the sidebar content edge, render Japanese furigana in the same handwritten style and center it per character, render the smaller English name beneath it with matching Laura outlines, and honor reduced-motion and print fallbacks. Keep the locally installed font binary out of the repository because its license prohibits redistribution.
+- Render the hero portrait as a large square illustrated avatar. On hover, focus or tap, show the actual photo as an instant print with an off-white border, wider caption margin, fine grain and restrained light reflection. Keep the paper light in dark mode.
+- The hero signature uses outlined 壱城ラウラfont artwork, with `郑恪悠` in English and Chinese and `鄭恪悠` in Japanese. Keep the original font binary out of the repository because its license prohibits redistribution.
+- Always show both the hand-drawn name and its matching English line. Keep both independent of section and body typography.
+- Trace each pen stroke in the glyph's own coordinates in `laura-signature-strokes.ts`. Reveal each outline through one cumulative alpha mask. Previously written ink must stay visible at crossings, and pending strokes must stay hidden. When adjusting paths, check each stroke boundary and compare the last frame with the static outline.
+- Show the completed signature initially and animate on the first pointer hover after load or a change between light and dark themes. Use the same theme ink for static and animated strokes. Preserve the static outline for reduced motion and print. Keep the first visible brush stroke aligned with the sidebar, Japanese readings centered per character and the smaller English name below in matching Laura outlines.
 - Use `pt-4` for first-column top spacing and `pb-4` for compact footer bottom spacing.
 - Hero contacts should be one item per line and wrap values instead of truncating.
-- Hero contact hover cards should use service-specific presentations instead of one shared card style: an airmail envelope for email, a contribution grid for GitHub, a profile summary for social accounts, a notebook preview with a quill icon for personal writing, a metadata preview for personal websites, and an independent academic profile card for Google Scholar. Keep non-contact metadata tooltips top-positioned.
-- Keep hero contact hover cards and the location map preview on the same `rounded-xl` outer corner radius; embedded map surfaces must match the containing preview.
+- Hero contact hover cards should use service-specific presentations instead of one shared card style: an airmail envelope for email, a contribution grid for GitHub, a profile summary for social accounts, a metadata preview for personal websites, and an academic profile card with its citation chart for Google Scholar. These treatments are deliberate, so do not flatten them into one template. Personal writing and the PDF download use the plain `LinkCard`, which shares the Google Scholar header and footer. The PDF card also shows the first page, exported by `pnpm cv:pdf` from the same Typst document. Keep Scholar, writing, PDF, GitHub, and social cards at one width with one left edge. Keep non-contact metadata tooltips top-positioned.
+- Keep hero contact hover cards and the location map preview on the same `rounded-xl` outer corner radius. The instant photo uses nearly square corners. Keep hover and keyboard feedback within the original layout bounds and respect reduced motion.
 - Anchor contact cards above and start-aligned with their trigger so they remain inside the sidebar footprint instead of covering the adjacent content column. Preserve viewport collision padding so the card can flip when space is constrained.
 - Service profile cards must render data returned by the real public profile or a dated, verified snapshot of that profile. Never generate placeholder activity, citation trends, follower counts, biographies, or other profile facts.
 - Do not add extra left inset for contact rows.
@@ -73,7 +106,7 @@
 - Hero location uses a dedicated `HeroLocation` component.
 - In `HeroLocation`, prefer generic identifier names for map constants and labels.
 - Do not transform hero location display strings by prefix replacement; render source text directly.
-- For the hero location hover map, keep the card within the sidebar footprint and show the map as the sole preview instead of repeating place or region labels in overlays. Keep the marker high-contrast, keep wheel zoom enabled, hide attribution text, and position the marker near the top-right-center by tuning camera settings.
+- For the hero location hover map, keep the card within the sidebar footprint and show the map as the sole preview. Mark the lab building with one centered pin whose tip sits on the building, labeled with `content.lab` from `messages/*`. Do not repeat the city or region. Keep the marker high-contrast, keep wheel zoom enabled, and hide attribution text.
 - Build TOC items from rendered `main section[id]` headings instead of hardcoding them.
 - TOC trigger should show text and chevron only.
 - Do not render a sticky/mobile TOC header in locale layouts.

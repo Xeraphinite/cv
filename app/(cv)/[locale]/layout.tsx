@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { getMessages } from "next-intl/server";
 import { NextIntlClientProvider } from "next-intl";
 import Script from "next/script";
-import { fontVariables } from "@/app/fonts";
+import { fontVariables, getSerifStylesheet } from "@/app/fonts";
 import { getDirection } from "@/lib/i18n-utils";
 import { type Locale, locales } from "@/i18n";
 import { appConfig } from "@/lib/config/app-config";
@@ -16,8 +16,6 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { InteractionSoundProvider } from "@/components/sound-provider";
 import { getCVLastUpdated } from "@/lib/load-cv-data";
 
-const notoSerifCjkStylesheet =
-	"https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap";
 export async function generateMetadata({
 	params,
 }: {
@@ -107,6 +105,7 @@ export default async function LocaleLayout({
 
 	const messages = await getMessages({ locale: localeTyped });
 	const direction = getDirection(localeTyped);
+	const serifStylesheet = getSerifStylesheet(localeTyped);
 	const lastUpdated = await getCVLastUpdated(localeTyped);
 	const umamiWebsiteId =
 		process.env.UMAMI_WEBSITE_ID || process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
@@ -118,13 +117,17 @@ export default async function LocaleLayout({
 	return (
 		<html lang={localeTyped} dir={direction} suppressHydrationWarning>
 			<head>
-				<link href="https://fonts.googleapis.com" rel="preconnect" />
-				<link
-					crossOrigin=""
-					href="https://fonts.gstatic.com"
-					rel="preconnect"
-				/>
-				<link href={notoSerifCjkStylesheet} rel="stylesheet" />
+				{serifStylesheet ? (
+					<>
+						<link href="https://fonts.googleapis.com" rel="preconnect" />
+						<link
+							crossOrigin=""
+							href="https://fonts.gstatic.com"
+							rel="preconnect"
+						/>
+						<link href={serifStylesheet} rel="stylesheet" />
+					</>
+				) : null}
 			</head>
 			<body className={fontVariables}>
 				{umamiWebsiteId ? (

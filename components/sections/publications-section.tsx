@@ -1,10 +1,14 @@
 "use client";
 
-import { Icon } from "@iconify/react";
 import { useTranslations } from "next-intl";
+import { DotModel, isSceneName } from "@/components/ui/dot-model";
+import { Icon } from "@/components/ui/icon";
+import { LinkPreview } from "@/components/ui/link-preview";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { PaperTextureImage } from "@/components/ui/paper-texture-image";
 import { formatToYearMonth } from "@/lib/date-format";
+import type { SceneName } from "@/lib/dot-model";
+import { cn } from "@/lib/utils";
 import { createOwnerNameMatcher } from "./author-name-utils";
 
 // Improved type definitions
@@ -29,6 +33,7 @@ interface Publication {
 	issue?: string;
 	image?: string;
 	imageAlt?: string;
+	model?: string;
 }
 
 interface PublicationsSectionProps {
@@ -36,19 +41,8 @@ interface PublicationsSectionProps {
 	ownerName?: string;
 	ownerEnName?: string;
 	ownerAliases?: string[];
-}
-
-const publicationIcons: Record<string, string> = {
-	"SPADA: A Verifiable Test-Driven Agent for Controllable Parametric CAD Assembly Generation":
-		"mingcute:cube-3d-fill",
-	"Towards Agentic Smart Design: An Industrial Large Model-driven Human-in-the-loop Agentic Workflow for Geometric Modelling":
-		"mingcute:git-branch-fill",
-	"AIGC-empowered Smart Manufacturing: Prospects and Challenges":
-		"mingcute:factory-fill",
-};
-
-function getPublicationIcon(title: string): string {
-	return publicationIcons[title] ?? "mingcute:document-2-fill";
+	/** Text only, for the full text page. */
+	plain?: boolean;
 }
 
 function containsMarkdownLink(content: string): boolean {
@@ -58,13 +52,31 @@ function containsMarkdownLink(content: string): boolean {
 	);
 }
 
+/** Spectral draws hairline brackets in bold italic, so set them upright. */
+function uprightBrackets(venue: string) {
+	return venue.split(/([()])/).map((part, index) =>
+		part === "(" || part === ")" ? (
+			<span key={`${index}${part}`} className="not-italic">
+				{part}
+			</span>
+		) : (
+			part
+		),
+	);
+}
+
 export function PublicationsSection({
 	data,
 	ownerName,
 	ownerEnName,
 	ownerAliases = [],
+	plain = false,
 }: PublicationsSectionProps) {
 	const t = useTranslations();
+	const hasModel = (
+		publication: Publication,
+	): publication is Publication & { model: SceneName } =>
+		!plain && isSceneName(publication.model);
 
 	if (!data || data.length === 0) {
 		return null;
@@ -129,6 +141,18 @@ export function PublicationsSection({
 		return { venue, details };
 	};
 
+	const getPublicationFacts = (publication: Publication) => [
+		publication.type,
+		...(publication.indexing ?? []).map((value) => value.replace("-", " ")),
+		...(publication.metadata ?? []).map((value) =>
+			value.replace(
+				/^Acceptance Rate:\s*/i,
+				() => `${t("publications.acceptanceRate")} `,
+			),
+		),
+		...(publication.impactFactor ? [`IF ${publication.impactFactor}`] : []),
+	];
+
 	return (
 		<section className="cv-section">
 			<h2 className="cv-section-title">
@@ -143,60 +167,68 @@ export function PublicationsSection({
 				{sortedItems.map((publication, index) => (
 					<div
 						key={`${publication.title}-${index}`}
-						className="cv-body text-foreground leading-relaxed"
+						className="cv-paper cv-body text-foreground leading-relaxed"
 					>
 						<div
 							className={
-								publication.image
-									? "grid grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-stretch sm:gap-4"
-									: ""
+								hasModel(publication)
+									? "sm:grid sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-center sm:gap-x-4"
+									: !plain && publication.image
+										? "grid grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-stretch sm:gap-4"
+										: ""
 							}
 						>
-							{publication.image ? (
+							{hasModel(publication) ? (
+								<DotModel
+									scene={publication.model}
+									className="cv-model--paper"
+								/>
+							) : !plain && publication.image ? (
 								<>
 									<div
-										className="flex size-10 items-center justify-center rounded-lg border border-border/70 text-primary sm:hidden"
+										className="flex size-10 items-center justify-center rounded-lg text-primary sm:hidden"
 										aria-hidden="true"
 									>
-										<Icon
-											icon={getPublicationIcon(publication.title)}
-											className="size-6"
-										/>
+										<Icon icon="mingcute:document-2-fill" className="size-6" />
 									</div>
 									<PaperTextureImage
 										src={publication.image}
 										alt={publication.imageAlt || publication.title}
-										sizes="192px"
-										className="relative hidden h-[calc(100%-0.5rem)] self-center rounded-lg border border-border/70 sm:block"
+										sizes="144px"
+										className="relative hidden h-[calc(100%-0.5rem)] self-center rounded-lg sm:block"
 									/>
 								</>
 							) : null}
 
-							<div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-3 md:gap-y-1">
-								<span className="cv-locale-sans order-2 justify-self-end whitespace-nowrap text-right font-bold text-base text-foreground/80">
+							<div className="min-w-0 items-start gap-x-3 sm:grid sm:grid-cols-[minmax(0,1fr)_auto]">
+								<span className="cv-locale-sans hidden whitespace-nowrap font-bold text-base text-foreground/80 tabular-nums sm:order-2 sm:inline sm:justify-self-end">
 									{formatToYearMonth(publication.year)}
 								</span>
 
-								<div className="order-1 min-w-0 [&>*:not(:last-child)]:mb-0.5">
-									<h3 className="text-lg leading-tight">
+								<div className="min-w-0 sm:order-1 [&>*:not(:last-child)]:mb-0.5">
+									<h3 className="text-pretty text-base leading-tight sm:text-lg">
 										{publication.url &&
 										!containsMarkdownLink(publication.title) ? (
-											<a
-												href={publication.url}
-												target="_blank"
-												rel="noopener noreferrer"
-												className="group no-underline hover:no-underline"
-											>
-												<MarkdownText
-													content={publication.title}
-													className="cv-locale-sans inline font-semibold"
-													inline
-												/>
-												<Icon
-													icon="mingcute:arrow-right-up-fill"
-													className="ml-1 inline h-3.5 w-3.5 align-[-0.08em] text-foreground/70 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-foreground"
-												/>
-											</a>
+											<LinkPreview href={publication.url}>
+												<a
+													href={publication.url}
+													target="_blank"
+													rel="noopener noreferrer"
+													className="no-underline hover:no-underline"
+												>
+													<MarkdownText
+														content={publication.title}
+														className="cv-locale-sans inline font-semibold"
+														inline
+													/>
+													<span
+														className="cv-inline-icon inline-url-link-icon"
+														aria-hidden="true"
+													>
+														<Icon icon="mingcute:arrow-right-up-fill" />
+													</span>
+												</a>
+											</LinkPreview>
 										) : (
 											<MarkdownText content={publication.title} inline />
 										)}
@@ -216,60 +248,44 @@ export function PublicationsSection({
 										}
 
 										return (
-											<p className="text-base text-foreground/80">
+											<p className="cv-inline-meta text-base text-foreground/80">
 												{venue ? (
-													<span className="font-bold text-foreground italic">
-														{venue}
+													<span className="cv-publication-venue font-bold text-foreground">
+														{uprightBrackets(venue)}
 													</span>
 												) : null}
-												{details.map((detail, detailIndex) => (
-													<span key={detail}>
-														{venue || detailIndex > 0 ? " · " : ""}
-														{detail}
-													</span>
+												{details.map((detail) => (
+													<span key={detail}>{detail}</span>
 												))}
+												<span className="cv-locale-sans font-bold text-sm tabular-nums sm:hidden">
+													{formatToYearMonth(publication.year)}
+												</span>
 											</p>
 										);
 									})()}
 
-									<div className="flex flex-wrap items-center gap-x-2 text-base text-foreground/80">
-										<span>{publication.type}</span>
-										{publication.indexing?.map((indexing) => (
-											<span key={indexing} className="contents">
-												<span>·</span>
-												<span className="font-mono">
-													{indexing.replace("-", " ")}
-												</span>
-											</span>
+									<ul
+										className={cn(
+											"cv-paper-facts cv-locale-sans",
+											plain && "cv-paper-facts--plain",
+										)}
+									>
+										{getPublicationFacts(publication).map((fact) => (
+											<li key={fact}>{fact}</li>
 										))}
-										{publication.metadata?.map((metadata) => (
-											<span key={metadata} className="contents">
-												<span>·</span>
-												<span className="font-mono">{metadata}</span>
-											</span>
-										))}
-										{publication.impactFactor ? (
-											<>
-												<span>·</span>
-												<span className="font-mono">
-													IF {publication.impactFactor}
-												</span>
-											</>
-										) : null}
 										{publication.doi ? (
-											<>
-												<span>·</span>
+											<li>
 												<a
 													href={`https://doi.org/${publication.doi}`}
 													target="_blank"
 													rel="noopener noreferrer"
-													className="font-mono no-underline hover:no-underline"
+													className="inline-url-link"
 												>
-													DOI
+													<span className="inline-url-link-text">DOI</span>
 												</a>
-											</>
+											</li>
 										) : null}
-									</div>
+									</ul>
 								</div>
 							</div>
 						</div>

@@ -1,4 +1,4 @@
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { formatToYearMonth } from "@/lib/date-format";
@@ -150,7 +150,7 @@ export function TalksSection({ data }: TalksSectionProps) {
 							{talk.description && (
 								<MarkdownText
 									content={talk.description}
-									className="cv-body border-border/40 border-t text-muted-foreground text-sm"
+									className="cv-body text-muted-foreground text-sm"
 								/>
 							)}
 						</div>

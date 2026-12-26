@@ -3,6 +3,7 @@ import cvJaSource from "@/data/cv.ja.toml";
 import cvZhSource from "@/data/cv.zh.toml";
 import cvSource from "@/data/cv.toml";
 import { appConfig } from "@/lib/config/app-config";
+import { mergePublications } from "./merge-publications";
 import type { CVData, Locale } from "@/lib/types/cv";
 
 type DefaultTomlProfile = {
@@ -244,25 +245,29 @@ function parseDefaultTomlCVData(source: string): LlmsRelevantCVData {
 			summary: cleanText(item.summary),
 			highlights: (item.details ?? []).map(cleanText).filter(Boolean),
 		})),
-		publications: Object.values(parsed.publications ?? {}).map((item) => {
-			const metadata = cleanText(item.metadata);
-			return {
-				title: cleanText(item.title),
-				authors: (item.authors ?? []).map(cleanText).filter(Boolean),
-				year: cleanText(item.published),
-				type: mapPublicationType(item.type),
-				status: mapPublicationStatus(item.published, item.DOI),
-				indexing: parseIndexing(metadata),
-				metadata: parsePublicationMetadata(metadata),
-				impactFactor: parseImpactFactor(metadata),
-				publishedIn: cleanText(item.venue),
-				abstract: cleanText(item.tldr),
-				doi: cleanText(item.DOI),
-				url: cleanText(item.pdf),
-				image: cleanText(item.image),
-				imageAlt: cleanText(item.image_alt),
-			};
-		}),
+		publications: Object.entries(parsed.publications ?? {}).map(
+			([id, item]) => {
+				const metadata = cleanText(item.metadata);
+				return {
+					title: cleanText(item.title),
+					id,
+					kind: item.type,
+					authors: (item.authors ?? []).map(cleanText).filter(Boolean),
+					year: cleanText(item.published),
+					type: mapPublicationType(item.type),
+					status: mapPublicationStatus(item.published, item.DOI),
+					indexing: parseIndexing(metadata),
+					metadata: parsePublicationMetadata(metadata),
+					impactFactor: parseImpactFactor(metadata),
+					publishedIn: cleanText(item.venue),
+					abstract: cleanText(item.tldr),
+					doi: cleanText(item.DOI),
+					url: cleanText(item.pdf),
+					image: cleanText(item.image),
+					imageAlt: cleanText(item.image_alt),
+				};
+			},
+		),
 	};
 }
 
@@ -289,7 +294,7 @@ function mergeLlmsRelevantData(
 		hero: override.hero ? { ...base.hero, ...override.hero } : base.hero,
 		education: mergeArrayByIndex(base.education, override.education),
 		experience: mergeArrayByIndex(base.experience, override.experience),
-		publications: mergeArrayByIndex(base.publications, override.publications),
+		publications: mergePublications(base.publications, override.publications),
 	};
 }
 

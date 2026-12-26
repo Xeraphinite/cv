@@ -41,6 +41,7 @@
 		"publications": "Publications",
 		"news": "News",
 		"misc": "Misc",
+		"trivia": "Trivia",
 		"talks": "Talks & Presentations",
 		"profileHighlights": "Profile Highlights",
 		"biography": "Biography",
@@ -71,7 +72,11 @@
 		"event": "Event",
 		"slides": "Slides"
 	},
+	"publications": {
+		"acceptanceRate": "Acceptance rate"
+	},
 	"actions": {
+		"note": "Note {number}",
 		"viewMore": "View More",
 		"download": "Download",
 		"print": "Print",
@@ -83,6 +88,7 @@
 		"viewSlides": "View Slides"
 	},
 	"content": {
+		"lab": "Laboratory of Media Dynamics",
 		"contact": "Contact",
 		"yearsOld": "years old",
 		"publications": "Publications",
@@ -125,5 +131,40 @@
 			"openLink": "Open link: {label}",
 			"switchLanguage": "Change language to {language}"
 		}
+	},
+	"models": {
+		"role": "rotatable model",
+		"assembly": "A gearbox that puts itself together",
+		"sketch": "A pencil draws a circle, which rises into a part",
+		"factory": "A small factory that ships boxes",
+		"clapper": "A clapperboard",
+		"laptop": "A laptop typing code",
+		"gpu": "A graphics card with spinning fans",
+		"ship": "A container ship at sea",
+		"page": "A pen drawing a curve in a browser window",
+		"popn": "A pop'n music cabinet with nine buttons",
+		"popkun": "Two stacked Pop-kun swaying",
+		"guitar": "A GuitarFreaks controller",
+		"drums": "A DrumMania kit",
+		"decks": "A beatmania IIDX controller",
+		"panels": "jubeat's sixteen panels",
+		"knobs": "A SOUND VOLTEX controller",
+		"djmax": "The crowned emblem of DJMAX RESPECT V",
+		"ez2on": "The EZ2ON logo in solid letters",
+		"tablet": "A pen tablet and a hit circle from osu!",
+		"arcaea": "Arcaea's track with two arcs",
+		"blocks": "Chinese, Japanese and Korean character blocks",
+		"mark": "{name} as a solid piece",
+		"record": "A record on a player",
+		"kirby": "Kirby on a Warp Star",
+		"switch2": "A Nintendo Switch 2 whose Joy-Con pull off",
+		"otome": "An otome game with three answers",
+		"mathis": "Mathis Claude hiding behind a book"
+	},
+	"full": {
+		"title": "Full text",
+		"description": "Education, projects, awards, patents and software copyrights.",
+		"back": "Back to the home page",
+		"top": "Back to top"
 	}
 }

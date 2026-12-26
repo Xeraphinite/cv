@@ -20,6 +20,7 @@
 		"publications": "논문 발표",
 		"news": "뉴스",
 		"misc": "기타",
+		"trivia": "잡학",
 		"talks": "강연 및 발표",
 		"profileHighlights": "프로필 하이라이트",
 		"biography": "자서전",
@@ -50,7 +51,11 @@
 		"event": "이벤트",
 		"slides": "슬라이드"
 	},
+	"publications": {
+		"acceptanceRate": "채택률"
+	},
 	"actions": {
+		"note": "주석 {number}",
 		"viewMore": "더 보기",
 		"download": "다운로드",
 		"print": "인쇄",
@@ -62,6 +67,7 @@
 		"viewSlides": "슬라이드 보기"
 	},
 	"content": {
+		"lab": "미디어 다이내믹스 연구실",
 		"contact": "연락처",
 		"yearsOld": "세",
 		"publications": "발표",
@@ -125,5 +131,40 @@
 			"openLink": "링크 열기: {label}",
 			"switchLanguage": "{language}(으)로 변경"
 		}
+	},
+	"models": {
+		"role": "회전할 수 있는 모형",
+		"assembly": "스스로 조립되는 기어박스",
+		"sketch": "연필이 그린 원이 부품으로 솟아오르는 모형",
+		"factory": "상자를 내보내는 작은 공장",
+		"clapper": "클래퍼보드",
+		"laptop": "코드를 입력하는 노트북",
+		"gpu": "팬이 도는 그래픽 카드",
+		"ship": "바다 위의 컨테이너선",
+		"page": "브라우저 창에서 곡선을 그리는 펜",
+		"popn": "버튼이 아홉 개인 pop'n music 기체",
+		"popkun": "겹쳐서 흔들리는 팝군 둘",
+		"guitar": "GuitarFreaks 기타 컨트롤러",
+		"drums": "DrumMania 드럼",
+		"decks": "beatmania IIDX 컨트롤러",
+		"panels": "jubeat의 열여섯 패널",
+		"knobs": "SOUND VOLTEX 컨트롤러",
+		"djmax": "DJMAX RESPECT V의 왕관 엠블럼",
+		"ez2on": "EZ2ON 입체 로고",
+		"tablet": "osu! 펜 태블릿과 히트 서클",
+		"arcaea": "Arcaea의 트랙과 두 아크",
+		"blocks": "한자, 가나, 한글 블록",
+		"mark": "{name} 입체 모형",
+		"record": "플레이어 위의 레코드",
+		"kirby": "워프스타를 탄 커비",
+		"switch2": "Joy-Con이 분리되는 Nintendo Switch 2",
+		"otome": "선택지가 세 개인 오토메 게임 화면",
+		"mathis": "책 뒤에 숨은 마티스 클로드"
+	},
+	"full": {
+		"title": "전체 텍스트",
+		"description": "학력, 프로젝트, 수상, 특허, 소프트웨어 저작권은 여기에 있습니다.",
+		"back": "홈으로 돌아가기",
+		"top": "맨 위로"
 	}
 }

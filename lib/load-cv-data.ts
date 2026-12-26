@@ -2,9 +2,11 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { parse as parseToml } from "smol-toml";
 import { appConfig } from "@/lib/config/app-config";
+import { mergePublications } from "./merge-publications";
 import type {
 	CVData,
 	Locale,
+	ModelTexts,
 	ProjectItem,
 	ProjectPreviewImage,
 	ProjectTechItem,
@@ -15,9 +17,14 @@ export async function getCVLastUpdated(
 	locale: Locale = appConfig.cvData.fallbackLocale,
 ): Promise<string> {
 	try {
-		const filePath = await resolveCVSourceFilePath(locale);
-		const stats = await fs.stat(filePath);
-		return stats.mtime.toISOString();
+		const paths = new Set([
+			getDefaultTomlFilePath(),
+			await resolveCVSourceFilePath(locale),
+		]);
+		const stats = await Promise.all([...paths].map((file) => fs.stat(file)));
+		return new Date(
+			Math.max(...stats.map((stat) => stat.mtimeMs)),
+		).toISOString();
 	} catch (error) {
 		console.error(`Error reading CV source mtime for locale ${locale}:`, error);
 		return new Date().toISOString();
@@ -26,16 +33,21 @@ export async function getCVLastUpdated(
 
 export async function getCVData(
 	locale: Locale = appConfig.cvData.fallbackLocale,
+	{ strict = false } = {},
 ): Promise<CVData> {
 	let baseData: CVData;
 	try {
 		baseData = await getCVDataFromDefaultToml();
 	} catch (defaultTomlError) {
+		if (strict) throw defaultTomlError;
 		console.error(`Error loading default TOML data:`, defaultTomlError);
 		return getSampleData();
 	}
 
-	const localeOverride = await tryGetLocalizedTomlOverride(locale);
+	if (locale === appConfig.cvData.defaultSourceLocale) return baseData;
+	const localeOverride = strict
+		? await getCVDataFromLocalizedToml(locale)
+		: await tryGetLocalizedTomlOverride(locale);
 	if (localeOverride) {
 		return mergeCVData(baseData, localeOverride);
 	}
@@ -61,7 +73,14 @@ type TomlContact = {
 	url?: string;
 };
 
+type TomlModelTexts = {
+	intro?: string;
+	items?: { model?: string; text?: string }[];
+};
+
 type TomlCVData = {
+	trivia?: TomlModelTexts;
+	toolbox?: TomlModelTexts;
 	sectionConfig?: {
 		education?: {
 			splitExpectedLine?: boolean;
@@ -115,7 +134,9 @@ type TomlCVData = {
 			pdf?: string;
 			image?: string;
 			image_alt?: string;
+			model?: string;
 			authors?: string[];
+			abstract?: string;
 			tldr?: string;
 		}
 	>;
@@ -342,7 +363,7 @@ function mergeCVData(base: CVData, override: DeepPartial<CVData>): CVData {
 		...base,
 		hero: override.hero ? mergeObject(base.hero, override.hero) : base.hero,
 		education: mergeArrayByIndex(base.education, override.education),
-		publications: mergeArrayByIndex(base.publications, override.publications),
+		publications: mergePublications(base.publications, override.publications),
 		experience: mergeArrayByIndex(base.experience, override.experience),
 		awards: mergeArrayByIndex(base.awards, override.awards),
 		patents: mergeArrayByIndex(base.patents ?? [], override.patents),
@@ -371,14 +392,34 @@ function mergeCVData(base: CVData, override: DeepPartial<CVData>): CVData {
 		merged.projects = mergedProjects;
 	}
 
+	for (const key of ["trivia", "toolbox"] as const) {
+		const texts = base[key];
+		if (texts) {
+			merged[key] = {
+				intro: override[key]?.intro ?? texts.intro,
+				items: mergeArrayByIndex(texts.items, override[key]?.items),
+			};
+		}
+	}
+
 	return merged;
+}
+
+function mapModelTexts(source?: TomlModelTexts): ModelTexts {
+	return {
+		intro: cleanText(source?.intro ?? ""),
+		items: (source?.items ?? []).map((item) => ({
+			model: cleanText(item.model ?? ""),
+			text: cleanText(item.text ?? ""),
+		})),
+	};
 }
 
 function mapTomlToCVData(source: TomlCVData): CVData {
 	const profile = source.profile ?? {};
 	const educationEntries = Object.values(source.education ?? {});
 	const experienceEntries = Object.values(source.experience ?? {});
-	const publicationEntries = Object.values(source.publications ?? {});
+	const publicationEntries = Object.entries(source.publications ?? {});
 	const projectEntries = Object.values(source.projects ?? {});
 	const newsEntries = Object.values(source.news ?? {});
 	const skillEntries = Object.values(source.skills ?? {});
@@ -410,6 +451,7 @@ function mapTomlToCVData(source: TomlCVData): CVData {
 		return [
 			{
 				position,
+				role: cleanText(item.role ?? ""),
 				company: cleanText(item.org ?? "Project"),
 				location: cleanText(item.location ?? ""),
 				startDate,
@@ -461,6 +503,7 @@ function mapTomlToCVData(source: TomlCVData): CVData {
 		experience: [
 			...experienceEntries.map((item) => ({
 				position: cleanText(item.project ?? item.role ?? ""),
+				role: cleanText(item.role ?? ""),
 				company: cleanText(item.org ?? ""),
 				location: cleanText(item.location ?? ""),
 				startDate: cleanText(item.start ?? ""),
@@ -470,24 +513,28 @@ function mapTomlToCVData(source: TomlCVData): CVData {
 			})),
 			...projectExperienceEntries,
 		],
-		publications: publicationEntries.map((item) => {
+		publications: publicationEntries.map(([id, item]) => {
 			const metadata = cleanText(item.metadata ?? "");
 			const impactFactor = parseImpactFactor(metadata);
 			return {
 				title: cleanText(item.title ?? ""),
+				id,
 				authors: (item.authors ?? []).map(cleanText).filter(Boolean),
 				year: cleanText(item.published ?? ""),
 				type: mapPublicationType(item.type),
+				kind: item.type,
 				status: mapPublicationStatus(item.published, item.DOI),
 				indexing: parseIndexing(metadata),
 				metadata: parsePublicationMetadata(metadata),
 				impactFactor,
 				publishedIn: cleanText(item.venue ?? ""),
-				abstract: cleanText(item.tldr ?? ""),
+				abstract: cleanText(item.abstract ?? ""),
+				tldr: cleanText(item.tldr ?? ""),
 				doi: cleanText(item.DOI ?? ""),
 				url: cleanText(item.pdf ?? ""),
 				image: cleanText(item.image ?? ""),
 				imageAlt: cleanText(item.image_alt ?? ""),
+				model: cleanText(item.model ?? ""),
 			};
 		}),
 		projects: projectEntries.flatMap((item) => {
@@ -597,6 +644,8 @@ function mapTomlToCVData(source: TomlCVData): CVData {
 			}),
 		},
 		talks: [],
+		trivia: mapModelTexts(source.trivia),
+		toolbox: mapModelTexts(source.toolbox),
 	};
 }
 

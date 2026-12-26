@@ -7,7 +7,8 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 const webGlContextAttributes = {
-	alpha: false,
+	// Composite the image over the separate paper canvas without opaque tiles.
+	alpha: true,
 	antialias: false,
 	powerPreference: "low-power" as const,
 };

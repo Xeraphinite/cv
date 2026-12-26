@@ -8,14 +8,19 @@ en_name = "Keyou (Key) Zheng"
 aliases = ["Zheng K."]
 avatar = "/images/avatar/avatar-illustrated.png"
 portrait = "/images/avatar/portrait-original.jpg"
-location_label = "Guangzhou, Guangdong"
+location_label = "Sapporo, Hokkaido"
 show_icons = false
 summary = """
-Hi! I am Keyou Zheng (郑恪悠). I am a <BioMark icon="mingcute:microscope-line" effect="research">novice researcher</BioMark>, a <BioMark icon="mingcute:translate-line" effect="drift">CJK language drifter</BioMark>, and <BioMark icon="mingcute:palette-line" effect="craft">junior design engineer</BioMark>. Outside of doing research and hacking, I am a <BioMark icon="mingcute:game-2-line" effect="beat">rhythm game maniac</BioMark>. I am currently working on data-efficient learning and other interesting topics.
+Hi! I am <ruby>Xeraphinite<rt>/sərɑˈfiənət/</rt></ruby>!
+
+Currently, I am a <BioMark effect="research">novice researcher</BioMark>, a <BioMark effect="drift">CJK language drifter</BioMark><SideNote n="1">中文 (zh-CN, native), 粤语 (zh-yue, native), English (en-US), 日本語 (ja-JP, conversational), 한국어 (ko-KR, basic), Teochew Dialect (basic).</SideNote>, and a <BioMark effect="craft">junior design engineer</BioMark>. Outside of research and hacking<SideNote n="2">Preferred programming languages: TypeScript/JavaScript, Python, Rust (maybe not).</SideNote>, I am a <BioMark effect="beat">rhythm game maniac</BioMark>. I am a research student at Hokkaido University, LMD Lab.
+
+My research interests are agentic systems, efficient learning, and human-computer interaction. You can find me on [GitHub](https://github.com/Xeraphinite), [Google Scholar](https://scholar.google.com/citations?user=agkWz8MAAAAJ) and [Bluesky](https://bsky.app/profile/lonelylight.bsky.social). Also, feel free to contact me via [Email](mailto:keyouzheng0915@gmail.com)!
 """
 contacts = [
   { icon = "email", label = "`keyouzheng0915@gmail.com`", url = "mailto:keyouzheng0915@gmail.com" },
-  { icon = "writing", label = "`Writing`", url = "https://wickedfrontiers.notion.site/" },
+  # Hidden until the Notion page is public again.
+  # { icon = "writing", label = "`Writing`", url = "https://wickedfrontiers.notion.site/" },
   { icon = "github", label = "`Xeraphinite`", url = "https://github.com/Xeraphinite" },
   { icon = "google-scholar", label = "`Keyou Zheng`", url = "https://scholar.google.com/citations?user=agkWz8MAAAAJ" },
   { icon = "bluesky", label = "`@lonelylight.bsky.social`", url = "https://bsky.app/profile/lonelylight.bsky.social" },
@@ -35,7 +40,7 @@ awards = "Awards"
 
 
 [education.education-1]
-institution = "Hokkaido University · Laboratory of Media Dynamics (LMD)"
+institution = "Hokkaido University, Laboratory of Media Dynamics (LMD)"
 degree = "Information Science, PhD"
 date = "Apr 2027 - Apr 2030 (Expected)"
 details = [
@@ -117,8 +122,11 @@ published = "2026"
 metadata = "CCF-A, Poster, Acceptance Rate: 26.6%"
 pdf = "https://openreview.net/forum?id=hnV1ku7cd0"
 image = "/images/publications/spada-highlight.webp"
+model = "assembly"
 image_alt = "SPADA's verifiable compile-test-repair workflow for parametric CAD assembly generation"
 authors = ["Zheng K.", "Su X.", "Leng J.*"]
+# Verbatim from https://proceedings.mlr.press/v306/zheng26q.html
+abstract = "Parametric CAD is widely used in mechanical and product engineering, but current generative models still have difficulty producing assemblies that are both editable at the parameter level and consistent with inter-part constraints. Methods that generate meshes or history-free B-rep can represent multi-part shape, but they often lack the program structure and constraint logic needed for reliable downstream edits; in contrast, code-based CAD generation offers direct parametric control, yet most published settings and evaluations focus on single-part solids rather than constrained assemblies. We introduce SPADA (Self-testing Parametric Assembly Design Agent), a test-driven agent that synthesizes assembly code together with deterministic verification tests, and uses these tests as an executable contract for controllable generation. SPADA runs an iterative compile-test-repair loop with multimodal feedback, checking both specification logic and physical feasibility through programmatic constraints. To support evaluation, we release SPADA-Bench-Verified, a human-validated benchmark of real-world code-centric assemblies paired with deterministic tests and engineering-style constraints. Experiments show that SPADA could produces complex assemblies while maintaining geometric fidelity, supporting test-driven agents as a concrete path toward reliable, controllable CAD generation."
 tldr = ""
 
 [publications.publication-2]
@@ -130,8 +138,11 @@ metadata = "JCR Q1, IF: 6.6"
 DOI = "10.1016/j.asoc.2025.113920"
 pdf = "https://www.sciencedirect.com/science/article/pii/S1568494625012335"
 image = "/images/publications/agentic-smart-design-highlight.webp"
+model = "sketch"
 image_alt = "Human-in-the-loop agentic workflow for geometric modelling"
 authors = ["Zheng K.", "Zhong Y.", "Su X.", "Leng J.*", "Liu Q.", "Chen X"]
+# Verbatim from the published version.
+abstract = "Agentic workflows, powered by Industrial Large Models (ILMs), represent a significant development emphasizing collaboration between humans and intelligent systems. This paper presents a structured perspective on the role of agentic workflows for smart design and manufacturing, grounded in integrating ILMs. We define an agentic workflow as a labeled Activity-on-Vertex (AOV) graph, where each node represents a functionally closed subtask and is executed by an ILM-based agent, a human operator, or an automated system. This formalism supports analyzable, modular, and hybrid execution, offering a foundation for modeling complex, mixed-initiative processes in manufacturing environments. To support real-world deployment, we introduce a set of reusable agentic workflow patterns that describe how ILM agents perceive, plan, and act in coordination with other components. Besides, a proof-of-concept case study illustrates the practical application of the human-in-the-loop framework through the agentic generation of CAD models. The study covers task decomposition, workflow implementation, and benchmarking, providing evidence for the feasibility of agentic workflows. Building upon these findings, this work contributes to advancing the development and application of agentic workflows in smart manufacturing contexts."
 tldr = ""
 
 [publications.publication-3]
@@ -143,6 +154,7 @@ metadata = "JCR Q1, IF: 11.4"
 DOI = "10.1016/j.rcim.2025.103076"
 pdf = "https://www.sciencedirect.com/science/article/pii/S0736584525001309"
 image = "/images/publications/aigc-smart-manufacturing-highlight.webp"
+model = "factory"
 image_alt = "Search and review workflow for AIGC research in smart manufacturing"
 authors = [
   "Leng J.",
@@ -154,6 +166,8 @@ authors = [
   "Chen X.",
   "Shen W",
 ]
+# Verbatim from the published version.
+abstract = "Generative AI (GenAI), the technology behind Artificial Intelligence Generated Content (AIGC), has emerged as a transformative technology in smart manufacturing. However, its full potential and integration within manufacturing processes remain unexplored. This paper presents a comprehensive framework that aligns a GenAI-centered approach with Product Lifecycle Management (PLM), systematically examining the AIGC landscape and its applications across various manufacturing phases. To ensure accuracy and relevance, a human-in-the-loop pipeline is employed to curate and analyze cutting-edge research. Key contributions of this study include: 1) a holistic perspective on AIGC-empowered smart manufacturing, 2) an in-depth analysis of the current technological landscape, and 3) the identification of critical research challenges and future directions. Additionally, the paper considers Industry 5.0 principles, emphasizing human-centricity, sustainability, and resilience. By fostering discussion and collaboration, this review aims to advance innovation and unlock the full potential of AIGC in smart manufacturing."
 tldr = ""
 
 
@@ -175,7 +189,7 @@ url = "https://openreview.net/forum?id=hnV1ku7cd0"
 title = "Awarded National Scholarship"
 outlet = "Ministry of Education of the People's Republic of China"
 date = "2025.12"
-summary = "I was delighted to receive the National Scholarship (~Top 1.5%)!"
+summary = "I was delighted to receive the National Scholarship (Top 1.5%)!"
 url = ""
 
 [news.news-4]
@@ -197,10 +211,10 @@ url = ""
 label = "Natural Languages"
 items = [
   { text = "English", url = "https://www.ets.org/toefl.html", icon = "twemoji:flag-united-kingdom", description = "TOEFL iBT: 90. Academic and technical communication in international contexts." },
-  { text = "Japanese", url = "https://www.jlpt.jp/e/", icon = "twemoji:flag-japan", description = "JLPT N1: 134. Advanced proficiency for reading and professional communication." },
-  { text = "Chinese", url = "https://en.wikipedia.org/wiki/Mandarin_Chinese", icon = "twemoji:flag-china", description = "Native proficiency in Mandarin Chinese." },
-  { text = "Cantonese", url = "https://en.wikipedia.org/wiki/Cantonese", icon = "twemoji:flag-hong-kong-sar-china", description = "Native proficiency in Cantonese." },
-  { text = "Korean", url = "https://www.topik.go.kr/usr/cmm/index.do", icon = "twemoji:flag-south-korea", description = "Basic conversational Korean and introductory reading ability." },
+  { text = "日本語", url = "https://www.jlpt.jp/e/", icon = "twemoji:flag-japan", description = "JLPT N1: 134. Advanced proficiency for reading and professional communication." },
+  { text = "中文", url = "https://en.wikipedia.org/wiki/Mandarin_Chinese", icon = "twemoji:flag-china", description = "Native proficiency in Mandarin Chinese." },
+  { text = "粵語", url = "https://en.wikipedia.org/wiki/Cantonese", icon = "twemoji:flag-hong-kong-sar-china", description = "Native proficiency in Cantonese." },
+  { text = "한국어", url = "https://www.topik.go.kr/usr/cmm/index.do", icon = "twemoji:flag-south-korea", description = "Basic conversational Korean and introductory reading ability." },
 ]
 
 [skills.programming-languages]
@@ -210,6 +224,7 @@ items = [
   { text = "Rust", url = "https://www.rust-lang.org/", code = true, description = "Systems programming for performant and reliable backend tools." },
   { text = "JavaScript", url = "https://developer.mozilla.org/docs/Web/JavaScript", code = true, description = "Core web language for browser and runtime scripting." },
   { text = "TypeScript", url = "https://www.typescriptlang.org/", code = true, description = "Typed frontend and tooling code for safer refactors." },
+  { text = "CUDA", url = "https://developer.nvidia.com/cuda-toolkit", code = true, description = "GPU compute stack for accelerating training and inference." },
 ]
 
 [skills.devops]
@@ -218,18 +233,14 @@ items = [
   { text = "CLI", url = "https://en.wikipedia.org/wiki/Command-line_interface", code = true, description = "Command-line workflows for automation and developer productivity." },
   { text = "Docker", url = "https://www.docker.com/", code = true, description = "Containerized environments for reproducible local and cloud runs." },
   { text = "Kubernetes", url = "https://kubernetes.io/", code = true, description = "Container orchestration for scaling services and jobs." },
-  { text = "Azure", url = "https://azure.microsoft.com/", code = true, description = "Cloud platform services for deployment and infrastructure management." },
 ]
 
 [skills.ai-engineering]
 label = "AI Engineering"
 items = [
   { text = "vLLM", url = "https://docs.vllm.ai/", code = true, description = "High-throughput LLM inference engine for serving and evaluation." },
-  { text = "Unsloth", url = "https://unsloth.ai/", code = true, description = "Efficient fine-tuning workflows for open-source language models." },
-  { text = "TRL", url = "https://huggingface.co/docs/trl/index", code = true, description = "Reinforcement learning toolkit for post-training language models." },
-  { text = "OpenHands", url = "https://docs.all-hands.dev/", code = true, description = "Agent framework for code tasks and autonomous tool use." },
+  { text = "SGLang", url = "https://docs.sglang.ai/", code = true, description = "Fast serving framework for large language and vision-language models." },
   { text = "PyTorch", url = "https://pytorch.org/", code = true, description = "Core deep learning framework for modeling and training." },
-  { text = "CUDA", url = "https://developer.nvidia.com/cuda-toolkit", code = true, description = "GPU compute stack for accelerating training and inference." },
 ]
 
 
@@ -241,21 +252,15 @@ items = [
   { text = "Tailwind CSS", url = "https://tailwindcss.com/", code = true, description = "Utility-first CSS system for fast UI iteration." },
   { text = "Vite", url = "https://vite.dev/", code = true, description = "Fast build and dev tooling for modern frontend apps." },
   { text = "PWA", url = "https://web.dev/explore/progressive-web-apps", code = true, description = "Progressive web app capabilities for installable web experiences." },
-]
-
-[skills.backend-development]
-label = "Backend Devs"
-items = [
-  { text = "Node", url = "https://nodejs.org/", code = true, description = "JavaScript runtime for APIs, tooling, and web services." },
-  { text = "PostgreSQL", url = "https://www.postgresql.org/", code = true, description = "Relational database for transactional and analytical workloads." },
+  { text = "Figma", url = "https://www.figma.com/", code = true, description = "Interface design and prototyping." },
 ]
 
 [skills.misc]
 label = "Misc"
 items = [
-  { text = "Typography", url = "https://en.wikipedia.org/wiki/Typography", icon = "mingcute:book-6-line", description = "Type systems, hierarchy, and readability in interface design." },
-  { text = "Graphic Design", url = "https://en.wikipedia.org/wiki/Graphic_design", icon = "mingcute:star-fill", description = "Visual storytelling through layout, color, and composition." },
-  { text = "UI/UX Design", url = "https://en.wikipedia.org/wiki/User_experience_design", icon = "mingcute:target-line", description = "Interaction patterns focused on clarity, usability, and flow." },
+  { text = "Typography", url = "https://en.wikipedia.org/wiki/Typography", description = "Type systems, hierarchy, and readability in interface design." },
+  { text = "Graphic Design", url = "https://en.wikipedia.org/wiki/Graphic_design", description = "Visual storytelling through layout, color, and composition." },
+  { text = "UI/UX Design", url = "https://en.wikipedia.org/wiki/User_experience_design", description = "Interaction patterns focused on clarity, usability, and flow." },
   { text = "Rhythm Games", url = "https://en.wikipedia.org/wiki/Rhythm_game", icon = "mingcute:medal-line", description = "Hobby focused on timing accuracy and music-game mechanics." },
 ]
 
@@ -334,3 +339,40 @@ year = "2025"
 status = "Authorized"
 country = "China"
 holders = ["Zheng K.", "Zhong Y.", "Leng J."]
+
+[toolbox]
+
+[[toolbox.items]]
+model = "laptop"
+text = '''These days I mostly do wish-driven coding with <Skill name="Codex" url="https://openai.com/codex/" /> and <Skill name="Claude Code" url="https://claude.com/product/claude-code" />. Back in the age of handcrafted code, as a front-end person, I used <Skill name="TypeScript" />, <Skill name="JavaScript" />, <Skill name="Python" /> and so on...'''
+
+[[toolbox.items]]
+model = "gpu"
+text = '''For AI engineering, I build and train models with <Skill name="PyTorch" />, write some <Skill name="CUDA" />, and serve them with <Skill name="vLLM" /> and <Skill name="SGLang" />.'''
+
+[[toolbox.items]]
+model = "ship"
+text = '''For DevOps, I live in the <Skill name="CLI" /> and ship with <Skill name="Docker" /> and <Skill name="Kubernetes" />.'''
+
+[[toolbox.items]]
+model = "page"
+text = '''For web development and design, I use <Skill name="Next.js" />, <Skill name="React" />, <Skill name="Tailwind CSS" />, <Skill name="Vite" />, <Skill name="PWA" /> and <Skill name="Figma" />. I also enjoy <Skill name="Typography" />, <Skill name="Graphic Design" /> and <Skill name="UI/UX Design" />.'''
+
+[trivia]
+intro = "Beyond research, coding, and manifesting my ideas with Codex, my interests span a broad spectrum of indoor subjects, including playing arcade rhythm games, drifting through CJK languages, and consuming CJK-specific media."
+
+[[trivia.items]]
+model = "popn popkun"
+text = '''I am fascinated by arcade rhythm games, although I barely have time to play... I have played BEMANI games like <Toy show="popn popkun">pop'n music</Toy>, <Toy show="guitar drums">GITADORA</Toy> (new!), <Toy show="decks">beatmania IIDX</Toy>, <Toy show="panels">jubeat</Toy>, and <Toy show="knobs">SOUND VOLTEX</Toy>; PC games such as <Toy show="djmax">DJMAX Respect V</Toy>, <Toy show="ez2on">EZ2ON</Toy>, and previously <Toy show="tablet">osu!</Toy>; and mobile games like <Toy show="arcaea">Arcaea</Toy>.'''
+
+[[trivia.items]]
+model = "blocks"
+text = '''Languages are another part of my life. I grew up speaking <Toy show="mark:普">Mandarin</Toy>, <Toy show="mark:粤">Cantonese</Toy>, and the <Toy show="mark:潮">Teochew dialect</Toy>, studied <Toy show="mark:あ">Japanese</Toy>, and recently started learning <Toy show="mark:가">Korean</Toy> and <Toy show="mark:闽">Hokkien</Toy>. I hope that one day I can move smoothly between all CJK languages, both in daily life and in research, without barriers.'''
+
+[[trivia.items]]
+model = "record"
+text = '''As an indoor nerd, I spend lots of my precious time consuming diverse media content. For music, I prefer listening to K-pop, J-pop, VOCALOID, and doujin music. I am currently listening to <Toy show="record">Red Velvet - Velvet Summer</Toy>, and <Toy show="record">Yves - Cute & Anxiety</Toy>. For podcasts, movies, dramas, books, and other games, I mainly focus on CJK regions. Recently, I enjoyed watching <Toy show="clapper">Possible Love</Toy> by Lee Chang-dong. I have seen Hamaguchi Ryusuke's new film, <Toy show="clapper">All of a Sudden</Toy>!'''
+
+[[trivia.items]]
+model = "kirby"
+text = '''I am still waiting to play <Toy show="kirby">Kirby Air Riders</Toy> and <Toy show="kirby">Kirby and the World Beyond</Toy> (new!), since I do not have a <Toy show="switch2">Nintendo Switch 2</Toy> yet. The adorable <Toy show="kirby">Kirby</Toy> always gets my attention 😇. Recently, I am playing some <Toy show="otome">otome games</Toy> and fell in love with <Toy show="mathis">Mathis Claude</Toy>...'''

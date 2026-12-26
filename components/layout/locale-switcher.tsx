@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { locales, localeLabels, defaultLocale, type Locale } from "@/i18n";
 import { createLocalizedPath, getLocaleFromPathname } from "@/lib/i18n-utils";
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import { useTransition } from "react";
 
 export default function LocaleSwitcher() {
@@ -26,7 +26,7 @@ export default function LocaleSwitcher() {
 
 	return (
 		<div className="fixed top-6 right-6 z-50">
-			<div className="rounded-2xl border border-white/20 bg-white/90 p-2 shadow-2xl backdrop-blur-md">
+			<div className="rounded-2xl bg-white/90 p-2 shadow-2xl backdrop-blur-md">
 				<div className="flex items-center gap-1">
 					<div className="flex items-center gap-2 px-3 py-1">
 						<Icon

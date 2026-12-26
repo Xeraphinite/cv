@@ -54,8 +54,9 @@ const config = {
 					"sans-serif",
 				],
 				"zh-serif": [
+					"var(--font-kinghwa-old-song)",
+					"var(--font-spectral)",
 					"Noto Serif SC",
-					"Spectral",
 					"Source Han Serif SC",
 					"Songti SC",
 					"SimSun",
@@ -116,8 +117,9 @@ const config = {
 					"sans-serif",
 				],
 				"ja-serif": [
+					"var(--font-spectral)",
+					"Zen Old Mincho",
 					"Noto Serif JP",
-					"Spectral",
 					"Source Han Serif JP",
 					"Hiragino Mincho ProN",
 					"Hiragino Mincho Pro",

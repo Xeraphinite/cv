@@ -1,5 +1,6 @@
 import localFont from "next/font/local";
 import { IBM_Plex_Sans, IBM_Plex_Sans_JP, Spectral } from "next/font/google";
+import type { Locale } from "@/i18n";
 
 export const spectral = Spectral({
 	subsets: ["latin"],
@@ -46,14 +47,57 @@ export const frexSansGb = localFont({
 			style: "normal",
 		},
 	],
+	// KingHwa OldSong shares two of these files, so both need the same URL.
+	adjustFontFallback: false,
 	display: "swap",
 	preload: false,
 	variable: "--font-frex-sans-gb",
 });
+
+// Han characters and Chinese punctuation only; Latin stays with Spectral.
+// The face has one weight, so bold falls to Frex Sans, as Chinese printing does.
+// `pnpm fonts:build` rebuilds the file from the site's own text.
+export const kingHwaOldSong = localFont({
+	src: [
+		{ path: "./fonts/KingHwaOldSong.woff2", weight: "400", style: "normal" },
+		{
+			path: "./fonts/FrexSansGB-SemiBold.woff2",
+			weight: "600",
+			style: "normal",
+		},
+		{ path: "./fonts/FrexSansGB-Bold.woff2", weight: "700", style: "normal" },
+	],
+	declarations: [
+		{
+			prop: "unicode-range",
+			value:
+				"U+B7, U+2014, U+2018-2019, U+201C-201D, U+2026, U+3000-303F, U+3400-9FFF, U+FF00-FFEF",
+		},
+	],
+	adjustFontFallback: false,
+	display: "swap",
+	preload: false,
+	variable: "--font-kinghwa-old-song",
+});
+
+// Google serves these in slices, so a page only downloads what it shows.
+const serifFamilies: Record<Locale, string[]> = {
+	en: [],
+	zh: ["Noto+Serif+SC:wght@400;700"],
+	ja: ["Zen+Old+Mincho:wght@400;700", "Zen+Antique"],
+};
+
+export function getSerifStylesheet(locale: Locale): string | null {
+	const families = serifFamilies[locale];
+	return families.length
+		? `https://fonts.googleapis.com/css2?family=${families.join("&family=")}&display=swap`
+		: null;
+}
 
 export const fontVariables = [
 	spectral.variable,
 	ibmPlexSans.variable,
 	ibmPlexSansJp.variable,
 	frexSansGb.variable,
+	kingHwaOldSong.variable,
 ].join(" ");

@@ -41,7 +41,7 @@ const nextConfig = {
 	async headers() {
 		return [
 			{
-				source: "/_next/static/:path*",
+				source: "/:path*.:ext(svg|jpg|jpeg|png|webp|avif|ico|txt|xml)",
 				headers: [
 					{
 						key: "Cache-Control",
@@ -50,13 +50,8 @@ const nextConfig = {
 				],
 			},
 			{
-				source: "/:path*.:ext(svg|jpg|jpeg|png|webp|avif|ico|txt|xml|pdf)",
-				headers: [
-					{
-						key: "Cache-Control",
-						value: "public, max-age=31536000, immutable",
-					},
-				],
+				source: "/files/:name*.pdf",
+				headers: [{ key: "Cache-Control", value: "public, no-cache" }],
 			},
 		];
 	},

@@ -1,9 +1,9 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import clsx from "clsx";
 import { usePathname, useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useEffect, useState, useTransition } from "react";
 import { useSoundPreferences } from "@/components/sound-provider";
@@ -19,7 +19,8 @@ import {
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { type Locale, localeLabels, locales } from "@/i18n";
-import { createLocalizedPath, getLocaleFromPathname } from "@/lib/i18n-utils";
+import { createLocalizedPath } from "@/lib/i18n-utils";
+import { fadeTheme } from "@/lib/fade-theme";
 
 const languageFlags: Record<Locale, string> = {
 	en: "twemoji:flag-united-states",
@@ -46,7 +47,7 @@ const themeOptions = [
 ] as const;
 
 const optionClassName =
-	"cv-locale-sans flex min-h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg px-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1";
+	"cv-press cv-locale-sans flex min-h-9 min-w-max flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1";
 
 interface PreferenceOptionProps {
 	active: boolean;
@@ -69,7 +70,7 @@ function PreferenceOption({
 				optionClassName,
 				active
 					? "bg-background text-foreground shadow-sm"
-					: "text-muted-foreground hover:text-foreground",
+					: "text-foreground/80 hover:text-foreground",
 			)}
 			data-sound="toggle"
 			disabled={disabled}
@@ -84,7 +85,7 @@ export function PreferencesControl() {
 	const t = useTranslations();
 	const pathname = usePathname();
 	const router = useRouter();
-	const currentLocale = getLocaleFromPathname(pathname) || "en";
+	const currentLocale = useLocale();
 	const { theme, setTheme } = useTheme();
 	const { soundEnabled, setSoundEnabled } = useSoundPreferences();
 	const [mounted, setMounted] = useState(false);
@@ -113,7 +114,7 @@ export function PreferencesControl() {
 							type="button"
 							variant="ghost"
 							size="sm"
-							className="h-7 shrink-0 gap-1.5 rounded-xl px-2 hover:bg-muted/50"
+							className="cv-press h-7 shrink-0 gap-1.5 rounded-xl px-2 hover:bg-muted/50"
 							aria-label={t("tooltips.footer.preferences")}
 						>
 							<Icon icon="mingcute:settings-3-line" className="h-3.5 w-3.5" />
@@ -121,21 +122,22 @@ export function PreferencesControl() {
 						</Button>
 					</PopoverTrigger>
 				</TooltipTrigger>
-				<TooltipContent side="top">
+				<TooltipContent side="top" className="max-w-[calc(100vw-2rem)]">
 					<span>{t("tooltips.footer.preferences")}</span>
 				</TooltipContent>
 			</Tooltip>
 
 			<PopoverContent
 				align="end"
+				collisionPadding={12}
 				aria-label={preferencesLabel}
-				className="cv-locale-sans w-72 rounded-xl border-black/10 bg-white/95 p-3 shadow-xl backdrop-blur-md dark:border-white/15 dark:bg-zinc-900/95"
+				className="cv-locale-sans max-h-[var(--radix-popover-content-available-height)] w-72 max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-xl bg-white/95 p-3 shadow-xl backdrop-blur-md max-[319px]:p-2 dark:bg-zinc-900/95"
 				side="top"
 				sideOffset={8}
 			>
 				<div className="space-y-3">
 					<div className="space-y-1.5">
-						<div className="flex items-center gap-1.5 px-0.5 text-muted-foreground text-sm">
+						<div className="flex items-center gap-1.5 px-0.5 text-foreground/80 text-sm">
 							<Icon icon="mingcute:translate-2-line" className="h-3.5 w-3.5" />
 							<span>{t("common.language")}</span>
 						</div>
@@ -152,14 +154,14 @@ export function PreferencesControl() {
 									onClick={() => handleLocaleChange(locale)}
 								>
 									<Icon icon={languageFlags[locale]} className="h-3.5 w-3.5" />
-									<span className="truncate">{localeLabels[locale]}</span>
+									<span>{localeLabels[locale]}</span>
 								</PreferenceOption>
 							))}
 						</div>
 					</div>
 
 					<div className="space-y-1.5">
-						<div className="flex items-center gap-1.5 px-0.5 text-muted-foreground text-sm">
+						<div className="flex items-center gap-1.5 px-0.5 text-foreground/80 text-sm">
 							<Icon icon="mingcute:palette-line" className="h-3.5 w-3.5" />
 							<span>{t("footer.appearance")}</span>
 						</div>
@@ -173,7 +175,7 @@ export function PreferencesControl() {
 									key={option.value}
 									active={activeTheme === option.value}
 									disabled={!mounted}
-									onClick={() => setTheme(option.value)}
+									onClick={() => fadeTheme(() => setTheme(option.value))}
 								>
 									<Icon icon={option.icon} className="h-3.5 w-3.5" />
 									<span>{t(option.labelKey)}</span>
@@ -183,7 +185,7 @@ export function PreferencesControl() {
 					</div>
 
 					<div className="space-y-1.5">
-						<div className="flex items-center gap-1.5 px-0.5 text-muted-foreground text-sm">
+						<div className="flex items-center gap-1.5 px-0.5 text-foreground/80 text-sm">
 							<Icon icon="mingcute:volume-line" className="h-3.5 w-3.5" />
 							<span>{t("footer.sound")}</span>
 						</div>

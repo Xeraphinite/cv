@@ -1,8 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Icon, type IconifyIcon } from "@iconify/react";
+import { Icon, type IconifyIcon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
+import { useTheme } from "next-themes";
+import Image from "next/image";
+import Link from "next/link";
+import { cvPdfPath, cvPreviewPath } from "@/lib/config/app-config";
+import type { Locale } from "@/i18n";
+import { createLocalizedPath } from "@/lib/i18n-utils";
 import { getResponsiveImageProps } from "@/lib/image-utils";
 import {
 	Tooltip,
@@ -69,6 +75,7 @@ interface HeroSectionProps {
 		};
 	};
 	locale?: string;
+	lastUpdated?: string;
 	socialProfiles?: SocialProfileData;
 }
 
@@ -204,6 +211,38 @@ function ContactCardArrow({ external }: { external: boolean }) {
 	);
 }
 
+function LinkCard({
+	icon,
+	title,
+	subtitle,
+	action,
+	children,
+}: {
+	icon: string | IconifyIcon;
+	title: string;
+	subtitle: string;
+	action: string;
+	children: ReactNode;
+}) {
+	return (
+		<div className="cv-link-card">
+			<div className="cv-link-card-header">
+				<div className="cv-link-card-icon">
+					<Icon icon={icon} className="h-5 w-5" aria-hidden="true" />
+				</div>
+				<div>
+					<strong>{title}</strong>
+					<span>{subtitle}</span>
+				</div>
+			</div>
+			<div className="cv-link-card-footer">
+				<span>{action}</span>
+				{children}
+			</div>
+		</div>
+	);
+}
+
 function ContactCardContent({
 	platform,
 	icon,
@@ -235,7 +274,7 @@ function ContactCardContent({
 							sizes="32px"
 							className="h-8 w-8"
 						/>
-						<span>CV · MAIL</span>
+						<span>CV MAIL</span>
 					</div>
 					<div className="cv-email-envelope-stamp cv-email-envelope-stamp-mark">
 						<span className="cv-email-envelope-stamp-star">✦</span>
@@ -279,8 +318,9 @@ function ContactCardContent({
 					<span>
 						<strong>{github?.contributions.toLocaleString() || "—"}</strong>
 						<span>contributions</span>
-						<span aria-hidden="true">·</span>
-						<strong>{github?.followers.toLocaleString() || "—"}</strong>
+						<strong className="ml-2">
+							{github?.followers.toLocaleString() || "—"}
+						</strong>
 						<span>followers</span>
 					</span>
 					<Icon icon={icon} className="h-4 w-4" aria-hidden="true" />
@@ -298,7 +338,6 @@ function ContactCardContent({
 
 		return (
 			<div className="cv-scholar-card-body">
-				<div className="cv-scholar-card-accent" aria-hidden="true" />
 				<div className="cv-scholar-card-header">
 					<div className="cv-scholar-card-icon">
 						<Icon icon={icon} className="h-5 w-5" aria-hidden="true" />
@@ -311,7 +350,7 @@ function ContactCardContent({
 				<div className="cv-scholar-card-profile">
 					<span>{scholar?.affiliation || "Google Scholar"}</span>
 					{scholar?.interests.length ? (
-						<small>{scholar.interests.join(" · ")}</small>
+						<small>{scholar.interests.join(", ")}</small>
 					) : null}
 				</div>
 				<div className="cv-scholar-card-metrics">
@@ -391,9 +430,11 @@ function ContactCardContent({
 						<span>
 							<strong>{bluesky.followersCount.toLocaleString()}</strong>{" "}
 							followers
-							{typeof bluesky.postsCount === "number"
-								? ` · ${bluesky.postsCount.toLocaleString()} posts`
-								: ""}
+							{typeof bluesky.postsCount === "number" && (
+								<span className="ml-3">
+									{bluesky.postsCount.toLocaleString()} posts
+								</span>
+							)}
 						</span>
 					) : (
 						<span>{action}</span>
@@ -413,20 +454,9 @@ function ContactCardContent({
 		}
 
 		return (
-			<div className="cv-writing-card">
-				<div className="cv-writing-card-header">
-					<span className="cv-writing-card-icon">
-						<Icon icon={icon} className="h-5 w-5" aria-hidden="true" />
-					</span>
-					<span>{hostname}</span>
-				</div>
-				<strong>{label}</strong>
-				<p>{profileName}</p>
-				<div className="cv-writing-card-footer">
-					<span>{action}</span>
-					<ContactCardArrow external={external} />
-				</div>
-			</div>
+			<LinkCard icon={icon} title={label} subtitle={hostname} action={action}>
+				<ContactCardArrow external={external} />
+			</LinkCard>
 		);
 	}
 
@@ -483,9 +513,11 @@ function ContactHoverCard({
 export function HeroSection({
 	data,
 	locale,
+	lastUpdated,
 	socialProfiles,
 }: HeroSectionProps) {
 	const t = useTranslations();
+	const { resolvedTheme } = useTheme();
 	const typographyClasses = getTypographyClasses(locale);
 	const fontClass = getFontClass(locale);
 	const [resolvedSocialProfiles, setResolvedSocialProfiles] =
@@ -507,15 +539,6 @@ export function HeroSection({
 
 		return () => controller.abort();
 	}, []);
-
-	const handleDownloadPDF = () => {
-		const link = document.createElement("a");
-		link.href = "/files/cv.pdf";
-		link.download = `${data.name.replace(/\s+/g, "_")}_CV.pdf`;
-		document.body.appendChild(link);
-		link.click();
-		document.body.removeChild(link);
-	};
 
 	const formatAge = (ageString: string | number) => {
 		if (typeof ageString === "string" && ageString.includes("-")) {
@@ -559,6 +582,7 @@ export function HeroSection({
 	const avatarSource =
 		data.avatar || "/images/placeholders/placeholder-user.jpg";
 	const portraitSource = data.portrait || avatarSource;
+	const pdfFileName = `${data.name.replace(/\s+/g, "_")}_CV_${locale ?? "en"}.pdf`;
 
 	return (
 		<header className="mb-6 sm:mb-8">
@@ -599,23 +623,24 @@ export function HeroSection({
 							aria-label={t("tooltips.hero.avatarCardCaption")}
 							side="bottom"
 							align="start"
-							sideOffset={12}
-							collisionPadding={16}
+							sideOffset={16}
+							collisionPadding={20}
 							className="cv-avatar-card"
 						>
-							<PaperTextureImage
-								src={portraitSource}
-								alt={`${t("tooltips.hero.avatarCardCaption")} - ${data.name}`}
-								className="aspect-[7/5] w-full rounded-lg"
-								imageClassName="cv-avatar-card-photo"
-								{...getResponsiveImageProps(
-									portraitSource,
-									"(max-width: 639px) calc(100vw - 48px), 416px",
-								)}
-							/>
-							<p className="cv-avatar-card-caption">
-								{t("tooltips.hero.avatarCardCaption")}
-							</p>
+							<figure className="cv-instant-print">
+								<div className="cv-instant-image">
+									<Image
+										src={portraitSource}
+										alt={data.name}
+										fill
+										loading="eager"
+										{...getResponsiveImageProps(portraitSource, "300px")}
+									/>
+								</div>
+								<figcaption className="cv-locale-serif">
+									{t("tooltips.hero.avatarCardCaption")}
+								</figcaption>
+							</figure>
 						</HoverCardContent>
 					</HoverCard>
 
@@ -623,6 +648,7 @@ export function HeroSection({
 						<div>
 							<h1 className="mb-2">
 								<AnimatedHanziSignature
+									key={resolvedTheme}
 									text={signatureText}
 									reading={locale === "ja" ? data.furigana : undefined}
 								/>
@@ -738,24 +764,74 @@ export function HeroSection({
 									},
 								)}
 
-								<HoverTip tip={t("tooltips.hero.downloadPdf")}>
-									<button
-										type="button"
-										onClick={handleDownloadPDF}
+								<HoverCard openDelay={140} closeDelay={100}>
+									<HoverCardTrigger asChild>
+										<a
+											href={cvPdfPath(locale, lastUpdated)}
+											download={pdfFileName}
+											aria-label={t("tooltips.hero.downloadPdf")}
+											className="cv-contact-link group"
+										>
+											<div className="relative h-4 w-4">
+												<Icon
+													icon="mingcute:pdf-line"
+													className="absolute inset-0 h-4 w-4 transition-opacity duration-200 group-hover:opacity-0"
+												/>
+												<Icon
+													icon="mingcute:pdf-fill"
+													className="absolute inset-0 h-4 w-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+												/>
+											</div>
+											<span>PDF</span>
+										</a>
+									</HoverCardTrigger>
+									<HoverCardContent
+										side="top"
+										align="start"
+										sideOffset={10}
+										collisionPadding={16}
+										className="cv-contact-card cv-contact-card-pdf"
+									>
+										{/* The build writes this image, so skip the image optimizer. */}
+										<Image
+											src={cvPreviewPath(locale, lastUpdated)}
+											alt=""
+											width={640}
+											height={905}
+											unoptimized
+										/>
+										<LinkCard
+											icon="mingcute:pdf-fill"
+											title="PDF"
+											subtitle={pdfFileName}
+											action={t("tooltips.hero.downloadPdf")}
+										>
+											<Icon
+												icon="mingcute:download-2-line"
+												className="h-4 w-4 shrink-0"
+												aria-hidden="true"
+											/>
+										</LinkCard>
+									</HoverCardContent>
+								</HoverCard>
+
+								<HoverTip tip={t("full.description")}>
+									<Link
+										href={createLocalizedPath("/full", locale as Locale)}
 										className="cv-contact-link group"
 									>
 										<div className="relative h-4 w-4">
 											<Icon
-												icon="mingcute:pdf-line"
+												icon="mingcute:document-2-line"
 												className="absolute inset-0 h-4 w-4 transition-opacity duration-200 group-hover:opacity-0"
 											/>
 											<Icon
-												icon="mingcute:pdf-fill"
+												icon="mingcute:document-2-fill"
 												className="absolute inset-0 h-4 w-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
 											/>
 										</div>
-										<span>PDF</span>
-									</button>
+										<span>{t("full.title")}</span>
+									</Link>
 								</HoverTip>
 
 								{data.age && (

@@ -1,0 +1,9 @@
+京華老宋体 (KingHwa OldSong) v2.002
+
+作者声明（转载于 https://www.maoken.com/freefonts/19417.html）：
+本字体免费商用，可嵌入电子产品、软件应用之中。
+可随意复制传播，但不可单独作为字体文件出售、盈利。
+请勿随意修改本字体字形，更不许传播修改版文件。
+
+KingHwaOldSong.woff2 只选取本站用到的汉字并压缩，字形未改。
+由 scripts/build-zh-font.mjs 生成。

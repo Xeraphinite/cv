@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import { formatToYearMonth } from "@/lib/date-format";
 import type { EducationItem, EducationSectionConfig } from "@/lib/types/cv";
@@ -102,7 +102,7 @@ export function EducationSection({ data, config }: EducationSectionProps) {
 								<div className="order-1 min-w-0 [&>*:not(:last-child)]:mb-1.5 md:[&>*:not(:last-child)]:mb-1">
 									{/* Institution and Degree */}
 									<div>
-										<h3 className="cv-subtitle mb-1">
+										<h3 className="cv-locale-sans cv-subtitle mb-1">
 											{education.institution}
 										</h3>
 										<p className="cv-body font-medium">

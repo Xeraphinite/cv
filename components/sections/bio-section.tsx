@@ -1,10 +1,12 @@
 "use client";
 
-import { Icon } from "@iconify/react";
-import { useTranslations } from "next-intl";
 import type { MDXComponents } from "mdx/types.js";
+import { useTranslations } from "next-intl";
+import { Icon } from "@/components/ui/icon";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { BioMark } from "./bio-mark";
+import { HandName } from "./hand-name";
+import { SideNote } from "./side-note";
 
 interface BioSectionProps {
 	bio?: string;
@@ -12,6 +14,15 @@ interface BioSectionProps {
 
 const BIO_MDX_COMPONENTS: MDXComponents = {
 	BioMark,
+	HandName,
+	SideNote,
+};
+
+const LINK_SIGNS = {
+	"github.com": "mingcute:github-fill",
+	"scholar.google.com": "academicons:google-scholar",
+	"bsky.app": "mingcute:bluesky-social-fill",
+	mailto: "mingcute:mail-fill",
 };
 
 export function BioSection({ bio }: BioSectionProps) {
@@ -23,7 +34,7 @@ export function BioSection({ bio }: BioSectionProps) {
 		<section className="cv-section">
 			<h2 className="cv-section-title">
 				<Icon
-					icon="mingcute:user-3-line"
+					icon="mingcute:user-3-fill"
 					className="mr-3 inline-block size-[1em] align-[-0.12em] text-primary"
 				/>
 				{t("navigation.about")}
@@ -33,6 +44,7 @@ export function BioSection({ bio }: BioSectionProps) {
 				<MarkdownText
 					className="[&_p]:text-lg"
 					content={bio}
+					linkSigns={LINK_SIGNS}
 					mdxComponents={BIO_MDX_COMPONENTS}
 				/>
 			</div>

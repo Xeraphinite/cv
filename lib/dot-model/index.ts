@@ -1,0 +1,55 @@
+import { arcaea } from "./arcaea";
+import { switch2 } from "./console";
+import { assembly, factory, sketch } from "./figures";
+import { decks, guitar, knobs, panels, tablet } from "./games";
+import { drums } from "./gitadora";
+import { kirby } from "./kirby";
+import { djmax, ez2on } from "./logos";
+import { type MarkName, mark, markNames } from "./marks";
+import { mathis, otome } from "./otome";
+import { popkun, popn } from "./popn";
+import type { Scene } from "./scene";
+import { record } from "./things";
+import { blocks, clapper } from "./toys";
+import { gpu, laptop, page, ship } from "./work";
+
+const drawn = {
+	// Papers
+	assembly,
+	sketch,
+	factory,
+	// Skills
+	laptop,
+	gpu,
+	ship,
+	page,
+	// Trivia
+	popn,
+	popkun,
+	guitar,
+	drums,
+	decks,
+	panels,
+	knobs,
+	djmax,
+	ez2on,
+	tablet,
+	arcaea,
+	blocks,
+	record,
+	clapper,
+	kirby,
+	switch2,
+	otome,
+	mathis,
+};
+
+export type SceneName = keyof typeof drawn | `mark:${MarkName}`;
+
+/** Every model by name. `mark:Docker` is the logo of a skill as a solid. */
+export const scenes = {
+	...drawn,
+	...Object.fromEntries(
+		markNames.map((name) => [`mark:${name}`, () => mark(name)]),
+	),
+} as Record<SceneName, () => Scene>;

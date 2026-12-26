@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { formatToYearMonth } from "@/lib/date-format";
@@ -72,9 +72,7 @@ export function AwardsSection({ data }: AwardsSectionProps) {
 								{renderAwardDate(award.date)}
 							</p>
 							<div className="order-1 min-w-0 [&>*:not(:last-child)]:mb-1.5 md:[&>*:not(:last-child)]:mb-1">
-								<p className="cv-subtitle">
-									<span className="font-medium text-lg">{award.name}</span>
-								</p>
+								<h3 className="cv-locale-sans cv-subtitle">{award.name}</h3>
 								<p className="cv-locale-serif text-base text-foreground/80 leading-[1.45]">
 									{award.institute}
 								</p>

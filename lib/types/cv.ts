@@ -98,6 +98,8 @@ export interface SectionConfig {
 }
 
 export interface PublicationItem {
+	id?: string;
+	kind?: string;
 	title: string;
 	authors: string[];
 	year?: string;
@@ -108,16 +110,20 @@ export interface PublicationItem {
 	impactFactor?: number;
 	publishedIn: string;
 	abstract?: string;
+	tldr?: string;
 	doi?: string;
 	url?: string;
 	image?: string;
 	imageAlt?: string;
+	/** Scene name from `lib/dot-model`, shown instead of the image. */
+	model?: string;
 	highlight?: boolean;
 	involved?: boolean;
 	journal?: string;
 }
 
 export interface ExperienceItem {
+	role?: string;
 	position: string;
 	company: string;
 	location?: string;
@@ -214,6 +220,12 @@ export interface ProjectItem {
 	urls?: ProjectUrl[];
 }
 
+/** Short texts, each beside a dot model. */
+export interface ModelTexts {
+	intro?: string;
+	items: { model: string; text: string }[];
+}
+
 export interface CVData {
 	hero: Hero;
 	education: EducationItem[];
@@ -227,6 +239,8 @@ export interface CVData {
 	copyrights?: CopyrightItem[];
 	skills: Skills;
 	talks?: TalkItem[];
+	trivia?: ModelTexts;
+	toolbox?: ModelTexts;
 }
 
 export type Locale = SupportedLocale;

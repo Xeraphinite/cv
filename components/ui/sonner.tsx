@@ -2,7 +2,7 @@
 
 import { useTheme } from "next-themes"
 import { Toaster as Sonner } from "sonner"
-import { Icon } from "@iconify/react"
+import { Icon } from "@/components/ui/icon"
 
 type ToasterProps = React.ComponentProps<typeof Sonner>
 

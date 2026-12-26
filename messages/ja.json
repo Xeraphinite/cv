@@ -20,6 +20,7 @@
 		"publications": "学術成果",
 		"news": "ニュース",
 		"misc": "その他",
+		"trivia": "トリビア",
 		"talks": "講演・発表",
 		"profileHighlights": "プロフィールハイライト",
 		"biography": "経歴",
@@ -50,7 +51,11 @@
 		"event": "イベント",
 		"slides": "スライド"
 	},
+	"publications": {
+		"acceptanceRate": "採択率"
+	},
 	"actions": {
+		"note": "注 {number}",
 		"viewMore": "詳細を見る",
 		"download": "ダウンロード",
 		"print": "印刷",
@@ -62,6 +67,7 @@
 		"viewSlides": "スライドを見る"
 	},
 	"content": {
+		"lab": "メディアダイナミクス研究室",
 		"contact": "連絡先",
 		"yearsOld": "歳",
 		"publications": "論文数",
@@ -125,5 +131,40 @@
 			"openLink": "リンクを開く：{label}",
 			"switchLanguage": "{language} に切り替える"
 		}
+	},
+	"models": {
+		"role": "回転できる模型",
+		"assembly": "ひとりでに組み上がるギアボックス",
+		"sketch": "鉛筆が描いた円が立ち上がって部品になる",
+		"factory": "箱を出荷する小さな工場",
+		"clapper": "カチンコ",
+		"laptop": "コードを打つノートパソコン",
+		"gpu": "ファンが回るグラフィックボード",
+		"ship": "海を行くコンテナ船",
+		"page": "ブラウザの中で曲線を描くペン",
+		"popn": "ボタンが九つの pop'n music 筐体",
+		"popkun": "重なって揺れる二つのポップ君",
+		"guitar": "GuitarFreaks のギターコントローラー",
+		"drums": "DrumMania のドラム",
+		"decks": "beatmania IIDX のコントローラー",
+		"panels": "jubeat の十六枚のパネル",
+		"knobs": "SOUND VOLTEX のコントローラー",
+		"djmax": "DJMAX RESPECT V の王冠のエンブレム",
+		"ez2on": "EZ2ON の立体ロゴ",
+		"tablet": "osu! のペンタブレットとヒットサークル",
+		"arcaea": "Arcaea のレーンと二本のアーク",
+		"blocks": "漢字とカナとハングルの積み木",
+		"mark": "{name} の立体",
+		"record": "プレーヤーの上のレコード",
+		"kirby": "ワープスターに乗ったカービィ",
+		"switch2": "Joy-Con が外れる Nintendo Switch 2",
+		"otome": "三つの選択肢がある乙女ゲームの画面",
+		"mathis": "本に隠れるマティス・クロード"
+	},
+	"full": {
+		"title": "テキスト全文",
+		"description": "学歴、プロジェクト、受賞、特許、ソフトウェア著作権はこちら。",
+		"back": "トップページに戻る",
+		"top": "トップへ戻る"
 	}
 }

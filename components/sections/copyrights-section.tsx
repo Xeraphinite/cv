@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import { formatToYearMonth } from "@/lib/date-format";
 import { createOwnerNameMatcher } from "./author-name-utils";
@@ -100,11 +100,11 @@ export function CopyrightsSection({
 						className="cv-body text-foreground leading-relaxed"
 					>
 						<div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5">
-							<span className="cv-locale-sans order-2 justify-self-end whitespace-nowrap text-right font-bold text-base text-foreground/80">
+							<span className="cv-meta cv-meta-strong cv-locale-sans order-2 justify-self-end whitespace-nowrap text-right text-foreground/80 leading-tight">
 								{renderYearMonthWithSup(copyright.year)}
 							</span>
 							<div className="order-1 min-w-0 [&>*:not(:last-child)]:mb-0.5">
-								<h3 className="cv-locale-sans font-semibold text-lg">
+								<h3 className="cv-locale-sans cv-subtitle">
 									{copyright.title}
 								</h3>
 								{copyright.holders?.length ? (
@@ -112,8 +112,9 @@ export function CopyrightsSection({
 										{formatAuthors(copyright.holders)}
 									</p>
 								) : null}
-								<p className="cv-locale-serif text-base text-foreground/80">
-									{copyright.status} · {copyright.country}
+								<p className="cv-inline-meta cv-locale-serif text-base text-foreground/80">
+									<span>{copyright.status}</span>
+									<span>{copyright.country}</span>
 								</p>
 							</div>
 						</div>

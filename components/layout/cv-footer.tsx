@@ -1,10 +1,9 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/ui/icon";
 import clsx from "clsx";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import {
 	Tooltip,
@@ -12,7 +11,8 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { createLocalizedPath, getLocaleFromPathname } from "@/lib/i18n-utils";
+import type { Locale } from "@/i18n";
+import { createLocalizedPath } from "@/lib/i18n-utils";
 import { PreferencesControl } from "./preferences-control";
 
 interface CVFooterProps {
@@ -29,12 +29,17 @@ export function CVFooter({
 	lastUpdated,
 }: CVFooterProps) {
 	const t = useTranslations();
-	const pathname = usePathname();
-	const currentLocale = getLocaleFromPathname(pathname);
-	const [now, setNow] = useState(() => Date.now());
+	const locale = useLocale() as Locale;
+	const [now, setNow] = useState<number | null>(null);
 
 	const { relativeUpdated, updateToneClass } = useMemo(() => {
-		const locale = currentLocale || "en";
+		// Keep the server and first client render identical across minute boundaries.
+		if (now === null) {
+			return {
+				relativeUpdated: lastUpdated?.slice(0, 10) ?? "",
+				updateToneClass: "text-foreground/80",
+			};
+		}
 		const parsedUpdatedAt = lastUpdated ? new Date(lastUpdated) : null;
 		const safeDate =
 			parsedUpdatedAt && !Number.isNaN(parsedUpdatedAt.getTime())
@@ -76,17 +81,14 @@ export function CVFooter({
 		}
 
 		return { relativeUpdated: text, updateToneClass: toneClass };
-	}, [currentLocale, lastUpdated, now]);
-	const aboutWebsiteHref = createLocalizedPath("/about", currentLocale || "en");
-	const forRobotsHref = createLocalizedPath("/llms.txt", currentLocale || "en");
+	}, [locale, lastUpdated, now]);
+	const aboutWebsiteHref = createLocalizedPath("/about", locale);
+	const forRobotsHref = createLocalizedPath("/llms.txt", locale);
 	const copyrightYear = useMemo(() => {
-		const currentDate = new Date(now);
-		if (!Number.isNaN(currentDate.getTime())) {
-			return currentDate.getFullYear();
-		}
+		if (now !== null) return new Date(now).getFullYear();
 		const parsedUpdatedAt = lastUpdated ? new Date(lastUpdated) : null;
 		if (parsedUpdatedAt && !Number.isNaN(parsedUpdatedAt.getTime())) {
-			return parsedUpdatedAt.getFullYear();
+			return parsedUpdatedAt.getUTCFullYear();
 		}
 		return 2026;
 	}, [lastUpdated, now]);
@@ -105,14 +107,14 @@ export function CVFooter({
 	return (
 		<footer
 			className={clsx(
-				"mx-auto mt-14 max-w-2xl border-border/30 border-t bg-transparent sm:mt-12",
+				"mx-auto mt-14 max-w-2xl bg-transparent sm:mt-12",
 				className,
 			)}
 		>
 			<TooltipProvider delayDuration={120}>
 				<div
 					className={clsx(
-						"px-4 text-foreground/80 text-sm",
+						"text-foreground/80 text-sm max-[319px]:-mx-3 sm:px-4",
 						compact ? "pt-0 pb-2" : "pt-7 pb-5 sm:pt-6 sm:pb-3",
 					)}
 				>
@@ -134,7 +136,7 @@ export function CVFooter({
 						{showPreferences ? <PreferencesControl /> : null}
 					</div>
 
-					<div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-foreground/75">
+					<div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-foreground/75">
 						<Tooltip>
 							<TooltipTrigger asChild>
 								<Link
@@ -149,7 +151,6 @@ export function CVFooter({
 								<span>{t("tooltips.footer.forRobots")}</span>
 							</TooltipContent>
 						</Tooltip>
-						<span>·</span>
 						<Tooltip>
 							<TooltipTrigger asChild>
 								<Link

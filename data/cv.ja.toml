@@ -2,20 +2,18 @@
 name = "鄭恪悠"
 enName = "Keyou (Key) Zheng"
 furiganaName = "鄭|恪|悠"
-location = "広州・広東"
+location = "北海道札幌市"
 age = ""
 bio = """
-こんにちは、**Keyou (Key) Zheng** です。<BioMark icon="mingcute:microscope-line" effect="research">駆け出しの研究者</BioMark>、<BioMark icon="mingcute:translate-line" effect="drift">CJK 言語の漂流者</BioMark>、そして <BioMark icon="mingcute:palette-line" effect="craft">ジュニアデザインエンジニア</BioMark>です。2026 年 6 月に広東工業大学で機械工学修士号を取得しました。2027 年 4 月より北海道大学の<BioMark icon="mingcute:mortarboard-line" effect="graduate">情報科学博士課程</BioMark>に進学し、メディアダイナミクス研究室（LMD）で Guang Li 助教の指導を受ける予定です。
+こんにちは！<HandName text="鄭恪悠" reading="チェン|コッ|ヤオ" />、<ruby>Xeraphinite<rt>/sərɑˈfiənət/</rt></ruby> です！
 
-研究は大規模言語モデル、パラメトリック CAD、HCI の交差領域にあり、人間の設計意図を信頼可能で機械実行可能なコードへ変換することに取り組んでいます。修士課程では、生成と検証を閉ループでつなぐエージェント型ワークフローを構築しました。関連する筆頭著者論文 **SPADA** は ICML 2026 のポスター論文として採択されました。
+いまは<BioMark effect="research">駆け出しの研究者</BioMark>で、<BioMark effect="drift">CJK 言語の漂流者</BioMark><SideNote n="1">中文（zh-CN、母語）、粤语（zh-yue、母語）、English（en-US）、日本語（ja-JP、日常会話）、한국어（ko-KR、初級）、潮州語（初級）。</SideNote>、そして<BioMark effect="craft">ジュニアデザインエンジニア</BioMark>です。研究とハッキング<SideNote n="2">好きなプログラミング言語：TypeScript/JavaScript、Python、Rust（maybe not）。</SideNote>のほかでは、<BioMark effect="beat">音ゲー狂</BioMark>です。北海道大学 LMD 研究室の研究生をしています。
 
-学部での計算機科学の訓練により強固な技術基盤を得る一方、デザインと人間中心コンピューティングの継続的な独学を通じてツールへの考え方を磨いてきました。技術的厳密性と実用性を両立するシステムを重視しています。
-
-研究室の外では、<BioMark icon="mingcute:game-2-line" effect="beat">音楽ゲーム好き</BioMark>として、オープンソース開発、インターフェース設計の実践、執筆を継続しています。タイポグラフィ、明快なインタラクション、保守しやすいコードを大切にし、ソフトウェア・デザイン・研究を横断して価値を届ける作り手として成長することを目指しています。
+研究の関心は、エージェントシステム、効率的な学習、ヒューマンコンピュータインタラクションです。[GitHub](https://github.com/Xeraphinite)、[Google Scholar](https://scholar.google.com/citations?user=agkWz8MAAAAJ)、[Bluesky](https://bsky.app/profile/lonelylight.bsky.social) にいます。[メール](mailto:keyouzheng0915@gmail.com)もお気軽にどうぞ！
 """
 
 [[education]]
-institution = "北海道大学・メディアダイナミクス研究室（LMD）"
+institution = "北海道大学 メディアダイナミクス研究室（LMD）"
 area = "情報科学"
 degree = "博士課程"
 startDate = "2027年4月"
@@ -49,6 +47,7 @@ highlights = [
 
 [[experience]]
 position = "コードベース CAD アセンブリ生成"
+role = "プロジェクトリーダー"
 company = "State Key Lab of Manufacturing Technology & Equipment"
 location = ""
 startDate = "2025年8月"
@@ -64,6 +63,7 @@ highlights = [
 
 [[experience]]
 position = "Human-in-the-loop CAD 生成ワークフロー"
+role = "プロジェクトリーダー"
 company = "State Key Lab of Manufacturing Technology & Equipment"
 location = ""
 startDate = "2024年12月"
@@ -77,6 +77,7 @@ highlights = [
 
 [[experience]]
 position = "自動色差制御・キャリブレーション"
+role = "開発リーダー"
 company = "Vograce"
 location = "浙江省義烏市"
 startDate = "2024年12月"
@@ -85,7 +86,7 @@ summary = "カスタム印刷製造向けに、機械視覚を用いたクロー
 highlights = [
   "取得・検出：光学取得環境を設計し、特徴マッチングによる位置合わせと ROI 抽出を実装。印刷パターンの多様性、照明変動、素材反射の違いに対応し、Delta E（CIEDE2000）算出を安定化。",
   "アルゴリズム：sRGB 測定値を CMYK 空間へ変換し、適応的な反復ステップ幅フィードバックを適用。観測色差を、現場オペレーターが実行できるインク量調整提案へ変換。",
-  "結果：Gradio による高速プロトタイピングと反復改善で、検出から推奨までの全体パイプラインを <=1 秒/画像へ最適化。試験ラインで手作業の色調整比 20 倍超の高速化を達成。最終的に Next.js + FastAPI のフルスタック実装として本番展開。",
+  "結果：Gradio による高速プロトタイピングと反復改善で、検出から推奨までの全体パイプラインを ≤1 秒/画像へ最適化。試験ラインで手作業の色調整比 20 倍超の高速化を達成。最終的に Next.js + FastAPI のフルスタック実装として本番展開。",
   "成果：ソフトウェア著作権を 2 件取得。",
 ]
 
@@ -120,39 +121,26 @@ tech = [
 ]
 
 [[publications]]
-title = "SPADA: A Verifiable Test-Driven Agent for Controllable Parametric CAD Assembly Generation"
+id = "publication-1"
 authors = ["Keyou Zheng", "Xuyang Su", "Jiewu Leng"]
-year = "2026"
 type = "国際会議論文"
 status = "採択"
-publishedIn = "第 43 回国際機械学習会議（ICML 2026）"
-url = "https://openreview.net/forum?id=hnV1ku7cd0"
 imageAlt = "SPADA によるパラメトリック CAD アセンブリ生成の検証可能なコンパイル・テスト・修復フロー"
 
 [[publications]]
-title = "Towards Agentic Smart Design: An Industrial Large Model-driven Human-in-the-loop Agentic Workflow for Geometric Modelling"
+id = "publication-2"
 authors = ["Keyou Zheng", "Yuanwei Zhong", "Xuyang Su", "Jiewu Leng", "Qiang Liu", "Xin Chen"]
-year = "2025"
 type = "論文"
 status = "掲載済み"
 indexing = ["JCR Q1"]
-impactFactor = 6.6
-publishedIn = "Applied Soft Computing"
-doi = "10.1016/j.asoc.2025.113920"
-url = "https://www.sciencedirect.com/science/article/pii/S1568494625012335"
 imageAlt = "幾何モデリングのための人間参加型エージェントワークフロー"
 
 [[publications]]
-title = "AIGC-empowered Smart Manufacturing: Prospects and Challenges"
+id = "publication-3"
 authors = ["Jiewu Leng", "Keyou Zheng", "Rongjie Li", "Chong Chen", "Baicun Wang", "Qiang Liu", "Xin Chen", "Weiming Shen"]
-year = "2026"
 type = "論文"
 status = "掲載済み"
 indexing = ["JCR Q1"]
-impactFactor = 11.4
-publishedIn = "Robotics and Computer-Integrated Manufacturing"
-doi = "10.1016/j.rcim.2025.103076"
-url = "https://www.sciencedirect.com/science/article/pii/S0736584525001309"
 imageAlt = "スマート製造における AIGC 研究の検索・レビュー手順"
 
 [[news]]
@@ -173,7 +161,7 @@ url = "https://openreview.net/forum?id=hnV1ku7cd0"
 title = "国家奨学金を受賞"
 outlet = "中華人民共和国教育部"
 date = "2025.12"
-summary = "国家奨学金（上位2%）を受賞できてとてもうれしいです。"
+summary = "国家奨学金（上位 1.5%）を受賞できてとてもうれしいです。"
 url = ""
 
 [[news]]
@@ -215,10 +203,10 @@ date = "2020-2022"
 description = ""
 
 [skills]
-categories = ["言語", "プログラミング言語", "DevOps", "AI エンジニアリング", "Web 開発・デザイン", "バックエンド開発", "Misc"]
+categories = ["言語", "プログラミング言語", "DevOps", "AI エンジニアリング", "Web 開発とデザイン", "Misc"]
 
 [[skills.skills]]
-text = "英語"
+text = "English"
 category = "言語"
 url = "https://www.ets.org/toefl.html"
 icon = "twemoji:flag-united-kingdom"
@@ -232,21 +220,21 @@ icon = "twemoji:flag-japan"
 description = "JLPT N1: 134。高度な読解力と実務コミュニケーション能力。"
 
 [[skills.skills]]
-text = "中国語"
+text = "中文"
 category = "言語"
 url = "https://en.wikipedia.org/wiki/Mandarin_Chinese"
 icon = "twemoji:flag-china"
 description = "中国語（普通話）の母語話者。"
 
 [[skills.skills]]
-text = "広東語"
+text = "粵語"
 category = "言語"
 url = "https://en.wikipedia.org/wiki/Cantonese"
 icon = "twemoji:flag-hong-kong-sar-china"
 description = "広東語の母語話者。"
 
 [[skills.skills]]
-text = "韓国語"
+text = "한국어"
 category = "言語"
 url = "https://www.topik.go.kr/usr/cmm/index.do"
 icon = "twemoji:flag-south-korea"
@@ -281,6 +269,13 @@ code = true
 description = "安全なリファクタリングを支える型付き開発。"
 
 [[skills.skills]]
+text = "CUDA"
+category = "プログラミング言語"
+url = "https://developer.nvidia.com/cuda-toolkit"
+code = true
+description = "学習・推論を高速化する GPU 計算スタック。"
+
+[[skills.skills]]
 text = "CLI"
 category = "DevOps"
 url = "https://en.wikipedia.org/wiki/Command-line_interface"
@@ -302,13 +297,6 @@ code = true
 description = "サービスとジョブのスケールに向けたコンテナオーケストレーション。"
 
 [[skills.skills]]
-text = "Azure"
-category = "DevOps"
-url = "https://azure.microsoft.com/"
-code = true
-description = "デプロイとインフラ管理のためのクラウドサービス。"
-
-[[skills.skills]]
 text = "vLLM"
 category = "AI エンジニアリング"
 url = "https://docs.vllm.ai/"
@@ -316,25 +304,11 @@ code = true
 description = "配信・評価向けの高スループット LLM 推論エンジン。"
 
 [[skills.skills]]
-text = "Unsloth"
+text = "SGLang"
 category = "AI エンジニアリング"
-url = "https://unsloth.ai/"
+url = "https://docs.sglang.ai/"
 code = true
-description = "オープンソース LLM 向けの効率的な微調整ワークフロー。"
-
-[[skills.skills]]
-text = "TRL"
-category = "AI エンジニアリング"
-url = "https://huggingface.co/docs/trl/index"
-code = true
-description = "言語モデルの事後学習向け強化学習ツールキット。"
-
-[[skills.skills]]
-text = "OpenHands"
-category = "AI エンジニアリング"
-url = "https://docs.all-hands.dev/"
-code = true
-description = "コードタスクと自律的ツール利用のためのエージェント基盤。"
+description = "大規模言語モデルと視覚言語モデルの高速な推論フレームワーク。"
 
 [[skills.skills]]
 text = "PyTorch"
@@ -344,80 +318,63 @@ code = true
 description = "モデリングと学習の中核となる深層学習フレームワーク。"
 
 [[skills.skills]]
-text = "CUDA"
-category = "AI エンジニアリング"
-url = "https://developer.nvidia.com/cuda-toolkit"
-code = true
-description = "学習・推論を高速化する GPU 計算スタック。"
-
-[[skills.skills]]
 text = "Next.js"
-category = "Web 開発・デザイン"
+category = "Web 開発とデザイン"
 url = "https://nextjs.org/"
 code = true
 description = "ルーティング・SSG・SSR を備えた React フレームワーク。"
 
 [[skills.skills]]
 text = "React"
-category = "Web 開発・デザイン"
+category = "Web 開発とデザイン"
 url = "https://react.dev/"
 code = true
 description = "対話的 UI を構築するためのコンポーネントアーキテクチャ。"
 
 [[skills.skills]]
 text = "Tailwind CSS"
-category = "Web 開発・デザイン"
+category = "Web 開発とデザイン"
 url = "https://tailwindcss.com/"
 code = true
 description = "高速 UI 反復に適したユーティリティファースト CSS。"
 
 [[skills.skills]]
 text = "Vite"
-category = "Web 開発・デザイン"
+category = "Web 開発とデザイン"
 url = "https://vite.dev/"
 code = true
 description = "モダンフロントエンド向け高速ビルド/開発ツール。"
 
 [[skills.skills]]
 text = "PWA"
-category = "Web 開発・デザイン"
+category = "Web 開発とデザイン"
 url = "https://web.dev/explore/progressive-web-apps"
 code = true
 description = "Web にインストール可能性などのプログレッシブ機能を提供。"
 
 [[skills.skills]]
-text = "Node"
-category = "バックエンド開発"
-url = "https://nodejs.org/"
+text = "Figma"
+category = "Web 開発とデザイン"
+url = "https://www.figma.com/"
 code = true
-description = "API・ツール・Web サービス向け JavaScript ランタイム。"
-
-[[skills.skills]]
-text = "PostgreSQL"
-category = "バックエンド開発"
-url = "https://www.postgresql.org/"
-code = true
-description = "トランザクション処理と分析の双方に適したリレーショナル DB。"
+description = "UI デザインとプロトタイピングのツール。"
 
 [[skills.skills]]
 text = "Typography"
 category = "Misc"
 url = "https://en.wikipedia.org/wiki/Typography"
-icon = "mingcute:book-6-line"
 description = "インターフェース設計における書体設計、階層、可読性。"
 
 [[skills.skills]]
 text = "Graphic Design"
 category = "Misc"
 url = "https://en.wikipedia.org/wiki/Graphic_design"
-icon = "mingcute:star-fill"
 description = "レイアウト・色彩・構図によるビジュアル表現。"
 
 [[skills.skills]]
 text = "UI/UX Design"
 category = "Misc"
 url = "https://en.wikipedia.org/wiki/User_experience_design"
-icon = "mingcute:target-line"
 description = "明快さ、使いやすさ、導線を重視した体験設計。"
 
 [[skills.skills]]
@@ -426,3 +383,32 @@ category = "Misc"
 url = "https://en.wikipedia.org/wiki/Rhythm_game"
 icon = "mingcute:medal-line"
 description = "タイミング精度と音楽ゲーム性を重視する趣味。"
+
+[toolbox]
+
+[[toolbox.items]]
+text = '''コーディングは主に <Skill name="Codex" url="https://openai.com/codex/" /> と <Skill name="Claude Code" url="https://claude.com/product/claude-code" /> にお願いする「願かけ式」です。手書きコードの時代には、フロントエンド勢として <Skill name="TypeScript" />、<Skill name="JavaScript" />、<Skill name="Python" /> などを使っていました……'''
+
+[[toolbox.items]]
+text = '''AI エンジニアリングでは、<Skill name="PyTorch" /> でモデルを作って学習し、<Skill name="CUDA" /> も少し書き、<Skill name="vLLM" /> と <Skill name="SGLang" /> で推論を動かします。'''
+
+[[toolbox.items]]
+text = '''DevOps では、ふだんは <Skill name="CLI" /> で作業し、<Skill name="Docker" /> と <Skill name="Kubernetes" /> でデプロイします。'''
+
+[[toolbox.items]]
+text = '''Web 開発とデザインには <Skill name="Next.js" />、<Skill name="React" />、<Skill name="Tailwind CSS" />、<Skill name="Vite" />、<Skill name="PWA" />、<Skill name="Figma" /> を使います。<Skill name="Typography" />、<Skill name="Graphic Design" />、<Skill name="UI/UX Design" /> も好きです。'''
+
+[trivia]
+intro = "研究とコーディング、そして Codex でアイデアを形にすることのほかにも、室内の趣味は幅広いです。アーケードの音ゲー、CJK 言語の漂流、CJK 圏のメディアなど。"
+
+[[trivia.items]]
+text = '''アーケードの音ゲーに夢中です。遊ぶ時間はほとんどないのですが……。BEMANI では <Toy show="popn popkun">pop'n music</Toy>、<Toy show="guitar drums">GITADORA</Toy>（new!）、<Toy show="decks">beatmania IIDX</Toy>、<Toy show="panels">jubeat</Toy>、<Toy show="knobs">SOUND VOLTEX</Toy>、PC では <Toy show="djmax">DJMAX Respect V</Toy>、<Toy show="ez2on">EZ2ON</Toy>、以前は <Toy show="tablet">osu!</Toy>も。スマホでは <Toy show="arcaea">Arcaea</Toy> などを遊んできました。'''
+
+[[trivia.items]]
+text = '''言語も生活の一部です。<Toy show="mark:普">普通話</Toy>、<Toy show="mark:粤">広東語</Toy>、<Toy show="mark:潮">潮州語</Toy>を話して育ち、<Toy show="mark:あ">日本語</Toy>を学び、最近は <Toy show="mark:가">韓国語</Toy>と <Toy show="mark:閩">閩南語</Toy>も始めました。いつか日常でも研究でも、すべての CJK 言語の間を壁なく行き来できるようになりたいです。'''
+
+[[trivia.items]]
+text = '''インドア派のオタクとして、貴重な時間の多くをいろいろなコンテンツに使っています。音楽は K-pop、J-pop、VOCALOID、同人音楽が好みで、いまは <Toy show="record">Red Velvet - Velvet Summer</Toy> と <Toy show="record">Yves - Cute & Anxiety</Toy> を聴いています。ポッドキャスト、映画、ドラマ、本、ほかのゲームも、主に CJK 圏のものです。最近はイ・チャンドン監督の <Toy show="clapper">もしもの愛</Toy> がとてもよかったです。濱口竜介監督の新作 <Toy show="clapper">急に具合が悪くなる</Toy>も観ました！'''
+
+[[trivia.items]]
+text = '''<Toy show="kirby">カービィのエアライダー</Toy> と <Toy show="kirby">星のカービィ ワールドビヨンド</Toy>（new!）は、まだ <Toy show="switch2">Nintendo Switch 2</Toy> を持っていないので、おあずけのままです。かわいい <Toy show="kirby">カービィ</Toy>にはいつも目を奪われます 😇。最近は <Toy show="otome">乙女ゲーム</Toy>も遊んでいて、<Toy show="mathis">マティス・クロード</Toy>に恋をしました……'''

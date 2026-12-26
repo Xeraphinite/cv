@@ -1,0 +1,50 @@
+import { LinkPreviewProvider } from "@/components/ui/link-preview";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import type { CVData } from "@/lib/types/cv";
+import { AwardsSection } from "./awards-section";
+import { CopyrightsSection } from "./copyrights-section";
+import { ownerOf, publicationsOf, skillGroupsOf } from "./cv-content";
+import { EducationSection } from "./education-section";
+import { ExperienceSection } from "./experience-section";
+import { PatentsSection } from "./patents-section";
+import { PublicationsSection } from "./publications-section";
+import { SkillListSection } from "./skill-list-section";
+
+/** Everything in the CV as text, including what the home page leaves out. */
+export function FullCV({ data }: { data: CVData }) {
+	const publications = publicationsOf(data);
+	const owner = ownerOf(data);
+
+	return (
+		<TooltipProvider delayDuration={120}>
+			<LinkPreviewProvider publications={publications}>
+				<div className="cv-sections-stack">
+					<section id="education">
+						<EducationSection
+							data={data.education}
+							config={data.sectionConfig?.education}
+						/>
+					</section>
+					<section id="publications">
+						<PublicationsSection data={publications} plain {...owner} />
+					</section>
+					<section id="experience">
+						<ExperienceSection data={data.experience} />
+					</section>
+					<section id="awards">
+						<AwardsSection data={data.awards} />
+					</section>
+					<section id="patents">
+						<PatentsSection data={data.patents ?? []} {...owner} />
+					</section>
+					<section id="copyrights">
+						<CopyrightsSection data={data.copyrights ?? []} {...owner} />
+					</section>
+					<section id="skills">
+						<SkillListSection data={{ skills: skillGroupsOf(data) }} />
+					</section>
+				</div>
+			</LinkPreviewProvider>
+		</TooltipProvider>
+	);
+}
