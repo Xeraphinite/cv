@@ -10,7 +10,7 @@
 ## App Router / Runtime
 - In `app/` routes, do not use `next/head`; use the Metadata API and/or native `<head>` in layouts.
 - Keep CV pages under `app/(cv)/[locale]`.
-- Keep the combined About This Website page under `app/(a11y)/[locale]/about`; do not add separate accessibility or privacy routes.
+- Keep the combined About This Website page in `app/(cv)/[locale]/[page]/about-page.tsx`; do not add separate accessibility or privacy routes.
 - `app/globals.css` is the runtime global stylesheet source of truth; do not reintroduce `styles/globals.css`.
 - Theme tokens consumed by Tailwind must be defined in `app/globals.css` for both light and dark modes.
 - Load primary fonts with `next/font` in locale root layouts; do not use CSS `@import` for Google Fonts in `app/globals.css`.
@@ -19,9 +19,8 @@
 ## Next.js / Cloudflare Constraints
 - Cloudflare deploys in this repo target Cloudflare Pages via `@cloudflare/next-on-pages@1`.
 - Keep Cloudflare Pages build/deploy scripts aligned with that adapter: `npx @cloudflare/next-on-pages@1` and `wrangler pages deploy .vercel/output/static`.
-- For Cloudflare Pages builds, keep `/[locale]/about` on Edge runtime in `app/(a11y)/[locale]/layout.tsx`.
 - For Cloudflare Pages builds, non-static App Router route handlers, including `llms.txt` and `about.md`, must export `runtime = "edge"`.
-- For Cloudflare Pages builds, a prerendered page below `/[locale]` must end in a dynamic segment, or `next-on-pages` refuses the whole build. `/full` is therefore `app/(cv)/[locale]/[page]` with `generateStaticParams` and `dynamicParams = false`. Do not move it to Edge, because MDX is evaluated at render time. `pnpm build` does not catch this: before pushing a new route, run `pnpm dlx @cloudflare/next-on-pages@1` on Linux or WSL.
+- For Cloudflare Pages builds, a prerendered page below `/[locale]` must end in a dynamic segment, or `next-on-pages` refuses the whole build. `/full` and `/about` are therefore `app/(cv)/[locale]/[page]` with `generateStaticParams` and `dynamicParams = false`. Do not move it to Edge, because MDX is evaluated at render time. `pnpm build` does not catch this: before pushing a new route, run `pnpm dlx @cloudflare/next-on-pages@1` on Linux or WSL.
 - For Cloudflare Pages builds with `next-on-pages`, keep locale routing in root `middleware.ts`.
 
 ## Markdown / TOML Loading

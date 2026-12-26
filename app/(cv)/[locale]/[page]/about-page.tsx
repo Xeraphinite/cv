@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MarkdownText } from "@/components/ui/markdown-text";
 import { type Locale, localeLabels, locales } from "@/i18n";
 import { appConfig } from "@/lib/config/app-config";
 import { createLocalizedPath } from "@/lib/i18n-utils";
 import { getSiteStatementSections } from "@/lib/site-statement";
 import { getFontClass } from "@/lib/utils";
-import { AboutMarkdown } from "./about-markdown";
 
 const pageCopy: Record<
 	Locale,
@@ -34,32 +34,20 @@ const pageCopy: Record<
 	},
 };
 
-export async function generateMetadata({
-	params,
-}: {
-	params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-	const { locale } = await params;
-	const localeTyped = locale as Locale;
-	const copy = pageCopy[localeTyped] ?? pageCopy.en;
+export function aboutMetadata(locale: Locale): Metadata {
+	const copy = pageCopy[locale] ?? pageCopy.en;
 
 	return {
-		title: `${copy.title} | ${appConfig.site.namesByLocale[localeTyped]}`,
+		title: `${copy.title} | ${appConfig.site.namesByLocale[locale]}`,
 		description: copy.description,
 	};
 }
 
-export default async function AboutWebsitePage({
-	params,
-}: {
-	params: Promise<{ locale: string }>;
-}) {
-	const { locale } = await params;
-	const localeTyped = locale as Locale;
-	const copy = pageCopy[localeTyped] ?? pageCopy.en;
-	const homePath = createLocalizedPath("/", localeTyped);
-	const serifFontClass = getFontClass(localeTyped, "serif");
-	const statementSections = getSiteStatementSections(localeTyped);
+export function AboutPage({ locale }: { locale: Locale }) {
+	const copy = pageCopy[locale] ?? pageCopy.en;
+	const homePath = createLocalizedPath("/", locale);
+	const serifFontClass = getFontClass(locale, "serif");
+	const statementSections = getSiteStatementSections(locale);
 	const markdownClassName =
 		"[&_h3]:cv-locale-sans [&_h3:first-child]:mt-0 [&_h3]:mt-4 [&_h3]:font-semibold [&_h3]:text-foreground [&_h3]:text-lg [&_li+li]:mt-1 [&_ul]:mt-2";
 
@@ -75,7 +63,7 @@ export default async function AboutWebsitePage({
 						>
 							{locales.map((supportedLocale, index) => {
 								const href = createLocalizedPath("/about", supportedLocale);
-								const isActive = supportedLocale === localeTyped;
+								const isActive = supportedLocale === locale;
 
 								return (
 									<div key={supportedLocale} className="flex items-center">
@@ -113,7 +101,7 @@ export default async function AboutWebsitePage({
 								<div
 									className={`space-y-4 text-base text-foreground/85 leading-relaxed ${serifFontClass}`}
 								>
-									<AboutMarkdown
+									<MarkdownText
 										content={section.content}
 										className={markdownClassName}
 									/>
