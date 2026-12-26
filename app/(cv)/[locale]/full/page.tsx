@@ -8,6 +8,10 @@ import { appConfig } from "@/lib/config/app-config";
 import { createLocalizedPath } from "@/lib/i18n-utils";
 import { getCVData } from "@/lib/load-cv-data";
 
+// Every language is built ahead. Without this, next-on-pages takes the page for a
+// dynamic Node.js route and refuses the build.
+export const dynamicParams = false;
+
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
