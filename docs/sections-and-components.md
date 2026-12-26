@@ -84,6 +84,7 @@
 - CV page shell is one column by default and two columns at `lg`, with hero in column 1 and all other sections in column 2.
 - Keep second-column vertical padding at `py-2 sm:py-4 lg:py-6`.
 - Right column order on the home page is `about` -> `news` -> `publications` -> `skills` -> `trivia` -> `projects`, then the 🥺 end mark. Everything else is on the [full text page](#full-text-page).
+- `Xeraphinite` in the About text shows no reading at rest. `<SpokenName>` shows the phonetic reading on hover, focus or tap, and pressing it plays `public/audio/xeraphinite.mp3`. The recording loads on the first press only. Keep the reading out of the flow so that no text moves.
 - Profile links in the About text look like the names in Skills: a small sign and the locale sans. `LINK_SIGNS` in `bio-section.tsx` maps each host to its icon.
 - `section#about` should use the locale `navigation.about` label.
 - On `lg`, keep the first-column sticky panel near full viewport height with minimal outer margin and no extra gap between hero content and footer.

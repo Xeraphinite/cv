@@ -201,7 +201,8 @@
 .inline-url-link-text {
 	/* Distance from the bottom of the font box, which differs per typeface. */
 	--cv-rule-lift: 0.26em;
-	background-image: linear-gradient(currentColor, currentColor),
+	background-image:
+		linear-gradient(currentColor, currentColor),
 		repeating-linear-gradient(
 			90deg,
 			hsl(var(--muted-foreground) / 0.6) 0 3px,
@@ -432,17 +433,65 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	stroke-linecap: round;
 }
 
-.cv-body ruby {
-	ruby-align: center;
+/* A name that shows its reading when pointed at and says itself when pressed. */
+.cv-spoken-name {
+	position: relative;
+	border-radius: 0.25rem;
+	-webkit-tap-highlight-color: transparent;
+	touch-action: manipulation;
 }
 
-.cv-body rt {
-	color: hsl(var(--foreground) / 0.75);
+.cv-spoken-name:focus-visible {
+	outline: 2px solid hsl(var(--ring));
+	outline-offset: 2px;
+}
+
+/* Out of the flow, so that the line keeps its place when it appears. */
+.cv-spoken-reading {
+	position: absolute;
+	bottom: calc(100% - 0.45em);
+	left: 50%;
+	opacity: 0;
+	color: hsl(var(--foreground) / 0.8);
 	/* One face for every phonetic letter; Spectral has no ə or ɑ. */
 	font-family: "Segoe UI", "Helvetica Neue", "Noto Sans", sans-serif;
-	font-size: 0.65em;
+	font-size: 0.7em;
 	line-height: 1.1;
-	letter-spacing: 0;
+	pointer-events: none;
+	translate: -50% 0;
+	white-space: nowrap;
+}
+
+.cv-spoken-reading svg {
+	display: inline-block;
+	width: 1em;
+	height: 1em;
+	margin-inline-end: 0.25em;
+	vertical-align: -0.14em;
+}
+
+.cv-spoken-name:is(:focus-visible, [data-active], [data-playing])
+	.cv-spoken-reading {
+	opacity: 1;
+}
+
+@media (hover: hover) {
+	.cv-spoken-name:hover .cv-spoken-reading {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.cv-spoken-reading {
+		transition:
+			opacity 160ms ease-out,
+			translate 160ms cubic-bezier(0.23, 1, 0.32, 1);
+	}
+
+	.cv-spoken-name:not(:hover, :focus-visible, [data-active], [data-playing])
+		.cv-spoken-reading {
+		translate: -50% 0.2em;
+	}
 }
 
 .cv-hanzi-signature {
