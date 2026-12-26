@@ -408,9 +408,9 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 .cv-hand-name {
 	display: inline-block;
 	margin-inline: 0.15em;
-	font-size: 1.55em;
+	font-size: 1.15em;
 	line-height: 0;
-	vertical-align: -0.16em;
+	vertical-align: -0.18em;
 }
 
 .cv-hand-name svg {

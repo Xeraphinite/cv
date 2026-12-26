@@ -6,8 +6,10 @@ type Glyph = { x: number; width: number; body: ReactNode };
 
 const cell = 1000;
 const baseline = 925;
-const readingHeight = 330;
-const readingScale = 0.36;
+const readingHeight = 400;
+const readingScale = 0.4;
+/** Keeps the tail of a y clear of the character below. */
+const readingLift = 50;
 const tones: Record<string, string> = { "\u0300": "grave", "\u0304": "macron" };
 
 /** One syllable above its character, with a pen stroke for the tone. */
@@ -98,7 +100,7 @@ export function HandName({
 							/>
 							<g
 								className="cv-hand-reading"
-								transform={`translate(${(cell - above.width * readingScale) / 2} 0) scale(${readingScale})`}
+								transform={`translate(${(cell - above.width * readingScale) / 2} ${-readingLift}) scale(${readingScale})`}
 							>
 								{above.body}
 							</g>
