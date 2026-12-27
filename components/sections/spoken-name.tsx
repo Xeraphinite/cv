@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const TAP_DURATION_MS = 2600;
+const petalAngles = [-10, 62, 134, 206, 278];
 
 /**
  * A name that says itself, for About MDX:
@@ -76,12 +77,18 @@ export function SpokenName({
 			onClick={speak}
 		>
 			<svg viewBox="0 0 24 24" aria-hidden="true">
-				<path
-					fill="currentColor"
-					d="M11.6 3.3c.9-.7 2.2-.1 2.2 1.1v15.2c0 1.2-1.3 1.8-2.2 1.1L6.9 17H4.2A2.2 2.2 0 0 1 2 14.8V9.2A2.2 2.2 0 0 1 4.2 7h2.7z"
-				/>
-				<path className="cv-spoken-wave" d="M17 9.2a4 4 0 0 1 0 5.6" />
-				<path className="cv-spoken-wave" d="M19.6 6.4a8 8 0 0 1 0 11.2" />
+				{/* The flower that Saya of Arcaea has for a right eye: five pointed petals around a hard, jagged centre. */}
+				<g className="cv-spoken-flower" fill="currentColor">
+					{petalAngles.map((angle) => (
+						<g key={angle} transform={`rotate(${angle} 12 12)`}>
+							<path
+								className="cv-spoken-petal"
+								d="M12 9.2C10 7.8 8.6 6.4 8.6 4.8 8.6 2.9 10.9 1.9 12 .2 13.1 1.9 15.4 2.9 15.4 4.8 15.4 6.4 14 7.8 12 9.2Z"
+							/>
+						</g>
+					))}
+					<path d="M13.67 8.58L13.55 11.18L15.76 12.53L13.26 13.22L12.66 15.74L11.23 13.57L8.64 13.78L10.27 11.76L9.27 9.36L11.7 10.28Z" />
+				</g>
 			</svg>
 			{children}
 			<span className="cv-spoken-reading">{reading}</span>

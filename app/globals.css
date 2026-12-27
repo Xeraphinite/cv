@@ -441,30 +441,49 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	touch-action: manipulation;
 }
 
-.cv-spoken-wave {
-	fill: none;
-	stroke: currentColor;
-	stroke-linecap: round;
-	stroke-width: 2;
+.cv-spoken-flower {
+	transform-origin: 12px 12px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	/* The waves leave the loudspeaker one after the other while the name sounds. */
-	.cv-spoken-name[data-playing] .cv-spoken-wave {
-		animation: cv-spoken-wave 480ms ease-out infinite;
+	.cv-spoken-flower {
+		transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
 	}
 
-	.cv-spoken-name[data-playing] .cv-spoken-wave + .cv-spoken-wave {
-		animation-delay: 120ms;
+	/* The petals light up around the centre while the name sounds. */
+	.cv-spoken-name[data-playing] .cv-spoken-petal {
+		animation: cv-spoken-petal 550ms ease-out infinite backwards;
+	}
+
+	.cv-spoken-flower > :nth-child(2) .cv-spoken-petal {
+		animation-delay: 110ms;
+	}
+
+	.cv-spoken-flower > :nth-child(3) .cv-spoken-petal {
+		animation-delay: 220ms;
+	}
+
+	.cv-spoken-flower > :nth-child(4) .cv-spoken-petal {
+		animation-delay: 330ms;
+	}
+
+	.cv-spoken-flower > :nth-child(5) .cv-spoken-petal {
+		animation-delay: 440ms;
 	}
 }
 
-@keyframes cv-spoken-wave {
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.cv-spoken-name:hover .cv-spoken-flower {
+		transform: rotate(36deg);
+	}
+}
+
+@keyframes cv-spoken-petal {
 	from {
-		opacity: 0.15;
+		opacity: 0.25;
 	}
 
-	50% {
+	60% {
 		opacity: 1;
 	}
 }
