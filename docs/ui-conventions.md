@@ -66,7 +66,7 @@
 - Use quiet, synthesized interaction cues with no audio-file downloads.
 - Stay silent until the visitor's first press; never autoplay sound on page load. `playSoftly` in `lib/sound.ts` checks this for every cue that nobody pressed for.
 - The cues are those of `cuelume` and are chosen in one place, `components/sound-provider.tsx`. A press knocks, a page of the site turns like paper, a place on the same page ticks, a download drops, a switch clicks, and a model is picked up and let go. `data-sound` on an element asks for another cue.
-- Hovering is quieter than pressing. Names that change something on the page (skills, games, the contents) carry `data-hover-sound="tick"`, and a card that opens is a sheet of paper. Tooltips and plain links make no sound under the pointer.
+- Hovering is quieter than pressing. Names that change something on the page (skills, games, the contents) carry `data-hover-sound="tick"`, and a card that opens is a sheet of paper. Tooltips and plain links make no sound under the pointer. The party at the end of the signed photo twinkles (`sparkle`).
 - Keep a clearly labeled sound on/off choice in the preference popover and persist that choice locally.
 
 ## Spacing and Layout Rhythm

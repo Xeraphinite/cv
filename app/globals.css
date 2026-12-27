@@ -2963,13 +2963,18 @@ html[lang] .cv-note .cv-note-number {
 	stroke-linecap: round;
 	stroke-linejoin: round;
 	stroke-dasharray: 1.02 2;
+	animation: cv-photo-stroke var(--length) linear var(--delay) backwards;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	.cv-photo-writing mask path {
-		animation: cv-photo-stroke var(--length) linear calc(260ms + var(--delay))
-			backwards;
-	}
+/* The party after the last stroke (lib/confetti.ts). It lies over the page and
+   under the card with the print. */
+.cv-confetti {
+	position: fixed;
+	z-index: 60;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
 }
 
 @keyframes cv-photo-stroke {
