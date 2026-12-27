@@ -23,7 +23,19 @@ const keys = new Set(["all", "zh", "en", "ja"]);
 const files = {
 	"": ["scripts/handwriting.html", "text/html; charset=utf-8"],
 	"photo.webp": ["public/images/avatar/portrait-instant.webp", "image/webp"],
+	"print-grain.svg": ["public/images/print-grain.svg", "image/svg+xml"],
 };
+
+/** The print looks as it does on the site, because it has the same rules. */
+async function printStyles() {
+	const css = await readFile(join(root, "app/globals.css"), "utf8");
+	const from = css.indexOf("\n.cv-instant-print {");
+	const to = css.indexOf("/* What the owner wrote on the print", from);
+	if (from < 0 || to < 0) throw new Error("the rules of the print are gone");
+	return css
+		.slice(from, to)
+		.replaceAll("/images/print-grain.svg", "print-grain.svg");
+}
 
 /** Draws every recording as shapes on a print that is 1000 wide. */
 async function build() {
@@ -122,6 +134,7 @@ const server = createServer(async (request, response) => {
 			console.log("DONE");
 			return end(200, "ok");
 		}
+		if (name === "print.css") return end(200, await printStyles(), "text/css");
 		if (name === "ink.js") {
 			const code = await readFile(join(root, "lib/ink.ts"), "utf8");
 			return end(200, stripTypeScriptTypes(code), "text/javascript");
