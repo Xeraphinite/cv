@@ -1,5 +1,6 @@
 "use client";
 
+import { FillIcon } from "@/components/ui/fill-icon";
 import { Icon } from "@/components/ui/icon";
 import clsx from "clsx";
 import Link from "next/link";
@@ -122,8 +123,8 @@ export function CVFooter({
 					<div className="flex flex-nowrap items-center justify-center gap-x-1 whitespace-nowrap">
 						<Tooltip>
 							<TooltipTrigger asChild>
-								<div className="flex items-center gap-1.5">
-									<Icon icon="mingcute:calendar-line" className="h-3 w-3" />
+								<div className="cv-locale-sans flex items-center gap-1.5">
+									<Icon icon="mingcute:calendar-line" className="h-3.5 w-3.5" />
 									<span className={clsx("transition-colors", updateToneClass)}>
 										{relativeUpdated}
 									</span>
@@ -137,7 +138,7 @@ export function CVFooter({
 						{showPreferences ? <PreferencesControl /> : null}
 					</div>
 
-					<div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-foreground/75">
+					<div className="cv-locale-sans mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-foreground/75">
 						<NotedLink
 							href={forRobotsHref}
 							title={t("footer.forRobots")}
@@ -146,9 +147,13 @@ export function CVFooter({
 							<Link
 								prefetch={false}
 								href={forRobotsHref}
-								className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+								className="group inline-flex items-center gap-1 transition-colors hover:text-foreground"
 							>
-								<Icon icon="mingcute:robot-line" className="h-3 w-3" />
+								<FillIcon
+									line="mingcute:robot-line"
+									fill="mingcute:robot-fill"
+									className="h-3.5 w-3.5"
+								/>
 								<span>{t("footer.forRobots")}</span>
 							</Link>
 						</NotedLink>
@@ -160,9 +165,13 @@ export function CVFooter({
 							<Link
 								prefetch={false}
 								href={aboutWebsiteHref}
-								className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+								className="group inline-flex items-center gap-1 transition-colors hover:text-foreground"
 							>
-								<Icon icon="mingcute:information-line" className="h-3 w-3" />
+								<FillIcon
+									line="mingcute:information-line"
+									fill="mingcute:information-fill"
+									className="h-3.5 w-3.5"
+								/>
 								{t("footer.aboutWebsite")}
 							</Link>
 						</NotedLink>

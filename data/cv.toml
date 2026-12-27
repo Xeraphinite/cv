@@ -371,7 +371,7 @@ text = '''Languages are another part of my life. I grew up speaking <Toy show="m
 
 [[trivia.items]]
 model = "record"
-text = '''As an indoor nerd, I spend lots of my precious time consuming diverse media content. For music, I prefer listening to K-pop, J-pop, VOCALOID, and doujin music. I am currently listening to <Toy show="record">Red Velvet - Velvet Summer</Toy>, and <Toy show="record">Yves - Cute & Anxiety</Toy>. For podcasts, movies, dramas, books, and other games, I mainly focus on CJK regions. Recently, I enjoyed watching <Toy show="clapper">Possible Love</Toy> by Lee Chang-dong. I have seen Hamaguchi Ryusuke's new film, <Toy show="clapper">All of a Sudden</Toy>!'''
+text = '''As an indoor nerd, I spend lots of my precious time consuming diverse media content. For music, I prefer listening to K-pop, J-pop, VOCALOID, and doujin music. I am currently listening to <Toy show="record" card="velvet-summer">Red Velvet - Velvet Summer</Toy>, and <Toy show="record" card="cute-anxiety">Yves - Cute & Anxiety</Toy>. For podcasts, movies, dramas, books, and other games, I mainly focus on CJK regions. Recently, I enjoyed watching <Toy show="clapper" card="possible-love">Possible Love</Toy> by Lee Chang-dong. I have seen Hamaguchi Ryusuke's new film, <Toy show="clapper" card="all-of-a-sudden">All of a Sudden</Toy>!'''
 
 [[trivia.items]]
 model = "kirby"

@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { Icon, type IconifyIcon } from "@/components/ui/icon";
 import {
 	Popover,
@@ -29,13 +29,11 @@ interface SkillItemBadgeProps {
 	item: SkillItemBadgeData;
 	/** Set the skill as a word in a sentence instead of a chip in a list. */
 	inline?: boolean;
-	/** Show the description beside the heading of a skill list. */
-	inIndex?: boolean;
 }
 
 const skillIcons: Record<string, IconifyIcon> = marks;
 
-export function SkillItemBadge({ item, inline, inIndex }: SkillItemBadgeProps) {
+export function SkillItemBadge({ item, inline }: SkillItemBadgeProps) {
 	const icon =
 		item.icon ||
 		(Object.hasOwn(skillIcons, item.text) && skillIcons[item.text]);
@@ -74,7 +72,7 @@ export function SkillItemBadge({ item, inline, inIndex }: SkillItemBadgeProps) {
 					side="top"
 					sideOffset={6}
 					collisionPadding={14}
-					className="cv-skill-note cv-locale-sans"
+					className="cv-tip cv-tip-card"
 				>
 					<p>{item.description}</p>
 				</PopoverContent>
@@ -84,12 +82,7 @@ export function SkillItemBadge({ item, inline, inIndex }: SkillItemBadgeProps) {
 
 	if (!item.url) return <span className={className}>{content}</span>;
 	return (
-		<SkillLink
-			item={item}
-			className={className}
-			inline={inline}
-			inIndex={inIndex}
-		>
+		<SkillLink item={item} className={className} inline={inline}>
 			{content}
 		</SkillLink>
 	);
@@ -99,43 +92,11 @@ function SkillLink({
 	item,
 	className,
 	inline,
-	inIndex,
 	children,
 }: SkillItemBadgeProps & { className: string; children: ReactNode }) {
-	const anchor = useRef<HTMLAnchorElement>(null);
-	const [margin, setMargin] = useState<{
-		sideOffset: number;
-		alignOffset: number;
-	} | null>(null);
-
-	function placeNote(open: boolean) {
-		if (!open || !inIndex || !anchor.current) return;
-		const heading = anchor.current
-			.closest("#skills")
-			?.querySelector("h2")
-			?.getBoundingClientRect();
-		// Use the space beside the heading only while it's visible. On narrow
-		// screens and after scrolling past the heading, stay next to the link.
-		if (!heading || heading.width < 620 || heading.top < 50) {
-			setMargin(null);
-			return;
-		}
-		const link = anchor.current.getBoundingClientRect();
-		setMargin({
-			sideOffset: link.top - heading.bottom - 5,
-			alignOffset: link.right - heading.right,
-		});
-	}
-
 	const href = item.url ?? "";
 	const anchorElement = (
-		<a
-			ref={anchor}
-			href={href}
-			target="_blank"
-			rel="noreferrer"
-			className={className}
-		>
+		<a href={href} target="_blank" rel="noreferrer" className={className}>
 			{children}
 		</a>
 	);
@@ -144,13 +105,13 @@ function SkillLink({
 			link={{ href, external: true }}
 			// The model of a name in a sentence stands above it.
 			side={inline ? "bottom" : "top"}
-			className="cv-skill-note cv-skill-tap cv-locale-sans"
+			className="cv-tip cv-tip-card"
 			card={
 				<>
 					<p>
 						{item.description ?? new URL(href).hostname.replace(/^www\./, "")}
 					</p>
-					<p className="cv-skill-note-link">
+					<p className="cv-tip-link">
 						{item.text}
 						<Icon icon="mingcute:arrow-right-up-fill" aria-hidden="true" />
 					</p>
@@ -169,16 +130,13 @@ function SkillLink({
 	// A fast jump between links must not inherit the previous note's pointer grace area.
 	return (
 		<TooltipProvider delayDuration={150}>
-			<Tooltip onOpenChange={placeNote} disableHoverableContent={!!margin}>
+			<Tooltip>
 				{link}
 				<TooltipContent
 					side="top"
-					sticky={margin ? "always" : "partial"}
-					align={margin ? "end" : "start"}
-					alignOffset={margin?.alignOffset}
+					align="start"
 					collisionPadding={14}
-					sideOffset={margin?.sideOffset ?? 4}
-					className={cn("cv-skill-note", margin && "cv-skill-margin-note")}
+					sideOffset={4}
 				>
 					{item.description}
 				</TooltipContent>

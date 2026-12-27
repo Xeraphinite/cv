@@ -53,8 +53,9 @@
 - Before adding or updating skills icon IDs, verify them through the Iconify API and keep only IDs that resolve.
 - Use local SVG marks without background plates. Resolve explicit icon IDs first, then the technical name in `lib/skill-icons.generated.json`. Use a local link glyph for unknown links. Update the mappings in `scripts/build-icons.mjs` and run `pnpm icons:build`. Keep attribution in `public/skill-icon-licenses.txt`.
 - Use the same locale sans typography and icon size across Skills, project tech lists, and Misc. Technical labels do not switch into a separate code font.
-- Show the same annotation on hover and keyboard focus with `Tooltip`. Use the space to the right of the visible Skills heading when wide enough, falling back to a note beside the link. Keep the link directly usable. A tap shows the description and the name on a slip of paper (`cv-skill-tap`), and a tap on the slip follows the link. In a sentence the slip opens below, so that the model above stays in view. A skill without a description shows its host. The note must not change the row height.
-- Skills tooltip description text should be plain strings in `font-sans` (do not use `MarkdownText`).
+- Show the same annotation on hover and keyboard focus with `Tooltip`. The slip lies above the start of the name. Keep the link directly usable. A tap shows the description and the name on the same slip of paper (`cv-tip-card`), and a tap on the slip follows the link. In a sentence the slip opens below, so that the model above stays in view. A skill without a description shows its host. The note must not change the row height.
+- Skills tooltip descriptions are plain strings (do not use `MarkdownText`).
+- On the full text page the logo takes up ink from below on hover (`cv-ink-fill`). Motion on that page stays with fills: outlines become solid through `components/ui/fill-icon.tsx`.
 - Start each category at the same left edge as Experience and Awards. From `sm` upward, center it vertically against its whole group, including wrapped rows. On phones put the category on its own line above a full-width list.
 - Write each natural language in its own script in every locale: English, 日本語, 中文, 粵語, 한국어.
 - Keep 44px targets with 17px text and 1em icons.
@@ -64,7 +65,7 @@
 ## Education, Experience, Awards
 - Keep section headings free of rules, dividers, and frames.
 - In Education, keep inter-item and intra-item spacing compact.
-- In Education, hide detail/highlight bullet lists by default; show core metadata only.
+- Education shows the grade, the supervisor and the thesis under each degree, as the PDF does, in `LabelledRows` like the projects.
 - Education expected-suffix line splitting is controlled by `sectionConfig.education.splitExpectedLine` and uses locale text from `messages/*` key `labels.expected`.
 - Experience items should show time in a muted leading column.
 - Experience meta should show org/company only, not location.
@@ -75,8 +76,8 @@
 - In Awards rows, keep the shared item heading and use `text-base` for the institution.
 
 ## Full Text Page
-- `/full` (`app/(cv)/[locale]/[page]/page.tsx`, `full-cv.tsx`) lists every record as plain text: education, publications, experience, awards, patents, copyrights and skills. Nothing is folded there. The link to it stands under `PDF` in the left column.
-- The 🥺 end mark closes the right column (`pleading-mark.tsx`). Beside the sidebar it stands at the right edge like a signature, after 完, おわり or fin. The words are 1-bit pictures of ChillHuoKai (OFL) as tall as the face (`public/images/end-*.png`), so no font is loaded for them. It shows ink dots at rest and its colours on hover, and pressing it goes back to the top. In one column it is a ball (`lib/dot-model/plea.ts`), halfway between the last text and the footer. Pressed, it rolls off first and the page follows. Wide screens load no code for it.
+- `/full` (`app/(cv)/[locale]/[page]/page.tsx`, `full-cv.tsx`) lists every record as plain text: education, publications, experience, awards, patents, copyrights and skills. Nothing is folded there, and it says all that the PDF says. The PDF is in its left column (`pdf-link.tsx`), and not on the home page.
+- The 🥺 end mark closes the right column (`pleading-mark.tsx`). Beside the sidebar it stands at the right edge like a signature, 30px high,, after 完, おわり or fin. The words are 1-bit pictures of ChillHuoKai (OFL) as tall as the face (`public/images/end-*.png`), so no font is loaded for them. It shows ink dots at rest and its colours on hover, and pressing it goes back to the top. In one column it is a ball (`lib/dot-model/plea.ts`), halfway between the last text and the footer. Pressed, it rolls off first and the page follows. Wide screens load no code for it.
 - Emoji in the texts print in one ink. Add new ones to `lib/emoji.ts` from Fluent Emoji High Contrast.
 
 ## Hero, Shell, TOC
@@ -98,6 +99,7 @@
 - Use `pt-4` for first-column top spacing and `pb-4` for compact footer bottom spacing.
 - Hero contacts should be one item per line and wrap values instead of truncating.
 - A contact has one card, in `components/sections/contact-card.tsx`. The sidebar and the links in About show the same one. `ContactsProvider` holds the contacts and refreshes the profiles once for both. A link in About finds its card by its address, so write the address exactly as in `social`.
+- The albums and films in Trivia open a `MediaCard`: the cover on a blur of its own colours, like a song shared from a music app. The facts are in `lib/media-cards.ts` and the covers in `public/images/media`. Run `pnpm optimize-images` after adding a cover, because the blur is computed beforehand. Take covers and facts from the label, the distributor or the service, and link to that page. Names that have a model of their own get no card.
 - All hover cards share the frame `cv-hover-card`: 18rem wide, `rounded-xl`, one shadow, the sans of the language. There are two kinds. Places, files and pages are a picture 162px high with a `CardCaption` (map, envelope, PDF, website). People are a `ProfileCard`: avatar, name and handle, the bio in its own language, numbers, and the way there (GitHub with its contribution grid, Bluesky, Google Scholar with the avatar of this site and its chart). A paper is wider (`cv-hover-card-wide`) and has serif text on the white of the page, so that the abstract stands apart from the grey caption below it. The envelope is written by the visitor: `From` names them and `To` names the owner. Write both words in title case, never in capitals. The arrow is always at the lower right, and the map has none because it leads nowhere.
 - The instant photo keeps its own look with nearly square corners. Write the lab in full: `Laboratory of Media Dynamics`, and its official name `メディアダイナミクス研究室` in Japanese. Education and the news about it name the university only. Keep hover and keyboard feedback within the original layout bounds and respect reduced motion.
 - The signs that no icon set has (the snowball bird for Sapporo, the mortarboard of Google Scholar, the pen) are drawn in `components/sections/contact-icons.ts`, each as a line and a solid version.

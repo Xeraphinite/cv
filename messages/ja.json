@@ -1,5 +1,6 @@
 {
 	"common": {
+		"contents": "目次",
 		"language": "言語",
 		"loading": "読み込み中...",
 		"error": "エラー",
@@ -135,6 +136,11 @@
 			"switchLanguage": "{language} に切り替える"
 		}
 	},
+	"media": {
+		"appleMusic": "Apple Music で聴く",
+		"netflix": "Netflix で観る",
+		"site": "公式サイト"
+	},
 	"models": {
 		"role": "回転できる模型",
 		"keycap": "ü と書かれた、笑っているキーキャップ",
@@ -167,7 +173,7 @@
 	},
 	"full": {
 		"title": "テキスト全文",
-		"description": "学歴、プロジェクト、受賞、特許、ソフトウェア著作権はこちら。",
+		"description": "学歴、プロジェクト、受賞、特許、ソフトウェア著作権はこちら。PDF もあります。",
 		"back": "トップページに戻る",
 		"top": "トップへ戻る"
 	}

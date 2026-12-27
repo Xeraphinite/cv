@@ -52,3 +52,8 @@ export function splitLabel(value: string) {
 		value.match(/^\**([^:：*]{1,40})\**[:：]\**\s*([\s\S]+)$/) ?? [];
 	return text ? { label: label.trim(), text } : { text: value };
 }
+
+/** The lines under a degree, without the semicolons that the PDF needs. */
+export function detailsOf(highlights: string[] = []) {
+	return highlights.map((line) => splitLabel(line.replace(/[;；]$/, "")));
+}

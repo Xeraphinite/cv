@@ -11,6 +11,9 @@ export type Locale = SupportedLocale
 // Locale labels for display
 export const localeLabels: Record<Locale, string> = appConfig.intl.localeLabels
 
+// The flag before a language wherever the page offers to switch
+export const localeFlags: Record<Locale, string> = appConfig.intl.localeFlags
+
 // Locale config with Next-intl
 export default getRequestConfig(async ({locale}) => {
   // Ensure locale is defined and valid

@@ -6,9 +6,10 @@ import { AnimatedHanziSignature } from "@/components/sections/animated-hanzi-sig
 import { CVMarkdown } from "@/components/sections/cv-markdown";
 import { FullCV, fullSectionsOf } from "@/components/sections/full-cv";
 import { LauraTitle } from "@/components/sections/laura-title";
+import { PdfLink } from "@/components/sections/pdf-link";
 import type { Locale } from "@/i18n";
 import { appConfig } from "@/lib/config/app-config";
-import { getCVData } from "@/lib/load-cv-data";
+import { getCVData, getCVLastUpdated } from "@/lib/load-cv-data";
 
 export async function fullMetadata(locale: Locale): Promise<Metadata> {
 	const t = await getTranslations({ locale, namespace: "full" });
@@ -20,10 +21,11 @@ export async function fullMetadata(locale: Locale): Promise<Metadata> {
 }
 
 export async function FullPage({ locale }: { locale: Locale }) {
-	const [t, tSection, data] = await Promise.all([
+	const [t, tSection, data, lastUpdated] = await Promise.all([
 		getTranslations({ locale, namespace: "full" }),
 		getTranslations({ locale, namespace: "sections" }),
 		getCVData(locale),
+		getCVLastUpdated(locale),
 	]);
 	if (!data) notFound();
 	const { hero } = data;
@@ -45,6 +47,9 @@ export async function FullPage({ locale }: { locale: Locale }) {
 			}
 			title={t("title")}
 			description={t("description")}
+			action={
+				<PdfLink name={hero.name} locale={locale} lastUpdated={lastUpdated} />
+			}
 			contents={fullSectionsOf(data).map((id) => ({ id, title: tSection(id) }))}
 			back={t("back")}
 		>

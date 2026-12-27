@@ -40,7 +40,6 @@ export function CV({ data, locale, lastUpdated, socialProfiles }: CVProps) {
 									<HeroSection
 										data={data.hero}
 										locale={locale}
-										lastUpdated={lastUpdated}
 									/>
 								</section>
 

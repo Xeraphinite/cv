@@ -1,5 +1,6 @@
 {
 	"common": {
+		"contents": "Contents",
 		"language": "Language",
 		"loading": "Loading...",
 		"error": "Error",
@@ -135,6 +136,11 @@
 			"switchLanguage": "Change language to {language}"
 		}
 	},
+	"media": {
+		"appleMusic": "Listen on Apple Music",
+		"netflix": "Watch on Netflix",
+		"site": "Official site"
+	},
 	"models": {
 		"role": "rotatable model",
 		"keycap": "A keycap that reads ü and smiles",
@@ -167,7 +173,7 @@
 	},
 	"full": {
 		"title": "Full text",
-		"description": "Education, projects, awards, patents and software copyrights.",
+		"description": "Education, projects, awards, patents and software copyrights, also as a PDF.",
 		"back": "Back to the home page",
 		"top": "Back to top"
 	}

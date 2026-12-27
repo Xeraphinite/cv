@@ -1283,19 +1283,11 @@ html[lang|="ja"] .cv-body {
 	gap: 1.25rem;
 }
 
-/* On a phone the contents run on like a line of text. */
+/* In one column the contents run on like a line of text. */
 .cv-aside-list {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.375rem 1.25rem;
-}
-
-/* So they do in a short window, where a list would not fit above the footer. */
-@media (min-width: 1024px) and (min-height: 47rem) {
-	.cv-aside-list {
-		flex-direction: column;
-		gap: 0.75rem;
-	}
 }
 
 @media (min-width: 1024px) {
@@ -1498,9 +1490,9 @@ html[lang|="ja"] .cv-body {
 	position: relative;
 	display: block;
 	border-radius: 9999px;
-	width: 60px;
-	height: 60px;
-	margin: 3.5rem auto 0;
+	width: 30px;
+	height: 30px;
+	margin: 2.5rem auto 0;
 	-webkit-tap-highlight-color: transparent;
 }
 
@@ -1512,8 +1504,8 @@ html[lang|="ja"] .cv-body {
 	display: none;
 	position: absolute;
 	top: 0;
-	right: calc(100% + 0.875rem);
-	height: 60px;
+	right: calc(100% + 0.5rem);
+	height: 30px;
 	image-rendering: pixelated;
 }
 
@@ -1528,6 +1520,12 @@ html[lang|="ja"] .cv-body {
 
 	.cv-pleading-word {
 		display: block;
+	}
+
+	/* A quiet note at rest, and full ink when it is reached. */
+	.cv-pleading:not(:hover, :focus-visible, [data-active])
+	> :is(.cv-pleading-word, img:first-of-type) {
+		opacity: 0.7;
 	}
 }
 
@@ -2337,50 +2335,346 @@ html[lang] .cv-note .cv-note-number {
 	.cv-skill-item::before {
 		transition: opacity 150ms ease-out;
 	}
+
+	/* The logo takes up ink from below, once. */
+	.cv-skill-item:is(:hover, :focus-visible) > svg {
+		mask:
+			linear-gradient(to top, #000 45%, rgb(0 0 0 / 0.2) 55%) 0 100% / 100% 220%;
+		animation: cv-ink-fill 460ms cubic-bezier(0.33, 0, 0.2, 1);
+	}
 }
 
-.cv-skill-note[data-side] {
-	max-width: min(19rem, 100vw - 2rem);
-	text-wrap: balance;
+@keyframes cv-ink-fill {
+	from {
+		mask-position: 0 0;
+	}
+}
+
+/* A slip of paper with a few words, in the hand that writes the margin. */
+.cv-tip[data-side] {
+	/* The second file holds what only the tooltips say. */
+	--cv-hand:
+		var(--font-wakaisho), var(--font-wakaisho-tips), var(--font-ibm-plex-sans),
+		var(--font-frex-sans-gb), var(--font-ibm-plex-sans-jp), sans-serif;
+	--tip-turn: -1.2deg;
+	max-width: min(23rem, 100vw - 2rem);
+	border-radius: 0.625rem;
+	padding: 0.375rem 0.75rem 0.4375rem;
+	background: hsl(var(--background));
+	color: hsl(var(--foreground) / 0.85);
+	font-family: var(--cv-hand);
+	font-size: 0.875rem;
+	font-synthesis: none;
+	line-height: 1.45;
 	line-break: strict;
-	border-radius: 0.75rem;
-	padding: 0.625rem 0.875rem;
-	line-height: 1.6;
-	font-size: 0.9375rem;
-	color: #403b31;
-	background: #fbf6e7 url("/images/print-grain.svg");
-	background-blend-mode: soft-light;
-	box-shadow: 0 4px 16px rgb(55 45 22 / 13%);
+	text-wrap: pretty;
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 6%),
+		0 6px 22px rgb(0 0 0 / 10%);
 }
 
-.cv-skill-note[role="dialog"] {
-	width: 20rem;
-	max-width: calc(100vw - 2rem);
-	padding-bottom: 0.25rem;
+.cv-tip[data-side]:lang(ja) {
+	word-break: auto-phrase;
 }
 
-/* The same slip of paper after a tap on a phone. All of it is the link. */
-.cv-skill-note.cv-skill-tap {
+.dark .cv-tip[data-side] {
+	background: color-mix(
+		in srgb,
+		hsl(var(--background)),
+		hsl(var(--foreground)) 9%
+	);
+	box-shadow: 0 6px 22px rgb(0 0 0 / 35%);
+}
+
+/* A slip is laid down with a small turn, a card without one. Both are taken
+   away faster than they came. */
+:is(.cv-tip, .cv-hover-card)[data-side] {
+	--tip-from: 0 0.375rem;
+}
+
+:is(.cv-tip, .cv-hover-card)[data-side="bottom"] {
+	--tip-from: 0 -0.375rem;
+}
+
+:is(.cv-tip, .cv-hover-card)[data-side="left"] {
+	--tip-from: 0.375rem 0;
+}
+
+:is(.cv-tip, .cv-hover-card)[data-side="right"] {
+	--tip-from: -0.375rem 0;
+}
+
+:is(.cv-tip, .cv-hover-card)[data-side][data-state$="open"] {
+	animation: cv-tip-in 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:is(.cv-tip, .cv-hover-card)[data-side][data-state="closed"] {
+	animation: cv-tip-out 140ms ease-out forwards;
+}
+
+@keyframes cv-tip-in {
+	from {
+		opacity: 0;
+		rotate: var(--tip-turn, 0deg);
+		scale: 0.97;
+		translate: var(--tip-from);
+	}
+}
+
+@keyframes cv-tip-out {
+	to {
+		opacity: 0;
+		scale: 0.985;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:is(.cv-tip, .cv-hover-card)[data-side][data-state$="open"] {
+		animation-name: cv-fade-in;
+	}
+
+	:is(.cv-tip, .cv-hover-card)[data-side][data-state="closed"] {
+		animation: none;
+	}
+}
+
+/* After a tap the slip also says where the name leads. */
+.cv-tip.cv-tip-card[data-side] {
 	width: auto;
 	max-width: min(20rem, 100vw - 2rem);
+	padding: 0.625rem 0.875rem;
 }
 
-.cv-skill-note-link {
+.cv-tip-link {
 	display: flex;
 	align-items: center;
 	gap: 0.25rem;
 	margin-top: 0.25rem;
+	font-family: var(--font-ibm-plex-sans), var(--font-frex-sans-gb), sans-serif;
 	font-weight: 600;
 }
 
-.cv-skill-note.cv-skill-margin-note {
-	max-width: 29rem;
+/* An album or a film, shared like a song: the cover on a blur of its colours. */
+.cv-hover-card.cv-media-card {
+	background: #1c1b1a;
+	color: #fff;
 }
 
-.dark .cv-skill-note[data-side] {
-	background-color: #39362f;
-	color: #f9f2df;
-	box-shadow: 0 4px 16px rgb(0 0 0 / 24%);
+.cv-media-card-body {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	padding: 1.25rem 1.25rem 1rem;
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+}
+
+.cv-media-card-glow {
+	position: absolute;
+	inset: -25%;
+	z-index: -1;
+	background-position: center;
+	background-size: cover;
+	animation: cv-media-drift 16s ease-in-out infinite alternate;
+}
+
+.cv-media-card-body > img {
+	align-self: center;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	max-height: min(
+		15.5rem,
+		var(--radix-hover-card-content-available-height) -
+		8rem
+	);
+	margin-bottom: 0.875rem;
+	border-radius: 0.5rem;
+	box-shadow: 0 10px 28px rgb(0 0 0 / 38%);
+	animation: cv-media-cover 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cv-media-card-body > strong {
+	font-size: 1.0625rem;
+	font-weight: 600;
+	line-height: 1.4rem;
+}
+
+.cv-media-card-body > span {
+	color: rgb(255 255 255 / 85%);
+}
+
+.cv-media-card-body > p {
+	display: flex;
+	align-items: center;
+	gap: 0.375rem;
+	margin-top: 0.75rem;
+	color: rgb(255 255 255 / 90%);
+	font-size: 0.8125rem;
+	font-weight: 500;
+}
+
+.cv-media-card-body > p > svg {
+	width: 0.875rem;
+	height: 0.875rem;
+}
+
+.cv-media-card-body > p > svg:last-child {
+	margin-inline-start: auto;
+}
+
+@keyframes cv-media-cover {
+	from {
+		opacity: 0;
+		scale: 0.94;
+	}
+}
+
+@keyframes cv-media-drift {
+	from {
+		transform: rotate(-6deg) scale(1.05);
+	}
+	to {
+		transform: rotate(8deg) scale(1.3);
+	}
+}
+
+@keyframes cv-fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-media-card-body > * {
+		animation: none;
+	}
+}
+
+/* The contents of a long page, as short lines at the edge of the window. */
+.cv-toc {
+	display: none;
+}
+
+@media (min-width: 1024px) {
+	.cv-toc {
+		position: fixed;
+		top: 50%;
+		right: 0;
+		z-index: 40;
+		display: block;
+		padding: 0.75rem 0.375rem 0.75rem 0.25rem;
+		translate: 0 -50%;
+	}
+}
+
+@media (min-width: 87.5rem) {
+	.cv-toc {
+		padding-right: 0.75rem;
+	}
+}
+
+.cv-toc-lines {
+	display: grid;
+	justify-items: end;
+	gap: 0.75rem;
+	transition: opacity 160ms ease-out;
+}
+
+.cv-toc-lines > span {
+	width: 0.75rem;
+	height: 2px;
+	border-radius: 1px;
+	background: hsl(var(--foreground) / 0.25);
+	transition:
+		width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+		background-color 220ms ease-out;
+}
+
+.cv-toc-lines > [data-current] {
+	width: 1.125rem;
+	background: hsl(var(--foreground) / 0.85);
+}
+
+.cv-toc-names {
+	position: absolute;
+	top: 50%;
+	right: 0.75rem;
+	display: grid;
+	width: max-content;
+	max-width: 16rem;
+	max-height: calc(100vh - 2rem);
+	overflow-y: auto;
+	border-radius: 0.75rem;
+	padding: 0.5rem;
+	background: hsl(var(--background));
+	font-size: 0.9375rem;
+	line-height: 1.4;
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 6%),
+		0 8px 28px rgb(0 0 0 / 12%);
+	opacity: 0;
+	pointer-events: none;
+	transform-origin: right;
+	translate: 0.375rem -50%;
+	scale: 0.98;
+	transition:
+		opacity 140ms ease-out,
+		translate 240ms cubic-bezier(0.22, 1, 0.36, 1),
+		scale 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .cv-toc-names {
+	background: color-mix(
+		in srgb,
+		hsl(var(--background)),
+		hsl(var(--foreground)) 9%
+	);
+}
+
+.cv-toc-names a {
+	display: block;
+	border-radius: 0.5rem;
+	padding: 0.3125rem 0.75rem;
+	color: hsl(var(--foreground) / 0.75);
+	text-decoration: none;
+	transition:
+		color 150ms ease-out,
+		background-color 150ms ease-out;
+}
+
+.cv-toc-names a:is(:hover, :focus-visible, [aria-current]) {
+	color: hsl(var(--foreground));
+}
+
+.cv-toc-names a:is(:hover, :focus-visible) {
+	background: hsl(var(--foreground) / 0.06);
+}
+
+.cv-toc[data-open] .cv-toc-lines {
+	opacity: 0;
+}
+
+.cv-toc[data-open] .cv-toc-names {
+	opacity: 1;
+	pointer-events: auto;
+	translate: 0 -50%;
+	scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-toc-names {
+		translate: 0 -50%;
+		scale: 1;
+		transition: opacity 140ms ease-out;
+	}
+}
+
+@media print {
+	.cv-toc {
+		display: none;
+	}
 }
 
 .cv-badge {

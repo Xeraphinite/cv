@@ -1,5 +1,6 @@
 "use client";
 
+import { FillIcon } from "@/components/ui/fill-icon";
 import { Icon } from "@/components/ui/icon";
 import clsx from "clsx";
 import { usePathname, useRouter } from "next/navigation";
@@ -18,15 +19,9 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { type Locale, localeLabels, locales } from "@/i18n";
+import { type Locale, localeFlags, localeLabels, locales } from "@/i18n";
 import { createLocalizedPath } from "@/lib/i18n-utils";
 import { fadeTheme } from "@/lib/fade-theme";
-
-const languageFlags: Record<Locale, string> = {
-	en: "twemoji:flag-united-states",
-	zh: "twemoji:flag-china",
-	ja: "twemoji:flag-japan",
-};
 
 const themeOptions = [
 	{
@@ -114,10 +109,14 @@ export function PreferencesControl() {
 							type="button"
 							variant="ghost"
 							size="sm"
-							className="cv-press h-7 shrink-0 gap-1.5 rounded-xl px-2 hover:bg-muted/50"
+							className="cv-press group h-7 shrink-0 gap-1.5 rounded-xl px-2 hover:bg-muted/50"
 							aria-label={t("tooltips.footer.preferences")}
 						>
-							<Icon icon="mingcute:settings-3-line" className="h-3.5 w-3.5" />
+							<FillIcon
+								line="mingcute:settings-3-line"
+								fill="mingcute:settings-3-fill"
+								className="h-3.5 w-3.5"
+							/>
 							<span className="cv-locale-sans text-sm">{preferencesLabel}</span>
 						</Button>
 					</PopoverTrigger>
@@ -153,7 +152,7 @@ export function PreferencesControl() {
 									disabled={isPending}
 									onClick={() => handleLocaleChange(locale)}
 								>
-									<Icon icon={languageFlags[locale]} className="h-3.5 w-3.5" />
+									<Icon icon={localeFlags[locale]} className="h-3.5 w-3.5" />
 									<span>{localeLabels[locale]}</span>
 								</PreferenceOption>
 							))}

@@ -15,6 +15,11 @@ export const appConfig = {
 			zh: "中文",
 			ja: "日本語",
 		} as const,
+		localeFlags: {
+			en: "twemoji:flag-united-states",
+			zh: "twemoji:flag-china",
+			ja: "twemoji:flag-japan",
+		} as const,
 	},
 	cvData: {
 		defaultTomlFilePath: "data/cv.toml",

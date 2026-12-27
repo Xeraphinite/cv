@@ -34,7 +34,8 @@
 - Keep Chinese and Japanese publication citations upright on the website and in Typst. Preserve English publication emphasis.
 - Use strict locale-aware line breaking for CJK prose and `text-wrap: pretty` for rendered Markdown.
 - Keep readable contrast for muted UI text; avoid overly faint muted text on badges or dense metadata.
-- Tooltip text should default to `font-sans`.
+- A tooltip is a slip of paper in the hand of the margin (`cv-tip`, 14px, the colour of the page). It comes with a small turn and leaves faster than it came. Every tooltip uses `components/ui/tooltip.tsx`. Its characters are in `BRWakaishoTips.woff2`, which loads when the pointer reaches the first trigger, so run `pnpm fonts:build` after changing a tooltip or a skill description.
+- What can be pressed is set in the sans of the language, and what is only read is set in the serif. The contact links of the left column are an exception that the owner has not decided on yet.
 - `body` sets `text-wrap: pretty`, so every paragraph avoids a lonely last word. Short centred titles use `balance`. Do not justify English text: without reliable hyphenation it opens wide gaps between words.
 - What opens on hover opens with a tap on a touch screen. A tap on a trigger with a hover card opens the card and never follows the link. A tap on the card follows it, so give `HoverCardContent` the `link`. A keyboard or screen reader press still follows the link directly. Every link that leaves the page behaves so. One without a preview gets a `TapCard` (`components/ui/tap-card.tsx`), which a mouse never opens: `LinkPreview` adds it to links in texts, and `NotedLink` to a page of this site that has a tooltip. The contents, the languages and the way back to the home page lead on at once. Decide by `pointerType`, not by `(hover: none)`, because some phones claim to hover.
 - Hover card and tooltip panels should use theme-aware popover surfaces.

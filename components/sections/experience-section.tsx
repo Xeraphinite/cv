@@ -6,6 +6,7 @@ import { Icon } from "@/components/ui/icon";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { formatToYearMonth } from "@/lib/date-format";
 import { splitLabel } from "./cv-content";
+import { LabelledRows } from "./labelled-rows";
 
 interface Experience {
 	company: string;
@@ -78,23 +79,7 @@ export function ExperienceSection({ data }: ExperienceSectionProps) {
 								/>
 							) : null}
 							{experience.highlights?.length ? (
-								<ul className="cv-rows col-span-2">
-									{experience.highlights.map((highlight) => {
-										const { label, text } = splitLabel(highlight);
-										return (
-											<li key={highlight}>
-												{label ? (
-													<span className="cv-locale-sans">{label}</span>
-												) : null}
-												<MarkdownText
-													content={text}
-													className="cv-body text-base text-foreground/80"
-													inline
-												/>
-											</li>
-										);
-									})}
-								</ul>
+								<LabelledRows rows={experience.highlights.map(splitLabel)} />
 							) : null}
 						</div>
 					</div>

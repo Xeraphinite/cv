@@ -5,6 +5,8 @@ import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import { formatToYearMonth } from "@/lib/date-format";
 import type { EducationItem, EducationSectionConfig } from "@/lib/types/cv";
+import { detailsOf } from "./cv-content";
+import { LabelledRows } from "./labelled-rows";
 
 interface EducationSectionProps {
 	data: EducationItem[];
@@ -117,6 +119,9 @@ export function EducationSection({ data, config }: EducationSectionProps) {
 										</div>
 									)}
 								</div>
+								{education.highlights?.length ? (
+									<LabelledRows rows={detailsOf(education.highlights)} />
+								) : null}
 							</div>
 						</div>
 					);

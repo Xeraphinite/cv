@@ -1,5 +1,6 @@
 {
 	"common": {
+		"contents": "目录",
 		"language": "语言",
 		"loading": "加载中...",
 		"error": "错误",
@@ -135,6 +136,11 @@
 			"switchLanguage": "切换到 {language}"
 		}
 	},
+	"media": {
+		"appleMusic": "在 Apple Music 上听",
+		"netflix": "在 Netflix 上看",
+		"site": "官方网站"
+	},
 	"models": {
 		"role": "可旋转的模型",
 		"keycap": "写着 ü 的键帽，像在笑",
@@ -167,7 +173,7 @@
 	},
 	"full": {
 		"title": "完整文字版",
-		"description": "教育、项目、奖项、专利、软著都在这里。",
+		"description": "教育、项目、奖项、专利、软著都在这里，也有 PDF。",
 		"back": "返回首页",
 		"top": "回到顶部"
 	}

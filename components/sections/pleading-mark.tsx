@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Model } from "@/lib/dot-model/mount";
 
 /** 完, おわり and fin. in ChillHuoKai (OFL), printed in dots like the face. */
-const wordWidths: Record<string, number> = { zh: 53, ja: 151, en: 84 };
+const wordWidths: Record<string, number> = { zh: 28, ja: 76, en: 45 };
 const TAP_DURATION_MS = 1600;
 /** How long the ball rolls before the page follows it. */
 const HEAD_START_MS = 550;
@@ -97,13 +97,13 @@ export function PleadingMark() {
 				}}
 			/>
 			{/* biome-ignore lint/performance/noImgElement: a 1-bit picture must not be resampled. */}
-			<img src="/images/pleading-dots.png" alt="" width={60} height={60} />
+			<img src="/images/pleading-dots.png" alt="" width={30} height={30} />
 			{/* biome-ignore lint/performance/noImgElement: it is already at its final size. */}
 			<img
 				src="/images/pleading-color.webp"
 				alt=""
-				width={60}
-				height={60}
+				width={30}
+				height={30}
 				loading="lazy"
 			/>
 		</button>

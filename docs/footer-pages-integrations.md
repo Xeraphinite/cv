@@ -5,7 +5,7 @@
 - Compute `lastUpdated` from the newest mtime of the base CV and the active locale override via `getCVLastUpdated` in `lib/load-cv-data.ts`.
 - Recalculate footer relative time client-side after hydration and keep it refreshing.
 - Do not show a textual prefix before the relative time.
-- Footer body text should stay at `text-sm` unless explicitly requested otherwise.
+- Footer body text should stay at `text-sm` unless explicitly requested otherwise. The first two lines are in the sans like everything that can be pressed, and the copyright is in the serif.
 - Footer should include `© yyyy <owner>. All rights reserved.` on a single line.
 - Render the footer in exactly three lines:
 - Line 1: last update time + preference control
@@ -29,9 +29,10 @@
 - Do not keep separate accessibility or privacy routes; keep both in the single About This Website document.
 - Accessibility and privacy content share `data/statement.md`, with localized overrides in `data/statement.{locale}.md`.
 - Expose the same combined source as Markdown at `/about.md` and its localized routes.
-- The full text (`/full`) and About This Website (`/about`) share `components/layout/secondary-page.tsx`. It has the columns of the home page: a sticky sidebar with a figure, the title, the contents, the languages and the footer, then the text, then the margin. Build any further page on it.
+- The full text (`/full`) and About This Website (`/about`) share `components/layout/secondary-page.tsx`. It has the columns of the home page: a sticky sidebar with a figure, the title, the languages and the footer, then the text, then the margin. Build any further page on it.
 - The figure of the full text is the handwritten name. The figure of About is the keycap of the site icon (`lib/dot-model/keycap.ts`).
-- The languages are plain text links, grouped with space, and the present one has `aria-current`. Do not use slashes.
+- The contents are short lines at the right edge of the window, one for each section, and the names appear on hover, focus or tap (`page-contents.tsx`). In one column they are a line of links under the title.
+- Wherever the page offers to switch the language, its flag stands before it (`localeFlags` in `i18n.ts`). The links are grouped with space, and the present one has `aria-current`. Do not use slashes.
 - Each `###` of a statement becomes a row: its title in the label column, its text beside it (`cv-rows`). The last `###` of a section holds the dates and goes to the margin.
 - Privacy content must explicitly state that Umami is used for visitor analytics.
 

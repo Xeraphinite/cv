@@ -407,7 +407,7 @@ text = '''我沉迷街机音游，虽然几乎没时间打……BEMANI 系玩过
 text = '''语言是我生活的另一部分。我从小说 <Toy show="mark:普">普通话</Toy>、<Toy show="mark:粤">粤语</Toy>和 <Toy show="mark:潮">潮汕话</Toy>，学过 <Toy show="mark:あ">日语</Toy>，最近开始学 <Toy show="mark:가">韩语</Toy>和 <Toy show="mark:闽">闽南语</Toy>。希望有一天，无论是日常生活还是做研究，我都能在所有 CJK 语言之间自由切换，没有障碍。'''
 
 [[trivia.items]]
-text = '''作为一个室内宅，我把大量宝贵时间花在各种内容上。音乐偏爱 K-pop、J-pop、VOCALOID 和同人音乐，最近在听 <Toy show="record">Red Velvet - Velvet Summer</Toy> 和 <Toy show="record">Yves - Cute & Anxiety</Toy>。播客、电影、剧集、书和其他游戏，也主要看 CJK 地区的。最近很喜欢李沧东的 <Toy show="clapper">可能的爱</Toy>，滨口龙介的新片 <Toy show="clapper">All of a Sudden</Toy> 也看了！'''
+text = '''作为一个室内宅，我把大量宝贵时间花在各种内容上。音乐偏爱 K-pop、J-pop、VOCALOID 和同人音乐，最近在听 <Toy show="record" card="velvet-summer">Red Velvet - Velvet Summer</Toy> 和 <Toy show="record" card="cute-anxiety">Yves - Cute & Anxiety</Toy>。播客、电影、剧集、书和其他游戏，也主要看 CJK 地区的。最近很喜欢李沧东的 <Toy show="clapper" card="possible-love">可能的爱</Toy>，滨口龙介的新片 <Toy show="clapper" card="all-of-a-sudden">All of a Sudden</Toy> 也看了！'''
 
 [[trivia.items]]
 text = '''我还在等着玩 <Toy show="kirby">卡比的驭天飞行者</Toy> 和 <Toy show="kirby">星之卡比 跃然世界</Toy>（新作！），因为我还没有 <Toy show="switch2">Nintendo Switch 2</Toy>。可爱的 <Toy show="kirby">卡比</Toy>总能吸引我的注意 😇。最近在玩一些 <Toy show="otome">乙女游戏</Toy>，爱上了 <Toy show="mathis">Mathis Claude</Toy>……'''

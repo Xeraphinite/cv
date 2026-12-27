@@ -1,8 +1,11 @@
 "use client";
 
 import type { MDXComponents } from "mdx/types.js";
+import { useLocale } from "next-intl";
 import {
 	createContext,
+	type FocusEvent,
+	type PointerEvent,
 	type ReactNode,
 	useContext,
 	useEffect,
@@ -13,6 +16,9 @@ import {
 import { DotModel, isSceneName } from "@/components/ui/dot-model";
 import { Icon, type IconifyIcon } from "@/components/ui/icon";
 import { MarkdownText } from "@/components/ui/markdown-text";
+import { MediaCard } from "@/components/ui/media-card";
+import type { SupportedLocale } from "@/lib/config/app-config";
+import { mediaCards } from "@/lib/media-cards";
 import { markNames, readMark } from "@/lib/dot-model/marks";
 import signs from "@/lib/skill-icons.generated.json";
 import type { ModelTexts as ModelTextsData } from "@/lib/types/cv";
@@ -64,9 +70,19 @@ const HEAD =
 /**
  * A name in the text that puts its own model on the stage beside it:
  * `<Toy show="decks">beatmania IIDX</Toy>`. Two scenes stand side by side.
+ * An album or a film brings a `card`, and then the name is a link.
  * It is inline text, so that long names wrap and punctuation stays tight.
  */
-function Toy({ children, show }: { children: string; show: string }) {
+function Toy({
+	children,
+	show,
+	card,
+}: {
+	children: string;
+	show: string;
+	card?: string;
+}) {
+	const locale = useLocale() as SupportedLocale;
 	const stage = useContext(StageContext);
 	const scenes = show.split(" ");
 	const sign = signOf(scenes[0]);
@@ -77,31 +93,59 @@ function Toy({ children, show }: { children: string; show: string }) {
 		stage?.rest(TAP_DURATION_MS);
 	};
 
+	const shared = {
+		className: "cv-toy cv-word cv-locale-sans font-medium",
+		onPointerEnter: (event: PointerEvent) => {
+			if (event.pointerType === "mouse") stage?.show(scenes);
+		},
+		onPointerLeave: (event: PointerEvent) => {
+			if (event.pointerType === "mouse") stage?.rest();
+		},
+		onFocus: (event: FocusEvent) => {
+			if (event.currentTarget.matches(":focus-visible")) stage?.show(scenes);
+		},
+		onBlur: () => stage?.rest(),
+		onClick: startForTap,
+	};
+	const content = (
+		<>
+			<span className="whitespace-nowrap">
+				{sign ? <Icon icon={sign} aria-hidden="true" /> : null}
+				{head}
+			</span>
+			{rest}
+		</>
+	);
+
+	if (card) {
+		const media = mediaCards[card];
+		if (!media) throw new Error(`Unknown media card: ${card}`);
+		return (
+			<MediaCard media={media}>
+				<a
+					{...shared}
+					href={media.href[locale]}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					{content}
+				</a>
+			</MediaCard>
+		);
+	}
+
 	return (
 		<span
 			role="button"
 			tabIndex={0}
-			className="cv-toy cv-word cv-locale-sans font-medium"
-			onPointerEnter={(event) =>
-				event.pointerType === "mouse" && stage?.show(scenes)
-			}
-			onPointerLeave={(event) => event.pointerType === "mouse" && stage?.rest()}
-			onFocus={(event) =>
-				event.currentTarget.matches(":focus-visible") && stage?.show(scenes)
-			}
-			onBlur={() => stage?.rest()}
-			onClick={startForTap}
+			{...shared}
 			onKeyDown={(event) => {
 				if (event.key !== "Enter" && event.key !== " ") return;
 				event.preventDefault();
 				startForTap();
 			}}
 		>
-			<span className="whitespace-nowrap">
-				{sign ? <Icon icon={sign} aria-hidden="true" /> : null}
-				{head}
-			</span>
-			{rest}
+			{content}
 		</span>
 	);
 }

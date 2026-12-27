@@ -26,7 +26,6 @@ function SkillRow({ category, skills }: SkillRowProps) {
 					<SkillItemBadge
 						key={`${category}-${skill.text}-${index}`}
 						item={skill}
-						inIndex
 					/>
 				))}
 			</div>

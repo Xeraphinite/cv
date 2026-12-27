@@ -1,5 +1,6 @@
 {
 	"common": {
+		"contents": "目錄",
 		"language": "語言",
 		"loading": "載入中...",
 		"error": "錯誤",
@@ -135,6 +136,11 @@
 			"switchLanguage": "切換去 {language}"
 		}
 	},
+	"media": {
+		"appleMusic": "喺 Apple Music 聽",
+		"netflix": "喺 Netflix 睇",
+		"site": "官方網站"
+	},
 	"models": {
 		"role": "可以轉嘅模型",
 		"keycap": "寫住 ü 嘅鍵帽，好似笑緊",
@@ -167,7 +173,7 @@
 	},
 	"full": {
 		"title": "完整文字版",
-		"description": "教育、項目、獎項、專利、軟著都喺呢度。",
+		"description": "教育、項目、獎項、專利、軟著都喺呢度，亦有 PDF。",
 		"back": "返回主頁",
 		"top": "返去頂部"
 	}

@@ -1,13 +1,11 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { CardCaption } from "@/components/ui/card-caption";
 import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import Image from "next/image";
 import Link from "next/link";
-import { cvPdfPath, cvPreviewPath } from "@/lib/config/app-config";
 import type { Locale } from "@/i18n";
 import { createLocalizedPath } from "@/lib/i18n-utils";
 import { getResponsiveImageProps } from "@/lib/image-utils";
@@ -50,7 +48,6 @@ interface HeroSectionProps {
 		description?: string;
 	};
 	locale?: string;
-	lastUpdated?: string;
 }
 
 function HoverTip({ children, tip }: { children: ReactNode; tip: string }) {
@@ -64,7 +61,7 @@ function HoverTip({ children, tip }: { children: ReactNode; tip: string }) {
 	);
 }
 
-export function HeroSection({ data, locale, lastUpdated }: HeroSectionProps) {
+export function HeroSection({ data, locale }: HeroSectionProps) {
 	const t = useTranslations();
 	const { resolvedTheme } = useTheme();
 	const typographyClasses = getTypographyClasses(locale);
@@ -91,7 +88,6 @@ export function HeroSection({ data, locale, lastUpdated }: HeroSectionProps) {
 	const avatarSource =
 		data.avatar || "/images/placeholders/placeholder-user.jpg";
 	const portraitSource = data.portrait || avatarSource;
-	const pdfFileName = `${data.name.replace(/\s+/g, "_")}_CV_${locale ?? "en"}.pdf`;
 
 	return (
 		<header className="mb-6 sm:mb-8">
@@ -232,54 +228,6 @@ export function HeroSection({ data, locale, lastUpdated }: HeroSectionProps) {
 										</ContactHoverCard>
 									);
 								})}
-
-								<HoverCard openDelay={140} closeDelay={100}>
-									<HoverCardTrigger asChild>
-										<a
-											href={cvPdfPath(locale, lastUpdated)}
-											download={pdfFileName}
-											aria-label={t("tooltips.hero.downloadPdf")}
-											className="cv-contact-link group"
-										>
-											<div className="relative h-4 w-4">
-												<Icon
-													icon="mingcute:pdf-line"
-													className="absolute inset-0 h-4 w-4 transition-opacity duration-200 group-hover:opacity-0"
-												/>
-												<Icon
-													icon="mingcute:pdf-fill"
-													className="absolute inset-0 h-4 w-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-												/>
-											</div>
-											<span>PDF</span>
-										</a>
-									</HoverCardTrigger>
-									<HoverCardContent
-										side="top"
-										align="start"
-										sideOffset={10}
-										collisionPadding={16}
-										className="cv-hover-card"
-										link={{
-											href: cvPdfPath(locale, lastUpdated),
-											download: pdfFileName,
-										}}
-									>
-										{/* The build writes this image, so skip the image optimizer. */}
-										<Image
-											className="cv-hover-card-picture"
-											src={cvPreviewPath(locale, lastUpdated)}
-											alt=""
-											width={640}
-											height={905}
-											unoptimized
-										/>
-										<CardCaption
-											title={t("tooltips.hero.downloadPdf")}
-											icon="mingcute:download-2-line"
-										/>
-									</HoverCardContent>
-								</HoverCard>
 
 								<NotedLink
 									href={createLocalizedPath("/full", locale as Locale)}

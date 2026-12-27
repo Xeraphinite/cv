@@ -90,6 +90,16 @@ export const wakaisho = localFont({
 	variable: "--font-wakaisho",
 });
 
+// The rest of what the tooltips say. Most visits need little or none of it, so
+// it stays out of the file above.
+export const wakaishoTips = localFont({
+	src: "./fonts/BRWakaishoTips.woff2",
+	adjustFontFallback: false,
+	display: "swap",
+	preload: false,
+	variable: "--font-wakaisho-tips",
+});
+
 // Google serves these in slices, so a page only downloads what it shows.
 const serifFamilies: Record<Locale, string[]> = {
 	en: [],
@@ -111,4 +121,5 @@ export const fontVariables = [
 	frexSansGb.variable,
 	kingHwaOldSong.variable,
 	wakaisho.variable,
+	wakaishoTips.variable,
 ].join(" ");
