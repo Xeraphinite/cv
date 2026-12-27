@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>写在拍立得上</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#f3f3f1;color:#1c1c1c;font:500 16px/1.4 "PingFang SC","IBM Plex Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+main{--w:min(100vw - 372px,(100dvh - 40px)/1.0957);height:100dvh;display:grid;grid-template-columns:1fr 324px;align-items:center;justify-items:center;gap:8px;padding:20px 20px 20px 16px}
+.print{position:relative;width:var(--w);aspect-ratio:1/1.0957;background:linear-gradient(125deg,#fffef8,#f5f2e8 72%,#fcfaf2);border-radius:3px;box-shadow:0 1px 3px #27201047,0 20px 40px -14px #27201052;overflow:hidden}
+.photo{position:absolute;left:4.8%;top:4.38%;width:90.4%;height:80.1%;background:url(photo.webp) 47% 44%/cover;filter:saturate(.8) sepia(.13) contrast(.94) brightness(1.04)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#paper{cursor:crosshair}
+aside{width:100%;height:100%;display:flex;flex-direction:column;gap:18px;justify-content:center}
+.small{width:320px;transform:rotate(-2.6deg);flex:none;margin:0 auto}
+.row{display:flex;gap:8px}
+button{flex:1 1 auto;min-height:48px;padding:0 8px;white-space:nowrap;border:0;border-radius:12px;background:#e6e6e2;color:inherit;font:inherit;touch-action:manipulation;transition:transform 120ms ease-out,background 150ms}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.4}
+button[aria-pressed=true]{background:#1c1c1c;color:#fff}
+.done{background:#1c1c1c;color:#fff;min-height:54px}
+.color::before{content:"";display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--c);vertical-align:-4px;margin-right:7px;box-shadow:0 0 0 1px #0003}
+.color[aria-pressed=true]::before{box-shadow:0 0 0 2px #fff}
+.size::before{content:"";display:inline-block;width:var(--s);height:var(--s);border-radius:50%;background:currentColor;vertical-align:middle;margin-right:8px}
+#say{margin:0;min-height:22px;text-align:center;font-size:14px;color:#666}
+@media (orientation:portrait){
+main{--w:min(100vw - 40px,(100dvh - 400px)/1.0957);grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:18px}
+aside{height:auto;max-width:620px;gap:12px}.small{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="print"><div class="photo"></div><canvas id="paper"></canvas></div>
+<aside>
+<div class="print small"><div class="photo"></div><canvas id="mini"></canvas></div>
+<p id="say">直接写在大照片上，会自动保存</p>
+<div class="row" id="keys"></div>
+<div class="row" id="colors"></div>
+<div class="row" id="sizes"></div>
+<div class="row"><button id="undo">撤销</button><button id="clear">重写</button><button id="play">播放</button></div>
+<button class="done" id="done">写好了</button>
+</aside>
+</main>
+<script type="module">
+import { inkLine, inkShape, inkTimes } from "./ink.js";
+const $ = (id) => document.getElementById(id);
+const paper = $("paper"), mini = $("mini");
+const KEYS = [["all", "通用"], ["zh", "中文"], ["en", "English"], ["ja", "日本語"]];
+const COLORS = [["#17161a", "黑"], ["#fffdf5", "白"], ["#c3c6cc", "银"]];
+const SIZES = [[0.012, "细"], [0.018, "中"], [0.026, "粗"]];
+const works = Object.fromEntries(KEYS.map(([key]) => [key, { strokes: [], past: [] }]));
+let key = "all", color = COLORS[0][0], size = SIZES[1][0];
+let live = null, penSeen = false, playing = 0, frame = 0;
+const work = () => works[key];
+const say = (text) => { $("say").textContent = text };
+
+function fit(canvas) {
+  const w = Math.round(canvas.clientWidth * devicePixelRatio), h = Math.round(canvas.clientHeight * devicePixelRatio);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
+  const g = canvas.getContext("2d");
+  g.setTransform(w, 0, 0, w, 0, 0);
+  return g;
+}
+const shapes = new WeakMap();
+function shapeOf(stroke) {
+  if (!shapes.has(stroke)) shapes.set(stroke, new Path2D(inkShape(inkLine(stroke.points, stroke.size))));
+  return shapes.get(stroke);
+}
+// Finished strokes keep their picture, so that a long text stays quick to write.
+const kept = document.createElement("canvas");
+let keptFor = "";
+function draw(strokes = work().strokes, extra = live) {
+  const id = `${key} ${strokes.length} ${paper.clientWidth} ${playing}`;
+  const g = fit(paper);
+  if (id !== keptFor) {
+    kept.width = paper.width; kept.height = paper.height;
+    const k = kept.getContext("2d");
+    k.setTransform(paper.width, 0, 0, paper.width, 0, 0);
+    for (const stroke of strokes) { k.fillStyle = stroke.color; k.fill(shapeOf(stroke)) }
+    keptFor = id;
+  }
+  g.clearRect(0, 0, 1, 2);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(kept, 0, 0); g.setTransform(paper.width, 0, 0, paper.width, 0, 0);
+  if (extra) { g.fillStyle = extra.color; g.fill(new Path2D(inkShape(inkLine(extra.points, extra.size)))) }
+}
+function drawMini() {
+  if (!mini.clientWidth) return;
+  const g = fit(mini); g.clearRect(0, 0, 1, 2);
+  for (const stroke of work().strokes) { g.fillStyle = stroke.color; g.fill(shapeOf(stroke)) }
+}
+const refresh = () => { keptFor = ""; draw(); drawMini(); buttons() };
+const soon = () => { frame ||= requestAnimationFrame(() => { frame = 0; draw() }) };
+
+let saving = Promise.resolve();
+function save() {
+  const body = JSON.stringify({ key, color, size, strokes: work().strokes });
+  localStorage.setItem(`ink-${key}`, body);
+  saving = saving.then(() => fetch("save", { method: "POST", body })).then((r) => { if (!r.ok) throw 0; say("已自动存到电脑") }).catch(() => say("没连上电脑，先存在这台 iPad 上"));
+}
+function change(strokes) { work().past.push(work().strokes); work().strokes = strokes; refresh(); save() }
+
+const at = (event) => {
+  const box = paper.getBoundingClientRect();
+  return [(event.clientX - box.left) / box.width, (event.clientY - box.top) / box.width, event.pointerType === "pen" ? event.pressure : 0.5, event.timeStamp];
+};
+paper.addEventListener("pointerdown", (event) => {
+  if (event.pointerType === "pen") penSeen = true;
+  // The palm rests on the paper once a pen has been used.
+  if (live || (penSeen && event.pointerType === "touch") || event.button > 0) return;
+  stop(); event.preventDefault(); paper.setPointerCapture(event.pointerId);
+  live = { id: event.pointerId, color, size, pen: event.pointerType === "pen", points: [at(event)] };
+  soon();
+});
+paper.addEventListener("pointermove", (event) => {
+  if (!live || event.pointerId !== live.id) return;
+  const all = event.getCoalescedEvents?.() ?? [];
+  for (const one of all.length ? all : [event]) live.points.push(at(one));
+  soon();
+});
+function lift(event) {
+  if (!live || event.pointerId !== live.id) return;
+  const { id, ...stroke } = live; live = null;
+  change([...work().strokes, stroke]);
+}
+paper.addEventListener("pointerup", lift);
+paper.addEventListener("pointercancel", lift);
+for (const type of ["touchstart", "touchmove", "gesturestart", "dblclick", "contextmenu"])
+  document.addEventListener(type, (event) => { if (!event.target.closest("button")) event.preventDefault() }, { passive: false });
+
+function stop() { if (playing) { cancelAnimationFrame(playing); playing = 0; refresh() } }
+function play() {
+  stop(); const strokes = work().strokes, times = inkTimes(strokes); const start = performance.now();
+  const step = (now) => {
+    const done = []; let part = null;
+    strokes.forEach((stroke, i) => {
+      const share = (now - start - times[i].delay) / times[i].length;
+      if (share >= 1) done.push(stroke);
+      else if (share > 0) {
+        const { points } = stroke, end = points[0][3] + share * (points.at(-1)[3] - points[0][3]);
+        part = { ...stroke, points: points.filter((point) => point[3] <= end) };
+      }
+    });
+    keptFor = ""; draw(done, part);
+    if (done.length < strokes.length) playing = requestAnimationFrame(step); else { playing = 0; refresh() }
+  };
+  playing = requestAnimationFrame(step);
+}
+
+function choose(row, list, now, set, look) {
+  row.replaceChildren(...list.map(([value, name]) => {
+    const button = document.createElement("button");
+    button.textContent = name; button.setAttribute("aria-pressed", String(value === now()));
+    look?.(button, value); button.onclick = () => { stop(); set(value); refresh() };
+    return button;
+  }));
+}
+function buttons() {
+  choose($("keys"), KEYS.map(([k, n]) => [k, works[k].strokes.length ? `${n} ✓` : n]), () => key, (v) => { key = v });
+  choose($("colors"), COLORS, () => color, (v) => { color = v }, (b, v) => { b.className = "color"; b.style.setProperty("--c", v) });
+  choose($("sizes"), SIZES, () => size, (v) => { size = v }, (b, v) => { b.className = "size"; b.style.setProperty("--s", `${v * 700}px`) });
+  $("undo").disabled = !work().past.length; $("clear").disabled = $("play").disabled = !work().strokes.length;
+}
+$("undo").onclick = () => { stop(); work().strokes = work().past.pop() ?? []; refresh(); save() };
+$("clear").onclick = () => { stop(); change([]) };
+$("play").onclick = play;
+$("done").onclick = async () => { await saving; const r = await fetch("done", { method: "POST" }).catch(() => null); say(r?.ok ? "收到了，回到对话里就行。想改可以继续写" : "没连上电脑，请看看是不是同一个 Wi-Fi") };
+addEventListener("resize", refresh);
+
+for (const [name] of KEYS) {
+  const saved = await fetch(`photo.${name}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null) ?? JSON.parse(localStorage.getItem(`ink-${name}`) ?? "null");
+  if (saved) works[name].strokes = saved.strokes;
+}
+refresh();
+</script>
+</body>
+</html>

@@ -2948,39 +2948,33 @@ html[lang] .cv-note .cv-note-number {
 		inset 0 0 0 1px #30261926;
 }
 
-/* Written across the photo with a white paint marker, uphill. */
-.cv-photo-caption {
+/* What the owner wrote on the print, stroke by stroke. */
+.cv-photo-writing {
 	position: absolute;
 	z-index: 2;
-	bottom: 9%;
-	left: 7%;
-	width: 86%;
-	overflow: visible;
-	fill: #fffdf5;
-	filter: drop-shadow(0 0 0.5px #0009) drop-shadow(0 1px 2px #0007);
-	transform: rotate(-10deg);
+	inset: 0;
+	width: 100%;
+	height: 100%;
 }
 
-.cv-photo-caption:is([data-locale="zh"], [data-locale="ja"]) {
-	bottom: 8%;
-	left: 13%;
-	width: 74%;
+.cv-photo-writing mask path {
+	fill: none;
+	stroke: white;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-dasharray: 1.02 2;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.cv-photo-caption {
-		animation: cv-photo-write 620ms cubic-bezier(0.45, 0.05, 0.35, 1) 160ms
+	.cv-photo-writing mask path {
+		animation: cv-photo-stroke var(--length) linear calc(260ms + var(--delay))
 			backwards;
 	}
 }
 
-@keyframes cv-photo-write {
+@keyframes cv-photo-stroke {
 	from {
-		clip-path: inset(-20% 100% -20% 0);
-	}
-
-	to {
-		clip-path: inset(-20% -5% -20% 0);
+		stroke-dashoffset: 1.1;
 	}
 }
 

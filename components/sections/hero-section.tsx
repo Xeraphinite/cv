@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/i18n";
@@ -29,10 +30,16 @@ import {
 import { HeroLocation } from "@/components/sections/hero-location";
 import { AnimatedHanziSignature } from "@/components/sections/animated-hanzi-signature";
 import { LauraTitle } from "@/components/sections/laura-title";
-import { PhotoCaption } from "@/components/sections/photo-caption";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { DotPortrait } from "@/components/ui/dot-portrait";
 import { getFontClass, getTypographyClasses } from "@/lib/utils";
+
+// The strokes are heavy, and only the open photo needs them.
+const PhotoWriting = dynamic(() =>
+	import("@/components/sections/photo-writing").then(
+		(module) => module.PhotoWriting,
+	),
+);
 
 interface HeroSectionProps {
 	data: {
@@ -136,11 +143,8 @@ export function HeroSection({ data, locale }: HeroSectionProps) {
 										loading="eager"
 										{...getResponsiveImageProps(portraitSource, "300px")}
 									/>
-									<PhotoCaption
-										text={t("tooltips.hero.avatarCardCaption")}
-										locale={locale}
-									/>
 								</div>
+								<PhotoWriting locale={locale} />
 							</figure>
 						</HoverCardContent>
 					</HoverCard>
