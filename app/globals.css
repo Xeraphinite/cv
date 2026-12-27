@@ -2359,6 +2359,20 @@ html[lang] .cv-note .cv-note-number {
 	padding-bottom: 0.25rem;
 }
 
+/* The same slip of paper after a tap on a phone. All of it is the link. */
+.cv-skill-note.cv-skill-tap {
+	width: auto;
+	max-width: min(20rem, 100vw - 2rem);
+}
+
+.cv-skill-note-link {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	margin-top: 0.25rem;
+	font-weight: 600;
+}
+
 .cv-skill-note.cv-skill-margin-note {
 	max-width: 29rem;
 }

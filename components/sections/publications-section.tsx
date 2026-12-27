@@ -272,14 +272,19 @@ export function PublicationsSection({
 										))}
 										{publication.doi ? (
 											<li>
-												<a
+												<LinkPreview
 													href={`https://doi.org/${publication.doi}`}
-													target="_blank"
-													rel="noopener noreferrer"
-													className="inline-url-link"
+													title={publication.doi}
 												>
-													<span className="inline-url-link-text">DOI</span>
-												</a>
+													<a
+														href={`https://doi.org/${publication.doi}`}
+														target="_blank"
+														rel="noopener noreferrer"
+														className="inline-url-link"
+													>
+														<span className="inline-url-link-text">DOI</span>
+													</a>
+												</LinkPreview>
 											</li>
 										) : null}
 									</ul>

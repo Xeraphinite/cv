@@ -5,6 +5,7 @@ import clsx from "clsx";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
+import { NotedLink } from "@/components/ui/tap-card";
 import {
 	Tooltip,
 	TooltipContent,
@@ -137,36 +138,34 @@ export function CVFooter({
 					</div>
 
 					<div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-foreground/75">
-						<Tooltip>
-							<TooltipTrigger asChild>
-								<Link
-									prefetch={false}
-									href={forRobotsHref}
-									className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
-								>
-									<Icon icon="mingcute:robot-line" className="h-3 w-3" />
-									<span>{t("footer.forRobots")}</span>
-								</Link>
-							</TooltipTrigger>
-							<TooltipContent side="top">
-								<span>{t("tooltips.footer.forRobots")}</span>
-							</TooltipContent>
-						</Tooltip>
-						<Tooltip>
-							<TooltipTrigger asChild>
-								<Link
-									prefetch={false}
-									href={aboutWebsiteHref}
-									className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
-								>
-									<Icon icon="mingcute:information-line" className="h-3 w-3" />
-									{t("footer.aboutWebsite")}
-								</Link>
-							</TooltipTrigger>
-							<TooltipContent side="top">
-								<span>{t("tooltips.footer.aboutWebsite")}</span>
-							</TooltipContent>
-						</Tooltip>
+						<NotedLink
+							href={forRobotsHref}
+							title={t("footer.forRobots")}
+							note={t("tooltips.footer.forRobots")}
+						>
+							<Link
+								prefetch={false}
+								href={forRobotsHref}
+								className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+							>
+								<Icon icon="mingcute:robot-line" className="h-3 w-3" />
+								<span>{t("footer.forRobots")}</span>
+							</Link>
+						</NotedLink>
+						<NotedLink
+							href={aboutWebsiteHref}
+							title={t("footer.aboutWebsite")}
+							note={t("tooltips.footer.aboutWebsite")}
+						>
+							<Link
+								prefetch={false}
+								href={aboutWebsiteHref}
+								className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+							>
+								<Icon icon="mingcute:information-line" className="h-3 w-3" />
+								{t("footer.aboutWebsite")}
+							</Link>
+						</NotedLink>
 					</div>
 
 					<div className="mt-2 text-center">

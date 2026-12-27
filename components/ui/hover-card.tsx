@@ -1,6 +1,7 @@
 "use client";
 
 import * as HoverCardPrimitive from "@radix-ui/react-hover-card";
+import Link from "next/link";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
@@ -22,8 +23,12 @@ function HoverCard({
 	open: openFromOutside,
 	defaultOpen = false,
 	onOpenChange,
+	touchOnly = false,
 	...props
-}: React.ComponentPropsWithoutRef<typeof HoverCardPrimitive.Root>) {
+}: React.ComponentPropsWithoutRef<typeof HoverCardPrimitive.Root> & {
+	/** Never opens on hover or focus, for links that need no preview there. */
+	touchOnly?: boolean;
+}) {
 	const [ownOpen, setOwnOpen] = React.useState(defaultOpen);
 	const [byTouch, setByTouch] = React.useState(false);
 	const open = openFromOutside ?? ownOpen;
@@ -34,7 +39,13 @@ function HoverCard({
 
 	return (
 		<CardContext.Provider value={{ open, setOpen, byTouch, setByTouch }}>
-			<HoverCardPrimitive.Root open={open} onOpenChange={setOpen} {...props} />
+			<HoverCardPrimitive.Root
+				open={open}
+				onOpenChange={(next) => {
+					if (!next || !touchOnly) setOpen(next);
+				}}
+				{...props}
+			/>
 		</CardContext.Provider>
 	);
 }
@@ -59,6 +70,16 @@ const HoverCardTrigger = React.forwardRef<
 				const byTouch = event.pointerType === "touch";
 				press.current = { byTouch, wasOpen: Boolean(card?.open) };
 				card?.setByTouch(byTouch);
+			}}
+			onFocus={(event) => {
+				props.onFocus?.(event);
+				// A tap also focuses the link. Only the click that follows may open the
+				// card, and a tooltip on the same link stays closed.
+				if (
+					press.current.byTouch &&
+					!event.currentTarget.matches(":focus-visible")
+				)
+					event.preventDefault();
 			}}
 			onClick={(event) => {
 				props.onClick?.(event);
@@ -90,6 +111,8 @@ const HoverCardContent = React.forwardRef<
 		ref,
 	) => {
 		const card = React.useContext(CardContext);
+		// A page of this site opens without loading everything again.
+		const Anchor = link?.href.startsWith("/") && !link.download ? Link : "a";
 
 		return (
 			<HoverCardPrimitive.Portal>
@@ -104,7 +127,7 @@ const HoverCardContent = React.forwardRef<
 					{...props}
 				>
 					{link && card?.byTouch ? (
-						<a
+						<Anchor
 							className="cv-card-link"
 							href={link.href}
 							download={link.download}
@@ -112,7 +135,7 @@ const HoverCardContent = React.forwardRef<
 							rel={link.external ? "noopener noreferrer" : undefined}
 						>
 							{children}
-						</a>
+						</Anchor>
 					) : (
 						children
 					)}

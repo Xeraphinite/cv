@@ -17,6 +17,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { NotedLink } from "@/components/ui/tap-card";
 import {
 	HoverCard,
 	HoverCardContent,
@@ -280,7 +281,12 @@ export function HeroSection({ data, locale, lastUpdated }: HeroSectionProps) {
 									</HoverCardContent>
 								</HoverCard>
 
-								<HoverTip tip={t("full.description")}>
+								<NotedLink
+									href={createLocalizedPath("/full", locale as Locale)}
+									title={t("full.title")}
+									note={t("full.description")}
+									align="start"
+								>
 									<Link
 										prefetch={false}
 										href={createLocalizedPath("/full", locale as Locale)}
@@ -298,7 +304,7 @@ export function HeroSection({ data, locale, lastUpdated }: HeroSectionProps) {
 										</div>
 										<span>{t("full.title")}</span>
 									</Link>
-								</HoverTip>
+								</NotedLink>
 
 								{data.age && (
 									<HoverTip tip={t("tooltips.hero.age")}>

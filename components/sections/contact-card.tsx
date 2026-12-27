@@ -484,9 +484,11 @@ export function ContactHoverCard({
 /** Gives a link in the text the card that the same contact has in the sidebar. */
 export function ContactPreview({
 	href,
+	title,
 	children,
 }: {
 	href?: string;
+	title?: string;
 	children: ReactNode;
 }) {
 	const contact = useContacts().find(({ platform, value }) =>
@@ -498,6 +500,8 @@ export function ContactPreview({
 			{children}
 		</ContactHoverCard>
 	) : (
-		<LinkPreview href={href}>{children}</LinkPreview>
+		<LinkPreview href={href} title={title}>
+			{children}
+		</LinkPreview>
 	);
 }

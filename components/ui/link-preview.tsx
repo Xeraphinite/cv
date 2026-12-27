@@ -9,6 +9,11 @@ import {
 	HoverCardContent,
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
+import { TapCard } from "@/components/ui/tap-card";
+import {
+	getEmailFromMailtoHref,
+	toObfuscatedMailtoHref,
+} from "@/lib/email-obfuscation";
 import type { PublicationItem } from "@/lib/types/cv";
 import { cn } from "@/lib/utils";
 
@@ -81,19 +86,52 @@ function PaperPreview({ paper }: { paper: PublicationItem }) {
 	);
 }
 
-/** Wraps a link and previews its destination when a real preview exists. */
+/**
+ * Wraps a link and previews its destination when a real preview exists.
+ * Without one, a tap still says where the link leads before it goes there.
+ */
 export function LinkPreview({
 	href,
+	title,
 	children,
 }: {
 	href?: string;
+	/** Names the destination. Its host does if this is missing. */
+	title?: string;
 	children: ReactNode;
 }) {
 	const t = useTranslations();
 	const paper = useContext(PublicationsContext).get(href ?? "");
 	const snapshot = sitePreviews.get(href ?? "");
 
-	if (!paper && !snapshot) return children;
+	if (!paper && !snapshot) {
+		const email = getEmailFromMailtoHref(href ?? "");
+		if (email) {
+			return (
+				<TapCard
+					link={{ href: toObfuscatedMailtoHref(email) }}
+					card={<CardCaption title={t("tooltips.hero.email")} detail={email} />}
+				>
+					{children}
+				</TapCard>
+			);
+		}
+		if (!href || !/^https?:/.test(href)) return children;
+		const host = new URL(href).hostname.replace(/^www\./, "");
+		return (
+			<TapCard
+				link={{ href, external: true }}
+				card={
+					<CardCaption
+						title={title || host}
+						detail={title ? host : undefined}
+					/>
+				}
+			>
+				{children}
+			</TapCard>
+		);
+	}
 
 	return (
 		<HoverCard openDelay={250} closeDelay={120}>

@@ -26,7 +26,11 @@ import { cn, getFontClass } from "@/lib/utils";
 type LinkSigns = Record<string, string | IconifyIcon>;
 
 /** Wraps a link and shows a card for where it leads. */
-type LinkCard = ComponentType<{ href?: string; children: ReactNode }>;
+type LinkCard = ComponentType<{
+	href?: string;
+	title?: string;
+	children: ReactNode;
+}>;
 
 interface MarkdownTextProps {
 	content?: string;
@@ -90,7 +94,7 @@ function MarkdownAnchor({
 	const sign = linkSigns?.[mailtoEmail ? "mailto" : hostOf(resolvedHref)];
 
 	return (
-		<Card href={resolvedHref}>
+		<Card href={resolvedHref} title={childrenText}>
 			<a
 				{...props}
 				href={effectiveHref}

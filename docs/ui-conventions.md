@@ -36,7 +36,7 @@
 - Keep readable contrast for muted UI text; avoid overly faint muted text on badges or dense metadata.
 - Tooltip text should default to `font-sans`.
 - `body` sets `text-wrap: pretty`, so every paragraph avoids a lonely last word. Short centred titles use `balance`. Do not justify English text: without reliable hyphenation it opens wide gaps between words.
-- What opens on hover opens with a tap on a touch screen. A tap on a trigger with a hover card opens the card and never follows the link. A tap on the card follows it, so give `HoverCardContent` the `link`. A keyboard or screen reader press still follows the link directly.
+- What opens on hover opens with a tap on a touch screen. A tap on a trigger with a hover card opens the card and never follows the link. A tap on the card follows it, so give `HoverCardContent` the `link`. A keyboard or screen reader press still follows the link directly. Every link that leaves the page behaves so. One without a preview gets a `TapCard` (`components/ui/tap-card.tsx`), which a mouse never opens: `LinkPreview` adds it to links in texts, and `NotedLink` to a page of this site that has a tooltip. The contents, the languages and the way back to the home page lead on at once. Decide by `pointerType`, not by `(hover: none)`, because some phones claim to hover.
 - Hover card and tooltip panels should use theme-aware popover surfaces.
 - Tooltip copy should add context beyond visible labels; avoid repeating button/link text.
 - Keep tooltip copy concise (typically one short phrase) and action-oriented.

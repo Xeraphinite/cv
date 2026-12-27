@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useRef, useState, useSyncExternalStore } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { Icon, type IconifyIcon } from "@/components/ui/icon";
 import {
 	Popover,
@@ -13,6 +13,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { TapCard } from "@/components/ui/tap-card";
 import marks from "@/lib/skill-icons.generated.json";
 import { cn } from "@/lib/utils";
 
@@ -34,21 +35,7 @@ interface SkillItemBadgeProps {
 
 const skillIcons: Record<string, IconifyIcon> = marks;
 
-function subscribeToHover(notify: () => void) {
-	const query = window.matchMedia("(hover: none)");
-	query.addEventListener("change", notify);
-	return () => query.removeEventListener("change", notify);
-}
-
-const needsTap = () => window.matchMedia("(hover: none)").matches;
-
 export function SkillItemBadge({ item, inline, inIndex }: SkillItemBadgeProps) {
-	// Keep native links in the initial HTML, including for JS-free readers.
-	const tapForDetails = useSyncExternalStore(
-		subscribeToHover,
-		needsTap,
-		() => false,
-	);
 	const icon =
 		item.icon ||
 		(Object.hasOwn(skillIcons, item.text) && skillIcons[item.text]);
@@ -74,7 +61,7 @@ export function SkillItemBadge({ item, inline, inIndex }: SkillItemBadgeProps) {
 		</>
 	);
 
-	if (item.description && (tapForDetails || !item.url)) {
+	if (item.description && !item.url) {
 		return (
 			<Popover>
 				<PopoverTrigger asChild>
@@ -90,17 +77,6 @@ export function SkillItemBadge({ item, inline, inIndex }: SkillItemBadgeProps) {
 					className="cv-skill-note cv-locale-sans"
 				>
 					<p>{item.description}</p>
-					{item.url && (
-						<a
-							href={item.url}
-							target="_blank"
-							rel="noreferrer"
-							className="inline-url-link inline-flex min-h-10 items-center gap-1 font-semibold"
-						>
-							{item.text}
-							<Icon icon="mingcute:arrow-right-up-fill" aria-hidden="true" />
-						</a>
-					)}
 				</PopoverContent>
 			</Popover>
 		);
@@ -108,7 +84,12 @@ export function SkillItemBadge({ item, inline, inIndex }: SkillItemBadgeProps) {
 
 	if (!item.url) return <span className={className}>{content}</span>;
 	return (
-		<SkillLink item={item} className={className} inIndex={inIndex}>
+		<SkillLink
+			item={item}
+			className={className}
+			inline={inline}
+			inIndex={inIndex}
+		>
 			{content}
 		</SkillLink>
 	);
@@ -117,6 +98,7 @@ export function SkillItemBadge({ item, inline, inIndex }: SkillItemBadgeProps) {
 function SkillLink({
 	item,
 	className,
+	inline,
 	inIndex,
 	children,
 }: SkillItemBadgeProps & { className: string; children: ReactNode }) {
@@ -145,10 +127,11 @@ function SkillLink({
 		});
 	}
 
-	const link = (
+	const href = item.url ?? "";
+	const anchorElement = (
 		<a
 			ref={anchor}
-			href={item.url}
+			href={href}
 			target="_blank"
 			rel="noreferrer"
 			className={className}
@@ -156,13 +139,38 @@ function SkillLink({
 			{children}
 		</a>
 	);
+	const link = (
+		<TapCard
+			link={{ href, external: true }}
+			// The model of a name in a sentence stands above it.
+			side={inline ? "bottom" : "top"}
+			className="cv-skill-note cv-skill-tap cv-locale-sans"
+			card={
+				<>
+					<p>
+						{item.description ?? new URL(href).hostname.replace(/^www\./, "")}
+					</p>
+					<p className="cv-skill-note-link">
+						{item.text}
+						<Icon icon="mingcute:arrow-right-up-fill" aria-hidden="true" />
+					</p>
+				</>
+			}
+		>
+			{item.description ? (
+				<TooltipTrigger asChild>{anchorElement}</TooltipTrigger>
+			) : (
+				anchorElement
+			)}
+		</TapCard>
+	);
 	if (!item.description) return link;
 
 	// A fast jump between links must not inherit the previous note's pointer grace area.
 	return (
 		<TooltipProvider delayDuration={150}>
 			<Tooltip onOpenChange={placeNote} disableHoverableContent={!!margin}>
-				<TooltipTrigger asChild>{link}</TooltipTrigger>
+				{link}
 				<TooltipContent
 					side="top"
 					sticky={margin ? "always" : "partial"}
