@@ -3364,3 +3364,14 @@ samp {
 		scroll-behavior: auto;
 	}
 }
+
+/* The number comes after the page, so it does not jump in. */
+.cv-visit-count {
+	animation: cv-visit-count 400ms ease-out;
+}
+
+@keyframes cv-visit-count {
+	from {
+		opacity: 0;
+	}
+}

@@ -96,7 +96,8 @@
 		"soundOptions": {
 			"on": "开",
 			"off": "关"
-		}
+		},
+		"visits": "{count, number} 次访问"
 	},
 	"tooltips": {
 		"hero": {
@@ -120,7 +121,8 @@
 			"language": "切换语言，当前：{language}",
 			"theme": "切换主题，当前：{theme}",
 			"forRobots": "查看机器可读档案与网站文件",
-			"aboutWebsite": "无障碍、隐私和访问统计"
+			"aboutWebsite": "无障碍、隐私和访问统计",
+			"visits": "{since}以来，来自 {countries} 个国家和地区"
 		},
 		"links": {
 			"openEvent": "打开活动页面",

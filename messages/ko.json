@@ -96,7 +96,8 @@
 		"soundOptions": {
 			"on": "켜기",
 			"off": "끄기"
-		}
+		},
+		"visits": "방문 {count, number}회"
 	},
 	"tooltips": {
 		"hero": {
@@ -120,7 +121,8 @@
 			"language": "언어 변경 현재: {language}",
 			"theme": "테마 변경 현재: {theme}",
 			"forRobots": "기계 판독 프로필과 사이트 문서 보기",
-			"aboutWebsite": "접근성, 개인정보 및 분석 정보 보기"
+			"aboutWebsite": "접근성, 개인정보 및 분석 정보 보기",
+			"visits": "{since}부터, {countries}개 국가와 지역에서"
 		},
 		"links": {
 			"openEvent": "이벤트 페이지 열기",

@@ -22,7 +22,8 @@
 		"soundOptions": {
 			"on": "On",
 			"off": "Off"
-		}
+		},
+		"visits": "{count, plural, one {# visit} other {# visits}}"
 	},
 	"navigation": {
 		"home": "Home",
@@ -120,7 +121,8 @@
 			"language": "Change language, current: {language}",
 			"theme": "Change theme, current: {theme}",
 			"forRobots": "Read machine-friendly profile and website files",
-			"aboutWebsite": "Accessibility, privacy and visitor statistics"
+			"aboutWebsite": "Accessibility, privacy and visitor statistics",
+			"visits": "Since {since}, from {countries, plural, one {# country} other {# countries}}"
 		},
 		"links": {
 			"openEvent": "Open event page",

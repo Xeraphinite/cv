@@ -8,7 +8,7 @@
 - Footer body text should stay at `text-sm` unless explicitly requested otherwise. The first two lines are in the sans like everything that can be pressed, and the copyright is in the serif.
 - Footer should include `© yyyy <owner>. All rights reserved.` on a single line.
 - Render the footer in exactly three lines:
-- Line 1: last update time + preference control
+- Line 1: last update time + visits, when there is a number + preference control
 - Line 2: For Robots + About this website
 - Line 3: copyright
 - In footer line 2, each item should have a leading mingcute icon.
@@ -41,6 +41,7 @@
 
 ## Analytics And Artifacts
 - Visitors are counted by Cloudflare Web Analytics, which is switched on for the Pages project in the Cloudflare dashboard. The code holds no script for it. It needs no cookie and no storage.
-- There are no visitor counters on the page.
+- The footer shows the visits since 2026-12-27 (`components/layout/visit-count.tsx`). `/api/visits` asks the GraphQL service of Cloudflare once an hour, without bots, and passes on only the number of visits and countries. Cloudflare keeps about half a year, so later the first month moves on.
+- It needs two variables in the Pages project: `CF_ACCOUNT_ID`, and `CF_ANALYTICS_TOKEN` as a secret (an API token with Account, Account Analytics, Read, and nothing else). Without them, or when Cloudflare gives an error, the footer shows no number. Do not show a made-up or an old number instead.
 - Save Playwright screenshots and artifacts under `output/playwright/`.
 - Keep Playwright artifacts gitignored: `output/playwright/`, `playwright-report/`, `test-results/`, and `tmp-playwright-*.png`.

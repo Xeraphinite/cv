@@ -16,6 +16,7 @@ import {
 import type { Locale } from "@/i18n";
 import { createLocalizedPath } from "@/lib/i18n-utils";
 import { PreferencesControl } from "./preferences-control";
+import { VisitCount } from "./visit-count";
 
 interface CVFooterProps {
 	className?: string;
@@ -120,7 +121,7 @@ export function CVFooter({
 						compact ? "pt-0 pb-2" : "pt-7 pb-5 sm:pt-6 sm:pb-3",
 					)}
 				>
-					<div className="flex flex-nowrap items-center justify-center gap-x-1 whitespace-nowrap">
+					<div className="flex flex-nowrap items-center justify-center gap-x-1 whitespace-nowrap max-[359px]:flex-wrap">
 						<Tooltip>
 							<TooltipTrigger asChild>
 								<div className="cv-locale-sans flex items-center gap-1.5">
@@ -134,6 +135,8 @@ export function CVFooter({
 								<span>{t("tooltips.footer.lastUpdated")}</span>
 							</TooltipContent>
 						</Tooltip>
+
+						<VisitCount />
 
 						{showPreferences ? <PreferencesControl /> : null}
 					</div>
