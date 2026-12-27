@@ -67,7 +67,8 @@
 		"viewSlides": "查看幻灯片"
 	},
 	"content": {
-		"lab": "媒体动力学实验室",
+		"lab": "LMD",
+		"labAddress": "札幌市北区北14条西9丁目",
 		"contact": "联系方式",
 		"yearsOld": "岁",
 		"publications": "发表论文",

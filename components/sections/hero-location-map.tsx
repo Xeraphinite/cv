@@ -5,21 +5,20 @@ import {
 	Map as InteractiveMap,
 	MapMarker,
 	MarkerContent,
-	MarkerLabel,
 } from "@/components/ui/map";
 
 // Center of the 情報科学研究院棟 outline, OpenStreetMap way 163766277 [longitude, latitude].
 const MAP_MARKER_COORDINATES: [number, number] = [141.338993, 43.076238];
 
 interface HeroLocationMapProps {
-	locationLabel: string;
+	label: string;
 }
 
-export function HeroLocationMap({ locationLabel }: HeroLocationMapProps) {
+export function HeroLocationMap({ label }: HeroLocationMapProps) {
 	return (
 		<section
-			className="hero-location-map relative h-36 w-full overflow-hidden"
-			aria-label={locationLabel}
+			className="hero-location-map relative h-full w-full overflow-hidden"
+			aria-label={label}
 		>
 			<InteractiveMap
 				className="h-full w-full"
@@ -45,12 +44,6 @@ export function HeroLocationMap({ locationLabel }: HeroLocationMapProps) {
 								aria-hidden="true"
 							/>
 						</span>
-						<MarkerLabel
-							position="bottom"
-							className="hero-location-pin-label cv-locale-sans"
-						>
-							{locationLabel}
-						</MarkerLabel>
 					</MarkerContent>
 				</MapMarker>
 			</InteractiveMap>

@@ -1,5 +1,6 @@
 "use client";
 
+import { CardCaption } from "@/components/ui/card-caption";
 import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
@@ -10,6 +11,7 @@ import {
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
 import { cn, getFontClass } from "@/lib/utils";
+import { birdFillIcon, birdLineIcon } from "./contact-icons";
 
 interface HeroLocationProps {
 	location: string;
@@ -34,7 +36,6 @@ const HeroLocationMap = dynamic(
 export function HeroLocation({ location, locale }: HeroLocationProps) {
 	const serifFontClass = getFontClass(locale, "serif");
 	const t = useTranslations();
-	const mapLabel = t("content.lab");
 	const [canRenderMap, setCanRenderMap] = useState<boolean>();
 	const [hoverOpen, setHoverOpen] = useState(false);
 
@@ -58,11 +59,11 @@ export function HeroLocation({ location, locale }: HeroLocationProps) {
 		>
 			<span className="relative h-4 w-4 shrink-0">
 				<Icon
-					icon="mingcute:snow-line"
+					icon={birdLineIcon}
 					className="absolute inset-0 h-4 w-4 transition-opacity duration-200 group-hover:opacity-0"
 				/>
 				<Icon
-					icon="mingcute:snow-fill"
+					icon={birdFillIcon}
 					className="absolute inset-0 h-4 w-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
 				/>
 			</span>
@@ -85,25 +86,18 @@ export function HeroLocation({ location, locale }: HeroLocationProps) {
 				side="top"
 				sideOffset={10}
 				collisionPadding={16}
-				className="w-72 overflow-hidden rounded-xl p-0"
+				className="cv-hover-card"
 			>
 				{canRenderMap && hoverOpen ? (
-					<HeroLocationMap locationLabel={mapLabel} />
-				) : (
-					<div className="flex h-20 items-center gap-3 bg-popover px-3 py-2">
-						<div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#9f7a63]">
-							<Icon icon="mingcute:snow-fill" className="h-4 w-4 text-white" />
-						</div>
-						<p
-							className={cn(
-								serifFontClass,
-								"min-w-0 break-words text-foreground text-sm leading-snug",
-							)}
-						>
-							{mapLabel}
-						</p>
+					<div className="cv-hover-card-picture">
+						<HeroLocationMap label={t("content.lab")} />
 					</div>
-				)}
+				) : null}
+				<CardCaption
+					title={t("content.lab")}
+					detail={t("content.labAddress")}
+					icon={null}
+				/>
 			</HoverCardContent>
 		</HoverCard>
 	);

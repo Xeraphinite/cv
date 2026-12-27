@@ -88,7 +88,8 @@
 		"viewSlides": "View Slides"
 	},
 	"content": {
-		"lab": "Laboratory of Media Dynamics",
+		"lab": "LMD",
+		"labAddress": "Kita 14, Nishi 9, Kita-ku, Sapporo",
 		"contact": "Contact",
 		"yearsOld": "years old",
 		"publications": "Publications",

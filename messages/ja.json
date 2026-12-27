@@ -67,7 +67,8 @@
 		"viewSlides": "スライドを見る"
 	},
 	"content": {
-		"lab": "メディアダイナミクス研究室",
+		"lab": "LMD",
+		"labAddress": "札幌市北区北14条西9丁目",
 		"contact": "連絡先",
 		"yearsOld": "歳",
 		"publications": "論文数",

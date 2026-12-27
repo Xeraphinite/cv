@@ -6,6 +6,7 @@ import { SectionTitle } from "@/components/ui/section-title";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { BioMark } from "./bio-mark";
 import { ContactPreview } from "./contact-card";
+import { scholarFillIcon } from "./contact-icons";
 import { HandName } from "./hand-name";
 import { SideNote } from "./side-note";
 import { SpokenName } from "./spoken-name";
@@ -23,7 +24,7 @@ const BIO_MDX_COMPONENTS: MDXComponents = {
 
 const LINK_SIGNS = {
 	"github.com": "mingcute:github-fill",
-	"scholar.google.com": "academicons:google-scholar",
+	"scholar.google.com": scholarFillIcon,
 	"bsky.app": "mingcute:bluesky-social-fill",
 	mailto: "mingcute:mail-fill",
 };

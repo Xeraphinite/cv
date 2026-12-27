@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { CardCaption } from "@/components/ui/card-caption";
 import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
@@ -23,7 +24,6 @@ import {
 } from "@/components/ui/hover-card";
 import {
 	ContactHoverCard,
-	LinkCard,
 	ObfuscatedEmailLabel,
 	useContacts,
 } from "@/components/sections/contact-card";
@@ -258,7 +258,7 @@ export function HeroSection({ data, locale, lastUpdated }: HeroSectionProps) {
 										align="start"
 										sideOffset={10}
 										collisionPadding={16}
-										className="cv-contact-card cv-contact-card-pdf"
+										className="cv-hover-card"
 										link={{
 											href: cvPdfPath(locale, lastUpdated),
 											download: pdfFileName,
@@ -266,24 +266,17 @@ export function HeroSection({ data, locale, lastUpdated }: HeroSectionProps) {
 									>
 										{/* The build writes this image, so skip the image optimizer. */}
 										<Image
+											className="cv-hover-card-picture"
 											src={cvPreviewPath(locale, lastUpdated)}
 											alt=""
 											width={640}
 											height={905}
 											unoptimized
 										/>
-										<LinkCard
-											icon="mingcute:pdf-fill"
-											title="PDF"
-											subtitle={pdfFileName}
-											action={t("tooltips.hero.downloadPdf")}
-										>
-											<Icon
-												icon="mingcute:download-2-line"
-												className="h-4 w-4 shrink-0"
-												aria-hidden="true"
-											/>
-										</LinkCard>
+										<CardCaption
+											title={t("tooltips.hero.downloadPdf")}
+											icon="mingcute:download-2-line"
+										/>
 									</HoverCardContent>
 								</HoverCard>
 

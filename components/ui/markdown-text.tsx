@@ -1,7 +1,7 @@
 "use client";
 
 import { useMarkdownDocuments } from "./markdown-provider";
-import { Icon } from "@/components/ui/icon";
+import { Icon, type IconifyIcon } from "@/components/ui/icon";
 import { LinkPreview } from "@/components/ui/link-preview";
 import { MDXProvider, useMDXComponents } from "@mdx-js/react";
 import { useLocale } from "next-intl";
@@ -22,8 +22,8 @@ import {
 import { inkEmoji } from "@/lib/emoji";
 import { cn, getFontClass } from "@/lib/utils";
 
-/** Icon IDs by host name, with `mailto` for email links. */
-type LinkSigns = Record<string, string>;
+/** Icons by host name, with `mailto` for email links. */
+type LinkSigns = Record<string, string | IconifyIcon>;
 
 /** Wraps a link and shows a card for where it leads. */
 type LinkCard = ComponentType<{ href?: string; children: ReactNode }>;

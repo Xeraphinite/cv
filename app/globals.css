@@ -103,10 +103,6 @@
 	.hero-location-map .maplibregl-popup-tip {
 		@apply hidden;
 	}
-	.hero-location-map .maplibregl-canvas-container,
-	.hero-location-map .maplibregl-canvas {
-		border-radius: 0.75rem;
-	}
 	.hero-location-pin {
 		height: 2.3125rem;
 	}
@@ -133,15 +129,6 @@
 		border-radius: 0 0 2px 0;
 		background: inherit;
 		content: "";
-	}
-	.hero-location-pin-label {
-		font-size: 0.75rem;
-		font-weight: 600;
-		text-shadow:
-			0 0 2px hsl(var(--popover)),
-			0 0 2px hsl(var(--popover)),
-			0 0 4px hsl(var(--popover)),
-			0 0 6px hsl(var(--popover));
 	}
 }
 
@@ -170,6 +157,8 @@
 		line-height: 1.45;
 		letter-spacing: 0;
 		text-rendering: optimizeLegibility;
+		/* No paragraph ends in a lonely word. */
+		text-wrap: pretty;
 		background: hsl(var(--background));
 	}
 }
@@ -287,7 +276,6 @@ a:is(:hover, :focus-visible) .inline-url-link-icon {
 .markdown-text-root {
 	overflow-wrap: break-word;
 	word-break: normal;
-	text-wrap: pretty;
 }
 
 html:is(:lang(zh), :lang(ja), :lang(ko)) .cv-container,
@@ -1613,34 +1601,151 @@ html[lang|="ja"] .cv-body {
 	margin-block-start: calc((1lh - 1em) / 2);
 }
 
-.cv-contact-card.cv-contact-card {
-	width: 16rem;
+/* One frame for every hover card: a picture with a caption, or a profile. */
+.cv-hover-card.cv-hover-card {
+	display: flex;
+	width: 18rem;
+	max-width: calc(100vw - 2rem);
+	max-height: var(--radix-hover-card-content-available-height);
+	flex-direction: column;
 	overflow: hidden;
 	border-radius: 0.75rem;
-	background: hsl(var(--popover));
 	padding: 0;
-	color: hsl(var(--popover-foreground));
 	box-shadow:
 		0 4px 8px rgb(0 0 0 / 4%),
 		0 8px 30px rgb(0 0 0 / 12%);
-	font-family: var(--font-en-sans), ui-sans-serif, sans-serif;
 	user-select: none;
 }
 
-.cv-contact-card.cv-contact-card-email {
+/* An abstract needs a longer line. */
+.cv-hover-card.cv-hover-card-wide {
+	width: 36rem;
+}
+
+.cv-hover-card-picture,
+.cv-email-envelope {
+	width: 100%;
+	height: 10.125rem;
+	flex-shrink: 0;
+	object-fit: cover;
+	object-position: top;
+}
+
+/* The bird by the city wags its tail. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.cv-contact-link:hover .cv-bird-tail {
+		animation: cv-bird-tail 420ms ease-in-out 2;
+		transform-origin: 18.2px 9.2px;
+	}
+}
+
+@keyframes cv-bird-tail {
+	30% {
+		transform: rotate(14deg);
+	}
+
+	70% {
+		transform: rotate(-12deg);
+	}
+}
+
+.cv-card-caption {
+	display: flex;
+	min-height: 3.75rem;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.625rem 1rem;
+	color: hsl(var(--muted-foreground));
+	font-size: 0.75rem;
+	line-height: 1.0625rem;
+}
+
+.cv-card-caption > div,
+.cv-profile-card-head > div {
+	min-width: 0;
+}
+
+.cv-card-caption strong,
+.cv-profile-card-head strong {
+	display: block;
+	color: hsl(var(--foreground));
+	font-size: 0.9375rem;
+	font-weight: 500;
+	line-height: 1.25rem;
+}
+
+.cv-card-caption span,
+.cv-profile-card-head span {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cv-card-caption > svg,
+.cv-profile-card-action > svg {
+	width: 1rem;
+	height: 1rem;
+	flex-shrink: 0;
+}
+
+.cv-profile-card {
+	display: grid;
+	gap: 0.75rem;
+	padding: 1rem 1rem 0.875rem;
+	color: hsl(var(--muted-foreground));
+	font-size: 0.75rem;
+	line-height: 1.0625rem;
+}
+
+.cv-profile-card-head {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.cv-profile-card-avatar {
+	width: 2.5rem;
+	height: 2.5rem;
+	flex-shrink: 0;
+	border-radius: 999px;
+}
+
+.cv-profile-card > p {
+	color: hsl(var(--foreground));
+	font-size: 0.875rem;
+	line-height: 1.5;
+}
+
+/* The Japanese face has no simplified characters. */
+.cv-profile-card > p:lang(zh) {
+	@apply font-zh-sans;
+}
+
+.cv-profile-card-stats {
+	display: flex;
+	gap: 0.875rem;
+}
+
+.cv-profile-card-stats strong {
+	color: hsl(var(--foreground));
+	font-weight: 500;
+}
+
+.cv-profile-card-action {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.cv-email-envelope {
 	--cv-paper: #f9f8f5;
 	--cv-paper-ink: #6b6961;
 	--cv-mail-red: #b75b55;
 	--cv-mail-blue: #3b719c;
-	width: 18rem;
-	background: var(--cv-paper);
-	color: var(--cv-paper-ink);
-}
-
-.cv-email-envelope {
 	position: relative;
-	display: block;
-	height: 9.25rem;
 	overflow: hidden;
 	background:
 		radial-gradient(
@@ -1697,33 +1802,20 @@ html[lang|="ja"] .cv-body {
 	pointer-events: none;
 }
 
-.cv-email-envelope-flap {
-	position: absolute;
-	inset: auto 0 0;
-	height: 66%;
-	background: rgb(107 105 97 / 4%);
-	clip-path: polygon(0 100%, 0 75%, 50% 25%, 100% 75%, 100% 100%);
-	filter: drop-shadow(0 -1px 0 rgb(107 105 97 / 34%));
-}
-
 .cv-email-envelope-return {
 	position: absolute;
 	z-index: 1;
-	top: 1.05rem;
-	left: 1.05rem;
-	color: rgb(107 105 97 / 78%);
-	font-family: var(--font-maple-mono), ui-monospace, monospace;
-	font-size: 7px;
-	letter-spacing: 0.08em;
+	top: 1rem;
+	left: 1rem;
+	font-size: 9px;
+	letter-spacing: 0.02em;
 	line-height: 1.45;
 }
 
 .cv-email-envelope-return > span {
 	display: block;
-	margin-bottom: 1px;
-	font-size: 6px;
-	letter-spacing: 0.16em;
-	opacity: 0.72;
+	font-size: 7px;
+	letter-spacing: 0.12em;
 }
 
 .cv-email-envelope-stamps {
@@ -1743,7 +1835,6 @@ html[lang|="ja"] .cv-body {
 	justify-content: center;
 	color: rgb(107 105 97 / 90%);
 	border-radius: 0.375rem;
-	font-family: var(--font-maple-mono), ui-monospace, monospace;
 	line-height: 1;
 }
 
@@ -1794,17 +1885,6 @@ html[lang|="ja"] .cv-body {
 	opacity: 0.72;
 }
 
-.cv-email-envelope-postmark::before {
-	position: absolute;
-	inset: 0;
-	display: grid;
-	place-items: center;
-	content: "CV";
-	font-family: var(--font-maple-mono), ui-monospace, monospace;
-	font-size: 6px;
-	letter-spacing: 0.08em;
-}
-
 .cv-email-envelope-postmark::after {
 	position: absolute;
 	top: 0.5rem;
@@ -1822,70 +1902,32 @@ html[lang|="ja"] .cv-body {
 .cv-email-envelope-address {
 	position: absolute;
 	z-index: 2;
-	top: 5.4rem;
-	left: 2.75rem;
-	display: flex;
-	flex-direction: column;
-	max-width: calc(100% - 4rem);
-	color: rgb(107 105 97 / 92%);
-	font-family: var(--font-maple-mono), ui-monospace, monospace;
-	font-size: 11px;
-	letter-spacing: 0.02em;
-	line-height: 1.35;
+	right: 1.25rem;
+	bottom: 1.75rem;
+	left: 5rem;
+	color: #3f3d38;
+	font-size: 13px;
+	line-height: 1.4;
 	white-space: nowrap;
 }
 
 .cv-email-envelope-address > span:first-child {
-	margin-bottom: 0.25rem;
-	font-size: 6px;
-	letter-spacing: 0.18em;
-	opacity: 0.68;
-}
-
-.cv-contact-card.cv-contact-card-github {
-	padding: 0.625rem 0.75rem;
-}
-
-.cv-github-card-heading {
-	display: flex;
-	min-width: 0;
-	align-items: baseline;
-	gap: 0.5rem;
-	margin-bottom: 0.625rem;
-	font-family: var(--font-maple-mono), ui-monospace, monospace;
-	line-height: 1.3;
-}
-
-.cv-github-card-heading strong {
-	flex-shrink: 0;
-	color: hsl(var(--foreground));
-	font-size: 0.6875rem;
-	font-weight: 500;
-}
-
-.cv-github-card-heading span {
-	overflow: hidden;
-	color: hsl(var(--muted-foreground));
-	font-size: 0.625rem;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+	display: block;
+	color: var(--cv-paper-ink);
+	font-size: 7px;
+	letter-spacing: 0.12em;
 }
 
 .cv-github-contributions {
-	display: flex;
-	gap: 2px;
-}
-
-.cv-github-contributions > span {
-	display: flex;
-	flex-direction: column;
-	gap: 2px;
+	display: grid;
+	grid-auto-flow: column;
+	grid-template-rows: repeat(7, 1fr);
+	gap: 2.5px;
 }
 
 .cv-github-contributions i {
-	width: 6px;
-	height: 6px;
-	border-radius: 1.5px;
+	aspect-ratio: 1;
+	border-radius: 2px;
 	background: hsl(var(--foreground) / 7%);
 }
 
@@ -1905,274 +1947,52 @@ html[lang|="ja"] .cv-body {
 	background: hsl(var(--foreground));
 }
 
-.cv-github-card-footer {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	margin-top: 0.625rem;
-	padding-top: 0.5rem;
-	color: hsl(var(--muted-foreground));
-	font-family: var(--font-maple-mono), ui-monospace, monospace;
-	font-size: 0.6875rem;
-	letter-spacing: 0.02em;
-}
-
-.cv-github-card-footer > span {
-	display: flex;
-	align-items: baseline;
-	gap: 0.22rem;
-}
-
-.cv-github-card-footer strong {
-	color: hsl(var(--foreground));
-	font-weight: 500;
-}
-
-.cv-contact-card.cv-contact-card-social {
-	padding: 0.75rem;
-}
-
-.cv-social-card-header {
-	display: flex;
-	align-items: center;
-	gap: 0.625rem;
-}
-
-.cv-social-card-header > svg {
-	flex-shrink: 0;
-	align-self: flex-start;
-	margin-left: auto;
-	color: hsl(var(--muted-foreground));
-}
-
-.cv-social-card-avatar {
-	width: 2.5rem;
-	height: 2.5rem;
-	border-radius: 999px;
-	object-fit: cover;
-}
-
-.cv-social-card-names {
-	display: flex;
-	min-width: 0;
-	flex-direction: column;
-	line-height: 1.3;
-}
-
-.cv-social-card-names strong {
-	color: hsl(var(--foreground));
-	font-size: 0.875rem;
-	font-weight: 500;
-}
-
-.cv-social-card-names span {
-	overflow: hidden;
-	color: hsl(var(--muted-foreground));
-	font-family: var(--font-maple-mono), ui-monospace, monospace;
-	font-size: 0.75rem;
-	letter-spacing: 0.02em;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.cv-social-card-body > p {
-	margin-top: 0.75rem;
-	color: hsl(var(--foreground));
-	font-size: 0.875rem;
-	line-height: 1.5;
-}
-
-.cv-social-card-footer,
-.cv-scholar-card-footer,
-.cv-link-card-footer,
-.cv-link-preview-footer {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	margin-top: 0.625rem;
-	padding-top: 0.5rem;
-	color: hsl(var(--muted-foreground));
-	font-family: var(--font-maple-mono), ui-monospace, monospace;
-	font-size: 0.6875rem;
-	letter-spacing: 0.02em;
-}
-
-.cv-social-card-footer strong {
-	color: hsl(var(--foreground));
-	font-weight: 500;
-}
-
-.cv-contact-card.cv-contact-card-scholar {
-	background: hsl(var(--popover));
-}
-
-.cv-scholar-card-body {
-	position: relative;
-	padding: 0.75rem;
-}
-
-.cv-scholar-card-header,
-.cv-link-card-header {
-	display: flex;
-	align-items: center;
-	gap: 0.625rem;
-}
-
-.cv-scholar-card-icon,
-.cv-link-card-icon {
+.cv-scholar-citations {
 	display: grid;
-	width: 2.5rem;
-	height: 2.5rem;
-	flex-shrink: 0;
-	place-items: center;
-	border-radius: 0.5rem;
-	background: hsl(var(--foreground) / 6%);
-}
-
-.cv-scholar-card-icon {
-	color: #4285f4;
-}
-
-.cv-contact-card-writing .cv-link-card-icon {
-	color: #9b5f3f;
-}
-
-.cv-scholar-card-header > div:last-child,
-.cv-link-card-header > div:last-child {
-	display: flex;
-	min-width: 0;
-	flex-direction: column;
-	line-height: 1.3;
-}
-
-.cv-scholar-card-header strong,
-.cv-link-card-header strong {
-	overflow: hidden;
-	color: hsl(var(--foreground));
-	font-size: 0.875rem;
-	font-weight: 500;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.cv-scholar-card-header span,
-.cv-link-card-header span {
-	color: hsl(var(--muted-foreground));
-	font-family: var(--font-maple-mono), ui-monospace, monospace;
-	font-size: 0.6875rem;
-	letter-spacing: 0.02em;
-}
-
-.cv-scholar-card-profile {
-	display: flex;
-	flex-direction: column;
-	gap: 0.2rem;
-	margin-top: 0.75rem;
-}
-
-.cv-scholar-card-profile span {
-	color: hsl(var(--foreground));
-	font-size: 0.75rem;
-	font-weight: 500;
-	line-height: 1.35;
-}
-
-.cv-scholar-card-profile small {
-	color: hsl(var(--muted-foreground));
-	font-family: var(--font-maple-mono), ui-monospace, monospace;
-	font-size: 0.625rem;
-	letter-spacing: 0.01em;
-	line-height: 1.4;
-}
-
-.cv-scholar-card-metrics {
-	display: grid;
-	grid-template-columns: 4.5rem minmax(0, 1fr);
-	gap: 0.75rem;
-	margin-top: 0.75rem;
-}
-
-.cv-scholar-citation-chart {
-	display: flex;
-	height: 3.25rem;
+	grid-template-columns: 5.5rem minmax(0, 1fr);
 	align-items: end;
-	justify-content: center;
-	gap: 0.55rem;
-	padding: 0 0.2rem 0.9rem;
+	gap: 1.25rem;
 }
 
-.cv-scholar-citation-chart > span {
+.cv-scholar-citations .cv-profile-card-stats {
+	flex-direction: column;
+	gap: 0.25rem;
+}
+
+.cv-scholar-citations .cv-profile-card-stats span {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+}
+
+.cv-scholar-chart {
+	display: flex;
+	height: 4rem;
+	justify-content: center;
+	gap: 1.25rem;
+	padding-bottom: 1rem;
+}
+
+.cv-scholar-chart > span {
 	position: relative;
 	display: flex;
-	width: 0.65rem;
-	height: 100%;
+	width: 0.75rem;
 	align-items: end;
-	justify-content: center;
 }
 
-.cv-scholar-citation-chart i {
-	display: block;
-	width: 0.45rem;
-	border-radius: 1px 1px 0 0;
-	background: #4285f4;
-	opacity: 0.75;
-}
-
-.cv-scholar-citation-chart small {
-	position: absolute;
-	top: calc(100% + 0.2rem);
-	left: 50%;
-	color: hsl(var(--muted-foreground));
-	font-family: var(--font-maple-mono), ui-monospace, monospace;
-	font-size: 0.45rem;
-	line-height: 1;
-	translate: -50% 0;
-}
-
-.cv-scholar-card-metrics > div:last-child {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	gap: 0.2rem;
-	color: hsl(var(--muted-foreground));
-	font-family: var(--font-maple-mono), ui-monospace, monospace;
-	font-size: 0.625rem;
-	letter-spacing: 0.02em;
-}
-
-.cv-scholar-card-metrics span {
-	display: flex;
-	justify-content: space-between;
-	gap: 0.5rem;
-}
-
-.cv-scholar-card-metrics strong {
-	color: hsl(var(--foreground));
-	font-weight: 500;
-}
-
-.cv-link-card {
-	padding: 0.75rem;
-}
-
-/* The sheet itself is the preview; long sheets run under the caption. */
-.cv-contact-card.cv-contact-card-pdf {
-	display: flex;
-	width: 18rem;
-	max-height: var(--radix-hover-card-content-available-height);
-	flex-direction: column;
-}
-
-.cv-contact-card-pdf > img {
+.cv-scholar-chart i {
 	width: 100%;
-	min-height: 0;
-	flex: 0 1 auto;
-	object-fit: cover;
-	object-position: top;
+	border-radius: 1.5px 1.5px 0 0;
+	background: #4285f4;
 }
 
-.cv-contact-card-pdf > .cv-link-card {
-	flex-shrink: 0;
+.cv-scholar-chart small {
+	position: absolute;
+	top: calc(100% + 0.25rem);
+	left: 50%;
+	font-size: 0.625rem;
+	line-height: 0.75rem;
+	translate: -50% 0;
 }
 
 /* On a touch screen the whole card is the link, because the item itself opens the card. */
@@ -2194,47 +2014,11 @@ html[lang|="ja"] .cv-body {
 	outline-offset: -2px;
 }
 
-.cv-card-link-label {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	margin-top: 0.625rem;
-	color: hsl(var(--muted-foreground));
-	font-family: var(--font-maple-mono), ui-monospace, monospace;
-	font-size: 0.6875rem;
-	letter-spacing: 0.02em;
-}
-
-.cv-card-link-label svg {
-	width: 1rem;
-	height: 1rem;
-}
-
-.cv-contact-card-email .cv-card-link-label {
-	margin: 0;
-	padding: 0.625rem 0.75rem;
-	background: hsl(var(--popover));
-}
-
-.cv-link-preview.cv-link-preview {
-	display: flex;
-	width: auto;
-	max-width: min(36rem, calc(100vw - 2rem));
-	max-height: var(--radix-hover-card-content-available-height);
-	flex-direction: column;
-	overflow: hidden;
-	border-radius: 0.75rem;
-	padding: 0;
-	box-shadow:
-		0 4px 8px rgb(0 0 0 / 4%),
-		0 8px 30px rgb(0 0 0 / 12%);
-}
-
 .cv-paper-preview {
 	display: flex;
 	min-height: 0;
 	flex-direction: column;
-	padding: 1.5rem 1.5rem 1rem;
+	padding: 1.5rem 1.5rem 0;
 	font-size: 0.875rem;
 	line-height: 1.5;
 }
@@ -2265,10 +2049,8 @@ html[lang|="ja"] .cv-body {
 	margin-top: 0.25rem;
 	overflow-y: auto;
 	padding: 0 0.75rem 0.75rem;
-	hyphens: auto;
 	mask-image: linear-gradient(to top, transparent, #000 0.75rem);
 	scrollbar-width: thin;
-	text-align: justify;
 }
 
 .cv-paper-preview img {
@@ -2278,58 +2060,8 @@ html[lang|="ja"] .cv-body {
 	border-radius: 0.375rem;
 }
 
-.cv-link-preview-footnote {
-	display: flex;
-	flex-shrink: 0;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.75rem;
-	margin-top: 0.5rem;
-	color: hsl(var(--popover-foreground) / 0.8);
-	font-size: 0.875rem;
-}
-
-.cv-site-preview {
-	width: 18rem;
-}
-
-.cv-site-preview .cv-link-preview-footnote {
-	margin: 0;
-	padding: 0.625rem 0.75rem;
-}
-
-.cv-contact-card.cv-contact-card-link {
-	padding: 0.625rem 0.75rem;
-}
-
-.cv-link-preview-site {
-	display: flex;
-	align-items: center;
-	gap: 0.375rem;
-	color: hsl(var(--muted-foreground));
-	font-family: var(--font-maple-mono), ui-monospace, monospace;
-	font-size: 0.75rem;
-	letter-spacing: 0.02em;
-}
-
-.cv-link-preview-card > strong {
-	display: block;
-	margin-top: 0.375rem;
-	color: hsl(var(--foreground));
-	font-size: 0.875rem;
-	font-weight: 500;
-	line-height: 1.4;
-}
-
-.cv-link-preview-card > p {
-	display: -webkit-box;
-	margin-top: 0.25rem;
-	overflow: hidden;
-	color: hsl(var(--muted-foreground));
-	font-size: 0.875rem;
-	line-height: 1.5;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 2;
+.cv-hover-card-wide .cv-card-caption {
+	padding-inline: 1.5rem;
 }
 
 .cv-card.cv-skills,

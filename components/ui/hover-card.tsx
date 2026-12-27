@@ -2,7 +2,6 @@
 
 import * as HoverCardPrimitive from "@radix-ui/react-hover-card";
 import * as React from "react";
-import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 
 interface CardState {
@@ -78,8 +77,6 @@ export interface HoverCardLink {
 	href: string;
 	external?: boolean;
 	download?: string;
-	/** Adds a line that names the action, for cards that do not show one. */
-	label?: string;
 }
 
 const HoverCardContent = React.forwardRef<
@@ -115,15 +112,6 @@ const HoverCardContent = React.forwardRef<
 							rel={link.external ? "noopener noreferrer" : undefined}
 						>
 							{children}
-							{link.label ? (
-								<span className="cv-card-link-label">
-									{link.label}
-									<Icon
-										icon="mingcute:arrow-right-up-fill"
-										aria-hidden="true"
-									/>
-								</span>
-							) : null}
 						</a>
 					) : (
 						children

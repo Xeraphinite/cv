@@ -2,17 +2,21 @@
 
 import Image from "next/image";
 import { createContext, type ReactNode, useContext, useMemo } from "react";
+import { CardCaption } from "@/components/ui/card-caption";
 import {
 	HoverCard,
 	HoverCardContent,
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
-import { Icon } from "@/components/ui/icon";
 import type { PublicationItem } from "@/lib/types/cv";
+import { cn } from "@/lib/utils";
 
 // Snapshots of real pages. Retake them when the site changes.
 const sitePreviews = new Map([
-	["https://www-lmd.ist.hokudai.ac.jp/", "/images/previews/lmd.webp"],
+	[
+		"https://www-lmd.ist.hokudai.ac.jp/",
+		{ title: "LMD", image: "/images/previews/lmd.webp" },
+	],
 ]);
 
 const PublicationsContext = createContext<Map<string, PublicationItem>>(
@@ -43,40 +47,36 @@ export function LinkPreviewProvider({
 
 /** Set like the first page of the paper. Without an abstract, show its figure. */
 function PaperPreview({ paper }: { paper: PublicationItem }) {
-	return (
-		<article className="cv-paper-preview font-en-serif" lang="en">
-			<p className="cv-paper-preview-title">{paper.title}</p>
-			<p className="cv-paper-preview-authors">{paper.authors.join(", ")}</p>
-			{paper.abstract ? (
-				<>
-					<p className="cv-paper-preview-label">Abstract</p>
-					{/* Scrolls only when the window is too short for the whole text. */}
-					<p className="cv-paper-preview-abstract">{paper.abstract}</p>
-				</>
-			) : paper.image ? (
-				<Image
-					src={paper.image}
-					alt={paper.imageAlt || ""}
-					width={640}
-					height={360}
-					sizes="528px"
-				/>
-			) : null}
-			<PreviewFooter label={paper.publishedIn} />
-		</article>
-	);
-}
+	// "Full name (ABBR 2026)" gives the short name first.
+	const [, venue, shortVenue] =
+		paper.publishedIn.match(/^(.+) \((.+)\)$/) ?? [];
 
-function PreviewFooter({ label }: { label: string }) {
 	return (
-		<p className="cv-link-preview-footnote">
-			<span>{label}</span>
-			<Icon
-				icon="mingcute:arrow-right-up-fill"
-				className="h-4 w-4 shrink-0"
-				aria-hidden="true"
+		<>
+			<article className="cv-paper-preview font-en-serif" lang="en">
+				<p className="cv-paper-preview-title">{paper.title}</p>
+				<p className="cv-paper-preview-authors">{paper.authors.join(", ")}</p>
+				{paper.abstract ? (
+					<>
+						<p className="cv-paper-preview-label">Abstract</p>
+						{/* Scrolls only when the window is too short for the whole text. */}
+						<p className="cv-paper-preview-abstract">{paper.abstract}</p>
+					</>
+				) : paper.image ? (
+					<Image
+						src={paper.image}
+						alt={paper.imageAlt || ""}
+						width={640}
+						height={360}
+						sizes="528px"
+					/>
+				) : null}
+			</article>
+			<CardCaption
+				title={shortVenue ?? paper.publishedIn}
+				detail={venue ?? (paper.url ? new URL(paper.url).hostname : undefined)}
 			/>
-		</p>
+		</>
 	);
 }
 
@@ -101,22 +101,26 @@ export function LinkPreview({
 				align="start"
 				sideOffset={8}
 				collisionPadding={16}
-				className="cv-link-preview"
+				className={cn("cv-hover-card", paper && "cv-hover-card-wide")}
 				link={href ? { href, external: true } : undefined}
 			>
 				{paper ? (
 					<PaperPreview paper={paper} />
 				) : snapshot ? (
-					<div className="cv-site-preview">
+					<>
 						<Image
-							src={snapshot}
+							className="cv-hover-card-picture"
+							src={snapshot.image}
 							alt=""
 							width={640}
 							height={360}
 							sizes="288px"
 						/>
-						<PreviewFooter label={new URL(href ?? "").hostname} />
-					</div>
+						<CardCaption
+							title={snapshot.title}
+							detail={new URL(href ?? "").hostname}
+						/>
+					</>
 				) : null}
 			</HoverCardContent>
 		</HoverCard>
