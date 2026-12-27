@@ -93,6 +93,32 @@ const icons = {
 			<path className="cv-title-tassel" d="M128 96l56 29.9V240" />
 		</>
 	),
+	// Both arms go up.
+	accessibility: (
+		<>
+			<circle className="cv-title-tone" cx="128" cy="52" r="24" />
+			<circle cx="128" cy="52" r="24" />
+			<path className="cv-title-arm-left" d="M128 120Q84 118 44 100" />
+			<path className="cv-title-arm-right" d="M128 120Q172 118 212 100" />
+			<path d="M128 120v44M84 228l44-64 44 64" />
+		</>
+	),
+	// The shackle opens and snaps shut.
+	privacy: (
+		<>
+			<rect
+				className="cv-title-tone"
+				x="40"
+				y="88"
+				width="176"
+				height="128"
+				rx="8"
+			/>
+			<path className="cv-title-shackle" d="M88 88V56a40 40 0 0 1 80 0v32" />
+			<rect x="40" y="88" width="176" height="128" rx="8" />
+			<path className="cv-title-pips" d="M128 152h0" />
+		</>
+	),
 	// Two bubbles rise.
 	experience: (
 		<>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { showSiteIcon } from "@/lib/site-icon";
 
 const TAP_DURATION_MS = 2600;
 const petalAngles = [-10, 62, 134, 206, 278];
@@ -34,6 +35,13 @@ export function SpokenName({
 		},
 		[],
 	);
+
+	// Seraph: the keycap in the tab gets a halo while the name is spoken.
+	useEffect(() => {
+		if (!isPlaying) return;
+		showSiteIcon("seraph");
+		return () => showSiteIcon(document.hidden ? "asleep" : "awake");
+	}, [isPlaying]);
 
 	/** Fetches the recording once, when someone is about to ask for it. */
 	const load = () => {

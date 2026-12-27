@@ -102,7 +102,7 @@ export function PatentsSection({
 				{sortedItems.map((patent, index) => (
 					<div
 						key={`${patent.number}-${patent.title}-${index}`}
-						className="cv-body text-foreground leading-relaxed"
+						className="cv-paper cv-body text-foreground leading-relaxed"
 					>
 						<div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5">
 							<span className="cv-meta cv-meta-strong cv-locale-sans order-2 justify-self-end whitespace-nowrap text-right text-foreground/80 leading-tight">
@@ -115,12 +115,10 @@ export function PatentsSection({
 										{formatAuthors(patent.inventors)}
 									</p>
 								) : null}
-								<p className="cv-inline-meta cv-locale-serif text-base text-foreground/80">
-									<span>{patent.status}</span>
-									<span>
-										{formatPatentNumber(patent.country, patent.number)}
-									</span>
-								</p>
+								<ul className="cv-paper-facts cv-paper-facts--plain cv-locale-sans">
+									<li>{patent.status}</li>
+									<li>{formatPatentNumber(patent.country, patent.number)}</li>
+								</ul>
 							</div>
 						</div>
 					</div>

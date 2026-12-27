@@ -17,15 +17,30 @@ async function optimizeImages() {
 		.webp({ quality: 94, effort: 6, smartSubsample: true })
 		.toFile(path.join(avatar, "portrait-original.webp"));
 
-	// The original square stays available for social previews.
-	for (const [file, size] of [
-		["favicon.png", 48],
-		["apple-touch-icon.png", 180],
+	// Browsers that take no SVG icon, home screens and social previews. The last
+	// two crop or fill the square, so the keycap gets white paper around it.
+	for (const [file, size, share] of [
+		["favicon.png", 48, 1],
+		["apple-touch-icon.png", 180, 0.72],
+		["icon.png", 1024, 0.56],
 	]) {
-		await sharp(path.join(root, "icon.png"))
-			.resize(size)
-			.png({ compressionLevel: 9 })
-			.toFile(path.join(root, file));
+		const drawn = Math.round(size * share);
+		const before = Math.floor((size - drawn) / 2);
+		const after = size - drawn - before;
+		const icon = sharp(path.join(root, "icon.svg"), {
+			density: (72 * drawn) / 64,
+		}).resize(drawn);
+		if (share < 1)
+			icon
+				.extend({
+					top: before,
+					bottom: after,
+					left: before,
+					right: after,
+					background: "#fff",
+				})
+				.flatten({ background: "#fff" });
+		await icon.png({ compressionLevel: 9 }).toFile(path.join(root, file));
 	}
 }
 

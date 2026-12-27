@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 
 // Check the small registry against the full scene table at type check time.
 const drawn: Record<Exclude<SceneName, `mark:${string}`>, true> = {
+	keycap: true,
 	assembly: true,
 	sketch: true,
 	factory: true,

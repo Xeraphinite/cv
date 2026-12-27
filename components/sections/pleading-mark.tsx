@@ -1,20 +1,25 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import type { Model } from "@/lib/dot-model/mount";
 
+/** 完, おわり and fin. in ChillHuoKai (OFL), printed in dots like the face. */
+const wordWidths: Record<string, number> = { zh: 53, ja: 151, en: 84 };
 const TAP_DURATION_MS = 1600;
 /** How long the ball rolls before the page follows it. */
 const HEAD_START_MS = 550;
 
 /**
  * The end mark of the page: Fluent Emoji's pleading face, printed in ink dots.
+ * Beside the sidebar it signs the page like a letter, after the word for "the end".
  * Pointing at it shows the colours, and pressing it goes back to the top. In
  * one column the face is a ball that rolls.
  */
 export function PleadingMark() {
 	const t = useTranslations("full");
+	const locale = useLocale();
+	const word = locale in wordWidths ? locale : "en";
 	const [isTapped, setIsTapped] = useState(false);
 	const timeout = useRef<number | undefined>(undefined);
 	const scroll = useRef<number | undefined>(undefined);
@@ -84,6 +89,13 @@ export function PleadingMark() {
 			}}
 		>
 			<canvas ref={canvas} aria-hidden="true" />
+			<span
+				className="cv-pleading-word"
+				style={{
+					width: wordWidths[word],
+					backgroundImage: `url("/images/end-${word}.png")`,
+				}}
+			/>
 			{/* biome-ignore lint/performance/noImgElement: a 1-bit picture must not be resampled. */}
 			<img src="/images/pleading-dots.png" alt="" width={60} height={60} />
 			{/* biome-ignore lint/performance/noImgElement: it is already at its final size. */}

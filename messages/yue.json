@@ -37,7 +37,8 @@
 		"company": "公司",
 		"date": "日期",
 		"description": "描述",
-		"in": "喺",
+		"degree": "{area} {degree}",
+		"expectedNote": "（預計）",
 		"expected": "預計",
 		"keyAchievements": "主要成就",
 		"publishedIn": "發表於",
@@ -67,7 +68,8 @@
 		"viewSlides": "睇幻燈片"
 	},
 	"content": {
-		"lab": "LMD",
+		"you": "你",
+		"lab": "Laboratory of Media Dynamics",
 		"labAddress": "札幌市北區北14條西9丁目",
 		"contact": "聯絡",
 		"yearsOld": "歲",
@@ -135,6 +137,7 @@
 	},
 	"models": {
 		"role": "可以轉嘅模型",
+		"keycap": "寫住 ü 嘅鍵帽，好似笑緊",
 		"assembly": "會自己砌好嘅齒輪箱",
 		"sketch": "鉛筆畫個圓，圓生成零件",
 		"factory": "一間不停出貨嘅小工廠",

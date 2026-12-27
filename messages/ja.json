@@ -37,7 +37,8 @@
 		"company": "会社",
 		"date": "日付",
 		"description": "説明",
-		"in": "専攻",
+		"degree": "{area} {degree}",
+		"expectedNote": "（予定）",
 		"expected": "予定",
 		"keyAchievements": "主な成果",
 		"publishedIn": "掲載誌",
@@ -67,7 +68,8 @@
 		"viewSlides": "スライドを見る"
 	},
 	"content": {
-		"lab": "LMD",
+		"you": "あなた",
+		"lab": "メディアダイナミクス研究室",
 		"labAddress": "札幌市北区北14条西9丁目",
 		"contact": "連絡先",
 		"yearsOld": "歳",
@@ -135,6 +137,7 @@
 	},
 	"models": {
 		"role": "回転できる模型",
+		"keycap": "ü と書かれた、笑っているキーキャップ",
 		"assembly": "ひとりでに組み上がるギアボックス",
 		"sketch": "鉛筆が描いた円が立ち上がって部品になる",
 		"factory": "箱を出荷する小さな工場",

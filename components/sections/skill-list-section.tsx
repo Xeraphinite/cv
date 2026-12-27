@@ -19,7 +19,7 @@ interface SkillRowProps {
 
 function SkillRow({ category, skills }: SkillRowProps) {
 	return (
-		<div className="cv-skill-row grid min-w-0 items-center gap-x-5 sm:grid-cols-[10rem_minmax(0,1fr)]">
+		<div className="cv-skill-row grid min-w-0 items-center gap-x-4 sm:grid-cols-[9rem_minmax(0,1fr)]">
 			<h3 className="cv-locale-sans cv-subtitle text-left">{category}</h3>
 			<div className="flex min-w-0 flex-wrap items-center gap-x-4 sm:gap-x-5">
 				{skills.map((skill, index) => (

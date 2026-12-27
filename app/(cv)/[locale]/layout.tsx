@@ -10,6 +10,7 @@ import { type Locale, locales } from "@/i18n";
 import { appConfig } from "@/lib/config/app-config";
 import { CVFooter } from "@/components/layout/cv-footer";
 import { PaperBackground } from "@/components/layout/paper-background";
+import { SiteIcon } from "@/components/layout/site-icon";
 import { ThemeProvider } from "@/components/theme-provider";
 import { InteractionSoundProvider } from "@/components/sound-provider";
 import { getCVLastUpdated } from "@/lib/load-cv-data";
@@ -45,7 +46,10 @@ export async function generateMetadata({
 		generator: "Next.js",
 		robots: "index, follow",
 		icons: {
-			icon: [{ url: "/favicon.png", type: "image/png", sizes: "48x48" }],
+			icon: [
+				{ url: "/favicon.png", type: "image/png", sizes: "48x48" },
+				{ url: "/icon.svg", type: "image/svg+xml", sizes: "any" },
+			],
 			shortcut: ["/favicon.png"],
 			apple: [
 				{ url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
@@ -143,6 +147,7 @@ export default async function LocaleLayout({
 					<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
 						<InteractionSoundProvider>
 							<PaperBackground />
+							<SiteIcon />
 							<div className="relative z-10">
 								{children}
 								<CVFooter

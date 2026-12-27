@@ -66,7 +66,7 @@ export function EducationSection({ data, config }: EducationSectionProps) {
 			return { main: trimmed };
 		}
 
-		return { main: match[1].trim(), expected: `(${tLabel("expected")})` };
+		return { main: match[1].trim(), expected: tLabel("expectedNote") };
 	};
 
 	return (
@@ -89,7 +89,7 @@ export function EducationSection({ data, config }: EducationSectionProps) {
 										{renderYearMonthWithSup(endDateParts.main)}
 									</span>
 									{endDateParts.expected ? (
-										<span className="block whitespace-nowrap">
+										<span className="cv-date-note block whitespace-nowrap">
 											{endDateParts.expected}
 										</span>
 									) : null}
@@ -101,21 +101,21 @@ export function EducationSection({ data, config }: EducationSectionProps) {
 											{education.institution}
 										</h3>
 										<p className="cv-body font-medium">
-											{education.degree} {tLabel("in")} {education.area}
+											{tLabel("degree", {
+												degree: education.degree,
+												area: education.area,
+											})}
 										</p>
 									</div>
 
-									{/* Duration and Supervisor */}
-									<div className="cv-meta flex flex-wrap gap-x-4 gap-y-1">
-										{education.supervisor && (
-											<div className="flex items-center gap-2">
-												<Icon icon="mingcute:user-3-line" className="h-4 w-4" />
-												<span>
-													{tLabel("supervisor")}: {education.supervisor}
-												</span>
-											</div>
-										)}
-									</div>
+									{education.supervisor && (
+										<div className="cv-meta flex items-center gap-2">
+											<Icon icon="mingcute:user-3-line" className="h-4 w-4" />
+											<span>
+												{tLabel("supervisor")}: {education.supervisor}
+											</span>
+										</div>
+									)}
 								</div>
 							</div>
 						</div>

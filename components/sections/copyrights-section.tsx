@@ -91,7 +91,7 @@ export function CopyrightsSection({
 				{sortedItems.map((copyright, index) => (
 					<div
 						key={`${copyright.title}-${copyright.year}-${index}`}
-						className="cv-body text-foreground leading-relaxed"
+						className="cv-paper cv-body text-foreground leading-relaxed"
 					>
 						<div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5">
 							<span className="cv-meta cv-meta-strong cv-locale-sans order-2 justify-self-end whitespace-nowrap text-right text-foreground/80 leading-tight">
@@ -106,10 +106,10 @@ export function CopyrightsSection({
 										{formatAuthors(copyright.holders)}
 									</p>
 								) : null}
-								<p className="cv-inline-meta cv-locale-serif text-base text-foreground/80">
-									<span>{copyright.status}</span>
-									<span>{copyright.country}</span>
-								</p>
+								<ul className="cv-paper-facts cv-paper-facts--plain cv-locale-sans">
+									<li>{copyright.status}</li>
+									<li>{copyright.country}</li>
+								</ul>
 							</div>
 						</div>
 					</div>

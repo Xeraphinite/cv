@@ -11,7 +11,30 @@ const statements: Record<Locale, string> = {
 
 export interface SiteStatementSection {
 	title: string;
-	content: string;
+	/** What comes before the first heading. */
+	intro: string;
+	entries: { title: string; content: string }[];
+	/** The last entry of each section says when it was written. */
+	details: string;
+}
+
+const DATE = /\p{L}+ \d{1,2}, \d{4}|\d{4} ?年 ?\d{1,2} ?月 ?\d{1,2} ?日/gu;
+
+/** The margin is narrow. Each date gets its own lines and is never broken. */
+function keepDates(text: string) {
+	return text
+		.replace(DATE, (date) =>
+			date.replaceAll(" ", "\u00a0").replace(/[年月]/g, "$&\u2060"),
+		)
+		.replace(/(。|\. )(?=.)/, "$1\n\n");
+}
+
+/** Splits at each heading, whose text becomes the title. */
+function splitAt(heading: RegExp, text: string) {
+	return text.split(heading).map((part) => {
+		const [title, ...lines] = part.split("\n");
+		return { title: title.trim(), content: lines.join("\n").trim() };
+	});
 }
 
 function normalizeLocale(locale?: string): Locale {
@@ -29,16 +52,17 @@ export function getSiteStatement(locale?: string): string {
 export function getSiteStatementSections(
 	locale?: string,
 ): SiteStatementSection[] {
-	return getSiteStatement(locale)
-		.trim()
-		.split(/^## /m)
-		.filter(Boolean)
-		.map((section) => {
-			const [title, ...contentLines] = section.split("\n");
-
+	const text = getSiteStatement(locale).replaceAll("\r\n", "\n").trim();
+	return splitAt(/^## /m, text)
+		.slice(1)
+		.map(({ title, content }) => {
+			const [intro, ...rest] = content.split(/^(?=### )/m);
+			const entries = splitAt(/^### /m, rest.join("")).slice(1);
 			return {
-				title: title.trim(),
-				content: contentLines.join("\n").trim(),
+				title,
+				intro: intro.trim(),
+				entries: entries.slice(0, -1),
+				details: keepDates(entries.at(-1)?.content ?? ""),
 			};
 		});
 }

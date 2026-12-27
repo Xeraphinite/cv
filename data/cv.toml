@@ -13,7 +13,7 @@ show_icons = false
 summary = """
 Hi! I am <SpokenName reading="/sərɑˈfiənət/" audio="/audio/xeraphinite.txt">Xeraphinite</SpokenName>!
 
-Currently, I am a <BioMark effect="research">novice researcher</BioMark>, a <BioMark effect="drift">CJK language drifter</BioMark><SideNote n="1">中文 (zh-CN, native), 粤语 (zh-yue, native), English (en-US), 日本語 (ja-JP, conversational), 한국어 (ko-KR, basic), Teochew Dialect (basic).</SideNote>, and a <BioMark effect="craft">junior design engineer</BioMark>. Outside of research and hacking<SideNote n="2">Preferred programming languages: TypeScript/JavaScript, Python, Rust (maybe not).</SideNote>, I am a <BioMark effect="beat">rhythm game maniac</BioMark>. I am a research student at Hokkaido University, LMD Lab.
+Currently, I am a <BioMark effect="research">novice researcher</BioMark>, a <BioMark effect="drift">CJK language drifter</BioMark><SideNote n="1">中文 (zh-CN, native), 粤语 (zh-yue, native), English (en-US), 日本語 (ja-JP, conversational), 한국어 (ko-KR, basic), Teochew Dialect (basic).</SideNote>, and a <BioMark effect="craft">junior design engineer</BioMark>. Outside of research and hacking<SideNote n="2">Preferred programming languages: TypeScript/JavaScript, Python, Rust (maybe not).</SideNote>, I am a <BioMark effect="beat">rhythm game maniac</BioMark>. I am a research student at Hokkaido University, Laboratory of Media Dynamics.
 
 My research interests are agentic systems, efficient learning, and human-computer interaction. You can find me on [GitHub](https://github.com/Xeraphinite), [Google Scholar](https://scholar.google.com/citations?user=agkWz8MAAAAJ) and [Bluesky](https://bsky.app/profile/lonelylight.bsky.social). Also, feel free to contact me via [Email](mailto:keyouzheng0915@gmail.com)!
 """
@@ -40,7 +40,7 @@ awards = "Awards"
 
 
 [education.education-1]
-institution = "Hokkaido University, Laboratory of Media Dynamics (LMD)"
+institution = "Hokkaido University"
 degree = "Information Science, PhD"
 date = "Apr 2027 - Apr 2030 (Expected)"
 details = [

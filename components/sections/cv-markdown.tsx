@@ -5,6 +5,7 @@ import {
 } from "@/components/ui/markdown-provider";
 import { compileMarkdown } from "@/lib/compile-markdown";
 import type { CVData } from "@/lib/types/cv";
+import { splitLabel } from "./cv-content";
 
 function renderDocument(source: string) {
 	const Content = compileMarkdown(source);
@@ -30,7 +31,7 @@ function cvTexts(data: CVData, full: boolean) {
 		? [
 				...data.experience.flatMap(({ summary, highlights }) => [
 					summary,
-					...highlights,
+					...highlights.map((highlight) => splitLabel(highlight).text),
 				]),
 				...data.awards.map(({ description }) => description),
 			]

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { appConfig } from "../lib/config/app-config";
 import type { CVData, Locale } from "../lib/types/cv";
 import type en from "../messages/en.json";
@@ -18,6 +19,17 @@ function detail(value: string) {
 		.replace(/\$\\delta E\$/g, "δE")
 		.replace(/\*\*([^*]+)\*\*/g, "*$1*")
 		.replace(/([#@$<>])/g, "\\$1");
+}
+
+// Hokkaido with its corners rounded. The white dot is Sapporo.
+const hokkaido = readFileSync(
+	new URL("./hokkaido.svg", import.meta.url),
+	"utf8",
+).trim();
+
+function place(location: string) {
+	if (!/北海道|Hokkaido/.test(location)) return detail(location);
+	return `#box(baseline: 18%, image(bytes(${JSON.stringify(hokkaido)}), height: 1.2em)) ${detail(location)}`;
 }
 
 export function toTypst(
@@ -52,7 +64,7 @@ export function toTypst(
 			furigana_name: hero.furiganaName,
 			furigana: hero.furigana,
 			aliases: [...(hero.aliases ?? []), hero.name, owner ?? hero.name],
-			location_label: detail(hero.location),
+			location_label: place(hero.location),
 			contacts,
 		},
 		sections: {

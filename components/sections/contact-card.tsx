@@ -322,6 +322,7 @@ function ScholarCard({ contact }: { contact: Contact }) {
 
 	return (
 		<ProfileCard
+			avatar={<ProfileAvatar fallback={contact.avatar} />}
 			name={scholar?.name || contact.profileName}
 			detail={scholar?.affiliation}
 			bio={scholar?.interests.join(", ")}
@@ -393,14 +394,14 @@ function SocialCard({ contact }: { contact: Contact }) {
 }
 
 function EmailCard({ contact }: { contact: Contact }) {
+	const t = useTranslations();
 	return (
 		<>
 			<div className="cv-email-envelope cv-locale-sans">
+				{/* The visitor writes, so the owner's address is the one in the middle. */}
 				<div className="cv-email-envelope-return">
-					<span>FROM</span>
-					{contact.profileName}
-					<br />
-					CURRICULUM VITAE
+					<span>From</span>
+					<strong>{t("content.you")}</strong>
 				</div>
 				<div className="cv-email-envelope-stamps" aria-hidden="true">
 					<div className="cv-email-envelope-stamp cv-email-envelope-stamp-portrait">
@@ -419,8 +420,11 @@ function EmailCard({ contact }: { contact: Contact }) {
 				</div>
 				<div className="cv-email-envelope-postmark" aria-hidden="true" />
 				<div className="cv-email-envelope-address">
-					<span>TO</span>
-					<ObfuscatedEmailLabel email={contact.value} />
+					<span>To</span>
+					<strong>{contact.profileName}</strong>
+					<div>
+						<ObfuscatedEmailLabel email={contact.value} />
+					</div>
 				</div>
 			</div>
 			<CardCaption title={contact.action} />

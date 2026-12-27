@@ -80,6 +80,16 @@ export const kingHwaOldSong = localFont({
 	variable: "--font-kinghwa-old-song",
 });
 
+// The hand of the margin in all three languages. The file holds only the
+// characters of the notes, so nothing else may use it.
+export const wakaisho = localFont({
+	src: "./fonts/BRWakaisho.woff2",
+	adjustFontFallback: false,
+	display: "swap",
+	preload: false,
+	variable: "--font-wakaisho",
+});
+
 // Google serves these in slices, so a page only downloads what it shows.
 const serifFamilies: Record<Locale, string[]> = {
 	en: [],
@@ -100,4 +110,5 @@ export const fontVariables = [
 	ibmPlexSansJp.variable,
 	frexSansGb.variable,
 	kingHwaOldSong.variable,
+	wakaisho.variable,
 ].join(" ");

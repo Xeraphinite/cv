@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { SecondaryPage } from "@/components/layout/secondary-page";
+import { AnimatedHanziSignature } from "@/components/sections/animated-hanzi-signature";
 import { CVMarkdown } from "@/components/sections/cv-markdown";
-import { FullCV } from "@/components/sections/full-cv";
-import { type Locale, localeLabels, locales } from "@/i18n";
+import { FullCV, fullSectionsOf } from "@/components/sections/full-cv";
+import { LauraTitle } from "@/components/sections/laura-title";
+import type { Locale } from "@/i18n";
 import { appConfig } from "@/lib/config/app-config";
-import { createLocalizedPath } from "@/lib/i18n-utils";
 import { getCVData } from "@/lib/load-cv-data";
 
 export async function fullMetadata(locale: Locale): Promise<Metadata> {
@@ -19,50 +20,37 @@ export async function fullMetadata(locale: Locale): Promise<Metadata> {
 }
 
 export async function FullPage({ locale }: { locale: Locale }) {
-	const [t, data] = await Promise.all([
+	const [t, tSection, data] = await Promise.all([
 		getTranslations({ locale, namespace: "full" }),
+		getTranslations({ locale, namespace: "sections" }),
 		getCVData(locale),
 	]);
 	if (!data) notFound();
+	const { hero } = data;
 
 	return (
-		<main className="min-h-screen bg-transparent">
-			<div className="cv-container cv-container--text py-4 sm:py-6 lg:py-8">
-				<header className="mb-5 sm:mb-6 lg:mb-8">
-					<h1 className="cv-section-title">{t("title")}</h1>
-					<p className="cv-body text-foreground">{t("description")}</p>
-					<nav
-						aria-label="Language"
-						className="cv-locale-sans mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-base text-foreground/80"
-					>
-						{locales.map((supported) => (
-							<Link
-								key={supported}
-								prefetch={false}
-								href={createLocalizedPath("/full", supported)}
-								lang={supported}
-								hrefLang={supported}
-								aria-current={supported === locale ? "page" : undefined}
-								className="transition-colors hover:text-foreground aria-[current]:font-semibold aria-[current]:text-foreground"
-							>
-								{localeLabels[supported]}
-							</Link>
-						))}
-					</nav>
-				</header>
-				<CVMarkdown data={data} full>
-					<FullCV data={data} />
-				</CVMarkdown>
-				<p className="mt-10">
-					<Link
-						prefetch={false}
-						href={createLocalizedPath("/", locale)}
-						className="cv-locale-sans inline-url-link text-base"
-					>
-						<span className="inline-url-link-text">{t("back")}</span>
-					</Link>
-				</p>
-			</div>
-		</main>
+		<SecondaryPage
+			locale={locale}
+			path="/full"
+			figure={
+				<div>
+					<AnimatedHanziSignature
+						text={(hero.furiganaName || hero.name).replaceAll("|", "")}
+						reading={locale === "ja" ? hero.furigana : undefined}
+					/>
+					<p className="cv-hero-english-name mt-2 text-muted-foreground/85">
+						<LauraTitle text={hero.enName || hero.name} />
+					</p>
+				</div>
+			}
+			title={t("title")}
+			description={t("description")}
+			contents={fullSectionsOf(data).map((id) => ({ id, title: tSection(id) }))}
+			back={t("back")}
+		>
+			<CVMarkdown data={data} full>
+				<FullCV data={data} />
+			</CVMarkdown>
+		</SecondaryPage>
 	);
 }

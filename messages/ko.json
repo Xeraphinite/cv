@@ -37,7 +37,8 @@
 		"company": "회사",
 		"date": "날짜",
 		"description": "설명",
-		"in": "에서",
+		"degree": "{area} {degree}",
+		"expectedNote": "(예정)",
 		"expected": "예정",
 		"keyAchievements": "주요 성과",
 		"publishedIn": "게재지",
@@ -67,7 +68,8 @@
 		"viewSlides": "슬라이드 보기"
 	},
 	"content": {
-		"lab": "LMD",
+		"you": "당신",
+		"lab": "Laboratory of Media Dynamics",
 		"labAddress": "삿포로시 기타구 기타14조 니시9초메",
 		"contact": "연락처",
 		"yearsOld": "세",
@@ -135,6 +137,7 @@
 	},
 	"models": {
 		"role": "회전할 수 있는 모형",
+		"keycap": "ü라고 적힌 웃는 키캡",
 		"assembly": "스스로 조립되는 기어박스",
 		"sketch": "연필이 그린 원이 부품으로 솟아오르는 모형",
 		"factory": "상자를 내보내는 작은 공장",

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { createContext, type ReactNode, useContext, useMemo } from "react";
 import { CardCaption } from "@/components/ui/card-caption";
 import {
@@ -15,7 +16,7 @@ import { cn } from "@/lib/utils";
 const sitePreviews = new Map([
 	[
 		"https://www-lmd.ist.hokudai.ac.jp/",
-		{ title: "LMD", image: "/images/previews/lmd.webp" },
+		{ title: "content.lab", image: "/images/previews/lmd.webp" },
 	],
 ]);
 
@@ -88,6 +89,7 @@ export function LinkPreview({
 	href?: string;
 	children: ReactNode;
 }) {
+	const t = useTranslations();
 	const paper = useContext(PublicationsContext).get(href ?? "");
 	const snapshot = sitePreviews.get(href ?? "");
 
@@ -117,7 +119,7 @@ export function LinkPreview({
 							sizes="288px"
 						/>
 						<CardCaption
-							title={snapshot.title}
+							title={t(snapshot.title)}
 							detail={new URL(href ?? "").hostname}
 						/>
 					</>

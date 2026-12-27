@@ -33,4 +33,5 @@
 - For `.md` and `.toml` raw imports in Next.js dev with Turbopack, keep `raw-loader` rules mapped with `as: "*.js"`.
 - On Next.js 16 in this repo, keep those rules under top-level `turbopack.rules`.
 - Keep `pnpm build` on `next build --webpack` while the repo still relies on custom webpack raw-source rules for `.md` / `.toml`.
+- The site icon is a keycap that reads ü. Edit `public/icon.svg` and run `pnpm optimize-images` for the PNG sizes. `lib/site-icon.ts` swaps it for `icon-asleep.svg` in a hidden tab and `icon-seraph.svg` while the name is spoken.
 - Keep route-sensitive public assets at the `public/` root (`icon.png`, `rss.xml`, `sitemap.xml`); group general assets under subfolders such as `public/images/*`, `public/files/*`, and `public/data/*`.

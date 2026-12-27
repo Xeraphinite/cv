@@ -45,3 +45,10 @@ export function skillGroupsOf(data: CVData) {
 	}
 	return groups;
 }
+
+/** "Label: text" as its two parts, or the text alone. */
+export function splitLabel(value: string) {
+	const [, label, text] =
+		value.match(/^\**([^:：*]{1,40})\**[:：]\**\s*([\s\S]+)$/) ?? [];
+	return text ? { label: label.trim(), text } : { text: value };
+}

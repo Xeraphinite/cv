@@ -29,7 +29,10 @@
 - Do not keep separate accessibility or privacy routes; keep both in the single About This Website document.
 - Accessibility and privacy content share `data/statement.md`, with localized overrides in `data/statement.{locale}.md`.
 - Expose the same combined source as Markdown at `/about.md` and its localized routes.
-- The About This Website page language switcher should use simple inline text links with slash separators and `aria-current`.
+- The full text (`/full`) and About This Website (`/about`) share `components/layout/secondary-page.tsx`. It has the columns of the home page: a sticky sidebar with a figure, the title, the contents, the languages and the footer, then the text, then the margin. Build any further page on it.
+- The figure of the full text is the handwritten name. The figure of About is the keycap of the site icon (`lib/dot-model/keycap.ts`).
+- The languages are plain text links, grouped with space, and the present one has `aria-current`. Do not use slashes.
+- Each `###` of a statement becomes a row: its title in the label column, its text beside it (`cv-rows`). The last `###` of a section holds the dates and goes to the margin.
 - Privacy content must explicitly state that Umami is used for visitor analytics.
 
 ## Umami / Artifacts

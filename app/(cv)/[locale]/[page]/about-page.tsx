@@ -1,39 +1,32 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { SecondaryPage } from "@/components/layout/secondary-page";
 import { MarkdownDocuments } from "@/components/sections/cv-markdown";
+import { DotModel } from "@/components/ui/dot-model";
 import { MarkdownText } from "@/components/ui/markdown-text";
-import { type Locale, localeLabels, locales } from "@/i18n";
+import { SectionTitle } from "@/components/ui/section-title";
+import type { Locale } from "@/i18n";
 import { appConfig } from "@/lib/config/app-config";
-import { createLocalizedPath } from "@/lib/i18n-utils";
 import { getSiteStatementSections } from "@/lib/site-statement";
-import { getFontClass } from "@/lib/utils";
 
-const pageCopy: Record<
-	Locale,
-	{
-		title: string;
-		description: string;
-		backToCv: string;
-	}
-> = {
+const pageCopy: Record<Locale, { title: string; description: string }> = {
 	en: {
 		title: "About This Website",
 		description:
 			"Accessibility, privacy, and analytics information for this CV website.",
-		backToCv: "Back to CV",
 	},
 	zh: {
 		title: "关于本网站",
 		description: "本简历网站的无障碍、隐私与访问统计说明。",
-		backToCv: "返回简历",
 	},
 	ja: {
 		title: "このウェブサイトについて",
 		description:
 			"この履歴書サイトのアクセシビリティ、プライバシー、アクセス解析に関する情報です。",
-		backToCv: "履歴書に戻る",
 	},
 };
+
+const sectionIds = ["accessibility", "privacy"] as const;
 
 export function aboutMetadata(locale: Locale): Metadata {
 	const copy = pageCopy[locale] ?? pageCopy.en;
@@ -44,87 +37,47 @@ export function aboutMetadata(locale: Locale): Metadata {
 	};
 }
 
-export function AboutPage({ locale }: { locale: Locale }) {
-	const copy = pageCopy[locale] ?? pageCopy.en;
-	const homePath = createLocalizedPath("/", locale);
-	const serifFontClass = getFontClass(locale, "serif");
-	const statementSections = getSiteStatementSections(locale);
-	const markdownClassName =
-		"[&_h3]:cv-locale-sans [&_h3:first-child]:mt-0 [&_h3]:mt-4 [&_h3]:font-semibold [&_h3]:text-foreground [&_h3]:text-lg [&_li+li]:mt-1 [&_ul]:mt-2";
+export async function AboutPage({ locale }: { locale: Locale }) {
+	const t = await getTranslations({ locale, namespace: "full" });
+	const sections = getSiteStatementSections(locale);
 
 	return (
-		<main className="min-h-screen bg-transparent">
-			<div className="cv-container py-4 sm:py-6 lg:py-8">
-				<article className="cv-card px-0">
-					<header className="mb-5 sm:mb-6 lg:mb-8">
-						<h1 className="cv-section-title">{copy.title}</h1>
-						<nav
-							aria-label="Language"
-							className="cv-locale-sans mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-base text-foreground/80"
-						>
-							{locales.map((supportedLocale, index) => {
-								const href = createLocalizedPath("/about", supportedLocale);
-								const isActive = supportedLocale === locale;
-
-								return (
-									<div key={supportedLocale} className="flex items-center">
-										<Link
-											prefetch={false}
-											href={href}
-											lang={supportedLocale}
-											hrefLang={supportedLocale}
-											aria-current={isActive ? "page" : undefined}
-											className={
-												isActive
-													? "font-medium text-foreground"
-													: "transition-colors hover:text-foreground"
-											}
-										>
-											{localeLabels[supportedLocale]}
-										</Link>
-										{index < locales.length - 1 && (
-											<span className="mx-2 text-foreground/35">/</span>
-										)}
+		<SecondaryPage
+			locale={locale}
+			path="/about"
+			figure={<DotModel scene="keycap" />}
+			{...(pageCopy[locale] ?? pageCopy.en)}
+			contents={sections.map(({ title }, index) => ({
+				id: sectionIds[index],
+				title,
+			}))}
+			back={t("back")}
+		>
+			<MarkdownDocuments
+				texts={sections.flatMap(({ intro, details, entries }) => [
+					intro,
+					details,
+					...entries.map(({ content }) => content),
+				])}
+			>
+				{sections.map(({ title, intro, details, entries }, index) => (
+					<section id={sectionIds[index]} key={title}>
+						<SectionTitle icon={sectionIds[index]}>{title}</SectionTitle>
+						<div className="cv-paper cv-body">
+							<MarkdownText content={intro} />
+							<div className="cv-rows">
+								{entries.map((entry) => (
+									<div key={entry.title}>
+										<h3 className="cv-locale-sans">{entry.title}</h3>
+										<MarkdownText content={entry.content} />
 									</div>
-								);
-							})}
-						</nav>
-					</header>
-
-					<div className="cv-sections-stack">
-						{statementSections.map((section, index) => (
-							<section
-								id={index === 0 ? "accessibility" : "privacy"}
-								key={section.title}
-							>
-								<h2 className="cv-section-title mb-3 sm:mb-4">
-									{section.title}
-								</h2>
-								<div
-									className={`space-y-4 text-base text-foreground/85 leading-relaxed ${serifFontClass}`}
-								>
-									<MarkdownDocuments texts={[section.content]}>
-										<MarkdownText
-											content={section.content}
-											className={markdownClassName}
-										/>
-									</MarkdownDocuments>
-								</div>
-							</section>
-						))}
-					</div>
-				</article>
-
-				<div className="mb-3 sm:mb-4">
-					<Link
-						prefetch={false}
-						href={homePath}
-						className="cv-locale-sans text-base text-foreground/80 underline decoration-dashed underline-offset-2 hover:text-foreground hover:decoration-solid"
-					>
-						{copy.backToCv}
-					</Link>
-				</div>
-			</div>
-		</main>
+								))}
+							</div>
+							<MarkdownText content={details} className="cv-margin-text" />
+						</div>
+					</section>
+				))}
+			</MarkdownDocuments>
+		</SecondaryPage>
 	);
 }

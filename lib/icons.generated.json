@@ -40,6 +40,9 @@
 			}
 		},
 		"icons": {
+			"arrow-left-line": {
+				"body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 12h15m-10 5.657L4.343 12L10 6.343\"/>"
+			},
 			"arrow-right-up-fill": {
 				"body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M17.657 6.343L6.343 17.657M18 14V6h-8\"/>"
 			},

@@ -3,6 +3,7 @@ import { switch2 } from "./console";
 import { assembly, factory, sketch } from "./figures";
 import { decks, guitar, knobs, panels, tablet } from "./games";
 import { drums } from "./gitadora";
+import { keycap } from "./keycap";
 import { kirby } from "./kirby";
 import { ez2on } from "./ez2on";
 import { djmax } from "./logos";
@@ -15,6 +16,8 @@ import { blocks, clapper } from "./toys";
 import { gpu, laptop, page, ship } from "./work";
 
 const drawn = {
+	// The site itself
+	keycap,
 	// Papers
 	assembly,
 	sketch,

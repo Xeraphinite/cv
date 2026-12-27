@@ -58,7 +58,8 @@
 		"company": "Company",
 		"date": "Date",
 		"description": "Description",
-		"in": "in",
+		"degree": "{degree} in {area}",
+		"expectedNote": "(Expected)",
 		"expected": "Expected",
 		"keyAchievements": "Key Achievements",
 		"publishedIn": "Published in",
@@ -88,7 +89,8 @@
 		"viewSlides": "View Slides"
 	},
 	"content": {
-		"lab": "LMD",
+		"you": "You",
+		"lab": "Laboratory of Media Dynamics",
 		"labAddress": "Kita 14, Nishi 9, Kita-ku, Sapporo",
 		"contact": "Contact",
 		"yearsOld": "years old",
@@ -135,6 +137,7 @@
 	},
 	"models": {
 		"role": "rotatable model",
+		"keycap": "A keycap that reads ü and smiles",
 		"assembly": "A gearbox that puts itself together",
 		"sketch": "A pencil draws a circle, which rises into a part",
 		"factory": "A small factory that ships boxes",
