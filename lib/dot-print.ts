@@ -11,13 +11,15 @@ const inks: readonly Rgb[] = [
 	[23, 22, 26],
 	[36, 66, 184],
 	[243, 163, 18],
-	[249, 162, 127],
+	[252, 201, 174],
+	[245, 138, 99],
+	[20, 31, 102],
 ];
 const screen = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 /** How the eye weighs red, green and blue. */
 const weight: Rgb = [0.3, 0.59, 0.11];
 /** Two inks far apart make a rough mix, so they are used only when it pays. */
-const roughness = 0.1;
+const roughness = 0.03;
 
 const apart = (a: Rgb, b: Rgb) =>
 	weight.reduce((sum, w, i) => sum + w * (a[i] - b[i]) ** 2, 0);

@@ -91,7 +91,7 @@
 - `section#about` should use the locale `navigation.about` label.
 - On `lg`, keep the first-column sticky panel near full viewport height with minimal outer margin and no extra gap between hero content and footer.
 - Hero card content stays vertically stacked: avatar, name, bio, contacts.
-- The hero portrait is the illustration printed in five inks (`lib/dot-print.ts`), with dots as large as those of the models. Paper is clear, so on white the figure stands on the page. In the dark it has light paper of its own. `pnpm optimize-images` prints the file, and `dot-portrait.tsx` prints it again where the zoom is not a whole number. Never scale it.
+- The hero portrait is the illustration printed in seven inks (`lib/dot-print.ts`), the version with an even skin that the owner chose, with dots as large as those of the models. Paper is clear, so on white the figure stands on the page. In the dark it has light paper of its own. `pnpm optimize-images` prints the file, and `dot-portrait.tsx` prints it again where the zoom is not a whole number. Never scale it.
 - On hover, focus or tap, the actual photo appears as an instant print: an off-white frame with a wide foot, fine grain, and no light reflection, because the paper is matt. A few words are written uphill across the photo in white (`photo-caption.tsx`), as outlines of an open face for each language. Keep them off the face, and keep the paper light in dark mode.
 - The hero signature uses outlined 壱城ラウラfont artwork, with `郑恪悠` in English and Chinese and `鄭恪悠` in Japanese. Keep the original font binary out of the repository because its license prohibits redistribution.
 - Always show both the hand-drawn name and its matching English line. Keep both independent of section and body typography.
