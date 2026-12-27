@@ -150,7 +150,6 @@ export function drums(): Scene {
 	];
 
 	return {
-		span: 7.1,
 		center: [0, 2.42, 0],
 		period: beat * chart.length,
 		frame(progress, clock) {

@@ -3,7 +3,7 @@
 import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
 	HoverCard,
 	HoverCardContent,
@@ -35,19 +35,28 @@ export function HeroLocation({ location, locale }: HeroLocationProps) {
 	const serifFontClass = getFontClass(locale, "serif");
 	const t = useTranslations();
 	const mapLabel = t("content.lab");
-	const [canRenderMap, setCanRenderMap] = useState(false);
+	const [canRenderMap, setCanRenderMap] = useState<boolean>();
 	const [hoverOpen, setHoverOpen] = useState(false);
 
-	useEffect(() => {
+	// Asking for WebGL is slow, so ask when the card first opens.
+	function changeOpen(open: boolean) {
+		setHoverOpen(open);
+		if (!open || canRenderMap !== undefined) return;
 		const canvas = document.createElement("canvas");
 		const webglContext =
 			canvas.getContext("webgl2") || canvas.getContext("webgl");
 		setCanRenderMap(Boolean(webglContext));
-	}, []);
+		webglContext?.getExtension("WEBGL_lose_context")?.loseContext();
+	}
 
+	const isMapped = MAPPED_LOCATIONS.has(location.trim().toLowerCase());
+	const Trigger = isMapped ? "button" : "span";
 	const trigger = (
-		<div className="cv-contact-link group">
-			<div className="relative h-4 w-4">
+		<Trigger
+			type={isMapped ? "button" : undefined}
+			className="cv-contact-link group text-start"
+		>
+			<span className="relative h-4 w-4 shrink-0">
 				<Icon
 					icon="mingcute:snow-line"
 					className="absolute inset-0 h-4 w-4 transition-opacity duration-200 group-hover:opacity-0"
@@ -56,21 +65,19 @@ export function HeroLocation({ location, locale }: HeroLocationProps) {
 					icon="mingcute:snow-fill"
 					className="absolute inset-0 h-4 w-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
 				/>
-			</div>
+			</span>
 			<span className={cn(serifFontClass, "break-words")}>{location}</span>
-		</div>
+		</Trigger>
 	);
 
-	if (!MAPPED_LOCATIONS.has(location.trim().toLowerCase())) {
-		return trigger;
-	}
+	if (!isMapped) return trigger;
 
 	return (
 		<HoverCard
 			openDelay={120}
 			closeDelay={120}
 			open={hoverOpen}
-			onOpenChange={setHoverOpen}
+			onOpenChange={changeOpen}
 		>
 			<HoverCardTrigger asChild>{trigger}</HoverCardTrigger>
 			<HoverCardContent

@@ -28,8 +28,9 @@
 
 ## Dot Models
 - `lib/dot-model` draws small solids in ink dots with a software renderer. It needs no WebGL and no 3D library. `render.ts` turns a frame into dots, `figures.ts` holds the paper scenes, `toys.ts`, `games.ts`, `gitadora.ts` and `logos.ts` hold the Trivia scenes, `marks.ts` turns traced logos into solids, and `mount.ts` handles input.
-- Show a scene through `components/ui/dot-model.tsx`. Register a new scene in `lib/dot-model/index.ts` and name it under `models` in every message file.
+- Show a scene through `components/ui/dot-model.tsx`. Register a new scene in `lib/dot-model/index.ts` and in the table of `dot-model.tsx`, which loads the scenes only when one is near, and name it under `models` in every message file.
 - Check a new scene in both themes. In the dark, black is the page: the renderer gives black parts a light rim, and a scene made of a logo sets `logo: true` so that its faces turn white.
+- `mount.ts` measures each model and fits it to the same size in its stage, centered, with equal space above and below. A scene sets no size of its own.
 - Keep a model still at rest. Hover, focus or a tap plays its scene. Dragging or the arrow keys turn it, and it swings back when released. With reduced motion nothing plays, and the model stays where it was left.
 - Let vertical swipes scroll the page. Take the ink from the text colour so that light and dark themes both work.
 - Keep every scene in the same style: a few plain solids, one light, a one-dot outline and no small text. For game characters and logos, see [Trivia](#trivia).
@@ -75,7 +76,7 @@
 
 ## Full Text Page
 - `/full` (`app/(cv)/[locale]/[page]/page.tsx`, `full-cv.tsx`) lists every record as plain text: education, publications, experience, awards, patents, copyrights and skills. Nothing is folded there. The link to it stands under `PDF` in the left column.
-- The 🥺 end mark closes the right column (`pleading-mark.tsx`). It shows ink dots at rest and its colours on hover, and pressing it goes back to the top.
+- The 🥺 end mark closes the right column (`pleading-mark.tsx`). It shows ink dots at rest and its colours on hover, and pressing it goes back to the top. In one column it is a ball (`lib/dot-model/plea.ts`), halfway between the last text and the footer. Pressed, it rolls off first and the page follows. Wide screens load no code for it.
 - Emoji in the texts print in one ink. Add new ones to `lib/emoji.ts` from Fluent Emoji High Contrast.
 
 ## Hero, Shell, TOC
@@ -84,7 +85,7 @@
 - CV page shell is one column by default and two columns at `lg`, with hero in column 1 and all other sections in column 2.
 - Keep second-column vertical padding at `py-2 sm:py-4 lg:py-6`.
 - Right column order on the home page is `about` -> `news` -> `publications` -> `skills` -> `trivia` -> `projects`, then the 🥺 end mark. Everything else is on the [full text page](#full-text-page).
-- `Xeraphinite` in the About text shows no reading at rest. `<SpokenName>` shows the phonetic reading on hover, focus or tap, and pressing it plays `public/audio/xeraphinite.mp3`. The recording loads on the first press only. Keep the reading out of the flow so that no text moves.
+- `Xeraphinite` in the About text looks like the other names with a sign: sans, medium weight, with a loudspeaker before it whose waves move while it speaks. It shows no reading at rest. `<SpokenName>` shows the phonetic reading on hover, focus or tap, and pressing it plays `public/audio/xeraphinite.txt`, an MP3 as a data URL. Do not request `.mp3`, `.wav` or `.ogg` files from the page, because download managers such as IDM take them over. The recording loads when the pointer first reaches the name. Keep the reading out of the flow so that no text moves.
 - Profile links in the About text look like the names in Skills: a small sign and the locale sans. `LINK_SIGNS` in `bio-section.tsx` maps each host to its icon.
 - `section#about` should use the locale `navigation.about` label.
 - On `lg`, keep the first-column sticky panel near full viewport height with minimal outer margin and no extra gap between hero content and footer.

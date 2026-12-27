@@ -1,10 +1,10 @@
 [hero]
 name = "郑恪悠"
 enName = "Keyou (Key) Zheng"
-location = "北海道札幌市"
+location = "札幌，北海道"
 age = ""
 bio = """
-你好！我是<HandName text="郑恪悠" reading="Zhèng|Kè|yōu" />，也就是 <SpokenName reading="/sərɑˈfiənət/" audio="/audio/xeraphinite.mp3">Xeraphinite</SpokenName>！
+你好！我是<HandName text="郑恪悠" reading="Zhèng|Kè|yōu" />，也就是 <SpokenName reading="/sərɑˈfiənət/" audio="/audio/xeraphinite.txt">Xeraphinite</SpokenName>！
 
 目前，我是一名<BioMark effect="research">科研新手</BioMark>、<BioMark effect="drift">CJK 语言<wbr />漂流者</BioMark><SideNote n="1">中文（zh-CN，母语）、粤语（zh-yue，母语）、English（en-US）、日本語（ja-JP，日常会话）、한국어（ko-KR，基础）、潮汕话（基础）。</SideNote>，也是<BioMark effect="craft">初级设计<wbr />工程师</BioMark>。科研和折腾代码<SideNote n="2">偏好的编程语言：TypeScript/JavaScript、Python、Rust（maybe not）。</SideNote>之外，我是个<BioMark effect="beat">音游狂人</BioMark>。我是北海道大学 LMD 实验室的研究生（research student）。
 

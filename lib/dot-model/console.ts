@@ -79,7 +79,6 @@ export function switch2(): Scene {
 	const beat = 2.2;
 
 	return {
-		span: 6.1,
 		center: [0, 1.0, 0],
 		period: beat,
 		frame(progress, clock) {

@@ -41,7 +41,6 @@ export function mark(name: MarkName): Scene {
 	const period = motion === "roll" ? 3.6 : 2.2;
 
 	return {
-		span: 4.4,
 		center: [0, height + 0.1, 0],
 		period,
 		frame(progress, clock) {

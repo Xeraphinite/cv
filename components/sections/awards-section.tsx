@@ -1,7 +1,7 @@
 "use client";
 
-import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
+import { SectionTitle } from "@/components/ui/section-title";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { formatToYearMonth } from "@/lib/date-format";
 
@@ -53,13 +53,7 @@ export function AwardsSection({ data }: AwardsSectionProps) {
 
 	return (
 		<section className="cv-section">
-			<h2 className="cv-section-title">
-				<Icon
-					icon="mingcute:medal-fill"
-					className="mr-3 inline-block size-[1em] align-[-0.12em] text-primary"
-				/>
-				{t("sections.awards")}
-			</h2>
+			<SectionTitle icon="awards">{t("sections.awards")}</SectionTitle>
 
 			<div className="cv-items-stack">
 				{data.map((award, index) => (

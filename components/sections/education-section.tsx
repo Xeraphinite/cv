@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionTitle } from "@/components/ui/section-title";
 import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import { formatToYearMonth } from "@/lib/date-format";
@@ -70,13 +71,7 @@ export function EducationSection({ data, config }: EducationSectionProps) {
 
 	return (
 		<section className="cv-section">
-			<h2 className="cv-section-title">
-				<Icon
-					icon="mingcute:mortarboard-fill"
-					className="mr-3 inline-block size-[1em] align-[-0.12em] text-primary"
-				/>
-				{tSection("education")}
-			</h2>
+			<SectionTitle icon="education">{tSection("education")}</SectionTitle>
 
 			<div className="cv-items-stack">
 				{data.map((education, index) => {

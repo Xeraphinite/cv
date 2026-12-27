@@ -82,7 +82,6 @@ export function blocks(): Scene {
 	const lap = 2.4;
 
 	return {
-		span: 4.7,
 		center: [0, 1.15, 0],
 		period: lap,
 		frame(_, clock) {
@@ -133,7 +132,6 @@ export function clapper(): Scene {
 	const lap = 1.5;
 
 	return {
-		span: 5,
 		center: [0, 1.3, 0],
 		period: lap,
 		frame(_, clock) {

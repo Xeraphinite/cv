@@ -50,8 +50,10 @@ export interface View {
 	height: number;
 	/** Model units across the picture. */
 	span: number;
-	/** The point that stays in the middle while the model turns. */
+	/** The point in the middle of the picture. */
 	center: Vec;
+	/** The model turns around the vertical line through this point. */
+	pivot: Vec;
 	yaw: number;
 	pitch: number;
 	dark: boolean;
@@ -419,6 +421,47 @@ const light = look(unit([0.34, 0.78, 0.53]));
 const shadowSize = 176;
 const homeAzimuth = 0.675;
 
+const eye = (pitch: number): Vec => [
+	Math.sin(homeAzimuth) * Math.cos(pitch),
+	Math.sin(pitch),
+	Math.cos(homeAzimuth) * Math.cos(pitch),
+];
+
+/**
+ * The size and the middle of a frame as the picture shows it, without smoke and
+ * shadows. The middle is as far from the eye as `pivot`.
+ */
+export function measure(
+	{ parts, strokes = [] }: Frame,
+	pitch: number,
+	pivot: Vec,
+) {
+	const { right, up, toward } = look(eye(pitch));
+	const depth = dot(pivot, toward);
+	const low = [Infinity, Infinity];
+	const high = [-Infinity, -Infinity];
+	const add = (p: Vec) => {
+		[right, up].forEach((axis, i) => {
+			const at = dot(p, axis);
+			low[i] = Math.min(low[i], at);
+			high[i] = Math.max(high[i], at);
+		});
+	};
+	for (const { mesh, matrix = identity } of parts) {
+		for (const face of mesh) {
+			for (const p of face.loops[0]) {
+				add(move(matrix, p));
+			}
+		}
+	}
+	strokes.flat().forEach(add);
+	const [x, y] = [0, 1].map((i) => (low[i] + high[i]) / 2);
+	const middle = [0, 1, 2].map(
+		(i) => right[i] * x + up[i] * y + toward[i] * depth,
+	) as Vec;
+	return { width: high[0] - low[0], height: high[1] - low[1], middle };
+}
+
 let buffers: Buffers = { depth: new Float32Array(0), face: new Int16Array(0) };
 let ink = new Float32Array(0);
 let cover = new Float32Array(0);
@@ -434,7 +477,7 @@ export function render(
 	color: number,
 	pixels: Uint32Array,
 ) {
-	const { width, height, span, center, dark } = view;
+	const { width, height, span, center, pivot, dark } = view;
 	const size = width * height;
 	if (buffers.depth.length !== size) {
 		buffers = { depth: new Float32Array(size), face: new Int16Array(size) };
@@ -444,8 +487,8 @@ export function render(
 
 	const spin = turn("y", view.yaw);
 	const table = compose(
-		place(center[0], 0, center[2]),
-		compose(spin, place(-center[0], 0, -center[2])),
+		place(pivot[0], 0, pivot[2]),
+		compose(spin, place(-pivot[0], 0, -pivot[2])),
 	);
 	const faces: Placed[] = [];
 	frame.parts.forEach(({ mesh, tone, matrix = identity }, part) => {
@@ -460,13 +503,8 @@ export function render(
 		}
 	});
 
-	const flat = Math.cos(view.pitch);
 	const camera: Camera = {
-		...look([
-			Math.sin(homeAzimuth) * flat,
-			Math.sin(view.pitch),
-			Math.cos(homeAzimuth) * flat,
-		]),
+		...look(eye(view.pitch)),
 		width,
 		height,
 		scale: width / span,

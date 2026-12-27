@@ -1,6 +1,6 @@
 "use client";
 
-import { PaperTexture } from "@paper-design/shaders-react";
+import { PaperTexture } from "@/components/ui/paper-texture";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 

@@ -54,7 +54,6 @@ export function arcaea(): Scene {
 	const lay = turn("x", -Math.PI / 2);
 
 	return {
-		span: 6,
 		center: [0, 0.66, 0],
 		period: bar,
 		frame(_, clock) {

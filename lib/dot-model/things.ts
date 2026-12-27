@@ -35,7 +35,6 @@ export function record(): Scene {
 	const turnTime = 2.2;
 
 	return {
-		span: 5.1,
 		center: [0, 0.5, 0],
 		period: turnTime,
 		frame(progress, clock) {

@@ -140,6 +140,7 @@ export function CVFooter({
 						<Tooltip>
 							<TooltipTrigger asChild>
 								<Link
+									prefetch={false}
 									href={forRobotsHref}
 									className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
 								>
@@ -154,6 +155,7 @@ export function CVFooter({
 						<Tooltip>
 							<TooltipTrigger asChild>
 								<Link
+									prefetch={false}
 									href={aboutWebsiteHref}
 									className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
 								>

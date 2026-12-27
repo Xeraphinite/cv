@@ -5,7 +5,7 @@ import type { Frame, Vec } from "./render";
  * from 0 to 1 and back. `clock` counts seconds while the scene is running.
  */
 export interface Scene {
-	span: number;
+	/** The model turns around the vertical line through this point. */
 	center: Vec;
 	frame: (progress: number, clock: number) => Frame;
 	/** Seconds after which `clock` may stop with the picture at rest. */

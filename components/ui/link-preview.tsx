@@ -102,6 +102,7 @@ export function LinkPreview({
 				sideOffset={8}
 				collisionPadding={16}
 				className="cv-link-preview"
+				link={href ? { href, external: true } : undefined}
 			>
 				{paper ? (
 					<PaperPreview paper={paper} />

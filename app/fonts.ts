@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n";
 
 export const spectral = Spectral({
 	subsets: ["latin"],
-	weight: ["400", "500", "600", "700", "800"],
+	weight: ["400", "500", "600", "700"],
 	style: ["normal", "italic"],
 	display: "swap",
 	variable: "--font-spectral",
@@ -84,7 +84,7 @@ export const kingHwaOldSong = localFont({
 const serifFamilies: Record<Locale, string[]> = {
 	en: [],
 	zh: ["Noto+Serif+SC:wght@400;700"],
-	ja: ["Zen+Old+Mincho:wght@400;700", "Zen+Antique"],
+	ja: ["Zen+Old+Mincho:wght@400;700"],
 };
 
 export function getSerifStylesheet(locale: Locale): string | null {

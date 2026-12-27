@@ -1,6 +1,4 @@
 import "../../globals.css";
-import "@fontsource/maple-mono/400.css";
-import "@fontsource/maple-mono/700.css";
 
 import { notFound } from "next/navigation";
 import { getMessages } from "next-intl/server";
@@ -47,9 +45,11 @@ export async function generateMetadata({
 		generator: "Next.js",
 		robots: "index, follow",
 		icons: {
-			icon: [{ url: "/icon.png", type: "image/png" }],
-			shortcut: ["/icon.png"],
-			apple: [{ url: "/icon.png", type: "image/png" }],
+			icon: [{ url: "/favicon.png", type: "image/png", sizes: "48x48" }],
+			shortcut: ["/favicon.png"],
+			apple: [
+				{ url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
+			],
 		},
 		alternates: {
 			canonical: localePath,
@@ -70,8 +70,8 @@ export async function generateMetadata({
 			images: [
 				{
 					url: "/icon.png",
-					width: 400,
-					height: 400,
+					width: 1024,
+					height: 1024,
 					alt: "Keyou Zheng",
 				},
 			],
@@ -105,7 +105,9 @@ export default async function LocaleLayout({
 
 	const messages = await getMessages({ locale: localeTyped });
 	const direction = getDirection(localeTyped);
-	const serifStylesheet = getSerifStylesheet(localeTyped);
+	// The Chinese home page is covered by the two checked local subsets.
+	const serifStylesheet =
+		localeTyped === "zh" ? null : getSerifStylesheet(localeTyped);
 	const lastUpdated = await getCVLastUpdated(localeTyped);
 	const umamiWebsiteId =
 		process.env.UMAMI_WEBSITE_ID || process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;

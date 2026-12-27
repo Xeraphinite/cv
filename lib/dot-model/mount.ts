@@ -1,7 +1,9 @@
-import { render } from "./render";
+import { measure, render, type Vec } from "./render";
 import { clamp, type Scene } from "./scene";
 
 const restPitch = 0.45;
+/** The share of the handle that every model fills at rest, whichever is reached first. */
+const fill = { width: 0.92, height: 0.83 };
 /** Radians per pixel dragged. */
 const drag = 0.012;
 /** How long a tap keeps a model running, in milliseconds. */
@@ -27,7 +29,8 @@ const near = (value: number, goal: number) => Math.abs(value - goal) < 0.002;
  *
  * Nothing runs at rest: the picture is drawn once and stays. Pointing at the
  * model plays its scene, and dragging turns it. When released it swings back,
- * so the page always comes to rest at the same view.
+ * so the page always comes to rest at the same view. The arrow keys turn it
+ * only when the handle is a slider.
  */
 export function mountModel(
 	handle: HTMLElement,
@@ -48,6 +51,9 @@ export function mountModel(
 	let ink = 0;
 	let dark = false;
 
+	let span = 1;
+	let middle: Vec = scene.center;
+
 	let yaw = 0;
 	let yawSpeed = 0;
 	let yawRest = 0;
@@ -66,14 +72,26 @@ export function mountModel(
 	let previous: Uint32Array | undefined;
 	let changed = 0;
 
+	/** Shows every model at the same size, in the middle of the handle. */
+	const fitScene = () => {
+		const box = measure(scene.frame(0, 0), restPitch, scene.center);
+		middle = box.middle;
+		span =
+			Math.max(
+				box.width / (handle.clientWidth * fill.width),
+				box.height / (handle.clientHeight * fill.height),
+			) * canvas.clientWidth;
+	};
+
 	const draw = () => {
 		render(
 			scene.frame(progress, clock),
 			{
 				width: canvas.width,
 				height: canvas.height,
-				span: scene.span,
-				center: scene.center,
+				span,
+				center: middle,
+				pivot: scene.center,
 				yaw,
 				pitch,
 				dark,
@@ -97,7 +115,9 @@ export function mountModel(
 		context.putImageData(image, 0, 0);
 	};
 
+	const turns = handle.role === "slider";
 	const announce = (angle: number) => {
+		if (!turns) return;
 		const degrees = Math.round((angle * 180) / Math.PI);
 		const value = ((degrees % 360) + 360) % 360;
 		handle.setAttribute("aria-valuenow", String(value));
@@ -175,6 +195,7 @@ export function mountModel(
 	};
 	const show = (next: () => Scene) => {
 		scene = next();
+		fitScene();
 		clock = 0;
 		finished = false;
 		if (pixels.length > 1 && !calm.matches) {
@@ -192,8 +213,8 @@ export function mountModel(
 		const density = window.devicePixelRatio || 1;
 		// Whole screen pixels per dot keep the screen even at any zoom.
 		const size = Math.max(1, Math.floor(density + 0.4));
-		const width = Math.round((handle.clientWidth * density) / size);
-		const height = Math.round((handle.clientHeight * density) / size);
+		const width = Math.round((canvas.clientWidth * density) / size);
+		const height = Math.round((canvas.clientHeight * density) / size);
 		if (!width || !height) {
 			return;
 		}
@@ -204,6 +225,7 @@ export function mountModel(
 			pixels = new Uint32Array(image.data.buffer);
 			previous = undefined;
 		}
+		fitScene();
 		draw();
 	};
 	/** Reads the page colours and reports whether they changed. */
@@ -325,6 +347,7 @@ export function mountModel(
 	handle.addEventListener(
 		"keydown",
 		(event) => {
+			if (!turns) return;
 			const quarter = Math.PI / 12;
 			if (event.key === "ArrowLeft") {
 				yawRest -= quarter;

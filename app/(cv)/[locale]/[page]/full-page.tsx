@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { CVMarkdown } from "@/components/sections/cv-markdown";
 import { FullCV } from "@/components/sections/full-cv";
 import { type Locale, localeLabels, locales } from "@/i18n";
 import { appConfig } from "@/lib/config/app-config";
@@ -37,6 +38,7 @@ export async function FullPage({ locale }: { locale: Locale }) {
 						{locales.map((supported) => (
 							<Link
 								key={supported}
+								prefetch={false}
 								href={createLocalizedPath("/full", supported)}
 								lang={supported}
 								hrefLang={supported}
@@ -48,9 +50,12 @@ export async function FullPage({ locale }: { locale: Locale }) {
 						))}
 					</nav>
 				</header>
-				<FullCV data={data} />
+				<CVMarkdown data={data} full>
+					<FullCV data={data} />
+				</CVMarkdown>
 				<p className="mt-10">
 					<Link
+						prefetch={false}
 						href={createLocalizedPath("/", locale)}
 						className="cv-locale-sans inline-url-link text-base"
 					>

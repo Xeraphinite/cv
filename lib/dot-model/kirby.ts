@@ -69,7 +69,6 @@ export function kirby(): Scene {
 	const facing = turn("y", 0.62);
 
 	return {
-		span: 5,
 		center: [0, 1.36, 0],
 		period: beat,
 		frame(progress, clock) {

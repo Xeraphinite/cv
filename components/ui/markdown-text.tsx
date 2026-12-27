@@ -1,22 +1,13 @@
 "use client";
 
-import { evaluateSync } from "@mdx-js/mdx";
+import { useMarkdownDocuments } from "./markdown-provider";
 import { Icon } from "@/components/ui/icon";
 import { LinkPreview } from "@/components/ui/link-preview";
-import { useMDXComponents } from "@mdx-js/react";
+import { MDXProvider, useMDXComponents } from "@mdx-js/react";
 import { useLocale } from "next-intl";
 import type { MDXComponents } from "mdx/types.js";
-import type {
-	AnchorHTMLAttributes,
-	ComponentType,
-	HTMLAttributes,
-} from "react";
-import { useEffect, useMemo, useState } from "react";
-import { Fragment, jsx, jsxs } from "react/jsx-runtime";
-import rehypeKatex from "rehype-katex";
-import remarkBreaks from "remark-breaks";
-import remarkGfm from "remark-gfm";
-import remarkMath from "remark-math";
+import type { AnchorHTMLAttributes, HTMLAttributes } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import {
 	decodeEmailFromClient,
 	encodeEmailForClient,
@@ -117,8 +108,6 @@ function MarkdownAnchor({
 	);
 }
 
-const EMOJI = new RegExp(Object.keys(inkEmoji).join("|"), "gu");
-
 /** An emoji in the ink of the text around it. */
 function InkEmoji({ children }: { children: string }) {
 	return (
@@ -192,27 +181,6 @@ function createMarkdownComponents(
 	};
 }
 
-function compileMarkdown(
-	source: string,
-	components: MDXComponents,
-): ComponentType<{ components?: MDXComponents }> | null {
-	try {
-		const evaluated = evaluateSync(source, {
-			Fragment,
-			jsx,
-			jsxs,
-			remarkPlugins: [remarkGfm, remarkBreaks, remarkMath],
-			rehypePlugins: [rehypeKatex],
-			useMDXComponents: () => components,
-		});
-
-		return evaluated.default;
-	} catch (error) {
-		console.error("Failed to evaluate markdown content:", error);
-		return null;
-	}
-}
-
 export function MarkdownText({
 	content,
 	className,
@@ -222,10 +190,7 @@ export function MarkdownText({
 	linkSigns,
 }: MarkdownTextProps) {
 	const locale = useLocale();
-	const normalizedContent = content
-		?.replace(/\r\n?/g, "\n")
-		.replace(EMOJI, "<InkEmoji>$&</InkEmoji>")
-		.trim();
+	const documents = useMarkdownDocuments();
 	const serifFontClass = getFontClass(locale, "serif");
 	const components = useMDXComponents(
 		useMemo(
@@ -240,14 +205,15 @@ export function MarkdownText({
 			[inline, linkSigns, mdxComponents, serifFontClass, showLinkIcon],
 		),
 	);
-	const Content = useMemo(
-		() =>
-			normalizedContent ? compileMarkdown(normalizedContent, components) : null,
-		[components, normalizedContent],
-	);
-
-	if (!normalizedContent) {
+	if (!content?.trim()) {
 		return null;
+	}
+
+	// Every text is on a prerendered page, so a missing one stops the build.
+	if (!documents.has(content)) {
+		throw new Error(
+			"Missing prerendered Markdown. Register the text in cv-markdown.tsx.",
+		);
 	}
 
 	const Wrapper = inline ? "span" : "div";
@@ -264,7 +230,9 @@ export function MarkdownText({
 				className,
 			)}
 		>
-			{Content ? <Content components={components} /> : normalizedContent}
+			<MDXProvider components={components} disableParentContext>
+				{documents.get(content)}
+			</MDXProvider>
 		</Wrapper>
 	);
 }

@@ -80,7 +80,6 @@ export function popkun(): Scene {
 	const beat = 0.9;
 
 	return {
-		span: 4.4,
 		center: [0, 1.5, 0],
 		period: beat,
 		frame(progress, clock) {
@@ -170,7 +169,6 @@ export function popn(): Scene {
 	const glass = compose(place(0, 2.62, 0.08), turn("x", -0.2));
 
 	return {
-		span: 5.7,
 		center: [0, 1.95, 0.3],
 		period: beat * chart.length,
 		frame(progress, clock) {

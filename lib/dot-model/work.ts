@@ -51,7 +51,6 @@ export function laptop(): Scene {
 	const beat = 3.4;
 
 	return {
-		span: 5.5,
 		center: [0, 1.28, -0.35],
 		period: beat,
 		frame(progress, clock) {
@@ -158,7 +157,6 @@ export function gpu(): Scene {
 	const spin = 0.9;
 
 	return {
-		span: 5.3,
 		center: [0, 1.2, 0],
 		period: 0,
 		frame(_, clock) {
@@ -238,7 +236,6 @@ export function ship(): Scene {
 	const beat = 3;
 
 	return {
-		span: 5.4,
 		center: [0, 1.05, 0],
 		period: beat,
 		frame(progress, clock) {
@@ -346,7 +343,6 @@ export function page(): Scene {
 	};
 
 	return {
-		span: 5.5,
 		center: [0, 1.65, 0],
 		period: beat,
 		frame(progress, clock) {

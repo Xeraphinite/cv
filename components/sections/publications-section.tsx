@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { SectionTitle } from "@/components/ui/section-title";
 import { DotModel, isSceneName } from "@/components/ui/dot-model";
 import { Icon } from "@/components/ui/icon";
 import { LinkPreview } from "@/components/ui/link-preview";
@@ -155,13 +156,9 @@ export function PublicationsSection({
 
 	return (
 		<section className="cv-section">
-			<h2 className="cv-section-title">
-				<Icon
-					icon="mingcute:book-6-fill"
-					className="mr-3 inline-block size-[1em] align-[-0.12em] text-primary"
-				/>
+			<SectionTitle icon="publications">
 				{t("sections.publications")}
-			</h2>
+			</SectionTitle>
 
 			<div className="cv-items-stack">
 				{sortedItems.map((publication, index) => (

@@ -1,5 +1,4 @@
 /* @import "tailwindcss-uikit-colors/selector.css"; */
-@import "katex/dist/katex.min.css";
 
 @tailwind base;
 @tailwind components;
@@ -433,23 +432,47 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	stroke-linecap: round;
 }
 
-/* A name that shows its reading when pointed at and says itself when pressed. */
+/* A name with a loudspeaker. It shows its reading when pointed at and says itself
+   when pressed. It looks like the other words that do something (.cv-word). */
 .cv-spoken-name {
 	position: relative;
-	border-radius: 0.25rem;
+	white-space: nowrap;
 	-webkit-tap-highlight-color: transparent;
 	touch-action: manipulation;
 }
 
-.cv-spoken-name:focus-visible {
-	outline: 2px solid hsl(var(--ring));
-	outline-offset: 2px;
+.cv-spoken-wave {
+	fill: none;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	/* The waves leave the loudspeaker one after the other while the name sounds. */
+	.cv-spoken-name[data-playing] .cv-spoken-wave {
+		animation: cv-spoken-wave 480ms ease-out infinite;
+	}
+
+	.cv-spoken-name[data-playing] .cv-spoken-wave + .cv-spoken-wave {
+		animation-delay: 120ms;
+	}
+}
+
+@keyframes cv-spoken-wave {
+	from {
+		opacity: 0.15;
+	}
+
+	50% {
+		opacity: 1;
+	}
 }
 
 /* Out of the flow, so that the line keeps its place when it appears. */
 .cv-spoken-reading {
 	position: absolute;
-	bottom: calc(100% - 0.45em);
+	bottom: calc(100% - 0.12em);
 	left: 50%;
 	opacity: 0;
 	color: hsl(var(--foreground) / 0.8);
@@ -460,14 +483,6 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	pointer-events: none;
 	translate: -50% 0;
 	white-space: nowrap;
-}
-
-.cv-spoken-reading svg {
-	display: inline-block;
-	width: 1em;
-	height: 1em;
-	margin-inline-end: 0.25em;
-	vertical-align: -0.14em;
 }
 
 .cv-spoken-name:is(:focus-visible, [data-active], [data-playing])
@@ -838,18 +853,218 @@ html[lang|="zh"] .cv-section-title {
 	line-height: 1.3;
 }
 
-/* Zen Antique is one heavy weight. A browser-made bold would blur it. */
 html[lang|="ja"] .cv-section-title {
-	font-family:
-		"Zen Antique", "Zen Old Mincho", "Noto Serif JP", "Hiragino Mincho ProN",
-		"Yu Mincho", serif;
-	font-size: 1.6875rem;
-	font-weight: 400;
-	font-synthesis: none;
+	@apply font-ja-sans;
 }
 
 .cv-section-title::after {
 	content: none;
+}
+
+/* A title's sign: Phosphor Duotone, with one part that moves on hover or tap. */
+.cv-title-icon {
+	display: inline-block;
+	overflow: visible;
+	width: 1.1em;
+	height: 1.1em;
+	margin-right: 0.45em;
+	vertical-align: -0.17em;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 16;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.cv-title-tone {
+	fill: currentColor;
+	opacity: 0.2;
+	stroke: none;
+}
+
+.cv-title-pips {
+	stroke-width: 24;
+}
+
+.cv-title-paper {
+	fill: hsl(var(--background));
+}
+
+.cv-title-page {
+	visibility: hidden;
+	transform-origin: 128px 128px;
+}
+
+/* Seen from its edge, the page is still one stroke wide. */
+.cv-title-page path:not(.cv-title-tone) {
+	stroke-width: 0.069em;
+	vector-effect: non-scaling-stroke;
+}
+
+.cv-title-line {
+	stroke-dasharray: 1;
+}
+
+.cv-title-bubbles {
+	opacity: 0;
+}
+
+[data-playing] {
+	& .cv-title-hand {
+		transform-origin: 112px 208px;
+		animation: cv-title-wave 760ms ease-in-out;
+	}
+
+	& .cv-title-line {
+		animation: cv-title-print 320ms cubic-bezier(0.77, 0, 0.175, 1) backwards;
+	}
+
+	& .cv-title-line + .cv-title-line {
+		animation-delay: 240ms;
+	}
+
+	& .cv-title-page {
+		visibility: visible;
+		animation: cv-title-turn 680ms cubic-bezier(0.45, 0, 0.35, 1) forwards;
+	}
+
+	& .cv-title-print {
+		animation: cv-title-reverse 680ms cubic-bezier(0.45, 0, 0.35, 1) forwards;
+	}
+
+	& .cv-title-wrench {
+		transform-origin: 172px 84px;
+		animation: cv-title-tighten 700ms cubic-bezier(0.45, 0, 0.35, 1);
+	}
+
+	& .cv-title-die {
+		transform-origin: 128px 128px;
+		animation: cv-title-roll 560ms cubic-bezier(0.45, 0, 0.35, 1);
+	}
+
+	& .cv-title-tassel {
+		transform-origin: 184px 126px;
+		animation: cv-title-swing 800ms ease-in-out;
+	}
+
+	& .cv-title-bubbles {
+		animation: cv-title-rise 760ms ease-out;
+	}
+
+	& .cv-title-glow {
+		animation: cv-title-glow 760ms ease-in-out;
+	}
+
+	& .cv-title-open {
+		animation: cv-title-spread 520ms ease-in-out;
+		--to: -10px;
+	}
+
+	& .cv-title-close {
+		animation: cv-title-spread 520ms ease-in-out;
+		--to: 10px;
+	}
+}
+
+@keyframes cv-title-wave {
+	25% {
+		transform: rotate(-9deg);
+	}
+	50% {
+		transform: rotate(5deg);
+	}
+	75% {
+		transform: rotate(-5deg);
+	}
+}
+
+@keyframes cv-title-print {
+	from {
+		stroke-dashoffset: 1;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+/* The free edge rises while the page is on its way, and its back is blank. */
+@keyframes cv-title-turn {
+	50% {
+		transform: scaleX(0.02) skewY(-10deg);
+	}
+	50.1% {
+		transform: scaleX(-0.02) skewY(10deg);
+	}
+	to {
+		transform: scaleX(-1);
+	}
+}
+
+@keyframes cv-title-reverse {
+	0%,
+	49.9% {
+		opacity: 1;
+	}
+	50%,
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes cv-title-tighten {
+	50% {
+		transform: rotate(-20deg);
+	}
+}
+
+@keyframes cv-title-roll {
+	to {
+		transform: rotate(90deg);
+	}
+}
+
+@keyframes cv-title-swing {
+	30% {
+		transform: rotate(9deg);
+	}
+	65% {
+		transform: rotate(-5deg);
+	}
+}
+
+@keyframes cv-title-rise {
+	0% {
+		opacity: 0;
+	}
+	30% {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+		transform: translateY(-60px);
+	}
+}
+
+@keyframes cv-title-glow {
+	50% {
+		opacity: 0.6;
+	}
+}
+
+@keyframes cv-title-spread {
+	50% {
+		transform: translateX(var(--to));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-title-icon * {
+		animation: none !important;
+	}
+
+	.cv-title-page {
+		visibility: hidden !important;
+	}
 }
 
 /* Content cards preserve structure without covering the paper surface. */
@@ -923,14 +1138,6 @@ html[lang|="ja"] .cv-section-title {
 .cv-subtitle.lang-ja {
 	@apply font-ja-sans;
 	letter-spacing: 0;
-}
-
-/* Japanese entry names are set in the text face, one weight up. */
-html[lang|="ja"] :is(.cv-subtitle, .cv-paper h3 .cv-locale-sans) {
-	font-family:
-		var(--font-spectral), "Zen Old Mincho", "Noto Serif JP",
-		"Hiragino Mincho ProN", "Yu Mincho", serif;
-	font-weight: 700;
 }
 
 .cv-subtitle.lang-ko {
@@ -1035,6 +1242,8 @@ html[lang|="ja"] .cv-body {
 
 /* Models printed in ink dots. The canvas holds one pixel per dot. */
 .cv-model {
+	--spare: 2rem;
+	position: relative;
 	width: 12rem;
 	height: 10rem;
 	border-radius: 0.75rem;
@@ -1047,6 +1256,7 @@ html[lang|="ja"] .cv-body {
 }
 
 .cv-model--paper {
+	--spare: 1rem;
 	float: right;
 	width: 6.5rem;
 	height: 5.5rem;
@@ -1071,29 +1281,35 @@ html[lang|="ja"] .cv-body {
 	outline-offset: 2px;
 }
 
-.cv-model canvas {
-	display: block;
-	width: 100%;
-	height: 100%;
+/* The picture is larger than its box, so that a jump or a turn is not cut off. */
+.cv-model canvas,
+.cv-pleading canvas {
+	position: absolute;
+	inset: calc(-1 * var(--spare));
+	width: calc(100% + 2 * var(--spare));
+	height: calc(100% + 2 * var(--spare));
 	image-rendering: pixelated;
+	pointer-events: none;
 }
 
 /* One or two models above a text. Names in the text put others here. */
 .cv-model-stage {
 	display: flex;
 	justify-content: center;
+	/* The spare part of a picture must not widen the page. */
+	overflow-x: clip;
 }
 
 .cv-model-stage .cv-model {
 	flex: 0 1 10rem;
 	min-width: 0;
-	height: 8.375rem;
+	height: 7.75rem;
 }
 
 @media (min-width: 640px) {
 	.cv-model-stage .cv-model {
 		flex-basis: 12rem;
-		height: 10rem;
+		height: 8.75rem;
 	}
 }
 
@@ -1153,6 +1369,56 @@ html[lang|="ja"] .cv-body {
 	-webkit-tap-highlight-color: transparent;
 }
 
+.cv-pleading canvas {
+	display: none;
+}
+
+/* In one column the mark is a ball, halfway between the text and the footer. */
+@media (max-width: 1023px) {
+	.cv-pleading {
+		--spare: 1.5rem;
+		width: 6rem;
+		height: 6rem;
+		margin-block: 3rem -1.5rem;
+		touch-action: pan-y;
+	}
+
+	.cv-pleading canvas {
+		display: block;
+	}
+
+	.cv-pleading img {
+		display: none;
+	}
+}
+
+@media (max-width: 639px) {
+	.cv-pleading {
+		margin-bottom: -2.25rem;
+	}
+}
+
+/* Pressed, the ball rolls off towards the top, and the page follows. */
+.cv-pleading[data-active] canvas {
+	animation: cv-pleading-roll 900ms cubic-bezier(0.5, 0, 0.8, 0.5) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-pleading[data-active] canvas {
+		animation: none;
+	}
+}
+
+@keyframes cv-pleading-roll {
+	60% {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+		transform: translateY(-70vh);
+	}
+}
+
 .cv-pleading:focus-visible {
 	outline: 2px solid hsl(var(--ring));
 	outline-offset: 4px;
@@ -1164,32 +1430,32 @@ html[lang|="ja"] .cv-body {
 	transition: opacity 200ms ease-out;
 }
 
-.cv-pleading img:first-child {
+.cv-pleading img:first-of-type {
 	image-rendering: pixelated;
 }
 
-.dark .cv-pleading img:first-child {
+.dark .cv-pleading img:first-of-type {
 	filter: invert(1);
 }
 
-.cv-pleading img:last-child {
+.cv-pleading img:last-of-type {
 	opacity: 0;
 }
 
-.cv-pleading[data-active] img:first-child {
+.cv-pleading[data-active] img:first-of-type {
 	opacity: 0;
 }
 
-.cv-pleading[data-active] img:last-child {
+.cv-pleading[data-active] img:last-of-type {
 	opacity: 1;
 }
 
 @media (hover: hover) {
-	.cv-pleading:hover img:first-child {
+	.cv-pleading:hover img:first-of-type {
 		opacity: 0;
 	}
 
-	.cv-pleading:hover img:last-child {
+	.cv-pleading:hover img:last-of-type {
 		opacity: 1;
 	}
 }
@@ -1888,6 +2154,47 @@ html[lang|="ja"] .cv-body {
 
 .cv-contact-card-pdf > .cv-link-card {
 	flex-shrink: 0;
+}
+
+/* On a touch screen the whole card is the link, because the item itself opens the card. */
+.cv-card-link {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	color: inherit;
+	text-decoration: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.cv-card-link:active {
+	opacity: 0.7;
+}
+
+.cv-card-link:focus-visible {
+	outline: 2px solid hsl(var(--ring));
+	outline-offset: -2px;
+}
+
+.cv-card-link-label {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 0.625rem;
+	color: hsl(var(--muted-foreground));
+	font-family: var(--font-maple-mono), ui-monospace, monospace;
+	font-size: 0.6875rem;
+	letter-spacing: 0.02em;
+}
+
+.cv-card-link-label svg {
+	width: 1rem;
+	height: 1rem;
+}
+
+.cv-contact-card-email .cv-card-link-label {
+	margin: 0;
+	padding: 0.625rem 0.75rem;
+	background: hsl(var(--popover));
 }
 
 .cv-link-preview.cv-link-preview {

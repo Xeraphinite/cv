@@ -14,6 +14,7 @@ This file is now a table of contents for agent instructions. Detailed convention
 1. Align scope first: identify target section/page, locale impact (`en` / `zh` / `ja`), and whether change is UI, content, data, or architecture.
 2. Check source of truth before editing:
    - Content/data in `data/cv.toml` and `data/cv.{locale}.toml`.
+   - Run `pnpm fonts:build` for Chinese text changes and `pnpm optimize-images` after replacing the portrait or social image. Register new Markdown fields in [CV prerendering](docs/app-architecture.md#markdown--toml-loading).
    - The website and Typst PDFs share those files. Use `pnpm cv:pdf` to regenerate all downloads. Keep generated PDFs and the Typst workspace out of Git.
    - Routing/config/runtime in `lib/config/app-config.ts`, `app/`, and `middleware.ts`.
    - Styling/layout conventions in `app/globals.css` and section components.

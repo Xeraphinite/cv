@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MarkdownDocuments } from "@/components/sections/cv-markdown";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { type Locale, localeLabels, locales } from "@/i18n";
 import { appConfig } from "@/lib/config/app-config";
@@ -68,6 +69,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
 								return (
 									<div key={supportedLocale} className="flex items-center">
 										<Link
+											prefetch={false}
 											href={href}
 											lang={supportedLocale}
 											hrefLang={supportedLocale}
@@ -101,10 +103,12 @@ export function AboutPage({ locale }: { locale: Locale }) {
 								<div
 									className={`space-y-4 text-base text-foreground/85 leading-relaxed ${serifFontClass}`}
 								>
-									<MarkdownText
-										content={section.content}
-										className={markdownClassName}
-									/>
+									<MarkdownDocuments texts={[section.content]}>
+										<MarkdownText
+											content={section.content}
+											className={markdownClassName}
+										/>
+									</MarkdownDocuments>
 								</div>
 							</section>
 						))}
@@ -113,6 +117,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
 
 				<div className="mb-3 sm:mb-4">
 					<Link
+						prefetch={false}
 						href={homePath}
 						className="cv-locale-sans text-base text-foreground/80 underline decoration-dashed underline-offset-2 hover:text-foreground hover:decoration-solid"
 					>

@@ -28,7 +28,7 @@ export function CV({ data, locale, lastUpdated, socialProfiles }: CVProps) {
 	return (
 		<TooltipProvider delayDuration={120}>
 			<LinkPreviewProvider publications={publicationsData}>
-				<div className="cv-container cv-container--margin pt-4 pb-6 sm:pt-0 sm:pb-0 lg:pt-4 lg:pb-6">
+				<div className="cv-container cv-container--margin pt-4 sm:pt-0 lg:pt-4 lg:pb-6">
 					<div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-10">
 						<div className="pt-4 lg:sticky lg:top-4 lg:bottom-4 lg:flex lg:h-[calc(100vh-2rem)] lg:flex-col">
 							<section
@@ -53,7 +53,7 @@ export function CV({ data, locale, lastUpdated, socialProfiles }: CVProps) {
 							</div>
 						</div>
 
-						<div className="cv-sections-stack py-4">
+						<div className="cv-sections-stack pt-4 lg:pb-4">
 							{data.hero.bio && (
 								<section id="about">
 									<BioSection bio={data.hero.bio} />

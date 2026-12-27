@@ -2,12 +2,46 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
-import { type SceneName, scenes } from "@/lib/dot-model";
-import { type Model, mountModel } from "@/lib/dot-model/mount";
+import type { SceneName } from "@/lib/dot-model";
+import { markNames } from "@/lib/dot-model/marks";
+import type { Model } from "@/lib/dot-model/mount";
 import { cn } from "@/lib/utils";
 
+// Check the small registry against the full scene table at type check time.
+const drawn: Record<Exclude<SceneName, `mark:${string}`>, true> = {
+	assembly: true,
+	sketch: true,
+	factory: true,
+	laptop: true,
+	gpu: true,
+	ship: true,
+	page: true,
+	popn: true,
+	popkun: true,
+	guitar: true,
+	drums: true,
+	decks: true,
+	panels: true,
+	knobs: true,
+	djmax: true,
+	ez2on: true,
+	tablet: true,
+	arcaea: true,
+	blocks: true,
+	record: true,
+	clapper: true,
+	kirby: true,
+	switch2: true,
+	otome: true,
+	mathis: true,
+};
+const names = new Set([
+	...Object.keys(drawn),
+	...markNames.map((name) => `mark:${name}`),
+]);
+
 export const isSceneName = (name?: string): name is SceneName =>
-	name !== undefined && Object.hasOwn(scenes, name);
+	name !== undefined && names.has(name);
 
 interface DotModelProps {
 	scene: SceneName;
@@ -26,27 +60,51 @@ export function DotModel({ scene, playing, className }: DotModelProps) {
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const model = useRef<Model>(undefined);
 	const shown = useRef(scene);
+	const requested = useRef(playing);
+	const registry = useRef<typeof import("@/lib/dot-model").scenes>(undefined);
 
 	useEffect(() => {
-		if (!handle.current || !canvas.current) return;
-		model.current = mountModel(
-			handle.current,
-			canvas.current,
-			scenes[shown.current],
+		const target = handle.current;
+		const surface = canvas.current;
+		if (!target || !surface) return;
+		let disposed = false;
+		// Start the transfer before the renderer's 400px drawing threshold.
+		const near = new IntersectionObserver(
+			(entries) => {
+				if (!entries.some((entry) => entry.isIntersecting)) return;
+				near.disconnect();
+				void Promise.all([
+					import("@/lib/dot-model"),
+					import("@/lib/dot-model/mount"),
+				]).then(([{ scenes }, { mountModel }]) => {
+					if (disposed) return;
+					registry.current = scenes;
+					model.current = mountModel(target, surface, scenes[shown.current]);
+					if (requested.current || target.matches(":focus-visible, :hover")) {
+						model.current?.play(true);
+					}
+				});
+			},
+			{ rootMargin: "1200px" },
 		);
+		near.observe(target);
 		return () => {
+			disposed = true;
+			near.disconnect();
 			model.current?.remove();
 			model.current = undefined;
+			registry.current = undefined;
 		};
 	}, []);
 
 	useEffect(() => {
 		if (shown.current === scene) return;
 		shown.current = scene;
-		model.current?.show(scenes[scene]);
+		if (registry.current) model.current?.show(registry.current[scene]);
 	}, [scene]);
 
 	useEffect(() => {
+		requested.current = playing;
 		if (playing !== undefined) model.current?.play(playing);
 	}, [playing]);
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionTitle } from "@/components/ui/section-title";
 import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
@@ -20,13 +21,9 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
 
 	return (
 		<section className="cv-section">
-			<h2 className="cv-section-title">
-				<Icon
-					icon="mingcute:light-fill"
-					className="mr-3 inline-block size-[1em] align-[-0.12em] text-primary"
-				/>
+			<SectionTitle icon="patents">
 				{t("sections.selectedProjects")}
-			</h2>
+			</SectionTitle>
 
 			<div className="cv-items-stack">
 				{projects.map((project) => (

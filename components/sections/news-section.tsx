@@ -1,7 +1,7 @@
 "use client";
 
-import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
+import { SectionTitle } from "@/components/ui/section-title";
 import { LinkPreview } from "@/components/ui/link-preview";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { formatToYearMonth } from "@/lib/date-format";
@@ -71,13 +71,7 @@ export function NewsSection({ data }: NewsSectionProps) {
 
 	return (
 		<section className="cv-section">
-			<h2 className="cv-section-title">
-				<Icon
-					icon="mingcute:news-fill"
-					className="mr-3 inline-block size-[1em] align-[-0.12em] text-primary"
-				/>
-				{t("sections.news")}
-			</h2>
+			<SectionTitle icon="news">{t("sections.news")}</SectionTitle>
 
 			<div className="cv-items-stack">
 				{sortedItems.map((item, index) => (

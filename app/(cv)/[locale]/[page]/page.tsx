@@ -1,4 +1,8 @@
+import "@fontsource/maple-mono/400.css";
+import "@fontsource/maple-mono/700.css";
+import "katex/dist/katex.min.css";
 import type { Metadata } from "next";
+import { getSerifStylesheet } from "@/app/fonts";
 import type { Locale } from "@/i18n";
 import { AboutPage, aboutMetadata } from "./about-page";
 import { FullPage, fullMetadata } from "./full-page";
@@ -23,9 +27,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function SecondaryPage({ params }: Props) {
 	const { locale, page } = await params;
-	return page === "about" ? (
-		<AboutPage locale={locale as Locale} />
-	) : (
-		<FullPage locale={locale as Locale} />
+	// The local Chinese subsets have no symbols, which these longer texts use.
+	const symbols = locale === "zh" ? getSerifStylesheet(locale) : null;
+	return (
+		<>
+			{symbols ? (
+				<link rel="stylesheet" href={symbols} precedence="default" />
+			) : null}
+			{page === "about" ? (
+				<AboutPage locale={locale as Locale} />
+			) : (
+				<FullPage locale={locale as Locale} />
+			)}
+		</>
 	);
 }

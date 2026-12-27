@@ -22,10 +22,11 @@
 - For Cloudflare Pages builds, non-static App Router route handlers, including `llms.txt` and `about.md`, must export `runtime = "edge"`.
 - For Cloudflare Pages builds, a prerendered page below `/[locale]` must end in a dynamic segment, or `next-on-pages` refuses the whole build. `/full` and `/about` are therefore `app/(cv)/[locale]/[page]` with `generateStaticParams` and `dynamicParams = false`. Do not move it to Edge, because MDX is evaluated at render time. `pnpm build` does not catch this: before pushing a new route, run `pnpm dlx @cloudflare/next-on-pages@1` on Linux or WSL.
 - For Cloudflare Pages builds with `next-on-pages`, keep locale routing in root `middleware.ts`.
+- Give links between pages `prefetch={false}`. Cloudflare Pages answers the prefetch with a 404.
 
 ## Markdown / TOML Loading
-- `components/ui/markdown-text.tsx` uses the MDX runtime (`@mdx-js/react` + `@mdx-js/mdx`); preserve current inline-link styling and paragraph spacing.
-- Markdown math is enabled via `remark-math` + `rehype-katex`; support inline `$...$` and block `$$...$$` in TOML/Markdown content.
+- `CVMarkdown` evaluates trusted CV text during prerendering, so the MDX compiler never reaches the browser. Register new Markdown fields in `cvTexts` in `components/sections/cv-markdown.tsx`. A page with other texts wraps them in `MarkdownDocuments`. The client resolves the interactive components in their original contexts. The build stops when a text is missing.
+- The full text route imports KaTeX and Maple Mono CSS. If another page gains math or code, include the corresponding CSS there too. Markdown math is enabled via `remark-math` + `rehype-katex`; support inline `$...$` and block `$$...$$` in TOML/Markdown content.
 - Keep KaTeX sizing in Markdown aligned to body text (`.markdown-text-root .katex { font-size: 1em; }`).
 - `MarkdownText` block paragraphs should default to `text-base`.
 - Do not wrap `MarkdownText` content in an outer `<a>` when the markdown may already contain links.

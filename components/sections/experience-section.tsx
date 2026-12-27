@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { SectionTitle } from "@/components/ui/section-title";
 import { Icon } from "@/components/ui/icon";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { formatToYearMonth } from "@/lib/date-format";
@@ -42,13 +43,7 @@ export function ExperienceSection({ data }: ExperienceSectionProps) {
 
 	return (
 		<section className="cv-section">
-			<h2 className="cv-section-title">
-				<Icon
-					icon="mingcute:telescope-fill"
-					className="mr-3 inline-block size-[1em] align-[-0.12em] text-primary"
-				/>
-				{t("sections.experience")}
-			</h2>
+			<SectionTitle icon="experience">{t("sections.experience")}</SectionTitle>
 
 			<div className="cv-items-stack">
 				{data.map((experience, index) => (

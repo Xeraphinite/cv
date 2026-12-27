@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon } from "@/components/ui/icon";
+import { SectionTitle } from "@/components/ui/section-title";
 import { useTranslations } from "next-intl";
 import { formatToYearMonth } from "@/lib/date-format";
 import { createOwnerNameMatcher } from "./author-name-utils";
@@ -96,13 +96,7 @@ export function PatentsSection({
 
 	return (
 		<section className="cv-section">
-			<h2 className="cv-section-title">
-				<Icon
-					icon="mingcute:light-fill"
-					className="mr-3 inline-block size-[1em] align-[-0.12em] text-primary"
-				/>
-				{t("sections.patents")}
-			</h2>
+			<SectionTitle icon="patents">{t("sections.patents")}</SectionTitle>
 
 			<div className="cv-items-stack">
 				{sortedItems.map((patent, index) => (

@@ -70,7 +70,6 @@ export function decks(): Scene {
 	const chart = pattern("1 3 5 7 24 6 1 35 2 46 7 135", 0.2);
 
 	return {
-		span: 6.1,
 		center: [0, 0.5, 0],
 		period: chart.period,
 		frame(progress, clock) {
@@ -114,7 +113,6 @@ export function panels(): Scene {
 	const beat = 2.4;
 
 	return {
-		span: 5.2,
 		center: [0, 1.25, 0],
 		period: beat,
 		frame(progress, clock) {
@@ -164,7 +162,6 @@ export function knobs(): Scene {
 	const chart = pattern("1 2 3 4 l 23 14 r 1 3 2 4 lr 14", 0.21);
 
 	return {
-		span: 5.6,
 		center: [0, 0.5, 0],
 		period: chart.period,
 		frame(progress, clock) {
@@ -214,7 +211,6 @@ export function tablet(): Scene {
 	const beat = 0.75;
 
 	return {
-		span: 5.5,
 		center: [0, 0.75, 0],
 		period: beat * spots.length,
 		frame(progress, clock) {
@@ -306,7 +302,6 @@ export function guitar(): Scene {
 	const chart = pattern("1 2 3 12 5 4 3 23 1 3 45 2", beat);
 
 	return {
-		span: 5.6,
 		center: [0, 1.75, 0],
 		period: chart.period,
 		frame(progress, clock) {

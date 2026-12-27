@@ -69,7 +69,6 @@ export function assembly(): Scene {
 	const upright = compose(place(0, half, 0), turn("y", Math.PI / 2));
 
 	return {
-		span: 5.5,
 		center: [0, 1.2, 0],
 		period: 0,
 		frame(progress, clock) {
@@ -141,7 +140,6 @@ export function sketch(): Scene {
 	const length = 2.3;
 
 	return {
-		span: 5.5,
 		center: [0, 1.35, 0],
 		period: length,
 		once: true,
@@ -239,7 +237,6 @@ export function factory(): Scene {
 	const lap = 3.2;
 
 	return {
-		span: 5.9,
 		center: [0.2, 1.75, 0],
 		period: lap / 2,
 		frame(progress, clock) {

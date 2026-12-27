@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon } from "@/components/ui/icon";
+import { SectionTitle } from "@/components/ui/section-title";
 import { useTranslations } from "next-intl";
 import { formatToYearMonth } from "@/lib/date-format";
 import { createOwnerNameMatcher } from "./author-name-utils";
@@ -85,13 +85,7 @@ export function CopyrightsSection({
 
 	return (
 		<section className="cv-section">
-			<h2 className="cv-section-title">
-				<Icon
-					icon="mingcute:book-6-fill"
-					className="mr-3 inline-block size-[1em] align-[-0.12em] text-primary"
-				/>
-				{t("sections.copyrights")}
-			</h2>
+			<SectionTitle icon="copyrights">{t("sections.copyrights")}</SectionTitle>
 
 			<div className="cv-items-stack">
 				{sortedItems.map((copyright, index) => (

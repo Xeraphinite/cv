@@ -469,10 +469,10 @@ function mapTomlToCVData(source: TomlCVData): CVData {
 			aliases: (profile.aliases ?? []).map(cleanText).filter(Boolean),
 			furiganaName: cleanText(profile.furigana_name ?? ""),
 			furigana: cleanText(profile.furigana ?? ""),
-			avatar: cleanText(
+			avatar: preparedImage(
 				profile.avatar ?? "/images/avatar/avatar-illustrated.png",
 			),
-			portrait: cleanText(profile.portrait ?? ""),
+			portrait: preparedImage(profile.portrait ?? ""),
 			location: cleanText(profile.location_label ?? ""),
 			age: "",
 			position: cleanText(profile.position ?? ""),
@@ -743,6 +743,19 @@ function mapProjectTechItem(
 		code: Boolean(value.code),
 		description: cleanText(value.description ?? ""),
 	};
+}
+
+// Map only the originals processed by pnpm optimize-images.
+function preparedImage(value: string) {
+	const path = cleanText(value);
+	switch (path) {
+		case "/images/avatar/avatar-illustrated.png":
+			return "/images/avatar/avatar-illustrated.webp";
+		case "/images/avatar/portrait-original.jpg":
+			return "/images/avatar/portrait-original.webp";
+		default:
+			return path;
+	}
 }
 
 function cleanText(value: string): string {

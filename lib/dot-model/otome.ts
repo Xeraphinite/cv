@@ -318,7 +318,6 @@ export function mathis(): Scene {
 	const beat = 3;
 
 	return {
-		span: 5.3,
 		center: [0, 2.05, 0],
 		period: beat,
 		frame(progress, clock) {
@@ -392,7 +391,6 @@ export function otome(): Scene {
 	const beat = 2.8;
 
 	return {
-		span: 6.1,
 		center: [0, 1.85, 0],
 		period: beat,
 		frame(progress, clock) {

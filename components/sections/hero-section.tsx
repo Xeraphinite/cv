@@ -186,6 +186,8 @@ function ObfuscatedEmailLabel({ email }: { email: string }) {
 
 interface ContactHoverCardProps {
 	children: ReactNode;
+	/** Where the item leads. A finger gets there through the card. */
+	href?: string;
 	platform: SocialPlatformKey;
 	icon: string | IconifyIcon;
 	title: string;
@@ -255,7 +257,7 @@ function ContactCardContent({
 	profileName,
 	position,
 	socialProfiles,
-}: Omit<ContactHoverCardProps, "children">) {
+}: Omit<ContactHoverCardProps, "children" | "href">) {
 	if (platform === "email") {
 		return (
 			<div className="cv-email-envelope">
@@ -478,6 +480,7 @@ function ContactCardContent({
 
 function ContactHoverCard({
 	children,
+	href,
 	platform,
 	...contentProps
 }: ContactHoverCardProps) {
@@ -503,6 +506,19 @@ function ContactHoverCard({
 				sideOffset={10}
 				collisionPadding={16}
 				className={`cv-contact-card ${variantClass}`}
+				link={
+					href
+						? {
+								href,
+								external: contentProps.external,
+								// The other cards end with their own line for the action.
+								label:
+									platform === "email" || platform === "github"
+										? contentProps.action
+										: undefined,
+							}
+						: undefined
+				}
 			>
 				<ContactCardContent platform={platform} {...contentProps} />
 			</HoverCardContent>
@@ -527,7 +543,10 @@ export function HeroSection({
 	useEffect(() => {
 		const controller = new AbortController();
 
-		fetch("/api/social-profiles", { signal: controller.signal })
+		fetch("/api/social-profiles", {
+			signal: controller.signal,
+			priority: "low",
+		})
 			.then((response) => {
 				if (!response.ok) throw new Error("Profile refresh failed");
 				return response.json() as Promise<SocialProfileData>;
@@ -717,7 +736,7 @@ export function HeroSection({
 
 										if (isClickable) {
 											return (
-												<ContactHoverCard key={key} {...hoverCard}>
+												<ContactHoverCard key={key} href={href} {...hoverCard}>
 													<a
 														href={href}
 														target={external ? "_blank" : undefined}
@@ -791,6 +810,10 @@ export function HeroSection({
 										sideOffset={10}
 										collisionPadding={16}
 										className="cv-contact-card cv-contact-card-pdf"
+										link={{
+											href: cvPdfPath(locale, lastUpdated),
+											download: pdfFileName,
+										}}
 									>
 										{/* The build writes this image, so skip the image optimizer. */}
 										<Image
@@ -817,6 +840,7 @@ export function HeroSection({
 
 								<HoverTip tip={t("full.description")}>
 									<Link
+										prefetch={false}
 										href={createLocalizedPath("/full", locale as Locale)}
 										className="cv-contact-link group"
 									>

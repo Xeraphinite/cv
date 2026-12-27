@@ -1,4 +1,4 @@
-// Builds app/fonts/KingHwaOldSong.woff2 with the Chinese characters this site uses.
+// Subset the Chinese faces without changing their glyph outlines.
 // Run `pnpm fonts:build` after adding Chinese text. `--check` only reports gaps.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -30,6 +30,9 @@ const walk = (dir) =>
 
 // Latin stays out, so letters and digits fall through to Spectral.
 const wanted = new Set("，。、；：？！（）《》〈〉「」『』【】“”‘’—…·");
+// Frex is also used in mixed-script names, language choices and side notes.
+// Include punctuation, kana, Latin and symbols wherever the original has them.
+const sans = new Set(wanted);
 for (const file of [
 	"data/cv.toml",
 	"data/cv.zh.toml",
@@ -39,8 +42,15 @@ for (const file of [
 ]) {
 	for (const char of readFileSync(file, "utf8")) {
 		if (/\p{Script=Han}/u.test(char)) wanted.add(char);
+		if (char >= " ") sans.add(char);
 	}
 }
+
+const frexList = "app/fonts/FrexSansGB.txt";
+const weights = ["Regular", "Medium", "SemiBold", "Bold"];
+const frexFiles = weights.map((weight) => `FrexSansGB-${weight}.woff2`);
+const checksum = (path) =>
+	createHash("sha256").update(readFileSync(path)).digest("hex");
 
 const built = new Set(
 	existsSync(list) ? readFileSync(list, "utf8").trim() : "",
@@ -52,11 +62,61 @@ if (process.argv.includes("--check")) {
 		console.error(
 			`KingHwa OldSong lacks ${missing.join("")}. Run pnpm fonts:build.`,
 		);
-		process.exit(1);
+		process.exitCode = 1;
+	} else {
+		console.log(`KingHwa OldSong covers all ${wanted.size} characters.`);
 	}
-	console.log(`KingHwa OldSong covers all ${wanted.size} characters.`);
-	process.exit(0);
+	const [text, ...hashes] = readFileSync(frexList, "utf8").split(/\r?\n/);
+	const gaps = [...sans].filter((char) => !text.includes(char));
+	if (gaps.length) {
+		console.error(`Frex Sans GB needs ${gaps.join("")}. Run pnpm fonts:build.`);
+		process.exitCode = 1;
+	}
+	for (const [index, file] of frexFiles.entries()) {
+		if (checksum(join("app/fonts", file)) !== hashes[index]) {
+			console.error(`Stale ${file}. Run pnpm fonts:build.`);
+			process.exitCode = 1;
+		}
+	}
+	if (!process.exitCode)
+		console.log("All four Frex Sans GB subsets are current.");
+	process.exit(process.exitCode ?? 0);
 }
+
+function subset(input, output, characters, ...options) {
+	const command = process.env.PYFTSUBSET || "uvx";
+	const args = process.env.PYFTSUBSET
+		? []
+		: ["--from", "fonttools[woff]==4.60.1", "pyftsubset"];
+	const { status, error } = spawnSync(
+		command,
+		[
+			...args,
+			input,
+			`--text=${characters}`,
+			"--flavor=woff2",
+			"--layout-features=*",
+			...options,
+			`--output-file=${output}`,
+		],
+		{ stdio: "inherit" },
+	);
+	if (error) throw error;
+	if (status !== 0) process.exit(status ?? 1);
+}
+
+const sansText = [...sans].sort().join("");
+const hashes = frexFiles.map((file) => {
+	const output = join("app/fonts", file);
+	subset(join("scripts/fonts", file), output, sansText, "--name-IDs=*");
+	return checksum(output);
+});
+writeFileSync(frexList, [sansText, ...hashes, ""].join("\n"));
+console.log("Wrote all four Frex Sans GB subsets.");
+
+// Do not download or recompress OldSong when only the sans coverage changed.
+if (!missing.length && built.size === wanted.size && existsSync(font))
+	process.exit(0);
 
 const ttf = join(cache, "KingHwaOldSong.ttf");
 if (!existsSync(ttf)) {
@@ -65,27 +125,12 @@ if (!existsSync(ttf)) {
 	mkdirSync(cache, { recursive: true });
 	writeFileSync(ttf, Buffer.from(await response.arrayBuffer()));
 }
-const digest = createHash("sha256").update(readFileSync(ttf)).digest("hex");
+const digest = checksum(ttf);
 if (digest !== sha256) {
 	throw new Error(`${ttf} has an unexpected checksum. Delete it and retry.`);
 }
 
 const chars = [...wanted].sort().join("");
+subset(ttf, font, chars);
 writeFileSync(list, `${chars}\n`);
-const { status, error } = spawnSync(
-	"uvx",
-	[
-		"--from",
-		"fonttools[woff]==4.60.1",
-		"pyftsubset",
-		ttf,
-		`--text-file=${list}`,
-		"--flavor=woff2",
-		"--layout-features=*",
-		`--output-file=${font}`,
-	],
-	{ stdio: "inherit" },
-);
-if (error) throw error;
-if (status) process.exit(status);
 console.log(`Wrote ${font} with ${wanted.size} characters.`);

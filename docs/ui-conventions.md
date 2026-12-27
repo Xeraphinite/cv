@@ -5,24 +5,23 @@
 - Use `@/components/ui/icon` with complete Iconify IDs such as `mingcute:book-6-line`. The local subset is rendered in the initial HTML. Keep `lib/icons.generated.json` in Git. Both dev and build refresh it, or run `pnpm icons:build` independently.
 - Do not introduce new `lucide-react` icons in CV/layout features unless explicitly requested.
 - Use `mingcute:arrow-right-up-fill` for external links.
-- Use `mingcute:news-fill` for the News section header.
-- Use `mingcute:medal-fill` for Awards section headers and `mingcute:medal-line` for compact/stat contexts.
-- Use `mingcute:telescope-fill` for the Experience section header.
+- Use `mingcute:medal-line` for awards in compact/stat contexts.
+- Write a section heading with `SectionTitle` (`components/ui/section-title.tsx`). Its icon is Phosphor Duotone, drawn inline so that one part can move once on hover or tap. Move the part that moves on the real object: a page turns, a wrench turns around its bolt, lines are printed. Keep it under 900ms, without bounce, and still under reduced motion.
 - Use `mingcute:at-fill` in Experience item meta. Align its center with the company name's first line, including when the name wraps.
 - Use `mingcute:mortarboard-fill` for school-cap iconography in hero location UI.
 
 ## Typography
 - Use `Spectral` as the default serif family and `IBM Plex Sans` as the default sans family for English (`en`) content.
 - Keep localized sans typography within the IBM Plex family: use self-hosted `Frex Sans GB` for Simplified Chinese glyphs and `IBM Plex Sans JP` for Japanese glyphs, with Latin glyphs resolving to `IBM Plex Sans` first.
-- Each language has its own serif setting. Chinese body text uses `KingHwa OldSong`. Japanese body text uses `Zen Old Mincho`, with `Zen Antique` for section titles. Latin letters and digits in both come from `Spectral`. `zh-hant` and `ko` keep their `Noto Serif` variants.
-- Run `pnpm fonts:build` after adding Chinese text. `KingHwa OldSong` ships only the characters the site uses, and `pnpm cv:test` fails when one is missing. The author forbids altered glyphs, so subset the file but never edit it.
-- `KingHwa OldSong` and `Zen Antique` have one weight. Bold Chinese text switches to `Frex Sans GB`. Do not let the browser synthesize bold for either face.
-- `getSerifStylesheet` in `app/fonts.ts` loads Google serif families per locale. Add a family only to the locale that uses it.
+- Each language has its own serif setting. Chinese body text uses `KingHwa OldSong`. Japanese body text uses `Zen Old Mincho`. Section titles and entry names are sans in every language. Latin letters and digits in both come from `Spectral`. `zh-hant` and `ko` keep their `Noto Serif` variants.
+- Run `pnpm fonts:build` after adding Chinese text. Keep the four full Frex Sans GB sources under `scripts/fonts/` and commit the subsets and coverage lists under `app/fonts/`. The build uses FontTools via uvx or an installed `PYFTSUBSET` executable. Keep the Frex OFL notice with the web fonts. The reserved primary name is "Plex". Preserve KingHwa OldSong glyph outlines exactly. `pnpm cv:test` checks both families.
+- `KingHwa OldSong` has one weight. Bold Chinese text switches to `Frex Sans GB`. Do not let the browser synthesize bold.
+- `getSerifStylesheet` in `app/fonts.ts` loads Google serif families per locale. The Chinese home page uses the local subsets. The full text and About pages retain the Noto Serif SC fallback.
 - In localized UI copy, prefer `.cv-locale-sans` / `.cv-locale-serif` over raw Tailwind `font-sans` / `font-serif` so `en` stays IBM Plex while CJK locales use the matching Plex sans or locale-specific serif stack consistently.
 - Personal names written in Chinese characters should render in a locale-appropriate serif stack; on the English hero, the secondary Chinese name under the English name should use Chinese serif styling instead of English sans.
 - Do not use one language's serif as a fallback for another. Characters differ between Chinese and Japanese.
 - Use `Maple Mono` for code-like text.
-- Keep section titles at `text-2xl`. Japanese titles use 1.6875rem because `Zen Antique` looks smaller.
+- Keep section titles at `text-2xl` in every language.
 - Default body and description/detail copy to `text-base`; keep `text-sm` as the minimum size.
 - In rendered Markdown, keep clear paragraph-to-paragraph spacing.
 - Keep prose and inline Markdown links in normal text flow. For trailing icons, wrap the SVG in an ordinary inline `span.cv-inline-icon`. Inline padding reserves its width, and absolute positioning keeps it out of line breaking. A word joiner alone allows a break before an inline SVG in Chromium.
@@ -34,6 +33,7 @@
 - Use strict locale-aware line breaking for CJK prose and `text-wrap: pretty` for rendered Markdown.
 - Keep readable contrast for muted UI text; avoid overly faint muted text on badges or dense metadata.
 - Tooltip text should default to `font-sans`.
+- What opens on hover opens with a tap on a touch screen. A tap on a trigger with a hover card opens the card and never follows the link. A tap on the card follows it, so give `HoverCardContent` the `link`. A keyboard or screen reader press still follows the link directly.
 - Hover card and tooltip panels should use theme-aware popover surfaces.
 - Tooltip copy should add context beyond visible labels; avoid repeating button/link text.
 - Keep tooltip copy concise (typically one short phrase) and action-oriented.

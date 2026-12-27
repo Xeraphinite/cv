@@ -1,3 +1,4 @@
+import { CVMarkdown } from "@/components/sections/cv-markdown";
 import { CV } from "@/components/sections/cv";
 import { getCVData, getCVLastUpdated } from "@/lib/load-cv-data";
 import { getVerifiedSocialProfileData } from "@/lib/social-profile-data";
@@ -19,12 +20,14 @@ export default async function Home({
 	return (
 		<main className="min-h-screen bg-transparent">
 			<div className="flex justify-center p-0">
-				<CV
-					data={cvData}
-					locale={locale}
-					lastUpdated={lastUpdated}
-					socialProfiles={socialProfiles}
-				/>
+				<CVMarkdown data={cvData}>
+					<CV
+						data={cvData}
+						locale={locale}
+						lastUpdated={lastUpdated}
+						socialProfiles={socialProfiles}
+					/>
+				</CVMarkdown>
 			</div>
 		</main>
 	);

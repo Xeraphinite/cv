@@ -2,7 +2,7 @@
 
 import type { MDXComponents } from "mdx/types.js";
 import { useTranslations } from "next-intl";
-import { Icon } from "@/components/ui/icon";
+import { SectionTitle } from "@/components/ui/section-title";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { BioMark } from "./bio-mark";
 import { HandName } from "./hand-name";
@@ -34,13 +34,7 @@ export function BioSection({ bio }: BioSectionProps) {
 
 	return (
 		<section className="cv-section">
-			<h2 className="cv-section-title">
-				<Icon
-					icon="mingcute:user-3-fill"
-					className="mr-3 inline-block size-[1em] align-[-0.12em] text-primary"
-				/>
-				{t("navigation.about")}
-			</h2>
+			<SectionTitle icon="about">{t("navigation.about")}</SectionTitle>
 
 			<div className="cv-body text-foreground leading-relaxed">
 				<MarkdownText

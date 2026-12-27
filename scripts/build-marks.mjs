@@ -172,7 +172,7 @@ async function character(text) {
 		text: {
 			text,
 			font: "Frex Sans GB Bold",
-			fontfile: "app/fonts/FrexSansGB-Bold.woff2",
+			fontfile: "scripts/fonts/FrexSansGB-Bold.woff2",
 			width: SIZE,
 			height: SIZE,
 		},

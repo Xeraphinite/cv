@@ -27,6 +27,7 @@
 - Do not render a standalone hero role/title; keep identity and research context in the About copy.
 - Hero portrait sources live in `profile.avatar` (the default illustrated portrait) and optional `profile.portrait` (the original photograph shown in a hover/focus preview card).
 - Use `profile.summary` / `hero.bio` for the right-column About content. It follows the About part of the owner's GitHub profile README (`github.com/Xeraphinite`). The rest of that README is in Trivia.
+- After replacing a portrait or the square social image, run `pnpm optimize-images` and commit the generated WebP and icon files. Cloudflare Pages serves them at their stored size. The CV loader maps the original portrait paths to the prepared files.
 - About copy may use the registered `<BioMark icon="mingcute:…" effect="…">phrase</BioMark>` MDX component for small inline identity icons. Supported effects are `research`, `drift`, `craft`, `beat`, and `graduate`. `<SideNote n="1">note</SideNote>` adds a numbered margin note.
 - Use simplified `profile.furigana_name` as the animated original-script name in English and Chinese. Set the localized Japanese hero override `furiganaName = "鄭|恪|悠"` so it renders the Japanese/traditional `鄭` form.
 - In Japanese, split `profile.furigana` on `|` and center each reading over its corresponding signature character.
