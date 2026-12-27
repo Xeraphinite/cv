@@ -6,7 +6,12 @@ import { LinkPreview } from "@/components/ui/link-preview";
 import { MDXProvider, useMDXComponents } from "@mdx-js/react";
 import { useLocale } from "next-intl";
 import type { MDXComponents } from "mdx/types.js";
-import type { AnchorHTMLAttributes, HTMLAttributes } from "react";
+import type {
+	AnchorHTMLAttributes,
+	ComponentType,
+	HTMLAttributes,
+	ReactNode,
+} from "react";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import {
 	decodeEmailFromClient,
@@ -20,6 +25,9 @@ import { cn, getFontClass } from "@/lib/utils";
 /** Icon IDs by host name, with `mailto` for email links. */
 type LinkSigns = Record<string, string>;
 
+/** Wraps a link and shows a card for where it leads. */
+type LinkCard = ComponentType<{ href?: string; children: ReactNode }>;
+
 interface MarkdownTextProps {
 	content?: string;
 	className?: string;
@@ -27,6 +35,7 @@ interface MarkdownTextProps {
 	showLinkIcon?: boolean;
 	/** Links that carry a sign and look like the names in Skills. */
 	linkSigns?: LinkSigns;
+	linkCard?: LinkCard;
 	mdxComponents?: MDXComponents;
 }
 
@@ -54,11 +63,13 @@ function MarkdownAnchor({
 	children,
 	className,
 	href,
+	linkCard: Card,
 	linkSigns,
 	showLinkIcon,
 	title,
 	...props
 }: AnchorHTMLAttributes<HTMLAnchorElement> & {
+	linkCard: LinkCard;
 	linkSigns?: LinkSigns;
 	showLinkIcon: boolean;
 }) {
@@ -79,7 +90,7 @@ function MarkdownAnchor({
 	const sign = linkSigns?.[mailtoEmail ? "mailto" : hostOf(resolvedHref)];
 
 	return (
-		<LinkPreview href={resolvedHref}>
+		<Card href={resolvedHref}>
 			<a
 				{...props}
 				href={effectiveHref}
@@ -104,7 +115,7 @@ function MarkdownAnchor({
 					</span>
 				) : null}
 			</a>
-		</LinkPreview>
+		</Card>
 	);
 }
 
@@ -121,6 +132,7 @@ function createMarkdownComponents(
 	inline: boolean,
 	showLinkIcon: boolean,
 	linkSigns: LinkSigns | undefined,
+	linkCard: LinkCard,
 	serifFontClass: string,
 	mdxComponents: MDXComponents,
 ): MDXComponents {
@@ -148,6 +160,7 @@ function createMarkdownComponents(
 				{...props}
 				showLinkIcon={showLinkIcon}
 				linkSigns={linkSigns}
+				linkCard={linkCard}
 			/>
 		),
 		p: Paragraph,
@@ -188,6 +201,7 @@ export function MarkdownText({
 	mdxComponents = EMPTY_MDX_COMPONENTS,
 	showLinkIcon = true,
 	linkSigns,
+	linkCard = LinkPreview,
 }: MarkdownTextProps) {
 	const locale = useLocale();
 	const documents = useMarkdownDocuments();
@@ -199,10 +213,18 @@ export function MarkdownText({
 					inline,
 					showLinkIcon,
 					linkSigns,
+					linkCard,
 					serifFontClass,
 					mdxComponents,
 				),
-			[inline, linkSigns, mdxComponents, serifFontClass, showLinkIcon],
+			[
+				inline,
+				linkCard,
+				linkSigns,
+				mdxComponents,
+				serifFontClass,
+				showLinkIcon,
+			],
 		),
 	);
 	if (!content?.trim()) {

@@ -3,6 +3,7 @@ import { LinkPreviewProvider } from "@/components/ui/link-preview";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { CVData, SocialProfileData } from "@/lib/types/cv";
 import { BioSection } from "./bio-section";
+import { ContactsProvider } from "./contact-card";
 import { ownerOf, publicationsOf, skillsOf } from "./cv-content";
 import { HeroSection } from "./hero-section";
 import { NewsSection } from "./news-section";
@@ -27,77 +28,81 @@ export function CV({ data, locale, lastUpdated, socialProfiles }: CVProps) {
 
 	return (
 		<TooltipProvider delayDuration={120}>
-			<LinkPreviewProvider publications={publicationsData}>
-				<div className="cv-container cv-container--margin pt-4 sm:pt-0 lg:pt-4 lg:pb-6">
-					<div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-10">
-						<div className="pt-4 lg:sticky lg:top-4 lg:bottom-4 lg:flex lg:h-[calc(100vh-2rem)] lg:flex-col">
-							<section
-								id="hero"
-								className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto"
-							>
-								<HeroSection
-									data={data.hero}
-									locale={locale}
-									lastUpdated={lastUpdated}
-									socialProfiles={socialProfiles}
-								/>
-							</section>
-
-							<div className="hidden lg:block">
-								<CVFooter
-									compact
-									showPreferences
-									className="block max-w-none"
-									lastUpdated={lastUpdated}
-								/>
-							</div>
-						</div>
-
-						<div className="cv-sections-stack pt-4 lg:pb-4">
-							{data.hero.bio && (
-								<section id="about">
-									<BioSection bio={data.hero.bio} />
-								</section>
-							)}
-
-							{data.news && data.news.length > 0 && (
-								<section id="news">
-									<NewsSection data={data.news} />
-								</section>
-							)}
-
-							{publicationsData.length > 0 && (
-								<section id="publications">
-									<PublicationsSection
-										data={publicationsData}
-										{...ownerOf(data)}
+			<ContactsProvider hero={data.hero} socialProfiles={socialProfiles}>
+				<LinkPreviewProvider publications={publicationsData}>
+					<div className="cv-container cv-container--margin pt-4 sm:pt-0 lg:pt-4 lg:pb-6">
+						<div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-10">
+							<div className="pt-4 lg:sticky lg:top-4 lg:bottom-4 lg:flex lg:h-[calc(100vh-2rem)] lg:flex-col">
+								<section
+									id="hero"
+									className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto"
+								>
+									<HeroSection
+										data={data.hero}
+										locale={locale}
+										lastUpdated={lastUpdated}
 									/>
 								</section>
-							)}
 
-							{data.toolbox?.items.length ? (
-								<section id="skills">
-									<SkillsSection data={data.toolbox} skills={skillsOf(data)} />
-								</section>
-							) : null}
+								<div className="hidden lg:block">
+									<CVFooter
+										compact
+										showPreferences
+										className="block max-w-none"
+										lastUpdated={lastUpdated}
+									/>
+								</div>
+							</div>
 
-							{data.trivia?.items.length ? (
-								<section id="trivia">
-									<TriviaSection data={data.trivia} />
-								</section>
-							) : null}
+							<div className="cv-sections-stack pt-4 lg:pb-4">
+								{data.hero.bio && (
+									<section id="about">
+										<BioSection bio={data.hero.bio} />
+									</section>
+								)}
 
-							{projectsData.length > 0 && (
-								<section id="projects">
-									<ProjectsSection data={projectsData} />
-								</section>
-							)}
+								{data.news && data.news.length > 0 && (
+									<section id="news">
+										<NewsSection data={data.news} />
+									</section>
+								)}
 
-							<PleadingMark />
+								{publicationsData.length > 0 && (
+									<section id="publications">
+										<PublicationsSection
+											data={publicationsData}
+											{...ownerOf(data)}
+										/>
+									</section>
+								)}
+
+								{data.toolbox?.items.length ? (
+									<section id="skills">
+										<SkillsSection
+											data={data.toolbox}
+											skills={skillsOf(data)}
+										/>
+									</section>
+								) : null}
+
+								{data.trivia?.items.length ? (
+									<section id="trivia">
+										<TriviaSection data={data.trivia} />
+									</section>
+								) : null}
+
+								{projectsData.length > 0 && (
+									<section id="projects">
+										<ProjectsSection data={projectsData} />
+									</section>
+								)}
+
+								<PleadingMark />
+							</div>
 						</div>
 					</div>
-				</div>
-			</LinkPreviewProvider>
+				</LinkPreviewProvider>
+			</ContactsProvider>
 		</TooltipProvider>
 	);
 }

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { SectionTitle } from "@/components/ui/section-title";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { BioMark } from "./bio-mark";
+import { ContactPreview } from "./contact-card";
 import { HandName } from "./hand-name";
 import { SideNote } from "./side-note";
 import { SpokenName } from "./spoken-name";
@@ -41,6 +42,7 @@ export function BioSection({ bio }: BioSectionProps) {
 					className="[&_p]:text-lg"
 					content={bio}
 					linkSigns={LINK_SIGNS}
+					linkCard={ContactPreview}
 					mdxComponents={BIO_MDX_COMPONENTS}
 				/>
 			</div>
