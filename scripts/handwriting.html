@@ -17,9 +17,16 @@ main{--w:min(100vw - 372px,(100dvh - 40px)/1.0957);height:100dvh;display:grid;gr
 .cv-instant-image img{position:absolute;inset:0;width:100%;height:100%}
 canvas{position:absolute;z-index:2;inset:0;width:100%;height:100%;touch-action:none}
 #paper{cursor:crosshair}
-aside{width:100%;height:100%;display:flex;flex-direction:column;gap:18px;justify-content:center}
-.small{width:320px;transform:rotate(-2.6deg);flex:none;margin:0 auto}
+aside{width:100%;height:100%;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.small{width:min(320px,(100dvh - 560px)/1.0957);transform:rotate(-2.6deg);flex:none;margin:0 auto}
 .row{display:flex;gap:8px}
+#units{flex:2 1 auto}
+.row[hidden],[hidden]{display:none!important}
+label{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 8px;font-size:15px}
+label output{color:#666;font-size:14px;font-variant-numeric:tabular-nums}
+input[type=range]{grid-column:1/-1;width:100%;height:36px;margin:0;-webkit-appearance:none;appearance:none;background:linear-gradient(#d9d9d5,#d9d9d5) center/100% 6px no-repeat;border-radius:3px;touch-action:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:#1c1c1c;border:0}
+label.off{opacity:.35;pointer-events:none}
 button{flex:1 1 auto;min-height:48px;padding:0 8px;white-space:nowrap;border:0;border-radius:12px;background:#e6e6e2;color:inherit;font:inherit;touch-action:manipulation;transition:transform 120ms ease-out,background 150ms}
 button:active{transform:scale(.97)}
 button:disabled{opacity:.4}
@@ -27,36 +34,51 @@ button[aria-pressed=true]{background:#1c1c1c;color:#fff}
 .done{background:#1c1c1c;color:#fff;min-height:54px}
 .color::before{content:"";display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--c);vertical-align:-4px;margin-right:7px;box-shadow:0 0 0 1px #0003}
 .color[aria-pressed=true]::before{box-shadow:0 0 0 2px #fff}
+#bright{gap:0;justify-content:space-between}
+#bright button{flex:0 0 38px;width:38px;min-height:38px;padding:0;border-radius:50%;background:none;font-size:0}
+#bright button::before{width:30px;height:30px;margin:0;vertical-align:middle;box-shadow:none}
+#bright button[aria-pressed=true]::before{box-shadow:0 0 0 2px #f8f8f8,0 0 0 4px #1c1c1c}
 .size::before{content:"";display:inline-block;width:var(--s);height:var(--s);border-radius:50%;background:currentColor;vertical-align:middle;margin-right:8px}
 #say{margin:0;min-height:22px;text-align:center;font-size:14px;color:#666}
 @media (orientation:portrait){
-main{--w:min(100vw - 40px,(100dvh - 400px)/1.0957);grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:18px}
+main{--w:min(100vw - 40px,(100dvh - 530px)/1.0957);grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:18px}
 aside{height:auto;max-width:620px;gap:12px}.small{display:none}}
 </style>
 </head>
 <body>
 <main>
 <div class="print"><div class="look"><figure class="cv-instant-print"><div class="cv-instant-image"><img src="photo.webp" alt="" draggable="false"></div></figure></div><canvas id="paper"></canvas></div>
-<aside>
+<aside hidden>
 <div class="print small"><div class="look"><figure class="cv-instant-print"><div class="cv-instant-image"><img src="photo.webp" alt="" draggable="false"></div></figure></div><canvas id="mini"></canvas></div>
 <p id="say">直接写在大照片上，会自动保存</p>
-<div class="row" id="keys"></div>
-<div class="row" id="colors"></div>
-<div class="row" id="sizes"></div>
-<div class="row"><button id="undo">撤销</button><button id="clear">重写</button><button id="play">播放</button></div>
+<div class="row" id="modes"></div>
+<div class="row" data-in="write" id="keys"></div>
+<div class="row" data-in="paint pace"><div class="row" id="units"></div><button id="earlier" data-in="pace">往前</button><button id="later" data-in="pace">往后</button></div>
+<div class="row" data-in="write paint" id="colors"></div>
+<div class="row" data-in="write paint" id="bright"></div>
+<div class="row" data-in="write" id="sizes"></div>
+<label data-in="pace" id="some">选中的快慢<output></output><input type="range" id="speed" min="-3" max="3" step="0.1"></label>
+<label data-in="pace" id="rest">写之前先停<output></output><input type="range" id="pause" min="0" max="2000" step="50"></label>
+<label data-in="pace">整体快慢<output></output><input type="range" id="tempo" min="-2" max="2" step="0.1"></label>
+<div class="row" id="adapt-row"><button id="adapt">写好的黑白字都改成自动</button></div>
+<div class="row"><button id="undo">撤销</button><button id="redo">重做</button><button id="clear" data-in="write">清空</button><button id="remove" data-in="paint pace">删掉</button><button id="some-play" data-in="pace">播放选中</button><button id="play">播放</button></div>
 <button class="done" id="done">写好了</button>
 </aside>
 </main>
 <script type="module">
-import { inkLine, inkShape, inkTimes } from "./ink.js";
+import { adaptiveInk, inkLine, inkShape, inkTimes } from "./ink.js";
 const $ = (id) => document.getElementById(id);
 const paper = $("paper"), mini = $("mini");
 const KEYS = [["all", "通用"], ["zh", "中文"], ["en", "English"], ["ja", "日本語"]];
-const COLORS = [["#17161a", "黑"], ["#fcfcff", "白"], ["#c3c6cc", "银"]];
+const COLORS = [[adaptiveInk.name, "自动"], ["#17161a", "黑"], ["#fcfcff", "白"], ["#c3c6cc", "银"]];
+const BRIGHT = [["#f2263e", "红"], ["#ff7417", "橙"], ["#ffd01a", "黄"], ["#12c26b", "绿"], ["#16c5e6", "青"], ["#2a6fff", "蓝"], ["#9146ff", "紫"], ["#ff4fa0", "粉"]];
 const SIZES = [[0.012, "细"], [0.018, "中"], [0.026, "粗"]];
-const works = Object.fromEntries(KEYS.map(([key]) => [key, { strokes: [], past: [] }]));
+const works = Object.fromEntries(KEYS.map(([key]) => [key, { strokes: [], tempo: 1, past: [], future: [] }]));
 let key = "all", color = COLORS[0][0], size = SIZES[1][0];
-let live = null, penSeen = false, playing = 0, frame = 0;
+const places = await fetch("light.json").then((r) => r.json());
+const [photo, ...light] = [places.window, places.paper, places.photo].map((d) => new Path2D(d));
+let mode = "write", unit = "block", picked = new Set();
+let hold = null, live = null, penSeen = false, playing = 0, frame = 0;
 const work = () => works[key];
 const say = (text) => { $("say").textContent = text };
 
@@ -66,6 +88,13 @@ function fit(canvas) {
   const g = canvas.getContext("2d");
   g.setTransform(w, 0, 0, w, 0, 0);
   return g;
+}
+// The coordinates of the light places are those of a print that is 1000 wide.
+function ink(g, shape, color) {
+  if (color !== adaptiveInk.name) { g.fillStyle = color; g.fill(shape); return }
+  const within = (place, tone) => { g.save(); g.scale(0.001, 0.001); g.clip(place); g.scale(1000, 1000); g.fillStyle = tone; g.fill(shape); g.restore() };
+  within(photo, adaptiveInk.onDark);
+  for (const place of light) within(place, adaptiveInk.onLight);
 }
 const shapes = new WeakMap();
 function shapeOf(stroke) {
@@ -82,35 +111,155 @@ function draw(strokes = work().strokes, extra = live) {
     kept.width = paper.width; kept.height = paper.height;
     const k = kept.getContext("2d");
     k.setTransform(paper.width, 0, 0, paper.width, 0, 0);
-    for (const stroke of strokes) { k.fillStyle = stroke.color; k.fill(shapeOf(stroke)) }
+    for (const stroke of strokes) ink(k, shapeOf(stroke), stroke.color);
     keptFor = id;
   }
   g.clearRect(0, 0, 1, 2);
+  if (hold?.still) {
+    g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(hold.still, 0, 0); g.setTransform(paper.width, 0, 0, paper.width, 0, 0);
+    return drawChoice(g, (i) => picked.has(i));
+  }
+  if (mode !== "write" && !playing) return drawChoice(g);
   g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(kept, 0, 0); g.setTransform(paper.width, 0, 0, paper.width, 0, 0);
-  if (extra) { g.fillStyle = extra.color; g.fill(new Path2D(inkShape(inkLine(extra.points, extra.size)))) }
+  if (extra) ink(g, new Path2D(inkShape(inkLine(extra.points, extra.size))), extra.color);
+}
+// Strokes that follow each other closely are one block: a word, a date, an arrow.
+function apart(a, b) {
+  let least = 9;
+  for (let i = 0; i < a.length; i += 3) for (let k = 0; k < b.length; k += 3) least = Math.min(least, Math.hypot(a[i][0] - b[k][0], a[i][1] - b[k][1]));
+  return least;
+}
+function blocks() {
+  const all = [];
+  work().strokes.forEach((stroke, i, strokes) => {
+    const before = strokes[i - 1];
+    const known = before && Number.isInteger(before.block) && Number.isInteger(stroke.block);
+    const wait = before ? Math.min(1000, Math.max(0, stroke.points[0][3] - before.points.at(-1)[3])) : 0;
+    if (known ? before.block === stroke.block : before && apart(before.points, stroke.points) + wait * 0.00003 < 0.06) all.at(-1).push(i); else all.push([i]);
+  });
+  return all;
+}
+const units = () => (unit === "block" ? blocks() : work().strokes.map((_, i) => [i]));
+function drawChoice(g, wanted = () => true) {
+  const { strokes } = work(), marks = [];
+  for (const [n, group] of (hold?.units ?? units()).entries()) {
+    if (!wanted(group[0])) continue;
+    const points = group.flatMap((i) => strokes[i].points), edge = 0.018;
+    const xs = points.map((point) => point[0]), ys = points.map((point) => point[1]);
+    const x = Math.min(...xs) - edge, y = Math.min(...ys) - edge;
+    g.fillStyle = group.every((i) => picked.has(i)) ? (mode === "paint" ? "rgba(70,130,255,.28)" : "rgba(70,130,255,.5)") : unit === "block" ? "rgba(70,130,255,.2)" : "transparent";
+    g.beginPath(); g.roundRect(x, y, Math.max(...xs) - x + edge, Math.max(...ys) - y + edge, 0.014); g.fill();
+    if (mode === "pace" && (unit === "block" || group.every((i) => picked.has(i)))) marks.push([x, y, String(n + 1)]);
+  }
+  strokes.forEach((stroke, i) => { if (!wanted(i)) return; g.globalAlpha = mode === "pace" && picked.size && !picked.has(i) ? 0.45 : 1; ink(g, shapeOf(stroke), stroke.color) });
+  g.globalAlpha = 1;
+  // The place in the order, at the corner of the block.
+  const wide = paper.width, r = 11 * devicePixelRatio;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.font = `600 ${r * 1.15}px system-ui,sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
+  for (const [x, y, text] of marks) {
+    const cx = Math.max(r, x * wide), cy = Math.max(r, y * wide);
+    g.fillStyle = "#2f6fed"; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill(); g.fillStyle = "#fff"; g.fillText(text, cx, cy);
+  }
+  g.setTransform(wide, 0, 0, wide, 0, 0);
+}
+function withBlocks() {
+  const { strokes } = work(), named = [];
+  blocks().forEach((group, n) => { for (const i of group) { named[i] = { ...strokes[i], block: n }; shapes.set(named[i], shapeOf(strokes[i])) } });
+  return named;
+}
+// Moves the chosen blocks or strokes one place, together with their speed and wait.
+function move(step) {
+  stop(); const { strokes } = work(), old = remember();
+  const named = withBlocks();
+  const list = units().map((group) => ({ group, on: group.every((i) => picked.has(i)) }));
+  const order = step < 0 ? list.keys() : [...list.keys()].reverse();
+  for (const i of order) { const other = list[i + step]; if (list[i].on && other && !other.on) [list[i], list[i + step]] = [other, list[i]] }
+  const ways = list.flatMap(({ group }) => group);
+  if (ways.every((i, n) => i === n)) return;
+  keep(old); work().strokes = ways.map((i) => named[i]);
+  picked = new Set(ways.flatMap((i, n) => (picked.has(i) ? [n] : []))); refresh(); save();
+}
+function under([x, y]) {
+  let best = null, least = 0.05;
+  for (const group of units()) for (const i of group) for (const point of work().strokes[i].points) {
+    const far = Math.hypot(point[0] - x, point[1] - y);
+    if (far < least) { least = far; best = group }
+  }
+  return best;
+}
+function pick(best) {
+  if (!best) picked.clear();
+  else { const all = best.every((i) => picked.has(i)); for (const i of best) all ? picked.delete(i) : picked.add(i) }
+  refresh();
 }
 function drawMini() {
   if (!mini.clientWidth) return;
   const g = fit(mini); g.clearRect(0, 0, 1, 2);
-  for (const stroke of work().strokes) { g.fillStyle = stroke.color; g.fill(shapeOf(stroke)) }
+  for (const stroke of work().strokes) ink(g, shapeOf(stroke), stroke.color);
 }
-const refresh = () => { paper.parentElement.style.setProperty("--zoom", paper.clientWidth / 320); keptFor = ""; draw(); drawMini(); buttons() };
+const refresh = () => { mini.parentElement.style.setProperty("--zoom", mini.clientWidth / 320); paper.parentElement.style.setProperty("--zoom", paper.clientWidth / 320); keptFor = ""; draw(); drawMini(); buttons() };
 const soon = () => { frame ||= requestAnimationFrame(() => { frame = 0; draw() }) };
 
 let saving = Promise.resolve();
 function save() {
-  const body = JSON.stringify({ key, color, size, strokes: work().strokes });
+  const body = JSON.stringify({ key, color, size, tempo: work().tempo, strokes: work().strokes });
   localStorage.setItem(`ink-${key}`, body);
   saving = saving.then(() => fetch("save", { method: "POST", body })).then((r) => { if (!r.ok) throw 0; say("已自动存到电脑") }).catch(() => say("没连上电脑，先存在这台 iPad 上"));
 }
-function change(strokes) { work().past.push(work().strokes); work().strokes = strokes; refresh(); save() }
+const remember = () => ({ strokes: work().strokes, tempo: work().tempo });
+// A new step ends the ones that were taken back.
+const keep = (state) => { work().past.push(state); work().future = [] };
+function travel(from, to) {
+  if (live || hold || !work()[from].length) return;
+  stop(); before = null; work()[to].push(remember()); Object.assign(work(), work()[from].pop());
+  if (picked.size && Math.max(...picked) >= work().strokes.length) picked.clear();
+  refresh(); save();
+}
+function change(strokes) { keep(remember()); work().strokes = strokes; picked.clear(); refresh(); save() }
 
 const at = (event) => {
   const box = paper.getBoundingClientRect();
   return [(event.clientX - box.left) / box.width, (event.clientY - box.top) / box.width, event.pointerType === "pen" ? event.pressure : 0.5, event.timeStamp];
 };
+// A tap chooses, and a long press takes the words up to put them somewhere else.
+function press(event) {
+  if (hold) return;
+  stop(); event.preventDefault(); paper.setPointerCapture(event.pointerId);
+  const [x, y] = at(event), group = under([x, y]);
+  hold = { id: event.pointerId, x, y, group, strokes: null };
+  if (group) hold.timer = setTimeout(lift, 300);
+}
+function lift() {
+  if (!hold.group.every((i) => picked.has(i))) picked = new Set(hold.group);
+  hold.old = remember(); hold.strokes = withBlocks();
+  const points = [...picked].flatMap((i) => hold.strokes[i].points), xs = points.map((point) => point[0]), ys = points.map((point) => point[1]);
+  hold.room = [Math.min(0, 0.01 - Math.min(...xs)), Math.max(0, 0.99 - Math.max(...xs)), Math.min(0, 0.01 - Math.min(...ys)), Math.max(0, 1.086 - Math.max(...ys))];
+  // What stays is drawn once, so that the words follow the hand.
+  hold.units = units(); hold.still = document.createElement("canvas"); hold.still.width = paper.width; hold.still.height = paper.height;
+  const g = hold.still.getContext("2d"); g.setTransform(paper.width, 0, 0, paper.width, 0, 0); drawChoice(g, (i) => !picked.has(i));
+  draw(); pace(); say("拿起来了，拖到想放的地方再松手");
+}
+paper.addEventListener("pointermove", (event) => {
+  if (!hold || event.pointerId !== hold.id) return;
+  const [x, y] = at(event), dx = x - hold.x, dy = y - hold.y;
+  if (!hold.strokes) { if (Math.hypot(dx, dy) > 0.02) { clearTimeout(hold.timer); hold.group = undefined } return }
+  const [left, right, up, down] = hold.room, mx = Math.min(right, Math.max(left, dx)), my = Math.min(down, Math.max(up, dy));
+  hold.moved = mx || my;
+  work().strokes = hold.strokes.map((stroke, i) => (picked.has(i) ? { ...stroke, points: stroke.points.map(([px, py, ...rest]) => [px + mx, py + my, ...rest]) } : stroke));
+  soon();
+});
+function drop(event) {
+  if (!hold || event.pointerId !== hold.id) return;
+  const { group, strokes, old, moved, timer } = hold; hold = null; clearTimeout(timer);
+  if (!strokes) { if (group !== undefined && event.type === "pointerup") pick(group); return }
+  if (!moved || event.type !== "pointerup") { Object.assign(work(), old); refresh(); say("没有移动"); return }
+  keep(old); refresh(); save();
+}
+paper.addEventListener("pointerup", drop);
+paper.addEventListener("pointercancel", drop);
 paper.addEventListener("pointerdown", (event) => {
   if (event.pointerType === "pen") penSeen = true;
+  if (mode !== "write") { press(event); return }
   // The palm rests on the paper once a pen has been used.
   if (live || (penSeen && event.pointerType === "touch") || event.button > 0) return;
   stop(); event.preventDefault(); paper.setPointerCapture(event.pointerId);
@@ -123,27 +272,40 @@ paper.addEventListener("pointermove", (event) => {
   for (const one of all.length ? all : [event]) live.points.push(at(one));
   soon();
 });
-function lift(event) {
+function finish(event) {
   if (!live || event.pointerId !== live.id) return;
   const { id, ...stroke } = live; live = null;
   change([...work().strokes, stroke]);
 }
-paper.addEventListener("pointerup", lift);
-paper.addEventListener("pointercancel", lift);
+paper.addEventListener("pointerup", finish);
+paper.addEventListener("pointercancel", finish);
 for (const type of ["touchstart", "touchmove", "gesturestart", "dblclick", "contextmenu"])
-  document.addEventListener(type, (event) => { if (!event.target.closest("button")) event.preventDefault() }, { passive: false });
+  document.addEventListener(type, (event) => { if (!event.target.closest("button,label")) event.preventDefault() }, { passive: false });
 
 function stop() { if (playing) { cancelAnimationFrame(playing); playing = 0; refresh() } }
-function play() {
-  stop(); const strokes = work().strokes, times = inkTimes(strokes); const start = performance.now();
+// The site draws every stroke at an even speed along its way, so the page does too.
+function upTo(points, share) {
+  const ways = [0];
+  for (let i = 1; i < points.length; i++) ways.push(ways[i - 1] + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
+  return points.filter((_, i) => ways[i] <= share * ways.at(-1));
+}
+function play(only) {
+  stop(); const { strokes, tempo } = work(); let times = inkTimes(strokes, tempo); const start = performance.now();
+  if (only) {
+    let now = 0;
+    times = times.map(({ delay, length }, i) => {
+      if (!only.has(i)) return { delay: -1, length: 0 };
+      now += delay - (i ? times[i - 1].delay + times[i - 1].length : 0);
+      const time = { delay: now, length }; now += length; return time;
+    });
+  }
   const step = (now) => {
     const done = []; let part = null;
     strokes.forEach((stroke, i) => {
-      const share = (now - start - times[i].delay) / times[i].length;
+      const share = times[i].delay < 0 ? 1 : (now - start - times[i].delay) / times[i].length;
       if (share >= 1) done.push(stroke);
       else if (share > 0) {
-        const { points } = stroke, end = points[0][3] + share * (points.at(-1)[3] - points[0][3]);
-        part = { ...stroke, points: points.filter((point) => point[3] <= end) };
+        part = { ...stroke, points: upTo(stroke.points, share) };
       }
     });
     keptFor = ""; draw(done, part);
@@ -160,22 +322,88 @@ function choose(row, list, now, set, look) {
     return button;
   }));
 }
-function buttons() {
-  choose($("keys"), KEYS.map(([k, n]) => [k, works[k].strokes.length ? `${n} ✓` : n]), () => key, (v) => { key = v });
-  choose($("colors"), COLORS, () => color, (v) => { color = v }, (b, v) => { b.className = "color"; b.style.setProperty("--c", v) });
-  choose($("sizes"), SIZES, () => size, (v) => { size = v }, (b, v) => { b.className = "size"; b.style.setProperty("--s", `${v * 700}px`) });
-  $("undo").disabled = !work().past.length; $("clear").disabled = $("play").disabled = !work().strokes.length;
+const seconds = (ms) => `${(ms / 1000).toFixed(1)} 秒`;
+function pace() {
+  const { strokes, tempo } = work(), times = inkTimes(strokes, tempo), some = [...picked];
+  const first = strokes[Math.min(...some)];
+  $("some").classList.toggle("off", !some.length); $("rest").classList.toggle("off", !some.length);
+  const show = (id, value, text) => { $(id).value = value; $(id).parentElement.querySelector("output").textContent = text };
+  show("speed", first ? Math.log2(first.speed ?? 1) : 0, some.length ? `写 ${seconds(some.reduce((sum, i) => sum + times[i].length, 0))}` : "先点一下照片上的字");
+  show("pause", first?.pause ?? 0, some.length ? seconds(first.pause ?? 0) : "");
+  show("tempo", Math.log2(tempo), times.length ? `共 ${seconds(times.at(-1).delay + times.at(-1).length)}` : "");
+  for (const id of ["some-play", "remove", "earlier", "later"]) $(id).disabled = !some.length;
 }
-$("undo").onclick = () => { stop(); work().strokes = work().past.pop() ?? []; refresh(); save() };
+// Moving a slider is one step of the history, however far it goes.
+let before = null;
+function slide(id, set, listen) {
+  $(id).oninput = () => { const value = Number($(id).value); stop(); before ??= remember(); set(value); draw(); pace() };
+  $(id).onchange = () => { if (!before) return; keep(before); before = null; refresh(); save(); play(listen()) };
+}
+const adjust = (only, make) => {
+  work().strokes = work().strokes.map((stroke, i) => {
+    if (!only(i)) return stroke;
+    const next = { ...stroke, ...make(stroke) }; shapes.set(next, shapeOf(stroke)); return next;
+  });
+};
+slide("speed", (value) => adjust((i) => picked.has(i), () => ({ speed: 2 ** value })), () => picked);
+slide("pause", (value) => adjust((i) => i === Math.min(...picked), () => ({ pause: value })), () => picked);
+slide("tempo", (value) => { work().tempo = 2 ** value }, () => null);
+// While writing, a colour is for the next stroke. Otherwise it is for the chosen ones.
+const colorNow = () => (mode === "write" ? color : work().strokes[Math.min(...picked)]?.color);
+function useColor(value) {
+  if (mode === "write") { color = value; return }
+  if (!picked.size) { say("先点一下照片上的字"); return }
+  keep(remember()); adjust((i) => picked.has(i), () => ({ color: value })); save();
+}
+const plain = (stroke) => stroke.color === adaptiveInk.onDark || stroke.color === adaptiveInk.onLight;
+function buttons() {
+  choose($("modes"), [["write", "写字"], ["paint", "改颜色"], ["pace", "调节奏"]], () => mode, (v) => { mode = v; picked.clear(); say({ write: "直接写在大照片上，会自动保存", paint: "先点字，再点颜色。长按可以拖走", pace: "点字来选，可以选几块。长按可以拖走" }[v]) });
+  choose($("units"), [["block", "按块选"], ["stroke", "按笔选"]], () => unit, (v) => { unit = v });
+  for (const part of document.querySelectorAll("[data-in]")) part.hidden = !part.dataset.in.split(" ").includes(mode);
+  pace();
+  choose($("keys"), KEYS.map(([k, n]) => [k, works[k].strokes.length ? `${n} ✓` : n]), () => key, (v) => { key = v });
+  for (const [id, list] of [["colors", COLORS], ["bright", BRIGHT]]) choose($(id), list, colorNow, useColor, (b, v) => { b.className = "color"; b.style.setProperty("--c", v === adaptiveInk.name ? "linear-gradient(135deg,#17161a 50%,#fcfcff 50%)" : v) });
+  choose($("sizes"), SIZES, () => size, (v) => { size = v }, (b, v) => { b.className = "size"; b.style.setProperty("--s", `${v * 700}px`) });
+  $("adapt-row").hidden = mode === "pace" || !work().strokes.some(plain);
+  $("undo").disabled = !work().past.length; $("redo").disabled = !work().future.length; $("clear").disabled = $("play").disabled = !work().strokes.length;
+}
+$("adapt").onclick = () => { stop(); change(work().strokes.map((stroke) => (plain(stroke) ? { ...stroke, color: adaptiveInk.name } : stroke))) };
+$("undo").onclick = () => travel("past", "future");
+$("redo").onclick = () => travel("future", "past");
+addEventListener("keydown", (event) => {
+  if (!event.ctrlKey && !event.metaKey) return;
+  const letter = event.key.toLowerCase();
+  if (letter !== "z" && letter !== "y") return;
+  event.preventDefault();
+  if (letter === "y" || event.shiftKey) travel("future", "past"); else travel("past", "future");
+});
 $("clear").onclick = () => { stop(); change([]) };
-$("play").onclick = play;
-$("done").onclick = async () => { await saving; const r = await fetch("done", { method: "POST" }).catch(() => null); say(r?.ok ? "收到了，回到对话里就行。想改可以继续写" : "没连上电脑，请看看是不是同一个 Wi-Fi") };
+$("earlier").onclick = () => move(-1);
+$("later").onclick = () => move(1);
+$("remove").onclick = () => { stop(); change(work().strokes.filter((_, i) => !picked.has(i))) };
+$("play").onclick = () => play();
+$("some-play").onclick = () => play(picked);
+// A second tap makes sure, because the button is easy to hit by mistake.
+let asked = 0;
+function ask(on) {
+  asked = on ? performance.now() : 0;
+  $("done").textContent = on ? "确定写好了？再点一次" : "写好了";
+}
+$("done").onclick = async () => {
+  const since = performance.now() - asked;
+  if (!asked) { ask(true); const mine = asked; setTimeout(() => { if (asked === mine) ask(false) }, 5000); return }
+  if (since < 500) return;
+  ask(false); await saving;
+  const r = await fetch("done", { method: "POST" }).catch(() => null);
+  say(r?.ok ? "收到了，回到对话里就行。想改可以继续写" : "没连上电脑，请看看是不是同一个 Wi-Fi");
+};
 addEventListener("resize", refresh);
 
 for (const [name] of KEYS) {
   const saved = await fetch(`photo.${name}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null) ?? JSON.parse(localStorage.getItem(`ink-${name}`) ?? "null");
-  if (saved) works[name].strokes = saved.strokes;
+  if (saved) Object.assign(works[name], { strokes: saved.strokes, tempo: saved.tempo ?? 1 });
 }
+document.querySelector("aside").hidden = false;
 refresh();
 </script>
 </body>

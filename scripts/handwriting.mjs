@@ -13,7 +13,14 @@ import { stripTypeScriptTypes } from "node:module";
 import { networkInterfaces } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { inkLine, inkShape, inkTimes, thinLine } from "../lib/ink.ts";
+import sharp from "sharp";
+import {
+	adaptiveInk,
+	inkLine,
+	inkShape,
+	inkTimes,
+	thinLine,
+} from "../lib/ink.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const folder = join(root, "data/handwriting");
@@ -37,15 +44,131 @@ async function printStyles() {
 		.replaceAll("/images/print-grain.svg", "print-grain.svg");
 }
 
+/**
+ * The light places of the print, where adaptive ink is black: the paper around the
+ * photo, and what is bright in the photo. It looks at the light around a place and
+ * not at every leaf, so a letter does not break into spots.
+ */
+async function lightPlaces() {
+	// The window of the photo on a print that is 1000 wide, see .cv-instant-print.
+	const [left, top, width] = [48, 48, 904];
+	const height = width / 1.03;
+	const cell = 8;
+	const columns = Math.round(width / cell);
+	const rows = Math.round(height / cell);
+	const { data } = await sharp(join(root, files["photo.webp"][0]))
+		.resize(columns, rows, { fit: "fill" })
+		.removeAlpha()
+		.raw()
+		.toBuffer({ resolveWithObject: true });
+	const linear = (value) =>
+		value <= 10.3 ? value / 3294.6 : ((value / 255 + 0.055) / 1.055) ** 2.4;
+	let light = Array.from(
+		{ length: columns * rows },
+		(_, i) =>
+			0.2126 * linear(data[i * 3]) +
+			0.7152 * linear(data[i * 3 + 1]) +
+			0.0722 * linear(data[i * 3 + 2]),
+	);
+	const at = (x, y) =>
+		light[
+			Math.min(rows - 1, Math.max(0, y)) * columns +
+				Math.min(columns - 1, Math.max(0, x))
+		];
+	for (let pass = 0; pass < 9; pass++)
+		light = light.map((_, i) => {
+			const [x, y] = [i % columns, Math.floor(i / columns)];
+			let sum = 0;
+			for (const [dx, a] of [
+				[-1, 1],
+				[0, 2],
+				[1, 1],
+			])
+				for (const [dy, b] of [
+					[-1, 1],
+					[0, 2],
+					[1, 1],
+				])
+					sum += a * b * at(x + dx, y + dy);
+			return sum / 16;
+		});
+	// White ink stays on what is neither dark nor light, as wood and red flowers:
+	// a change in the middle of a letter is worse than a little less contrast.
+	const limit = 0.4;
+	// Walks around every light place, with the light on the same side.
+	const next = new Map();
+	const spot = (x, y) =>
+		x < 0 || y < 0 || x >= columns || y >= rows ? 0 : at(x, y);
+	const cross = (ax, ay, bx, by) => {
+		const [a, b] = [spot(ax, ay), spot(bx, by)];
+		const t = (limit - a) / (b - a);
+		return [
+			Math.round((left + (ax + (bx - ax) * t + 0.5) * cell) * 10) / 10,
+			Math.round((top + (ay + (by - ay) * t + 0.5) * cell) * 10) / 10,
+		];
+	};
+	for (let y = -1; y < rows; y++)
+		for (let x = -1; x < columns; x++) {
+			const corners = [
+				[x, y],
+				[x + 1, y],
+				[x + 1, y + 1],
+				[x, y + 1],
+			];
+			const isLight = corners.map(([cx, cy]) => spot(cx, cy) > limit);
+			const [into, out] = [[], []];
+			for (let side = 0; side < 4; side++) {
+				const other = (side + 1) % 4;
+				if (isLight[side] === isLight[other]) continue;
+				(isLight[side] ? out : into).push(
+					cross(...corners[side], ...corners[other]),
+				);
+			}
+			for (let i = 0; i < out.length; i++) next.set(`${out[i]}`, into[i]);
+		}
+	const loops = [];
+	while (next.size) {
+		let [key] = next.keys();
+		const loop = [];
+		while (next.has(key)) {
+			const place = next.get(key);
+			next.delete(key);
+			loop.push(place);
+			key = `${place}`;
+		}
+		let area = 0;
+		for (let i = 0; i < loop.length; i++) {
+			const [a, b] = [loop[i], loop[(i + 1) % loop.length]];
+			area += (a[0] * b[1] - b[0] * a[1]) / 2;
+		}
+		// Smaller than a letter: not worth a change of ink.
+		if (Math.abs(area) > 6000) loops.push(loop);
+	}
+	const line = (loop) =>
+		thinLine(
+			loop.map(([x, y]) => ({ x, y, width: 0 })),
+			1,
+		)
+			.map(({ x, y }) => `${Math.round(x)} ${Math.round(y)}`)
+			.join("L");
+	const [right, bottom] = [left + width, Math.round(top + height)];
+	return {
+		// No white below the black on the paper: it would shine through the edges.
+		window: `M${left - 1} ${top - 1}H${right + 1}V${bottom + 1}H${left - 1}Z`,
+		paper: `M0 0H1000V1096H0ZM${left} ${top}V${bottom}H${right}V${top}Z`,
+		photo: loops.map((loop) => `M${line(loop)}Z`).join(""),
+	};
+}
+
 /** Draws every recording as shapes on a print that is 1000 wide. */
 async function build() {
 	const writings = {};
 	for (const file of (await readdir(folder)).sort()) {
-		const { key, strokes } = JSON.parse(
+		const { key, tempo, strokes } = JSON.parse(
 			await readFile(join(folder, file), "utf8"),
 		);
 		if (strokes.length === 0) continue;
-		const times = inkTimes(strokes);
+		const times = inkTimes(strokes, tempo);
 		writings[key] = strokes.map(({ points, size, color }, i) => {
 			const large = points.map(([x, y, ...rest]) => [
 				x * 1000,
@@ -73,7 +196,7 @@ async function build() {
 			};
 		});
 	}
-	const text = `${JSON.stringify(writings)}\n`;
+	const text = `${JSON.stringify({ light: await lightPlaces(), writings })}\n`;
 	await writeFile(join(root, "lib/handwriting.generated.json"), text);
 	console.log("BUILT", Object.keys(writings).join(" "), text.length, "bytes");
 }
@@ -87,21 +210,31 @@ async function read(request) {
 	return JSON.parse(text);
 }
 
+const ink = (color) =>
+	/^#[0-9a-f]{6}$/.test(color) ? color : adaptiveInk.name;
+
 /** Keeps only what a recording is made of. */
-function clean({ key, color, size, strokes }) {
+function clean({ key, color, size, tempo = 1, strokes }) {
 	if (!keys.has(key)) throw new Error("unknown text");
 	const number = (value) => {
 		if (!Number.isFinite(value)) throw new Error("not a number");
 		return Math.round(value * 1e4) / 1e4;
 	};
+	const within = (value, least, most) =>
+		Math.min(most, Math.max(least, number(value)));
 	return {
 		key,
-		color: /^#[0-9a-f]{6}$/.test(color) ? color : "#17161a",
+		color: ink(color),
 		size: number(size),
+		tempo: within(tempo, 0.25, 4),
 		strokes: strokes.slice(0, 400).map((stroke) => ({
-			color: /^#[0-9a-f]{6}$/.test(stroke.color) ? stroke.color : "#17161a",
+			color: ink(stroke.color),
 			size: number(stroke.size),
 			pen: stroke.pen === true,
+			speed: within(stroke.speed ?? 1, 0.1, 8),
+			pause: within(stroke.pause ?? 0, 0, 3000),
+			// Which block it belongs to, once the owner has changed the order.
+			...(Number.isInteger(stroke.block) && { block: stroke.block }),
 			points: stroke.points.slice(0, 8000).map((point) => {
 				if (point.length !== 4) throw new Error("not a point");
 				return point.map(number);
@@ -135,6 +268,8 @@ const server = createServer(async (request, response) => {
 			return end(200, "ok");
 		}
 		if (name === "print.css") return end(200, await printStyles(), "text/css");
+		if (name === "light.json")
+			return end(200, JSON.stringify(await lightPlaces()), "application/json");
 		if (name === "ink.js") {
 			const code = await readFile(join(root, "lib/ink.ts"), "utf8");
 			return end(200, stripTypeScriptTypes(code), "text/javascript");

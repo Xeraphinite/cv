@@ -12,6 +12,16 @@ export type InkPoint = readonly [
 ];
 type Place = { x: number; y: number; width: number };
 
+/**
+ * Adaptive ink is white, and black where the print is light. A stroke changes in the
+ * middle of a line when it crosses from the photo to the paper.
+ */
+export const adaptiveInk = {
+	name: "auto",
+	onDark: "#fcfcff",
+	onLight: "#17161a",
+} as const;
+
 const round = (value: number) => Math.round(value * 1e4) / 1e4;
 
 /** An even, calm line through the points, with the width of the marker at each place. */
@@ -151,24 +161,38 @@ export function inkShape(line: readonly Place[]) {
 	return shape + disc(line[line.length - 1]);
 }
 
-/** When each stroke starts and how long it takes, without the long pauses, in ms. */
+/**
+ * When each stroke starts and how long it takes, in ms. It keeps the rhythm of the
+ * hand without the long pauses. The owner can change the speed of a stroke, let the
+ * pen wait before it, and change the tempo of the whole.
+ */
 export function inkTimes(
-	strokes: readonly { points: readonly InkPoint[] }[],
+	strokes: readonly {
+		points: readonly InkPoint[];
+		speed?: number;
+		pause?: number;
+	}[],
+	tempo = 1,
 	longest = 1700,
 ) {
-	let now = 0;
-	const times = strokes.map(({ points }, i) => {
+	const natural = strokes.map(({ points }, i) => {
 		const start = points[0]?.[3] ?? 0;
 		const previous = strokes[i - 1]?.points.at(-1)?.[3] ?? start;
-		now += Math.min(120, Math.max(30, start - previous));
-		const length = Math.max(40, (points.at(-1)?.[3] ?? start) - start);
-		const time = { delay: now, length };
-		now += length;
-		return time;
+		return {
+			wait: Math.min(120, Math.max(30, start - previous)),
+			length: Math.max(40, (points.at(-1)?.[3] ?? start) - start),
+		};
 	});
-	const pace = Math.min(1, longest / now);
-	return times.map(({ delay, length }) => ({
-		delay: Math.round(delay * pace),
-		length: Math.round(length * pace),
-	}));
+	const all = natural.reduce((sum, { wait, length }) => sum + wait + length, 0);
+	const pace = Math.min(1, longest / all) / tempo;
+	let now = 0;
+	return natural.map(({ wait, length }, i) => {
+		const { speed = 1, pause = 0 } = strokes[i];
+		const delay = now + (wait * pace) / speed + pause;
+		now = delay + (length * pace) / speed;
+		return {
+			delay: Math.round(delay),
+			length: Math.round((length * pace) / speed),
+		};
+	});
 }
