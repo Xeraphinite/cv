@@ -13,7 +13,7 @@ show_icons = false
 summary = """
 Hi! I am <SpokenName reading="/sərɑˈfiənət/" audio="/audio/xeraphinite.txt">Xeraphinite</SpokenName>!
 
-Currently, I am a <BioMark effect="research">novice researcher</BioMark>, a <BioMark effect="drift">CJK language drifter</BioMark><SideNote n="1">中文 (zh-CN, native), 粤语 (zh-yue, native), English (en-US), 日本語 (ja-JP, conversational), 한국어 (ko-KR, basic), Teochew Dialect (basic).</SideNote>, and a <BioMark effect="craft">junior design engineer</BioMark>. Outside of research and hacking<SideNote n="2">Preferred programming languages: TypeScript/JavaScript, Python, Rust (maybe not).</SideNote>, I am a <BioMark effect="beat">rhythm game maniac</BioMark>. I am a research student at Hokkaido University, Laboratory of Media Dynamics.
+Currently, I am a <BioMark effect="research">novice researcher</BioMark>, a <BioMark effect="drift">CJK language drifter</BioMark><SideNote n="1"><Flag of="china" />中文 (zh-CN, native), <Flag of="hongKong" />粤语 (zh-yue, native), <Flag of="unitedStates" />English (en-US), <Flag of="japan" />日本語 (ja-JP, conversational), <Flag of="southKorea" />한국어 (ko-KR, basic), <Flag of="china" />Teochew Dialect (basic).</SideNote>, and a <BioMark effect="craft">junior design engineer</BioMark>. Outside of research and hacking<SideNote n="2">Preferred programming languages: TypeScript/JavaScript, Python, Rust (maybe not).</SideNote>, I am a <BioMark effect="beat">rhythm game maniac</BioMark>. I am a research student at Hokkaido University, Laboratory of Media Dynamics.
 
 My research interests are agentic systems, efficient learning, and human-computer interaction. You can find me on [GitHub](https://github.com/Xeraphinite), [Google Scholar](https://scholar.google.com/citations?user=agkWz8MAAAAJ) and [Bluesky](https://bsky.app/profile/lonelylight.bsky.social). Also, feel free to contact me via [Email](mailto:keyouzheng0915@gmail.com)!
 """
@@ -210,7 +210,7 @@ url = ""
 [skills.languages]
 label = "Natural Languages"
 items = [
-  { text = "English", url = "https://www.ets.org/toefl.html", icon = "twemoji:flag-united-kingdom", description = "TOEFL iBT: 90. Academic and technical communication in international contexts." },
+  { text = "English", url = "https://www.ets.org/toefl.html", icon = "twemoji:flag-united-states", description = "TOEFL iBT: 90. Academic and technical communication in international contexts." },
   { text = "日本語", url = "https://www.jlpt.jp/e/", icon = "twemoji:flag-japan", description = "JLPT N1: 134. Advanced proficiency for reading and professional communication." },
   { text = "中文", url = "https://en.wikipedia.org/wiki/Mandarin_Chinese", icon = "twemoji:flag-china", description = "Native proficiency in Mandarin Chinese." },
   { text = "粵語", url = "https://en.wikipedia.org/wiki/Cantonese", icon = "twemoji:flag-hong-kong-sar-china", description = "Native proficiency in Cantonese." },
@@ -344,7 +344,7 @@ holders = ["Zheng K.", "Zhong Y.", "Leng J."]
 
 [[toolbox.items]]
 model = "laptop"
-text = '''These days I mostly do wish-driven coding with <Skill name="Codex" url="https://openai.com/codex/" /> and <Skill name="Claude Code" url="https://claude.com/product/claude-code" />. Back in the age of handcrafted code, as a front-end person, I used <Skill name="TypeScript" />, <Skill name="JavaScript" />, <Skill name="Python" /> and so on...'''
+text = '''These days I mostly do wish-driven coding with <Skill name="Codex" url="https://openai.com/codex/" note="Coding agent by OpenAI that reads, edits and runs code." /> and <Skill name="Claude Code" url="https://claude.com/product/claude-code" note="Coding agent by Anthropic for the terminal and the editor." />. Back in the age of handcrafted code, as a front-end person, I used <Skill name="TypeScript" />, <Skill name="JavaScript" />, <Skill name="Python" /> and so on...'''
 
 [[toolbox.items]]
 model = "gpu"
@@ -362,7 +362,7 @@ text = '''For web development and design, I use <Skill name="Next.js" />, <Skill
 intro = "Beyond research, coding, and manifesting my ideas with Codex, my interests span a broad spectrum of indoor subjects, including playing arcade rhythm games, drifting through CJK languages, and consuming CJK-specific media."
 
 [[trivia.items]]
-model = "popn popkun"
+model = "arcade"
 text = '''I am fascinated by arcade rhythm games, although I barely have time to play... I have played BEMANI games like <Toy show="popn popkun">pop'n music</Toy>, <Toy show="guitar drums">GITADORA</Toy> (new!), <Toy show="decks">beatmania IIDX</Toy>, <Toy show="panels">jubeat</Toy>, and <Toy show="knobs">SOUND VOLTEX</Toy>; PC games such as <Toy show="djmax">DJMAX Respect V</Toy>, <Toy show="ez2on">EZ2ON</Toy>, and previously <Toy show="tablet">osu!</Toy>; and mobile games like <Toy show="arcaea">Arcaea</Toy>.'''
 
 [[trivia.items]]
@@ -370,9 +370,9 @@ model = "blocks"
 text = '''Languages are another part of my life. I grew up speaking <Toy show="mark:普">Mandarin</Toy>, <Toy show="mark:粤">Cantonese</Toy>, and the <Toy show="mark:潮">Teochew dialect</Toy>, studied <Toy show="mark:あ">Japanese</Toy>, and recently started learning <Toy show="mark:가">Korean</Toy> and <Toy show="mark:闽">Hokkien</Toy>. I hope that one day I can move smoothly between all CJK languages, both in daily life and in research, without barriers.'''
 
 [[trivia.items]]
-model = "record"
+model = "television"
 text = '''As an indoor nerd, I spend lots of my precious time consuming diverse media content. For music, I prefer listening to K-pop, J-pop, VOCALOID, and doujin music. I am currently listening to <Toy show="record" card="velvet-summer">Red Velvet - Velvet Summer</Toy>, and <Toy show="record" card="cute-anxiety">Yves - Cute & Anxiety</Toy>. For podcasts, movies, dramas, books, and other games, I mainly focus on CJK regions. Recently, I enjoyed watching <Toy show="clapper" card="possible-love">Possible Love</Toy> by Lee Chang-dong. I have seen Hamaguchi Ryusuke's new film, <Toy show="clapper" card="all-of-a-sudden">All of a Sudden</Toy>!'''
 
 [[trivia.items]]
-model = "kirby"
+model = "joystick"
 text = '''I am still waiting to play <Toy show="kirby">Kirby Air Riders</Toy> and <Toy show="kirby">Kirby and the World Beyond</Toy> (new!), since I do not have a <Toy show="switch2">Nintendo Switch 2</Toy> yet. The adorable <Toy show="kirby">Kirby</Toy> always gets my attention 😇. Recently, I am playing some <Toy show="otome">otome games</Toy> and fell in love with <Toy show="mathis">Mathis Claude</Toy>...'''

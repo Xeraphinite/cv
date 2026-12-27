@@ -95,16 +95,12 @@
 		"soundOptions": {
 			"on": "开",
 			"off": "关"
-		},
-		"onlineNow": "在线人数",
-		"visitorNumbers": "访客数量",
-		"onlineNowUnavailable": "在线人数不可用",
-		"visitorNumbersUnavailable": "访客数量不可用"
+		}
 	},
 	"tooltips": {
 		"hero": {
 			"avatarShowPhoto": "预览原始照片",
-			"avatarCardCaption": "真实的我",
+			"avatarCardCaption": "真正的我",
 			"contact": "打开联系方式",
 			"email": "发送邮件",
 			"github": "查看 GitHub 主页",
@@ -114,7 +110,7 @@
 			"googleScholar": "查看 Google Scholar 主页",
 			"orcid": "打开 ORCID 记录",
 			"bluesky": "查看 Bluesky 主页",
-			"downloadPdf": "下载 PDF 简历",
+			"downloadPdf": "下载 PDF",
 			"age": "按出生年月计算"
 		},
 		"footer": {
@@ -123,11 +119,7 @@
 			"language": "切换语言，当前：{language}",
 			"theme": "切换主题，当前：{theme}",
 			"forRobots": "查看机器可读档案与网站文件",
-			"aboutWebsite": "查看无障碍、隐私与访问统计说明",
-			"visitorNumbers": "打开统计并查看总访客",
-			"visitorNumbersUnavailable": "总访客统计暂不可用",
-			"onlineNow": "打开统计并查看当前在线人数",
-			"onlineNowUnavailable": "在线人数统计暂不可用"
+			"aboutWebsite": "无障碍、隐私和访问统计"
 		},
 		"links": {
 			"openEvent": "打开活动页面",
@@ -152,6 +144,9 @@
 		"gpu": "风扇转动的显卡",
 		"ship": "海上的集装箱船",
 		"page": "钢笔在浏览器窗口里画曲线",
+		"arcade": "一台街机",
+		"television": "一台换着频道的小电视",
+		"joystick": "一支摇杆",
 		"popn": "九个按钮的 pop'n music 机台",
 		"popkun": "叠在一起左右晃的两个 Pop-kun",
 		"guitar": "GuitarFreaks 吉他控制器",
@@ -172,8 +167,8 @@
 		"mathis": "躲在书后面的 Mathis Claude"
 	},
 	"full": {
-		"title": "完整文字版",
-		"description": "教育、项目、奖项、专利、软著都在这里，也有 PDF。",
+		"title": "CV",
+		"description": "教育、项目、奖项、专利和软著，也可以带走一份 PDF。",
 		"back": "返回首页",
 		"top": "回到顶部"
 	}

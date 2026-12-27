@@ -36,9 +36,9 @@
 - Keep every scene in the same style: a few plain solids, one light, a one-dot outline and no small text. For game characters and logos, see [Trivia](#trivia).
 
 ## Texts With Models
-- Skills and Trivia share `components/sections/model-texts.tsx`. A text stands under one general model. Each name in it has a small sign, and pointing at it, focusing it or tapping it puts its own model on the stage. Leaving the name brings the general model back.
+- Skills and Trivia share `components/sections/model-texts.tsx`. A text stands under one general model, which belongs to no name in it: an arcade cabinet, a small television, a joystick (`general.ts`). Each name in it has a small sign, and pointing at it, focusing it or tapping it puts its own model on the stage. Leaving the name brings the general model back.
 - Write a name in Trivia as `<Toy show="scene">name</Toy>`. Two scenes with a space between them stand side by side. The sign comes from `signs` in `scripts/build-icons.mjs` by the name of the first scene. `show="mark:粤"` uses a character as both sign and model.
-- Write a skill as `<Skill name="Docker" />`. It keeps its link and note. A tool that is not in the skill list needs a `url`.
+- Write a skill as `<Skill name="Docker" />`. It keeps its link and note. A tool that is not in the skill list needs a `url`, and a `note` for its card. The card opens below the name, because the model stands above it.
 - The model of a skill is its logo as a solid, traced from `lib/skill-icons.generated.json`. Run `node scripts/build-marks.mjs` after adding a `Skill`, a `mark:` or a new logo.
 - Do not put title marks (《》, 『』) around a name with a sign. Leave a space before the sign when the character before it is Chinese or Japanese.
 
@@ -55,12 +55,12 @@
 - Use the same locale sans typography and icon size across Skills, project tech lists, and Misc. Technical labels do not switch into a separate code font.
 - Show the same annotation on hover and keyboard focus with `Tooltip`. The slip lies above the start of the name. Keep the link directly usable. A tap shows the description and the name on the same slip of paper (`cv-tip-card`), and a tap on the slip follows the link. In a sentence the slip opens below, so that the model above stays in view. A skill without a description shows its host. The note must not change the row height.
 - Skills tooltip descriptions are plain strings (do not use `MarkdownText`).
-- On the full text page the logo takes up ink from below on hover (`cv-ink-fill`). Motion on that page stays with fills: outlines become solid through `components/ui/fill-icon.tsx`.
+- On the CV page the logo takes up ink from below on hover (`cv-ink-fill`). Motion on that page stays with fills: outlines become solid through `components/ui/fill-icon.tsx`.
 - Start each category at the same left edge as Experience and Awards. From `sm` upward, center it vertically against its whole group, including wrapped rows. On phones put the category on its own line above a full-width list.
 - Write each natural language in its own script in every locale: English, 日本語, 中文, 粵語, 한국어.
 - Keep 44px targets with 17px text and 1em icons.
 - Do not show trailing external-direction icons in Skills badges.
-- The home page sets Skills like Trivia: `[toolbox]` has four texts, each under a model. See [Texts with models](#texts-with-models). The grouped list (`skill-list-section.tsx`) is on the full text page, with `Misc` as its last group.
+- The home page sets Skills like Trivia: `[toolbox]` has four texts, each under a model. See [Texts with models](#texts-with-models). The grouped list (`skill-list-section.tsx`) is on the CV page, with `Misc` as its last group.
 
 ## Education, Experience, Awards
 - Keep section headings free of rules, dividers, and frames.
@@ -75,9 +75,9 @@
 - Awards date rendering should mirror Education date formatting.
 - In Awards rows, keep the shared item heading and use `text-base` for the institution.
 
-## Full Text Page
-- `/full` (`app/(cv)/[locale]/[page]/page.tsx`, `full-cv.tsx`) lists every record as plain text: education, publications, experience, awards, patents, copyrights and skills. Nothing is folded there, and it says all that the PDF says. The PDF is in its left column (`pdf-link.tsx`), and not on the home page.
-- The 🥺 end mark closes the right column (`pleading-mark.tsx`). Beside the sidebar it stands at the right edge like a signature, 30px high,, after 完, おわり or fin. The words are 1-bit pictures of ChillHuoKai (OFL) as tall as the face (`public/images/end-*.png`), so no font is loaded for them. It shows ink dots at rest and its colours on hover, and pressing it goes back to the top. In one column it is a ball (`lib/dot-model/plea.ts`), halfway between the last text and the footer. Pressed, it rolls off first and the page follows. Wide screens load no code for it.
+## CV Page
+- `/cv` (`app/(cv)/[locale]/[page]/page.tsx`, `full-cv.tsx`) is called CV in every language. `/full`, its address until December 2026, redirects to it. It lists every record as plain text: education, publications, experience, awards, patents, copyrights and skills. Nothing is folded there, and it says all that the PDF says. The PDF is in its left column (`pdf-link.tsx`), and not on the home page.
+- The 🥺 end mark closes the right column (`pleading-mark.tsx`). Beside the sidebar it stands at the right edge like a signature, 30px high, after 完, おわり or fin. The words are 1-bit pictures of ChillHuoKai (OFL) as tall as the face (`public/images/end-*.png`), so no font is loaded for them. It shows ink dots at rest and its colours on hover, with a note below that says "back to top", and pressing it goes there. In one column it is a ball (`lib/dot-model/plea.ts`), halfway between the last text and the footer. Pressed, it rolls off first and the page follows. Wide screens load no code for it.
 - Emoji in the texts print in one ink. Add new ones to `lib/emoji.ts` from Fluent Emoji High Contrast.
 
 ## Hero, Shell, TOC
@@ -85,13 +85,14 @@
 - On non-`lg`, use the sticky mobile `CVHeader` behavior for controls.
 - CV page shell is one column by default and two columns at `lg`, with hero in column 1 and all other sections in column 2.
 - Keep second-column vertical padding at `py-2 sm:py-4 lg:py-6`.
-- Right column order on the home page is `about` -> `news` -> `publications` -> `skills` -> `trivia` -> `projects`, then the 🥺 end mark. Everything else is on the [full text page](#full-text-page).
+- Right column order on the home page is `about` -> `news` -> `publications` -> `skills` -> `trivia` -> `projects`, then the 🥺 end mark. Everything else is on the [CV page](#cv-page).
 - `Xeraphinite` in the About text looks like the other names with a sign: sans, medium weight, with a flower before it whose petals light up in turn while it speaks. The flower is drawn after the one that Saya of Arcaea has for a right eye: five separate pointed petals and a jagged centre. It shows no reading at rest. `<SpokenName>` shows the phonetic reading on hover, focus or tap, and pressing it plays `public/audio/xeraphinite.txt`, an MP3 as a data URL. Do not request `.mp3`, `.wav` or `.ogg` files from the page, because download managers such as IDM take them over. The recording loads when the pointer first reaches the name. Keep the reading out of the flow so that no text moves.
 - Profile links in the About text look like the names in Skills: a small sign and the locale sans. `LINK_SIGNS` in `bio-section.tsx` maps each host to its icon.
 - `section#about` should use the locale `navigation.about` label.
 - On `lg`, keep the first-column sticky panel near full viewport height with minimal outer margin and no extra gap between hero content and footer.
 - Hero card content stays vertically stacked: avatar, name, bio, contacts.
-- Render the hero portrait as a large square illustrated avatar. On hover, focus or tap, show the actual photo as an instant print with an off-white border, wider caption margin, fine grain and restrained light reflection. Keep the paper light in dark mode.
+- The hero portrait is the illustration printed in five inks (`lib/dot-print.ts`), with dots as large as those of the models. Paper is clear, so on white the figure stands on the page. In the dark it has light paper of its own. `pnpm optimize-images` prints the file, and `dot-portrait.tsx` prints it again where the zoom is not a whole number. Never scale it.
+- On hover, focus or tap, the actual photo appears as an instant print: an off-white frame with a wide foot, fine grain, and no light reflection, because the paper is matt. A few words are written uphill across the photo in white (`photo-caption.tsx`), as outlines of an open face for each language. Keep them off the face, and keep the paper light in dark mode.
 - The hero signature uses outlined 壱城ラウラfont artwork, with `郑恪悠` in English and Chinese and `鄭恪悠` in Japanese. Keep the original font binary out of the repository because its license prohibits redistribution.
 - Always show both the hand-drawn name and its matching English line. Keep both independent of section and body typography.
 - Trace each pen stroke in the glyph's own coordinates in `laura-signature-strokes.ts`. Reveal each outline through one cumulative alpha mask. Previously written ink must stay visible at crossings, and pending strokes must stay hidden. When adjusting paths, check each stroke boundary and compare the last frame with the static outline.
@@ -108,7 +109,6 @@
 - Do not add extra left inset for contact rows.
 - Use margin-based spacing between hero contact rows.
 - Contact hover backgrounds should wrap only the actual content.
-- Hero location text should use locale-aware serif font.
 - Hero location uses a dedicated `HeroLocation` component.
 - In `HeroLocation`, prefer generic identifier names for map constants and labels.
 - Do not transform hero location display strings by prefix replacement; render source text directly.

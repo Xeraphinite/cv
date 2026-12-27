@@ -16,9 +16,9 @@
 - Each language has its own serif setting. Chinese body text uses `KingHwa OldSong`. Japanese body text uses `Zen Old Mincho`. Section titles and entry names are sans in every language. Latin letters and digits in both come from `Spectral`. `zh-hant` and `ko` keep their `Noto Serif` variants.
 - Run `pnpm fonts:build` after adding Chinese text. Keep the four full Frex Sans GB sources under `scripts/fonts/` and commit the subsets and coverage lists under `app/fonts/`. The build uses FontTools via uvx or an installed `PYFTSUBSET` executable. Keep the Frex OFL notice with the web fonts. The reserved primary name is "Plex". Preserve KingHwa OldSong glyph outlines exactly. `pnpm cv:test` checks all three families.
 - The margin is written by hand: `BR Wakaisho` (OFL) at 13px in every language, for notes at any width and for facts and dates while they stand in the margin. Hangul stays in the sans. The subset holds only the characters of the margin, so do not use the face elsewhere. `pnpm fonts:build` collects them.
-- A label with its text (`cv-rows`) uses the 9rem label column of Skills and of the models beside the papers.
+- A label with its text (`cv-rows`) uses the 9rem label column of Skills.
 - `KingHwa OldSong` has one weight. Bold Chinese text switches to `Frex Sans GB`. Do not let the browser synthesize bold.
-- `getSerifStylesheet` in `app/fonts.ts` loads Google serif families per locale. The Chinese home page uses the local subsets. The full text and About pages retain the Noto Serif SC fallback.
+- `getSerifStylesheet` in `app/fonts.ts` loads Google serif families per locale. The Chinese home page uses the local subsets. The CV and About pages retain the Noto Serif SC fallback.
 - In localized UI copy, prefer `.cv-locale-sans` / `.cv-locale-serif` over raw Tailwind `font-sans` / `font-serif` so `en` stays IBM Plex while CJK locales use the matching Plex sans or locale-specific serif stack consistently.
 - Personal names written in Chinese characters should render in a locale-appropriate serif stack; on the English hero, the secondary Chinese name under the English name should use Chinese serif styling instead of English sans.
 - Do not use one language's serif as a fallback for another. Characters differ between Chinese and Japanese.
@@ -35,7 +35,7 @@
 - Use strict locale-aware line breaking for CJK prose and `text-wrap: pretty` for rendered Markdown.
 - Keep readable contrast for muted UI text; avoid overly faint muted text on badges or dense metadata.
 - A tooltip is a slip of paper in the hand of the margin (`cv-tip`, 14px, the colour of the page). It comes with a small turn and leaves faster than it came. Every tooltip uses `components/ui/tooltip.tsx`. Its characters are in `BRWakaishoTips.woff2`, which loads when the pointer reaches the first trigger, so run `pnpm fonts:build` after changing a tooltip or a skill description.
-- What can be pressed is set in the sans of the language, and what is only read is set in the serif. The contact links of the left column are an exception that the owner has not decided on yet.
+- What can be pressed is set in the sans of the language, and what is only read is set in the serif. This includes the whole left column: the place, the contacts, the CV, the PDF and the way back.
 - `body` sets `text-wrap: pretty`, so every paragraph avoids a lonely last word. Short centred titles use `balance`. Do not justify English text: without reliable hyphenation it opens wide gaps between words.
 - What opens on hover opens with a tap on a touch screen. A tap on a trigger with a hover card opens the card and never follows the link. A tap on the card follows it, so give `HoverCardContent` the `link`. A keyboard or screen reader press still follows the link directly. Every link that leaves the page behaves so. One without a preview gets a `TapCard` (`components/ui/tap-card.tsx`), which a mouse never opens: `LinkPreview` adds it to links in texts, and `NotedLink` to a page of this site that has a tooltip. The contents, the languages and the way back to the home page lead on at once. Decide by `pointerType`, not by `(hover: none)`, because some phones claim to hover.
 - Hover card and tooltip panels should use theme-aware popover surfaces.
@@ -58,9 +58,15 @@
 - In section components, avoid Tailwind `!` modifiers; prefer semantic helper classes in `app/globals.css`.
 - Keep footer metadata and the preference trigger on one row. Consolidate language, appearance, and sound controls in one compact, theme-aware popover with visible labels, grouped pressed states, and the card-standard `rounded-xl` radius.
 
+## Flags
+- A language that is offered or listed has its flag before it: in the preferences, in Skills and in the note in About. English has the flag of the United States everywhere.
+- Every flag has the class `cv-flag`. It is grey like the ink around it, and has its colours under the pointer and on the language in use.
+
 ## Interaction Sound
 - Use quiet, synthesized interaction cues with no audio-file downloads.
-- Play cues only after a visitor interacts with a link or control; never autoplay sound on page load.
+- Stay silent until the visitor's first press; never autoplay sound on page load. `playSoftly` in `lib/sound.ts` checks this for every cue that nobody pressed for.
+- The cues are those of `cuelume` and are chosen in one place, `components/sound-provider.tsx`. A press knocks, a page of the site turns like paper, a place on the same page ticks, a download drops, a switch clicks, and a model is picked up and let go. `data-sound` on an element asks for another cue.
+- Hovering is quieter than pressing. Names that change something on the page (skills, games, the contents) carry `data-hover-sound="tick"`, and a card that opens is a sheet of paper. Tooltips and plain links make no sound under the pointer.
 - Keep a clearly labeled sound on/off choice in the preference popover and persist that choice locally.
 
 ## Spacing and Layout Rhythm

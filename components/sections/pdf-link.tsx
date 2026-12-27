@@ -30,7 +30,7 @@ export function PdfLink({
 	return (
 		<HoverCard openDelay={140} closeDelay={100}>
 			<HoverCardTrigger asChild>
-				<a {...link} className="cv-contact-link cv-locale-serif group">
+				<a {...link} className="cv-contact-link group">
 					<FillIcon line="mingcute:pdf-line" fill="mingcute:pdf-fill" />
 					<span>{t("downloadPdf")}</span>
 				</a>

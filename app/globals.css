@@ -1247,7 +1247,7 @@ html[lang|="ja"] .cv-body {
 }
 
 .cv-contact-link {
-	@apply inline-flex w-fit max-w-full self-start items-center gap-2 text-foreground/85;
+	@apply cv-locale-sans inline-flex w-fit max-w-full self-start items-center gap-2 text-foreground/85;
 	border-radius: 0.375rem;
 	font-weight: 500;
 	transition:
@@ -1275,7 +1275,7 @@ html[lang|="ja"] .cv-body {
 	margin-inline-end: -0.5em;
 }
 
-/* The left column of the full text and About pages. */
+/* The left column of the CV and About pages. */
 .cv-aside {
 	display: flex;
 	flex-direction: column;
@@ -1303,7 +1303,7 @@ html[lang|="ja"] .cv-body {
 	}
 }
 
-/* A label and its text. The labels are as wide as the models beside the papers. */
+/* A label and its text. */
 .cv-rows {
 	display: grid;
 	gap: 1rem;
@@ -1385,17 +1385,17 @@ html[lang|="ja"] .cv-body {
 .cv-model--paper {
 	--spare: 1rem;
 	float: right;
-	width: 6.5rem;
-	height: 5.5rem;
+	width: 5.5rem;
+	height: 4.625rem;
 	margin: -0.25rem -0.25rem 0 0.75rem;
 }
 
 @media (min-width: 640px) {
 	.cv-model--paper {
 		float: none;
-		width: 9rem;
-		height: 7.5rem;
-		margin: -0.75rem 0;
+		width: 7rem;
+		height: 5.875rem;
+		margin: 0;
 	}
 }
 
@@ -1572,6 +1572,44 @@ html[lang|="ja"] .cv-body {
 	to {
 		opacity: 0;
 		transform: translateY(-70vh);
+	}
+}
+
+/* What pressing it does, in the hand of the margin. It hangs below the mark. */
+.cv-pleading-top {
+	display: none;
+}
+
+@media (min-width: 1024px) {
+	.cv-pleading-top {
+		position: absolute;
+		top: calc(100% + 0.25rem);
+		right: 0;
+		display: block;
+		color: hsl(var(--foreground) / 0.8);
+		font-family:
+			var(--font-wakaisho), var(--font-wakaisho-tips),
+			var(--font-ibm-plex-sans), sans-serif;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		white-space: nowrap;
+		opacity: 0;
+		translate: 0 -0.25rem;
+		transition:
+			opacity 180ms ease-out,
+			translate 180ms ease-out;
+		pointer-events: none;
+	}
+
+	.cv-pleading:is(:hover, :focus-visible, [data-active]) > .cv-pleading-top {
+		opacity: 1;
+		translate: 0 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-pleading-top {
+		transition: none;
 	}
 }
 
@@ -2296,9 +2334,29 @@ html[lang] .cv-note .cv-note-number {
 	color: hsl(var(--foreground) / 0.85);
 }
 
-.cv-skill-item > .cv-skill-flag {
+/* A flag is grey like the ink around it. Where the pointer is, and on the
+   language in use, it has its colours. */
+.cv-flag {
 	filter: grayscale(1);
 	opacity: 0.83;
+	transition:
+		filter 200ms ease-out,
+		opacity 200ms ease-out;
+}
+
+.cv-note[data-lit] .cv-flag,
+[aria-pressed="true"] > .cv-flag,
+:is(a, button):is(:hover, :focus-visible) > .cv-flag {
+	filter: none;
+	opacity: 1;
+}
+
+.cv-note .cv-flag {
+	display: inline-block;
+	width: 1.05em;
+	height: 1.05em;
+	margin-inline-end: 0.2em;
+	vertical-align: -0.16em;
 }
 
 /* Highlight the whole target without moving the icon, text or adjacent rows. */
@@ -2435,6 +2493,77 @@ html[lang] .cv-note .cv-note-number {
 
 	:is(.cv-tip, .cv-hover-card)[data-side][data-state="closed"] {
 		animation: none;
+	}
+}
+
+/* On a first visit in another language: the same slip, laid on the page. */
+.cv-language-hint {
+	--tip-from: 0 0.75rem;
+	--tip-turn: -1.2deg;
+	position: fixed;
+	z-index: 60;
+	right: max(1rem, env(safe-area-inset-right));
+	bottom: max(1rem, env(safe-area-inset-bottom));
+	max-width: calc(100vw - 2rem);
+	border-radius: 0.875rem;
+	padding: 0.75rem 0.875rem 0.625rem;
+	background: hsl(var(--background));
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 6%),
+		0 8px 28px rgb(0 0 0 / 14%);
+	animation: cv-tip-in 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .cv-language-hint {
+	background: color-mix(
+		in srgb,
+		hsl(var(--background)),
+		hsl(var(--foreground)) 9%
+	);
+	box-shadow: 0 8px 28px rgb(0 0 0 / 40%);
+}
+
+.cv-language-hint p {
+	padding-inline: 0.25rem;
+	font-family:
+		var(--font-wakaisho), var(--font-wakaisho-tips), var(--font-ibm-plex-sans),
+		sans-serif;
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+.cv-language-hint > div {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+	margin-top: 0.375rem;
+	font-size: 0.9375rem;
+}
+
+.cv-language-hint :is(a, button) {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	min-height: 2.25rem;
+	border-radius: 0.5rem;
+	padding-inline: 0.625rem;
+	color: hsl(var(--foreground) / 0.8);
+	transition: background-color 150ms ease-out;
+}
+
+.cv-language-hint a {
+	background: hsl(var(--foreground) / 0.07);
+	color: hsl(var(--foreground));
+	font-weight: 600;
+}
+
+.cv-language-hint :is(a, button):is(:hover, :focus-visible) {
+	background: hsl(var(--foreground) / 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-language-hint {
+		animation-name: cv-fade-in;
 	}
 }
 
@@ -2706,6 +2835,32 @@ html[lang] .cv-note .cv-note-number {
 	-webkit-tap-highlight-color: transparent;
 }
 
+/* On white paper the dots stand on the page. Black hair needs paper of its own
+   in the dark. */
+.dark .cv-avatar {
+	background: #e8e5de;
+}
+
+.cv-dot-portrait {
+	position: absolute;
+	inset: 0;
+}
+
+.cv-dot-portrait > * {
+	position: absolute;
+	top: 0;
+	left: calc((100% - var(--portrait-size)) / 2);
+	width: var(--portrait-size);
+	max-width: none;
+	height: var(--portrait-size);
+	image-rendering: pixelated;
+}
+
+.cv-dot-portrait[data-printed] > img,
+.cv-dot-portrait:not([data-printed]) > canvas {
+	visibility: hidden;
+}
+
 .cv-avatar:focus-visible {
 	outline: 2px solid hsl(var(--ring));
 	outline-offset: 4px;
@@ -2729,7 +2884,8 @@ html[lang] .cv-note .cv-note-number {
 	position: relative;
 	isolation: isolate;
 	margin: 0;
-	padding: 4.8% 4.8% 0;
+	/* The foot is wide, as on every instant print. */
+	padding: 4.8% 4.8% 17%;
 	border-radius: 0.125rem;
 	background: linear-gradient(125deg, #fffef8, #f5f2e8 72%, #fcfaf2);
 	box-shadow:
@@ -2773,8 +2929,7 @@ html[lang] .cv-note .cv-note-number {
 	filter: saturate(0.8) sepia(0.13) contrast(0.94) brightness(1.04);
 }
 
-.cv-instant-image::before,
-.cv-instant-image::after {
+.cv-instant-image::before {
 	content: "";
 	position: absolute;
 	inset: 0;
@@ -2783,34 +2938,50 @@ html[lang] .cv-note .cv-note-number {
 }
 
 .cv-instant-image::before {
-	background:
-		radial-gradient(ellipse at 50% 42%, transparent 44%, #28203242 98%),
-		linear-gradient(158deg, #ffc88225, #31434d30);
+	background: radial-gradient(
+		ellipse at 50% 42%,
+		transparent 50%,
+		#28203238 100%
+	);
 	box-shadow:
 		inset 0 1px 3px #1c14187a,
 		inset 0 0 0 1px #30261926;
 }
 
-.cv-instant-image::after {
-	background: linear-gradient(
-		112deg,
-		transparent 26%,
-		#fffc 47%,
-		#fff3 55%,
-		transparent 68%
-	);
-	opacity: 0.16;
-	transform: translateX(-42%);
+/* Written across the photo with a white paint marker, uphill. */
+.cv-photo-caption {
+	position: absolute;
+	z-index: 2;
+	bottom: 9%;
+	left: 7%;
+	width: 86%;
+	overflow: visible;
+	fill: #fffdf5;
+	filter: drop-shadow(0 0 0.5px #0009) drop-shadow(0 1px 2px #0007);
+	transform: rotate(-10deg);
 }
 
-.cv-instant-print figcaption {
-	padding-block: 6%;
-	color: #273647;
-	font-size: 1.35rem;
-	line-height: 1.2;
-	letter-spacing: 0.045em;
-	text-align: center;
-	transform: rotate(-2deg);
+.cv-photo-caption:is([data-locale="zh"], [data-locale="ja"]) {
+	bottom: 8%;
+	left: 13%;
+	width: 74%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.cv-photo-caption {
+		animation: cv-photo-write 620ms cubic-bezier(0.45, 0.05, 0.35, 1) 160ms
+			backwards;
+	}
+}
+
+@keyframes cv-photo-write {
+	from {
+		clip-path: inset(-20% 100% -20% 0);
+	}
+
+	to {
+		clip-path: inset(-20% -5% -20% 0);
+	}
 }
 
 @media (hover: hover) and (pointer: fine) and (
@@ -2820,16 +2991,8 @@ html[lang] .cv-note .cv-note-number {
 		transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
 	}
 
-	.cv-instant-image::after {
-		transition: transform 280ms ease;
-	}
-
 	.cv-instant-print:hover {
 		transform: rotate(-0.6deg);
-	}
-
-	.cv-instant-print:hover .cv-instant-image::after {
-		transform: translateX(35%);
 	}
 }
 

@@ -42,7 +42,7 @@ interface PublicationsSectionProps {
 	ownerName?: string;
 	ownerEnName?: string;
 	ownerAliases?: string[];
-	/** Text only, for the full text page. */
+	/** Text only, for the CV page. */
 	plain?: boolean;
 }
 
@@ -169,7 +169,7 @@ export function PublicationsSection({
 						<div
 							className={
 								hasModel(publication)
-									? "sm:grid sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-center sm:gap-x-4"
+									? "sm:grid sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-center sm:gap-x-4"
 									: !plain && publication.image
 										? "grid grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-stretch sm:gap-4"
 										: ""

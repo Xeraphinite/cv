@@ -1,71 +1,47 @@
 ## Accessibility
 
-This statement applies to **keyzh.pages.dev** and its localized routes.
+I want everyone to be able to read this website, with a mouse, a keyboard, a phone or a screen reader. My target is [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/), and each update is checked with a testing tool in the light and dark themes. Nobody has formally audited the site yet.
 
-### Commitment
+### Keyboard
 
-This website is designed and maintained to support inclusive access for people with different abilities and assistive technology needs.
+Everything you can click can be reached with Tab and opened with Enter. The arrow keys turn the dotted models.
 
-### Conformance Status
+### Motion and sound
 
-This site aims to align with [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/). Some content or interactions may still be under improvement, and ongoing updates are made as issues are identified.
+If your system is set to reduce motion, the animations go away. Sound can be turned off in the preferences, and the site stays silent until you click something.
 
-### Measures Taken
+### Plain text
 
-- Semantic HTML structure for major sections.
-- Keyboard-focusable controls and visible focus states.
-- Readable type scale and contrast-aware text tones.
-- Ongoing automated accessibility checks in development.
+The [CV](/cv) page is text without any models, which is quicker with a screen reader.
 
-### Feedback and Support
+### Problems
 
-If you encounter an accessibility barrier, please email [keyouzheng0915@gmail.com](mailto:keyouzheng0915@gmail.com). Include the page URL, the issue details, and your assistive technology setup when possible.
+If you find something you cannot read or reach, please write to [keyouzheng0915@gmail.com](mailto:keyouzheng0915@gmail.com). The page and the device you use help me find the cause.
 
-### Statement Details
+### Dates
 
-Created on February 22, 2026. Last reviewed on February 22, 2026.
+Written on February 22, 2026. Updated on December 27, 2026.
 
 ## Privacy
 
-This privacy statement applies to **keyzh.pages.dev** and its localized routes.
+This website has no cookies and no ads, and it does not follow you to other sites.
 
-### What We Track
+### Visitor statistics
 
-This website uses **Umami** analytics to understand aggregate traffic trends such as:
+I use [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) to see how many people visit, which sites and regions they come from, which browsers they use and how fast the pages load. It sets no cookies, stores nothing on your device and does not identify you.
 
-- Total visitors
-- Page views
-- Referrers
-- Device and browser categories
+### Your settings
 
-### What We Do Not Collect
+Your choice of theme and sound is kept in your browser only. On your first visit, the page looks at the language and time zone of your browser to decide whether to offer another language. All of this happens on your device and is sent to nobody.
 
-We do not use analytics for advertising profiles or cross-site behavioral tracking.
+### Other services
 
-No directly identifying personal data is intentionally collected through Umami event tracking on this site.
-
-### Why We Track
-
-Analytics data is used only to improve site content, structure, and accessibility quality.
-
-### Local Preferences
-
-Your theme and sound choices may be saved in your browser so the website can remember them. These preferences stay on your device and are not used for analytics or advertising.
-
-### Visitor Number in Footer
-
-The footer visitor number is fetched from Umami aggregated website statistics and shown as a simple count.
-
-### Data Access and Retention
-
-Analytics data is stored and processed by Umami and its configured infrastructure.
-
-For platform-level data handling details, please refer to Umami's own privacy and terms documentation.
+The site is hosted by Cloudflare, and some pages load their fonts from Google Fonts. The map card loads its map from CARTO when you open it, and the GitHub and Bluesky cards load the profile pictures from there. As with any website, these services see your IP address.
 
 ### Contact
 
-If you have a privacy-related question, contact [keyouzheng0915@gmail.com](mailto:keyouzheng0915@gmail.com).
+For questions about privacy, please write to [keyouzheng0915@gmail.com](mailto:keyouzheng0915@gmail.com).
 
-### Statement Details
+### Dates
 
-Created on February 27, 2026. Last reviewed on February 27, 2026.
+Written on February 27, 2026. Updated on December 27, 2026.

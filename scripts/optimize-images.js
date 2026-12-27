@@ -1,5 +1,6 @@
 const path = require("node:path");
 const sharp = require("sharp");
+const { printDots } = require("../lib/dot-print.ts");
 
 const root = path.join(__dirname, "..", "public");
 const avatar = path.join(root, "images", "avatar");
@@ -11,6 +12,16 @@ async function optimizeImages() {
 		.resize(1024)
 		.webp({ quality: 94, effort: 6, smartSubsample: true })
 		.toFile(path.join(avatar, "avatar-illustrated.webp"));
+	// The same picture in ink dots, one for each CSS pixel. See dot-portrait.tsx.
+	const dots = await sharp(path.join(avatar, "avatar-illustrated.png"))
+		.resize(320)
+		.ensureAlpha()
+		.raw()
+		.toBuffer();
+	printDots(dots, 320);
+	await sharp(dots, { raw: { width: 320, height: 320, channels: 4 } })
+		.png({ compressionLevel: 9, effort: 10 })
+		.toFile(path.join(avatar, "avatar-illustrated-dots.png"));
 	await sharp(path.join(avatar, "portrait-original.jpg"))
 		.autoOrient()
 		.resize({ height: 960 })

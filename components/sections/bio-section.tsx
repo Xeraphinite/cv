@@ -7,6 +7,7 @@ import { MarkdownText } from "@/components/ui/markdown-text";
 import { BioMark } from "./bio-mark";
 import { ContactPreview } from "./contact-card";
 import { scholarFillIcon } from "./contact-icons";
+import { Flag } from "./flag";
 import { HandName } from "./hand-name";
 import { SideNote } from "./side-note";
 import { SpokenName } from "./spoken-name";
@@ -17,6 +18,7 @@ interface BioSectionProps {
 
 const BIO_MDX_COMPONENTS: MDXComponents = {
 	BioMark,
+	Flag,
 	HandName,
 	SideNote,
 	SpokenName,

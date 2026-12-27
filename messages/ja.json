@@ -95,11 +95,7 @@
 		"soundOptions": {
 			"on": "オン",
 			"off": "オフ"
-		},
-		"onlineNow": "現在オンライン",
-		"visitorNumbers": "訪問者数",
-		"onlineNowUnavailable": "オンライン人数は利用できません",
-		"visitorNumbersUnavailable": "訪問者数は利用できません"
+		}
 	},
 	"tooltips": {
 		"hero": {
@@ -114,7 +110,7 @@
 			"googleScholar": "Google Scholar プロフィールを見る",
 			"orcid": "ORCID レコードを開く",
 			"bluesky": "Bluesky プロフィールを見る",
-			"downloadPdf": "履歴書 PDF をダウンロード",
+			"downloadPdf": "PDF をダウンロード",
 			"age": "生年月から計算"
 		},
 		"footer": {
@@ -123,11 +119,7 @@
 			"language": "言語を変更 現在：{language}",
 			"theme": "テーマを変更 現在：{theme}",
 			"forRobots": "機械可読プロフィールとサイト文書を見る",
-			"aboutWebsite": "アクセシビリティ、プライバシー、解析情報を見る",
-			"visitorNumbers": "解析を開いて総訪問者数を見る",
-			"visitorNumbersUnavailable": "総訪問者数の解析は現在利用不可",
-			"onlineNow": "解析を開いて現在の訪問者を見る",
-			"onlineNowUnavailable": "現在の訪問者解析は利用不可"
+			"aboutWebsite": "アクセシビリティ、プライバシー、アクセス統計"
 		},
 		"links": {
 			"openEvent": "イベントページを開く",
@@ -152,6 +144,9 @@
 		"gpu": "ファンが回るグラフィックボード",
 		"ship": "海を行くコンテナ船",
 		"page": "ブラウザの中で曲線を描くペン",
+		"arcade": "アーケード筐体",
+		"television": "チャンネルを替える小さなテレビ",
+		"joystick": "ジョイスティック",
 		"popn": "ボタンが九つの pop'n music 筐体",
 		"popkun": "重なって揺れる二つのポップ君",
 		"guitar": "GuitarFreaks のギターコントローラー",
@@ -172,9 +167,9 @@
 		"mathis": "本に隠れるマティス・クロード"
 	},
 	"full": {
-		"title": "テキスト全文",
-		"description": "学歴、プロジェクト、受賞、特許、ソフトウェア著作権はこちら。PDF もあります。",
-		"back": "トップページに戻る",
+		"title": "CV",
+		"description": "学歴、プロジェクト、受賞、特許、ソフトウェア著作権。PDF でも持ち帰れます。",
+		"back": "ホームに戻る",
 		"top": "トップへ戻る"
 	}
 }

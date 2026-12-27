@@ -110,7 +110,8 @@ function MarkdownAnchor({
 				<span className={sign ? undefined : "inline-url-link-text"}>
 					{linkContent}
 				</span>
-				{showLinkIcon && !sign ? (
+				{/* The arrow leads away from the site. */}
+				{showLinkIcon && !sign && !resolvedHref.startsWith("/") ? (
 					<span
 						className="cv-inline-icon inline-url-link-icon"
 						aria-hidden="true"

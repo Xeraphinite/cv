@@ -15,6 +15,9 @@ export default createMiddleware({
 	// Keep default locale on unprefixed routes instead of auto-redirecting to browser locale.
 	localeDetection: false,
 
+	// The path says the language, so nothing is stored. The privacy statement counts on it.
+	localeCookie: false,
+
 	// Alternate links for better SEO.
 	alternateLinks: true,
 });

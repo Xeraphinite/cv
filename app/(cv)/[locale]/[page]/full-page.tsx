@@ -33,7 +33,6 @@ export async function FullPage({ locale }: { locale: Locale }) {
 	return (
 		<SecondaryPage
 			locale={locale}
-			path="/full"
 			figure={
 				<div>
 					<AnimatedHanziSignature
@@ -46,7 +45,6 @@ export async function FullPage({ locale }: { locale: Locale }) {
 				</div>
 			}
 			title={t("title")}
-			description={t("description")}
 			action={
 				<PdfLink name={hero.name} locale={locale} lastUpdated={lastUpdated} />
 			}

@@ -1,81 +1,91 @@
 import { defaultLocale, type Locale, locales } from "@/i18n";
-import { appConfig } from "@/lib/config/app-config";
+import { appConfig, cvPdfPath } from "@/lib/config/app-config";
 import { getBundledCVData } from "@/lib/load-cv-data-edge";
 
-const llmsLabels = {
+/** A file and what is in it. */
+type FileLabel = readonly [title: string, description: string];
+
+interface LlmsLabels {
+	summary: string;
+	files: string;
+	home: FileLabel;
+	cv: FileLabel;
+	pdf: FileLabel;
+	statement: FileLabel;
+	others: string;
+	about: string;
+	identity: string;
+	contact: string;
+	education: string;
+	research: string;
+	publications: string;
+}
+
+const llmsLabels: Record<Locale, LlmsLabels> = {
 	en: {
-		titleSuffix: "LLM Profile",
-		summary: "This file provides a concise public profile for language models.",
+		summary:
+			"The academic profile of Keyou (Key) Zheng for language models. The website is made from the same data, so both say the same.",
 		files: "Files",
-		cvPage: "CV website",
-		cvPageDescription: "The complete human-readable CV.",
-		websiteStatement: "Website statement",
-		websiteStatementDescription:
-			"Accessibility, privacy, analytics, and local-preference details in Markdown.",
+		home: [
+			"Home page",
+			"A short introduction with news, papers, skills and trivia.",
+		],
+		cv: [
+			"CV",
+			"Every record as plain text: education, papers, projects, awards, patents and software copyrights.",
+		],
+		pdf: ["CV as a PDF", "The same CV to print or attach."],
+		statement: [
+			"About this website",
+			"Accessibility and privacy, in Markdown.",
+		],
+		about: "About",
 		identity: "Identity",
 		contact: "Contact",
 		education: "Education",
-		focusAreas: "Focus Areas",
-		selectedPublications: "Selected Publications",
-		notes: "Notes",
-		canonicalSource:
-			"Canonical profile data source for this site is `data/cv.toml` with locale overrides in `data/cv.{locale}.toml`.",
+		research: "Research Experience",
+		publications: "Publications",
+		others: "Other languages",
 	},
 	zh: {
-		titleSuffix: "LLM 档案",
-		summary: "该文件为语言模型提供简明的公开个人档案。",
+		summary:
+			"郑恪悠（Keyou Zheng）的学术档案，写给语言模型看。网站用的是同一份数据，两边内容一致。",
 		files: "文件",
-		cvPage: "简历网站",
-		cvPageDescription: "完整的可读简历。",
-		websiteStatement: "网站声明",
-		websiteStatementDescription:
-			"Markdown 格式的无障碍、隐私、访问统计与本地偏好设置说明。",
+		home: ["首页", "简短的自我介绍，还有新闻、论文、技能和冷知识。"],
+		cv: ["CV", "全部经历的纯文字版：教育、论文、项目、奖项、专利和软著。"],
+		pdf: ["CV 的 PDF", "同一份 CV，方便打印和附在邮件里。"],
+		statement: ["关于本网站", "无障碍与隐私说明，Markdown 格式。"],
+		about: "简介",
 		identity: "身份",
 		contact: "联系方式",
 		education: "教育经历",
-		focusAreas: "关注方向",
-		selectedPublications: "代表性论文",
-		notes: "说明",
-		canonicalSource:
-			"本站档案主数据源为 `data/cv.toml`，并通过 `data/cv.{locale}.toml` 提供本地化覆盖。",
+		research: "科研经历",
+		publications: "论文",
+		others: "其他语言",
 	},
 	ja: {
-		titleSuffix: "LLM プロフィール",
-		summary: "このファイルは、言語モデル向けの簡潔な公開プロフィールです。",
+		summary:
+			"鄭恪悠（Keyou Zheng）の研究プロフィールを言語モデル向けにまとめたものです。サイトと同じデータから作られ、内容は同じです。",
 		files: "ファイル",
-		cvPage: "履歴書サイト",
-		cvPageDescription: "人が読むための完全な履歴書です。",
-		websiteStatement: "ウェブサイト声明",
-		websiteStatementDescription:
-			"アクセシビリティ、プライバシー、アクセス解析、ローカル設定の Markdown 文書です。",
+		home: ["ホーム", "短い自己紹介と、ニュース、論文、スキル、トリビア。"],
+		cv: [
+			"CV",
+			"学歴、論文、プロジェクト、受賞、特許、ソフトウェア著作権をすべて文字で載せています。",
+		],
+		pdf: ["CV の PDF", "印刷や添付に使える同じ CV です。"],
+		statement: [
+			"このサイトについて",
+			"アクセシビリティとプライバシー。Markdown 形式です。",
+		],
+		about: "自己紹介",
 		identity: "プロフィール",
 		contact: "連絡先",
 		education: "学歴",
-		focusAreas: "注力分野",
-		selectedPublications: "主要論文",
-		notes: "備考",
-		canonicalSource:
-			"このサイトのプロフィールの正本データは `data/cv.toml` で、ローカライズ上書きは `data/cv.{locale}.toml` を使用します。",
+		research: "研究経験",
+		publications: "論文",
+		others: "ほかの言語",
 	},
-} as const satisfies Record<
-	Locale,
-	{
-		titleSuffix: string;
-		summary: string;
-		files: string;
-		cvPage: string;
-		cvPageDescription: string;
-		websiteStatement: string;
-		websiteStatementDescription: string;
-		identity: string;
-		contact: string;
-		education: string;
-		focusAreas: string;
-		selectedPublications: string;
-		notes: string;
-		canonicalSource: string;
-	}
->;
+};
 
 function isLocale(value: string): value is Locale {
 	return locales.includes(value as Locale);
@@ -91,6 +101,15 @@ function normalizeLocale(locale?: string): Locale {
 
 function compact(value?: string) {
 	return value?.replace(/\s+/g, " ").trim() ?? "";
+}
+
+/** The words of an MDX text, without its notes and components. */
+function plain(text?: string) {
+	return (text ?? "")
+		.replace(/<SideNote\b[^>]*>[\s\S]*?<\/SideNote>/g, "")
+		.replace(/<HandName\b[^>]*\btext="([^"]*)"[^>]*>/g, "$1")
+		.replace(/<\/?[A-Za-z][^>]*>/g, "")
+		.trim();
 }
 
 function formatEducationLine(item: {
@@ -115,85 +134,102 @@ function formatPublicationLine(item: {
 	title: string;
 	publishedIn: string;
 	doi?: string;
+	url?: string;
 	year?: string;
 }) {
-	const authors = item.authors.length > 0 ? `${item.authors.join(", ")}. ` : "";
-	const venue = compact(item.publishedIn);
-	const year = compact(item.year);
 	const doi = compact(item.doi);
-	const metadata = [venue, year ? `(${year})` : "", doi ? `DOI: ${doi}` : ""]
-		.filter(Boolean)
-		.join(". ");
+	const link = compact(item.url) || (doi ? `https://doi.org/${doi}` : "");
+	const title = compact(item.title);
 
-	return `${authors}"${item.title}."${metadata ? ` ${metadata}` : ""}`.trim();
+	return [
+		item.authors.length > 0 ? `${item.authors.join(", ")}.` : "",
+		link ? `[${title}](${link}).` : `${title}.`,
+		`${[item.publishedIn, item.year].map(compact).filter(Boolean).join(", ")}.`,
+		doi ? `DOI: ${doi}.` : "",
+	]
+		.filter(Boolean)
+		.join(" ");
 }
 
 export async function buildLlmsText(inputLocale?: string) {
 	const locale = normalizeLocale(inputLocale);
 	const labels = llmsLabels[locale];
-	const cv = await getBundledCVData(locale);
-	const displayName = compact(cv.hero.enName || cv.hero.name) || "Unknown";
-	const aliases = cv.hero.aliases?.map(compact).filter(Boolean) ?? [];
-	const website = compact(
-		cv.hero.social.website || appConfig.site.metadataBase,
-	);
-	const siteBase = appConfig.site.metadataBase.replace(/\/$/, "");
-	const localePath = locale === defaultLocale ? "" : `/${locale}`;
-	const cvPageUrl = `${siteBase}${localePath || "/"}`;
-	const websiteStatementUrl = `${siteBase}${localePath}/about.md`;
-	const education = cv.education
-		.map(formatEducationLine)
-		.filter(Boolean)
-		.map((line) => `- ${line}`);
-	const focusAreas = cv.experience
-		.slice(0, 3)
-		.map((item) => compact(item.position || item.summary))
-		.filter(Boolean)
-		.map((line) => `- ${line}`);
-	const publications = cv.publications
-		.slice(0, 2)
-		.map(formatPublicationLine)
-		.filter(Boolean)
-		.map((line) => `- ${line}`);
+	const { hero, education, experience, publications } =
+		await getBundledCVData(locale);
+	const { social } = hero;
+	const site = appConfig.site.metadataBase.replace(/\/$/, "");
+	const urlOf = (path: string, language = locale) =>
+		`${site}${language === defaultLocale ? "" : `/${language}`}${path}`;
+	const file = ([title, description]: FileLabel, url: string) =>
+		`- [${title}](${url}): ${description}`;
+	const facts = (rows: [label: string, value?: string][]) =>
+		rows
+			.filter(([, value]) => compact(value))
+			.map(([label, value]) => `- ${label}: ${compact(value)}`);
+	const section = (title: string, lines: string[]) =>
+		lines.length > 0 ? ["", `## ${title}`, "", ...lines] : [];
 
 	const lines = [
-		`# ${displayName} - ${labels.titleSuffix}`,
+		`# ${compact(hero.enName || hero.name)}`,
 		"",
-		labels.summary,
-		"",
-		`## ${labels.files}`,
-		`- [${labels.cvPage}](${cvPageUrl}): ${labels.cvPageDescription}`,
-		`- [${labels.websiteStatement}](${websiteStatementUrl}): ${labels.websiteStatementDescription}`,
-		"",
-		`## ${labels.identity}`,
-		`- Name: ${compact(cv.hero.name)}`,
-		...(cv.hero.enName && cv.hero.enName !== cv.hero.name
-			? [`- English Name: ${compact(cv.hero.enName)}`]
-			: []),
-		...(aliases.length > 0 ? [`- Alias: ${aliases.join(", ")}`] : []),
-		...(cv.hero.location ? [`- Location: ${compact(cv.hero.location)}`] : []),
-		...(cv.hero.position ? [`- Headline: ${compact(cv.hero.position)}`] : []),
-		"",
-		`## ${labels.contact}`,
-		...(cv.hero.social.email
-			? [`- Email: ${compact(cv.hero.social.email)}`]
-			: []),
-		...(website ? [`- Website: ${website}`] : []),
-		...(cv.hero.social.github
-			? [`- GitHub: ${compact(cv.hero.social.github)}`]
-			: []),
-		"",
-		`## ${labels.education}`,
-		...(education.length > 0 ? education : ["- N/A"]),
-		"",
-		`## ${labels.focusAreas}`,
-		...(focusAreas.length > 0 ? focusAreas : ["- N/A"]),
-		"",
-		`## ${labels.selectedPublications}`,
-		...(publications.length > 0 ? publications : ["- N/A"]),
-		"",
-		`## ${labels.notes}`,
-		`- ${labels.canonicalSource}`,
+		`> ${labels.summary}`,
+		...section(labels.about, [plain(hero.bio)].filter(Boolean)),
+		...section(labels.files, [
+			file(labels.cv, urlOf("/cv")),
+			file(labels.pdf, `${site}${cvPdfPath(locale)}`),
+			file(labels.home, urlOf("") || site),
+			file(labels.statement, urlOf("/about.md")),
+		]),
+		...section(
+			labels.identity,
+			facts([
+				["Name", hero.name],
+				["English name", hero.enName === hero.name ? "" : hero.enName],
+				["Also written", hero.aliases?.join(", ")],
+				["Location", hero.location],
+			]),
+		),
+		...section(
+			labels.contact,
+			facts([
+				["Email", social.email],
+				["Website", social.website || site],
+				["GitHub", social.github],
+				["Google Scholar", social.googleScholar],
+				["Bluesky", social.bluesky],
+			]),
+		),
+		...section(
+			labels.education,
+			education.map((item) => `- ${formatEducationLine(item)}`),
+		),
+		...section(
+			labels.research,
+			experience.map(
+				({ position, company, startDate, endDate }) =>
+					`- ${[
+						position,
+						company,
+						[startDate, endDate].filter(Boolean).join(" - "),
+					]
+						.map(compact)
+						.filter(Boolean)
+						.join(", ")}`,
+			),
+		),
+		...section(
+			labels.publications,
+			publications.map((item) => `- ${formatPublicationLine(item)}`),
+		),
+		...section(
+			labels.others,
+			locales
+				.filter((language) => language !== locale)
+				.map(
+					(language) =>
+						`- [${appConfig.intl.localeLabels[language]}](${urlOf("/llms.txt", language)})`,
+				),
+		),
 	];
 
 	return `${lines.join("\n")}\n`;

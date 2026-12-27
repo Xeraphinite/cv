@@ -47,6 +47,7 @@ for (const file of [
 	"data/cv.zh.toml",
 	"data/statement.zh.md",
 	"messages/zh.json",
+	"lib/language-hint.json",
 	...["app", "components", "lib"].flatMap(walk),
 ]) {
 	for (const char of readFileSync(file, "utf8")) {
@@ -58,6 +59,7 @@ for (const file of [
 // Everything written in the margin, in three languages: notes, the facts of
 // papers and patents, and the dates of the statements. What only the tooltips
 // say has a file of its own, which few visits load.
+const languageHint = JSON.parse(readFileSync("lib/language-hint.json", "utf8"));
 const notes = new Set("、。，：；（）？！「」…—");
 const tips = new Set();
 for (let code = 32; code < 127; code++) notes.add(String.fromCharCode(code));
@@ -82,8 +84,12 @@ for (const locale of ["", ".zh", ".ja"]) {
 	];
 	const said = [
 		full.description,
+		full.top,
+		...Object.values(languageHint[locale.slice(1) || "en"]),
 		...Object.values(tooltips).flatMap((group) => Object.values(group)),
-		...[...cv.matchAll(/\bdescription = "([^"]*)"/g)].map(([, text]) => text),
+		...[...cv.matchAll(/\b(?:description = |note=)"([^"]*)"/g)].map(
+			([, text]) => text,
+		),
 	];
 	// The face has no Hangul. Korean falls to the sans of the page.
 	const add = (set, text) => {

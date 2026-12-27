@@ -1,0 +1,17 @@
+{
+	"en": {
+		"text": "This page is also written in English.",
+		"read": "Read in English",
+		"stay": "No, thanks"
+	},
+	"zh": {
+		"text": "这个页面也有中文版。",
+		"read": "看中文版",
+		"stay": "不用了"
+	},
+	"ja": {
+		"text": "このページは日本語でも読めます。",
+		"read": "日本語で読む",
+		"stay": "このままで"
+	}
+}

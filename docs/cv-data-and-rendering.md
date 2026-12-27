@@ -39,7 +39,7 @@
 - `[toolbox]` (Skills on the home page) and `[trivia]` hold `[[….items]]` with `model` and `text`, and `[trivia]` has an `intro`. Translated items follow the base order and leave `model` out. Neither goes into the PDF. See [Texts with models](sections-and-components.md#texts-with-models).
 - Publication metadata keeps quartile and impact factor values structured while preserving other labels such as conference rank, presentation type, and acceptance rate.
 - Skills `items` support string form or object form with `text`/`name`, optional `icon`, `url`, `code`, and `description`.
-- Main Skills category order is `Languages` -> `Programming Languages` -> `DevOps` -> `AI Engineering` -> `Web Dev & Design` -> `Backend Development`; `Misc` comes last. This list is on the full text page and in the PDF.
+- Main Skills category order is `Languages` -> `Programming Languages` -> `DevOps` -> `AI Engineering` -> `Web Dev & Design` -> `Backend Development`; `Misc` comes last. This list is on the CV page and in the PDF.
 - News data lives under `[news.*]` with `title`, `outlet`, `date`, `summary`, and `url`, mapped to `CVData.news`.
 - Patents data lives under `[patents.*]` with `number`, `title`, `filed`, `status`, `country`, and `inventors`, mapped to `CVData.patents`.
 - Copyrights data lives under `[copyrights.*]` with `title`, `year`, `status`, `country`, and `holders`, mapped to `CVData.copyrights`.

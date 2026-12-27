@@ -7,13 +7,13 @@ import type { Locale } from "@/i18n";
 import { AboutPage, aboutMetadata } from "./about-page";
 import { FullPage, fullMetadata } from "./full-page";
 
-// These are `/full` and `/about` and nothing else. The segment is dynamic because
+// These are `/cv` and `/about` and nothing else. The segment is dynamic because
 // next-on-pages accepts a prerendered page below `[locale]` only when its path
 // ends in one.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-	return [{ page: "full" }, { page: "about" }];
+	return [{ page: "cv" }, { page: "about" }];
 }
 
 type Props = { params: Promise<{ locale: string; page: string }> };

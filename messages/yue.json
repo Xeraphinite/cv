@@ -95,16 +95,12 @@
 		"soundOptions": {
 			"on": "開",
 			"off": "關"
-		},
-		"onlineNow": "在線人數",
-		"visitorNumbers": "訪客數量",
-		"onlineNowUnavailable": "在線人數不可用",
-		"visitorNumbersUnavailable": "訪客數量不可用"
+		}
 	},
 	"tooltips": {
 		"hero": {
 			"avatarShowPhoto": "預覽原本相片",
-			"avatarCardCaption": "真實嘅我",
+			"avatarCardCaption": "真正嘅我",
 			"contact": "打開聯絡方式",
 			"email": "發送電郵",
 			"github": "睇 GitHub 主頁",
@@ -123,11 +119,7 @@
 			"language": "切換語言，而家：{language}",
 			"theme": "切換主題，而家：{theme}",
 			"forRobots": "睇機器可讀檔案同網站文件",
-			"aboutWebsite": "睇無障礙、私隱同統計說明",
-			"visitorNumbers": "打開統計並睇總訪客",
-			"visitorNumbersUnavailable": "總訪客統計暫時不可用",
-			"onlineNow": "打開統計並睇目前在線人數",
-			"onlineNowUnavailable": "在線人數統計暫時不可用"
+			"aboutWebsite": "睇無障礙、私隱同統計說明"
 		},
 		"links": {
 			"openEvent": "打開活動頁面",
@@ -152,6 +144,9 @@
 		"gpu": "風扇轉緊嘅顯示卡",
 		"ship": "海上嘅貨櫃船",
 		"page": "鋼筆喺瀏覽器視窗入面畫曲線",
+		"arcade": "一部街機",
+		"television": "一部轉緊台嘅細電視",
+		"joystick": "一支搖桿",
 		"popn": "九個掣嘅 pop'n music 機",
 		"popkun": "疊埋一齊左右搖嘅兩個 Pop-kun",
 		"guitar": "GuitarFreaks 結他控制器",
@@ -172,7 +167,7 @@
 		"mathis": "匿喺書後面嘅 Mathis Claude"
 	},
 	"full": {
-		"title": "完整文字版",
+		"title": "CV",
 		"description": "教育、項目、獎項、專利、軟著都喺呢度，亦有 PDF。",
 		"back": "返回主頁",
 		"top": "返去頂部"

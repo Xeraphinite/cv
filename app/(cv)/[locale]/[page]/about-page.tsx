@@ -13,16 +13,16 @@ const pageCopy: Record<Locale, { title: string; description: string }> = {
 	en: {
 		title: "About This Website",
 		description:
-			"Accessibility, privacy, and analytics information for this CV website.",
+			"How this website is built to be read by everyone, and what it knows about its visitors.",
 	},
 	zh: {
 		title: "关于本网站",
-		description: "本简历网站的无障碍、隐私与访问统计说明。",
+		description: "这个网站的无障碍与隐私说明。",
 	},
 	ja: {
 		title: "このウェブサイトについて",
 		description:
-			"この履歴書サイトのアクセシビリティ、プライバシー、アクセス解析に関する情報です。",
+			"このサイトのアクセシビリティとプライバシーについて。",
 	},
 };
 
@@ -44,9 +44,8 @@ export async function AboutPage({ locale }: { locale: Locale }) {
 	return (
 		<SecondaryPage
 			locale={locale}
-			path="/about"
 			figure={<DotModel scene="keycap" />}
-			{...(pageCopy[locale] ?? pageCopy.en)}
+			title={(pageCopy[locale] ?? pageCopy.en).title}
 			contents={sections.map(({ title }, index) => ({
 				id: sectionIds[index],
 				title,

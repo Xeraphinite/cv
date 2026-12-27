@@ -13,7 +13,7 @@ const HEAD_START_MS = 550;
 /**
  * The end mark of the page: Fluent Emoji's pleading face, printed in ink dots.
  * Beside the sidebar it signs the page like a letter, after the word for "the end".
- * Pointing at it shows the colours, and pressing it goes back to the top. In
+ * Pointing at it shows the colours and a note that it goes back to the top. In
  * one column the face is a ball that rolls.
  */
 export function PleadingMark() {
@@ -69,6 +69,7 @@ export function PleadingMark() {
 			className="cv-pleading"
 			aria-label={t("top")}
 			data-active={isTapped || undefined}
+			data-sound="droplet"
 			onClick={() => {
 				window.clearTimeout(timeout.current);
 				setIsTapped(true);
@@ -89,6 +90,9 @@ export function PleadingMark() {
 			}}
 		>
 			<canvas ref={canvas} aria-hidden="true" />
+			<span className="cv-pleading-top" aria-hidden="true">
+				{t("top")}
+			</span>
 			<span
 				className="cv-pleading-word"
 				style={{

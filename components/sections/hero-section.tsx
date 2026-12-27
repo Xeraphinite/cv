@@ -29,8 +29,9 @@ import {
 import { HeroLocation } from "@/components/sections/hero-location";
 import { AnimatedHanziSignature } from "@/components/sections/animated-hanzi-signature";
 import { LauraTitle } from "@/components/sections/laura-title";
+import { PhotoCaption } from "@/components/sections/photo-caption";
 import { MarkdownText } from "@/components/ui/markdown-text";
-import { PaperTextureImage } from "@/components/ui/paper-texture-image";
+import { DotPortrait } from "@/components/ui/dot-portrait";
 import { getFontClass, getTypographyClasses } from "@/lib/utils";
 
 interface HeroSectionProps {
@@ -102,7 +103,7 @@ export function HeroSection({ data, locale }: HeroSectionProps) {
 						<HoverCardTrigger asChild>
 							<button
 								type="button"
-								className="cv-avatar aspect-square w-full max-w-80 sm:max-w-72 lg:max-w-none"
+								className="cv-avatar aspect-square w-full max-w-80"
 								aria-label={t("tooltips.hero.avatarShowPhoto")}
 								aria-controls="hero-portrait-preview"
 								aria-expanded={portraitCardOpen}
@@ -110,15 +111,9 @@ export function HeroSection({ data, locale }: HeroSectionProps) {
 								onBlur={() => setPortraitCardOpen(false)}
 								onClick={() => setPortraitCardOpen(true)}
 							>
-								<PaperTextureImage
+								<DotPortrait
 									src={avatarSource}
 									alt={`${data.name} - ${data.enName ?? data.name}`}
-									className="h-full w-full"
-									priority
-									{...getResponsiveImageProps(
-										avatarSource,
-										"(max-width: 639px) 320px, (max-width: 1023px) 288px, 320px",
-									)}
 								/>
 							</button>
 						</HoverCardTrigger>
@@ -141,10 +136,11 @@ export function HeroSection({ data, locale }: HeroSectionProps) {
 										loading="eager"
 										{...getResponsiveImageProps(portraitSource, "300px")}
 									/>
+									<PhotoCaption
+										text={t("tooltips.hero.avatarCardCaption")}
+										locale={locale}
+									/>
 								</div>
-								<figcaption className="cv-locale-serif">
-									{t("tooltips.hero.avatarCardCaption")}
-								</figcaption>
 							</figure>
 						</HoverCardContent>
 					</HoverCard>
@@ -173,9 +169,7 @@ export function HeroSection({ data, locale }: HeroSectionProps) {
 
 						<TooltipProvider delayDuration={120}>
 							<div className="flex flex-col [&>*:not(:last-child)]:mb-3">
-								{data.location && (
-									<HeroLocation location={data.location} locale={locale} />
-								)}
+								{data.location && <HeroLocation location={data.location} />}
 
 								{contacts.map((contact) => {
 									const { platform, href, external } = contact;
@@ -230,14 +224,14 @@ export function HeroSection({ data, locale }: HeroSectionProps) {
 								})}
 
 								<NotedLink
-									href={createLocalizedPath("/full", locale as Locale)}
+									href={createLocalizedPath("/cv", locale as Locale)}
 									title={t("full.title")}
 									note={t("full.description")}
 									align="start"
 								>
 									<Link
 										prefetch={false}
-										href={createLocalizedPath("/full", locale as Locale)}
+										href={createLocalizedPath("/cv", locale as Locale)}
 										className="cv-contact-link group"
 									>
 										<div className="relative h-4 w-4">

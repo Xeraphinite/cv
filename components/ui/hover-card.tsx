@@ -3,6 +3,7 @@
 import * as HoverCardPrimitive from "@radix-ui/react-hover-card";
 import Link from "next/link";
 import * as React from "react";
+import { playSoftly } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
 interface CardState {
@@ -33,6 +34,8 @@ function HoverCard({
 	const [byTouch, setByTouch] = React.useState(false);
 	const open = openFromOutside ?? ownOpen;
 	const setOpen = (next: boolean) => {
+		// A card is a sheet of paper put down beside the word.
+		if (next && !open) playSoftly("page", 0.3);
 		setOwnOpen(next);
 		onOpenChange?.(next);
 	};

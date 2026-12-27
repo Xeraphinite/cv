@@ -112,12 +112,12 @@ try {
 			".cv-skill-word",
 		);
 		await page.goto(
-			new URL(locale === "en" ? "/full" : `/${locale}/full`, origin).href,
+			new URL(locale === "en" ? "/cv" : `/${locale}/cv`, origin).href,
 			{ waitUntil: "load", timeout: 90000 },
 		);
 		await checkLayout(
 			page,
-			`${locale} full text`,
+			`${locale} CV`,
 			".cv-subtitle",
 			".cv-skill-item",
 		);

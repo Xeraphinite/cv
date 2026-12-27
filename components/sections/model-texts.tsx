@@ -95,6 +95,7 @@ function Toy({
 
 	const shared = {
 		className: "cv-toy cv-word cv-locale-sans font-medium",
+		"data-hover-sound": "tick",
 		onPointerEnter: (event: PointerEvent) => {
 			if (event.pointerType === "mouse") stage?.show(scenes);
 		},
@@ -150,10 +151,22 @@ function Toy({
 	);
 }
 
-/** A skill in a sentence: `<Skill name="Python" />`. An unlisted one brings its `url`. */
-function Skill({ name, url }: { name: string; url?: string }) {
+/** A skill in a sentence: `<Skill name="Python" />`. An unlisted one brings its `url` and `note`. */
+function Skill({
+	name,
+	url,
+	note,
+}: {
+	name: string;
+	url?: string;
+	note?: string;
+}) {
 	const stage = useContext(StageContext);
-	const skill = useContext(SkillsContext).get(name) ?? { text: name, url };
+	const skill = useContext(SkillsContext).get(name) ?? {
+		text: name,
+		url,
+		description: note,
+	};
 	const scene = `mark:${name}`;
 
 	const start = () => stage?.show(isSceneName(scene) ? [scene] : undefined);

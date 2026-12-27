@@ -6,7 +6,7 @@ age = ""
 bio = """
 你好！我是<HandName text="郑恪悠" reading="Zhèng|Kè|yōu" />，也就是 <SpokenName reading="/sərɑˈfiənət/" audio="/audio/xeraphinite.txt">Xeraphinite</SpokenName>！
 
-目前，我是一名<BioMark effect="research">科研新手</BioMark>、<BioMark effect="drift">CJK 语言<wbr />漂流者</BioMark><SideNote n="1">中文（zh-CN，母语）、粤语（zh-yue，母语）、English（en-US）、日本語（ja-JP，日常会话）、한국어（ko-KR，基础）、潮汕话（基础）。</SideNote>，也是<BioMark effect="craft">初级设计<wbr />工程师</BioMark>。科研和折腾代码<SideNote n="2">偏好的编程语言：TypeScript/JavaScript、Python、Rust（maybe not）。</SideNote>之外，我是个<BioMark effect="beat">音游狂人</BioMark>。我是北海道大学 Laboratory of Media Dynamics 的研究生（research student）。
+目前，我是一名<BioMark effect="research">科研新手</BioMark>、<BioMark effect="drift">CJK 语言<wbr />漂流者</BioMark><SideNote n="1"><Flag of="china" />中文（zh-CN，母语）、<Flag of="hongKong" />粤语（zh-yue，母语）、<Flag of="unitedStates" />English（en-US）、<Flag of="japan" />日本語（ja-JP，日常会话）、<Flag of="southKorea" />한국어（ko-KR，基础）、<Flag of="china" />潮汕话（基础）。</SideNote>，也是<BioMark effect="craft">初级设计<wbr />工程师</BioMark>。科研和折腾代码<SideNote n="2">偏好的编程语言：TypeScript/JavaScript、Python、Rust（maybe not）。</SideNote>之外，我是个<BioMark effect="beat">音游狂人</BioMark>。我是北海道大学 Laboratory of Media Dynamics 的研究生（research student）。
 
 我的研究兴趣是智能体系统、高效学习和人机交互。你可以在 [GitHub](https://github.com/Xeraphinite)、[Google Scholar](https://scholar.google.com/citations?user=agkWz8MAAAAJ) 和 [Bluesky](https://bsky.app/profile/lonelylight.bsky.social) 找到我，也欢迎给我发 [邮件](mailto:keyouzheng0915@gmail.com)！
 """
@@ -208,7 +208,7 @@ categories = ["语言", "编程语言", "DevOps", "AI 工程", "Web 开发与设
 text = "English"
 category = "语言"
 url = "https://www.ets.org/toefl.html"
-icon = "twemoji:flag-united-kingdom"
+icon = "twemoji:flag-united-states"
 description = "TOEFL iBT: 90。可用于国际场景的学术与技术交流。"
 
 [[skills.skills]]
@@ -386,7 +386,7 @@ description = "以节奏判定精度和音乐游戏机制为核心的兴趣。"
 [toolbox]
 
 [[toolbox.items]]
-text = '''我主要使用 <Skill name="Codex" url="https://openai.com/codex/" /> 和 <Skill name="Claude Code" url="https://claude.com/product/claude-code" /> 进行许愿式编码。在古法编程时代，作为前端区，本人曾经使用 <Skill name="TypeScript" />、<Skill name="JavaScript" />、<Skill name="Python" /> 等……'''
+text = '''我主要使用 <Skill name="Codex" url="https://openai.com/codex/" note="OpenAI 的编程智能体，能读、改、运行代码。" /> 和 <Skill name="Claude Code" url="https://claude.com/product/claude-code" note="Anthropic 的编程智能体，在终端和编辑器里工作。" /> 进行许愿式编码。在古法编程时代，作为前端区，本人曾经使用 <Skill name="TypeScript" />、<Skill name="JavaScript" />、<Skill name="Python" /> 等……'''
 
 [[toolbox.items]]
 text = '''AI 工程方面，用 <Skill name="PyTorch" /> 搭建和训练模型，也写一点 <Skill name="CUDA" />，用 <Skill name="vLLM" /> 和 <Skill name="SGLang" /> 做推理服务。'''

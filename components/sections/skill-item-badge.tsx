@@ -51,7 +51,7 @@ export function SkillItemBadge({ item, inline }: SkillItemBadgeProps) {
 					aria-hidden="true"
 					className={cn(
 						"shrink-0",
-						item.icon?.startsWith("twemoji:flag-") && "cv-skill-flag",
+						item.icon?.startsWith("twemoji:flag-") && "cv-flag",
 					)}
 				/>
 			) : null}
@@ -63,7 +63,11 @@ export function SkillItemBadge({ item, inline }: SkillItemBadgeProps) {
 		return (
 			<Popover>
 				<PopoverTrigger asChild>
-					<button type="button" className={className}>
+					<button
+						type="button"
+						className={className}
+						data-hover-sound="tick"
+					>
 						{content}
 					</button>
 				</PopoverTrigger>
@@ -96,15 +100,22 @@ function SkillLink({
 }: SkillItemBadgeProps & { className: string; children: ReactNode }) {
 	const href = item.url ?? "";
 	const anchorElement = (
-		<a href={href} target="_blank" rel="noreferrer" className={className}>
+		<a
+			href={href}
+			target="_blank"
+			rel="noreferrer"
+			className={className}
+			data-hover-sound="tick"
+		>
 			{children}
 		</a>
 	);
+	// The model of a name in a sentence stands above it.
+	const side = inline ? "bottom" : "top";
 	const link = (
 		<TapCard
 			link={{ href, external: true }}
-			// The model of a name in a sentence stands above it.
-			side={inline ? "bottom" : "top"}
+			side={side}
 			className="cv-tip cv-tip-card"
 			card={
 				<>
@@ -133,7 +144,7 @@ function SkillLink({
 			<Tooltip>
 				{link}
 				<TooltipContent
-					side="top"
+					side={side}
 					align="start"
 					collisionPadding={14}
 					sideOffset={4}

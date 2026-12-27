@@ -96,6 +96,7 @@ export function PageContents({
 						<a
 							href={`#${id}`}
 							aria-current={id === current ? "location" : undefined}
+							data-hover-sound="tick"
 							className={clsx(id === current && "font-semibold")}
 						>
 							{title}

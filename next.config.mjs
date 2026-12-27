@@ -30,6 +30,14 @@ const nextConfig = {
 		dangerouslyAllowSVG: true,
 		contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
 	},
+	async redirects() {
+		// The CV page was called "full" until December 2026.
+		return ["", "/:locale(en|zh|ja)"].map((locale) => ({
+			source: `${locale}/full`,
+			destination: `${locale}/cv`,
+			permanent: true,
+		}));
+	},
 	async headers() {
 		return [
 			{

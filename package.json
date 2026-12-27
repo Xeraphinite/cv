@@ -17,7 +17,7 @@
 		"lint:fix": "pnpm biome lint --write --unsafe --only=nursery/useSortedClasses --only=source/noDuplicateClasses app components lib data messages scripts i18n.ts middleware.ts next.config.mjs tailwind.config.ts postcss.config.mjs",
 		"format": "pnpm biome format --write .",
 		"check": "pnpm lint && pnpm build",
-		"optimize-images": "node scripts/optimize-images.js && node scripts/build-media-glows.mjs",
+		"optimize-images": "tsx scripts/optimize-images.js && node scripts/build-media-glows.mjs",
 		"cf:build": "npx @cloudflare/next-on-pages@1",
 		"cf:deploy": "pnpm cf:build && wrangler pages deploy .vercel/output/static --project-name keyzh"
 	},

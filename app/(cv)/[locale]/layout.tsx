@@ -3,12 +3,12 @@ import "../../globals.css";
 import { notFound } from "next/navigation";
 import { getMessages } from "next-intl/server";
 import { NextIntlClientProvider } from "next-intl";
-import Script from "next/script";
 import { fontVariables, getSerifStylesheet } from "@/app/fonts";
 import { getDirection } from "@/lib/i18n-utils";
 import { type Locale, locales } from "@/i18n";
 import { appConfig } from "@/lib/config/app-config";
 import { CVFooter } from "@/components/layout/cv-footer";
+import { LanguageHint } from "@/components/layout/language-hint";
 import { PaperBackground } from "@/components/layout/paper-background";
 import { SiteIcon } from "@/components/layout/site-icon";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -113,12 +113,6 @@ export default async function LocaleLayout({
 	const serifStylesheet =
 		localeTyped === "zh" ? null : getSerifStylesheet(localeTyped);
 	const lastUpdated = await getCVLastUpdated(localeTyped);
-	const umamiWebsiteId =
-		process.env.UMAMI_WEBSITE_ID || process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
-	const umamiScriptUrl =
-		process.env.UMAMI_SCRIPT_URL ||
-		process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL ||
-		"https://cloud.umami.is/script.js";
 
 	return (
 		<html lang={localeTyped} dir={direction} suppressHydrationWarning>
@@ -136,13 +130,6 @@ export default async function LocaleLayout({
 				) : null}
 			</head>
 			<body className={fontVariables}>
-				{umamiWebsiteId ? (
-					<Script
-						src={umamiScriptUrl}
-						data-website-id={umamiWebsiteId}
-						strategy="afterInteractive"
-					/>
-				) : null}
 				<NextIntlClientProvider locale={localeTyped} messages={messages}>
 					<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
 						<InteractionSoundProvider>
@@ -156,6 +143,7 @@ export default async function LocaleLayout({
 									showPreferences
 								/>
 							</div>
+							<LanguageHint />
 						</InteractionSoundProvider>
 					</ThemeProvider>
 				</NextIntlClientProvider>

@@ -2,6 +2,7 @@ import { arcaea } from "./arcaea";
 import { switch2 } from "./console";
 import { assembly, factory, sketch } from "./figures";
 import { decks, guitar, knobs, panels, tablet } from "./games";
+import { arcade, joystick, television } from "./general";
 import { drums } from "./gitadora";
 import { keycap } from "./keycap";
 import { kirby } from "./kirby";
@@ -27,6 +28,10 @@ const drawn = {
 	gpu,
 	ship,
 	page,
+	// Trivia, before a name is pointed at
+	arcade,
+	television,
+	joystick,
 	// Trivia
 	popn,
 	popkun,

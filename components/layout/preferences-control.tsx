@@ -152,7 +152,10 @@ export function PreferencesControl() {
 									disabled={isPending}
 									onClick={() => handleLocaleChange(locale)}
 								>
-									<Icon icon={localeFlags[locale]} className="h-3.5 w-3.5" />
+									<Icon
+										icon={localeFlags[locale]}
+										className="cv-flag h-3.5 w-3.5"
+									/>
 									<span>{localeLabels[locale]}</span>
 								</PreferenceOption>
 							))}

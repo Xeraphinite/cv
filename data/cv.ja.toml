@@ -7,7 +7,7 @@ age = ""
 bio = """
 こんにちは！<HandName text="鄭恪悠" reading="チェン|コッ|ヤオ" />、<SpokenName reading="/sərɑˈfiənət/" audio="/audio/xeraphinite.txt">Xeraphinite</SpokenName> です！
 
-いまは<BioMark effect="research">駆け出しの研究者</BioMark>で、<BioMark effect="drift">CJK 言語の漂流者</BioMark><SideNote n="1">中文（zh-CN、母語）、粤语（zh-yue、母語）、English（en-US）、日本語（ja-JP、日常会話）、한국어（ko-KR、初級）、潮州語（初級）。</SideNote>、そして<BioMark effect="craft">ジュニアデザインエンジニア</BioMark>です。研究とハッキング<SideNote n="2">好きなプログラミング言語：TypeScript/JavaScript、Python、Rust（maybe not）。</SideNote>のほかでは、<BioMark effect="beat">音ゲー狂</BioMark>です。北海道大学 メディアダイナミクス研究室の研究生をしています。
+いまは<BioMark effect="research">駆け出しの研究者</BioMark>で、<BioMark effect="drift">CJK 言語の漂流者</BioMark><SideNote n="1"><Flag of="china" />中文（zh-CN、母語）、<Flag of="hongKong" />粤语（zh-yue、母語）、<Flag of="unitedStates" />English（en-US）、<Flag of="japan" />日本語（ja-JP、日常会話）、<Flag of="southKorea" />한국어（ko-KR、初級）、<Flag of="china" />潮州語（初級）。</SideNote>、そして<BioMark effect="craft">ジュニアデザインエンジニア</BioMark>です。研究とハッキング<SideNote n="2">好きなプログラミング言語：TypeScript/JavaScript、Python、Rust（maybe not）。</SideNote>のほかでは、<BioMark effect="beat">音ゲー狂</BioMark>です。北海道大学 メディアダイナミクス研究室の研究生をしています。
 
 研究の関心は、エージェントシステム、効率的な学習、ヒューマンコンピュータインタラクションです。[GitHub](https://github.com/Xeraphinite)、[Google Scholar](https://scholar.google.com/citations?user=agkWz8MAAAAJ)、[Bluesky](https://bsky.app/profile/lonelylight.bsky.social) にいます。[メール](mailto:keyouzheng0915@gmail.com)もお気軽にどうぞ！
 """
@@ -209,7 +209,7 @@ categories = ["言語", "プログラミング言語", "DevOps", "AI エンジ�
 text = "English"
 category = "言語"
 url = "https://www.ets.org/toefl.html"
-icon = "twemoji:flag-united-kingdom"
+icon = "twemoji:flag-united-states"
 description = "TOEFL iBT: 90。国際文脈での学術・技術コミュニケーション。"
 
 [[skills.skills]]
@@ -387,7 +387,7 @@ description = "タイミング精度と音楽ゲーム性を重視する趣味�
 [toolbox]
 
 [[toolbox.items]]
-text = '''コーディングは主に <Skill name="Codex" url="https://openai.com/codex/" /> と <Skill name="Claude Code" url="https://claude.com/product/claude-code" /> にお願いする「願かけ式」です。手書きコードの時代には、フロントエンド勢として <Skill name="TypeScript" />、<Skill name="JavaScript" />、<Skill name="Python" /> などを使っていました……'''
+text = '''コーディングは主に <Skill name="Codex" url="https://openai.com/codex/" note="コードを読み、書き換え、実行する OpenAI のコーディングエージェント。" /> と <Skill name="Claude Code" url="https://claude.com/product/claude-code" note="ターミナルとエディターで動く Anthropic のコーディングエージェント。" /> にお願いする「願かけ式」です。手書きコードの時代には、フロントエンド勢として <Skill name="TypeScript" />、<Skill name="JavaScript" />、<Skill name="Python" /> などを使っていました……'''
 
 [[toolbox.items]]
 text = '''AI エンジニアリングでは、<Skill name="PyTorch" /> でモデルを作って学習し、<Skill name="CUDA" /> も少し書き、<Skill name="vLLM" /> と <Skill name="SGLang" /> で推論を動かします。'''

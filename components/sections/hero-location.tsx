@@ -10,12 +10,10 @@ import {
 	HoverCardContent,
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
-import { cn, getFontClass } from "@/lib/utils";
 import { birdFillIcon, birdLineIcon } from "./contact-icons";
 
 interface HeroLocationProps {
 	location: string;
-	locale?: string;
 }
 
 // The pin marks a fixed building, so show it only while the CV is in its city.
@@ -33,8 +31,7 @@ const HeroLocationMap = dynamic(
 	{ ssr: false },
 );
 
-export function HeroLocation({ location, locale }: HeroLocationProps) {
-	const serifFontClass = getFontClass(locale, "serif");
+export function HeroLocation({ location }: HeroLocationProps) {
 	const t = useTranslations();
 	const [canRenderMap, setCanRenderMap] = useState<boolean>();
 	const [hoverOpen, setHoverOpen] = useState(false);
@@ -67,7 +64,7 @@ export function HeroLocation({ location, locale }: HeroLocationProps) {
 					className="absolute inset-0 h-4 w-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
 				/>
 			</span>
-			<span className={cn(serifFontClass, "break-words")}>{location}</span>
+			<span className="break-words">{location}</span>
 		</Trigger>
 	);
 
