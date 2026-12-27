@@ -22,7 +22,7 @@ const word = process.env.WORD ?? randomBytes(4).toString("hex");
 const keys = new Set(["all", "zh", "en", "ja"]);
 const files = {
 	"": ["scripts/handwriting.html", "text/html; charset=utf-8"],
-	"photo.webp": ["public/images/avatar/portrait-original.webp", "image/webp"],
+	"photo.webp": ["public/images/avatar/portrait-instant.webp", "image/webp"],
 };
 
 /** Draws every recording as shapes on a print that is 1000 wide. */

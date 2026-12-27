@@ -2925,8 +2925,6 @@ html[lang] .cv-note .cv-note-number {
 
 .cv-instant-image img {
 	object-fit: cover;
-	object-position: 47% 44%;
-	filter: saturate(0.8) sepia(0.13) contrast(0.94) brightness(1.04);
 }
 
 .cv-instant-image::before {

@@ -22,11 +22,6 @@ async function optimizeImages() {
 	await sharp(dots, { raw: { width: 320, height: 320, channels: 4 } })
 		.png({ compressionLevel: 9, effort: 10 })
 		.toFile(path.join(avatar, "avatar-illustrated-dots.png"));
-	await sharp(path.join(avatar, "portrait-original.jpg"))
-		.autoOrient()
-		.resize({ height: 960 })
-		.webp({ quality: 94, effort: 6, smartSubsample: true })
-		.toFile(path.join(avatar, "portrait-original.webp"));
 
 	// Browsers that take no SVG icon, home screens and social previews. The last
 	// two crop or fill the square, so the keycap gets white paper around it.

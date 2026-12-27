@@ -751,8 +751,6 @@ function preparedImage(value: string) {
 	switch (path) {
 		case "/images/avatar/avatar-illustrated.png":
 			return "/images/avatar/avatar-illustrated.webp";
-		case "/images/avatar/portrait-original.jpg":
-			return "/images/avatar/portrait-original.webp";
 		default:
 			return path;
 	}

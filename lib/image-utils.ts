@@ -2,8 +2,8 @@
 const blurData: Record<string, string> = {
 	"avatar-illustrated":
 		"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAACXBIWXMAAAsSAAALEgHS3X78AAAAP0lEQVQImQE0AMv/AP7+/l9fX1lcXvv7+wDs6+qFaFUuHxfX2NkA4eTtn4Z5elpEsLa/AENWjgAAM2VLIA4pX/72GVjct+KFAAAAAElFTkSuQmCC",
-	"portrait-original":
-		"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAP0lEQVQImQE0AMv/ALTSnHSHYFxvSazYmgDS8bvOx7MVDwqLsYIAq+WmsZKKdGJdzv/DAH53WUpBPoV/bYZORsdpGcoDERy+AAAAAElFTkSuQmCC",
+	"portrait-instant":
+		"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAPElEQVQImWNIySnIyi9PzS4Kjk5iSMws6O6cmJ9RERKTypBfVT2hvn1qx8SK5haG5PTcvLy6ysKK1Nh0ACPNFWntwx/aAAAAAElFTkSuQmCC",
 };
 
 export function getImageBlurData(imagePath: string): string {
