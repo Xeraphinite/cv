@@ -58,226 +58,351 @@ function pencil(points: Vec[]): Vec[] {
 	});
 }
 
-// Mathis Claude as flat cut-outs, one in front of another. The chin is at 0.
+// Mathis Claude as flat cut-outs, one in front of another, after his small
+// official portrait: long white hair, one loop of it standing off, worried eyes,
+// a wide hood, belts on the sleeves and black ribbons. The chin is at 0.
+
+/** A closed line that is smooth, with a corner at every point marked `true`. */
+function shape(points: [number, number, boolean?][], steps = 5): Outline {
+	const outline = curve(
+		points.flatMap(
+			([x, y, corner]): Outline =>
+				corner
+					? [
+							[x, y],
+							[x, y],
+							[x, y],
+						]
+					: [[x, y]],
+		),
+		steps,
+	);
+	return outline.filter(
+		([x, y], i) =>
+			!i || Math.hypot(x - outline[i - 1][0], y - outline[i - 1][1]) > 0.004,
+	);
+}
+
+/** A loop of hair or ribbon, thin at one end. */
+const loop = (width: number, height: number, thick: number) =>
+	prism(
+		circle(0, 0, 1, 22).map(([x, y]) => [x * width, y * height]),
+		0.06,
+		[
+			circle(0, 0, 1, 22).map(([x, y]): [number, number] => [
+				x * (width - thick),
+				y * (height - thick) + thick * 0.35,
+			]),
+		],
+	);
+
 const backHair = prism(
-	curve([
-		[0, 1.86],
-		[0.7, 1.66],
-		[0.98, 1.05],
-		[1.0, 0.3],
-		[1.2, -0.5],
-		[1.12, -1.3],
-		[1.36, -1.98],
-		[0.86, -1.86],
-		[0.6, -2.1],
-		[0, -1.9],
-		[-0.6, -2.1],
-		[-0.9, -1.84],
-		[-1.34, -2.02],
-		[-1.14, -1.3],
-		[-1.2, -0.5],
-		[-1.0, 0.3],
-		[-0.98, 1.05],
-		[-0.7, 1.66],
+	shape([
+		[0, 2.2],
+		[0.95, 1.8],
+		[1.2, 0.9],
+		[1.22, 0.1],
+		[1.42, -0.42],
+		[1.7, -0.78, true],
+		[1.3, -0.72],
+		[1.2, -1.12, true],
+		[0.8, -0.9],
+		[0, -1.0],
+		[-0.9, -1.05],
+		[-1.32, -1.5, true],
+		[-1.42, -1.08],
+		[-1.95, -1.32, true],
+		[-1.86, -0.86],
+		[-2.38, -0.86, true],
+		[-1.95, -0.36],
+		[-1.56, 0.3],
+		[-1.32, 1.0],
+		[-0.95, 1.8],
 	]),
-	0.12,
+	0.08,
 );
 const face = prism(
 	curve([
 		[0, 0],
-		[0.34, 0.16],
-		[0.62, 0.52],
-		[0.68, 1.0],
-		[0.5, 1.5],
-		[0, 1.62],
-		[-0.5, 1.5],
-		[-0.68, 1.0],
-		[-0.62, 0.52],
-		[-0.34, 0.16],
-	]),
-	0.1,
-);
-const neck = box(0.46, 0.5, 0.08);
-const choker = box(0.48, 0.13, 0.1);
-const coat = prism(
-	curve([
-		[0, -0.42],
-		[0.42, -0.3],
-		[1.1, -0.62],
-		[1.42, -1.2],
-		[1.5, -2.02],
-		[0, -2.06],
-		[-1.5, -2.02],
-		[-1.42, -1.2],
-		[-1.1, -0.62],
-		[-0.42, -0.3],
-	]),
-	0.14,
-);
-// A parting left of the middle, with tips that stop above the eyes.
-const fringe = prism(
-	[
-		[-0.2, 1.8],
-		[0.36, 1.74],
-		[0.74, 1.44],
-		[0.86, 0.96],
-		[0.8, 0.42],
-		[0.66, 0.78],
-		[0.62, 1.06],
-		[0.48, 0.84],
-		[0.42, 1.08],
-		[0.24, 0.8],
-		[0.14, 1.1],
-		[-0.02, 0.86],
-		[-0.16, 1.24],
-		[-0.32, 0.88],
-		[-0.44, 1.1],
-		[-0.6, 0.84],
-		[-0.68, 0.7],
-		[-0.8, 0.38],
-		[-0.86, 0.96],
-		[-0.72, 1.46],
-	],
-	0.1,
-);
-const lock = prism(
-	curve([
-		[0.02, 0.9],
-		[0.17, 0.3],
-		[0.1, -0.4],
-		[0.24, -1.0],
-		[0.04, -1.7],
-		[-0.1, -1.0],
-		[-0.16, -0.3],
-		[-0.12, 0.4],
+		[0.3, 0.07],
+		[0.7, 0.34],
+		[0.93, 0.8],
+		[0.84, 1.4],
+		[0, 1.7],
+		[-0.84, 1.4],
+		[-0.93, 0.8],
+		[-0.7, 0.34],
+		[-0.3, 0.07],
 	]),
 	0.08,
 );
-const lid = prism(
-	[
-		[-0.21, -0.03],
-		[-0.1, 0.08],
-		[0.1, 0.09],
-		[0.21, 0.01],
-		[0.1, 0.03],
-		[-0.1, 0.01],
-	],
-	0.05,
+// The crown with its fringe: open over one eye, three tips between the eyes.
+const crown = prism(
+	shape([
+		[-0.98, 0.7, true],
+		[-1.2, 0.95],
+		[-1.16, 1.5],
+		[-0.78, 2.06],
+		[-0.1, 2.34],
+		[0.62, 2.18],
+		[1.1, 1.66],
+		[1.24, 1.0],
+		[1.18, 0.4],
+		[0.92, -0.16, true],
+		[0.98, 0.3],
+		[0.92, 0.72],
+		[0.86, 1.04, true],
+		[0.74, 0.94, true],
+		[0.62, 1.16, true],
+		[0.36, 0.84, true],
+		[0.28, 1.06, true],
+		[0.08, 0.6, true],
+		[0.02, 1.02],
+		[-0.02, 1.22, true],
+		[-0.16, 0.98, true],
+		[-0.24, 1.26],
+		[-0.5, 1.36],
+		[-0.78, 1.16],
+	]),
+	0.08,
 );
+/** The long lock in front of his ear. */
+const lock = prism(
+	shape([
+		[0.02, 1.5, true],
+		[0.22, 1.0],
+		[0.24, 0.3],
+		[0.3, -0.4],
+		[0.52, -1.08, true],
+		[0.1, -0.66],
+		[-0.12, -0.1],
+		[-0.2, 0.7],
+	]),
+	0.07,
+);
+const wideLoop = loop(0.42, 0.66, 0.17);
+const smallLoop = loop(0.23, 0.52, 0.12);
 const iris = prism(
-	circle(0, 0, 1, 14).map(([x, y]): [number, number] => [x * 0.115, y * 0.135]),
+	circle(0, 0, 1, 16).map(([x, y]) => [x * 0.17, y * 0.25]),
+	0.03,
+);
+const pupil = prism(
+	circle(0, 0, 1, 12).map(([x, y]) => [x * 0.085, y * 0.13]),
+	0.03,
+);
+const glint = prism(circle(0, 0, 0.062, 8), 0.03);
+/** Thick in the middle and drooping at the outer end. */
+const lid = prism(
+	shape([
+		[-0.24, 0.1, true],
+		[-0.06, 0.25],
+		[0.14, 0.2],
+		[0.34, -0.02, true],
+		[0.16, 0.1],
+		[-0.04, 0.14],
+	]),
 	0.04,
 );
-const pupil = prism(circle(0, 0, 0.05, 10), 0.05);
-const glint = prism(circle(0, 0, 0.034, 8), 0.05);
+const closed = prism(
+	shape([
+		[-0.24, 0.06, true],
+		[0, -0.08],
+		[0.3, 0.02, true],
+		[0, -0.02],
+	]),
+	0.04,
+);
+const cheek = prism(
+	circle(0, 0, 1, 12).map(([x, y]) => [x * 0.17, y * 0.1]),
+	0.02,
+);
+const neck = box(0.5, 0.5, 0.06);
+const choker = box(0.52, 0.17, 0.08);
+const coat = prism(
+	shape([
+		[0, -0.1],
+		[0.62, -0.2],
+		[1.08, -0.62],
+		[1.34, -1.24],
+		[1.4, -1.56, true],
+		[-1.4, -1.56, true],
+		[-1.34, -1.24],
+		[-1.08, -0.62],
+		[-0.62, -0.2],
+	]),
+	0.1,
+);
+/** The hood lies open on his shoulders. Its lining is light. */
+const hood = prism(
+	shape([
+		[-0.3, 0.02],
+		[-0.86, 0.02],
+		[-1.16, -0.3, true],
+		[-0.66, -0.66],
+		[0, -1.06, true],
+		[0.66, -0.66],
+		[1.16, -0.3, true],
+		[0.86, 0.02],
+		[0.3, 0.02],
+		[0, -0.42, true],
+	]),
+	0.08,
+);
+const bowLoop = loop(0.4, 0.2, 0.09);
+const tail = prism(
+	shape([
+		[0, 0.05],
+		[0.4, 0.12],
+		[0.8, -0.02],
+		[1.16, 0.18, true],
+		[0.8, -0.14],
+		[0.4, 0],
+		[0, -0.05],
+	]),
+	0.04,
+);
+
+type Add = (
+	mesh: Part["mesh"],
+	tone: number,
+	x: number,
+	y: number,
+	z: number,
+	shaped?: Matrix,
+) => Part;
 
 /** Head and shoulders. `look` moves the eyes and `shut` closes them. */
 function bust(
 	at: Matrix,
 	look = 0,
 	shut = 0,
+	tilt = 0,
 ): { parts: Part[]; lines: Vec[][] } {
-	const add = (
-		mesh: Part["mesh"],
-		tone: number,
-		x: number,
-		y: number,
-		z: number,
-	): Part => ({ mesh, tone, matrix: compose(at, place(x, y, z)) });
-	const strand = (points: [number, number][], z: number) =>
-		pencil(
-			points.map(([x, y]): Vec => {
-				const m = compose(at, place(x, y, z));
-				return m[3];
-			}),
-		);
+	const on =
+		(base: Matrix): Add =>
+		(mesh, tone, x, y, z, shaped) => {
+			const spot = compose(base, place(x, y, z));
+			return { mesh, tone, matrix: shaped ? compose(spot, shaped) : spot };
+		};
+	const head = compose(at, compose(place(0, 0.02, 0), turn("z", -0.13 - tilt)));
+	const body = on(at);
+	const add = on(head);
+	const line = (base: Matrix, points: [number, number][], z: number) =>
+		pencil(points.map(([x, y]): Vec => compose(base, place(x, y, z))[3]));
+	const strand = (points: [number, number][], z = 0.26) =>
+		line(head, points, z);
+	const mirror = stretch(-1, 1, 1);
+
 	return {
 		parts: [
-			add(backHair, paper, 0, 0, -0.3),
-			add(neck, paper, 0, -0.2, -0.14),
-			add(coat, grey * 1.5, 0, 0, -0.12),
-			add(choker, solid, 0, -0.26, -0.08),
-			add(face, paper, 0, 0, 0),
+			add(backHair, 0.1, 0, 0, -0.5),
+			body(tail, solid, 0.9, -1.02, -0.36),
+			body(tail, solid, 0.8, -1.2, -0.34, turn("z", -0.42)),
+			body(bowLoop, solid, -1.5, -0.86, -0.3, turn("z", -0.5)),
+			body(bowLoop, solid, -1.42, -1.24, -0.28, turn("z", 0.35)),
+			body(coat, black, 0, 0, -0.2),
+			body(neck, paper, 0, -0.16, -0.12),
+			body(choker, solid, 0, -0.2, -0.06),
+			body(hood, grey * 1.5, 0, 0, 0),
+			add(face, paper, 0, 0, 0.1),
 			...[-1, 1].flatMap((side) => {
-				const x = side * 0.32;
-				const open = 1 - shut;
+				const x = side * 0.47;
+				const flip = side < 0 ? mirror : undefined;
 				return [
-					...(open > 0.35
-						? [
-								add(iris, grey * 2, x + look * 0.05, 0.62, 0.05),
-								add(pupil, solid, x + look * 0.06, 0.61, 0.07),
-								add(glint, paper, x + look * 0.05 - 0.04, 0.68, 0.1),
-							]
-						: []),
-					{
-						mesh: lid,
-						tone: solid,
-						matrix: compose(
-							at,
-							compose(place(x, 0.74 - shut * 0.13, 0.08), stretch(side, 1, 1)),
-						),
-					},
+					add(cheek, 0.16, side * 0.62, 0.3, 0.16),
+					...(shut > 0.5
+						? [add(closed, solid, x, 0.6, 0.2, flip)]
+						: [
+								add(iris, grey * 1.3, x + look * 0.07, 0.61, 0.17),
+								add(pupil, solid, x + look * 0.09, 0.64, 0.2),
+								add(glint, paper, x + look * 0.07 - 0.07, 0.7, 0.23),
+								add(lid, solid, x, 0.62, 0.2, flip),
+							]),
 				];
 			}),
-			add(fringe, paper, 0, 0, 0.18),
-			add(lock, paper, -0.84, 0.02, 0.12),
-			{
-				mesh: lock,
-				tone: paper,
-				matrix: compose(
-					at,
-					compose(place(0.84, 0.02, 0.12), stretch(-1, 1, 1)),
-				),
-			},
+			add(lock, paper, -1.02, 0, 0.24),
+			add(crown, paper, 0, 0, 0.2),
+			add(wideLoop, paper, 1.34, 1.42, 0.12, turn("z", -0.3)),
+			add(smallLoop, paper, 1.04, 1.3, 0.3, turn("z", 0.16)),
 		],
 		lines: [
+			// Worried eyebrows
 			strand(
 				[
-					[-0.18, 1.78],
-					[-0.34, 1.5],
-					[-0.42, 1.2],
+					[-0.26, 1.02],
+					[-0.44, 1.02],
+					[-0.62, 0.94],
 				],
 				0.24,
 			),
+			// A mouth that is about to say something
 			strand(
 				[
-					[-0.12, 1.76],
-					[0.16, 1.5],
-					[0.26, 1.02],
+					[-0.13, 0.23],
+					[-0.06, 0.28],
+					[0.02, 0.24],
+					[0.1, 0.28],
+					[0.17, 0.22],
 				],
 				0.24,
 			),
+			// The parting, and strands that follow the crown
+			strand([
+				[0.98, 1.78],
+				[0.6, 1.72],
+				[0.28, 1.46],
+				[0.1, 1.12],
+			]),
+			strand([
+				[0.98, 1.78],
+				[0.72, 1.5],
+				[0.6, 1.16],
+			]),
+			strand([
+				[0.92, 1.84],
+				[0.3, 1.86],
+				[-0.3, 1.66],
+				[-0.62, 1.36],
+			]),
+			strand([
+				[-0.1, 2.12],
+				[-0.62, 1.86],
+				[-0.92, 1.4],
+			]),
 			strand(
 				[
-					[0, 1.76],
-					[0.44, 1.46],
-					[0.58, 1.1],
+					[-0.98, 0.8],
+					[-0.94, 0.1],
+					[-0.74, -0.6],
 				],
-				0.24,
+				0.31,
 			),
 			strand(
 				[
-					[-0.24, 1.76],
-					[-0.58, 1.44],
-					[-0.68, 0.96],
+					[-1.4, 0.4],
+					[-1.62, -0.3],
+					[-1.95, -0.8],
 				],
-				0.24,
+				-0.44,
 			),
 			strand(
 				[
-					[-0.98, 0.1],
-					[-1.06, -0.8],
-					[-1.02, -1.7],
+					[-1.24, 0.1],
+					[-1.36, -0.5],
+					[-1.62, -1.0],
 				],
-				-0.22,
+				-0.44,
 			),
-			strand(
+			line(
+				at,
 				[
-					[0.98, 0.1],
-					[1.06, -0.8],
-					[1.02, -1.7],
+					[-0.98, -0.28],
+					[-0.6, -0.54],
+					[0, -0.88],
+					[0.6, -0.54],
+					[0.98, -0.28],
 				],
-				-0.22,
+				0.06,
 			),
 		],
 	};
@@ -285,77 +410,136 @@ function bust(
 
 /** Mathis Claude as an acrylic stand. He hides behind his book, then looks out. */
 export function mathis(): Scene {
-	const foot = bar(1.25, 1.25, 0.14, 36);
-	const cover = box(1.72, 1.5, 0.2);
-	const pages = box(1.6, 1.44, 0.12);
+	const foot = bar(1.5, 1.5, 0.12, 40);
+	const cover = box(1.5, 0.98, 0.12);
+	const pages = box(1.42, 0.92, 0.1);
 	const frame = prism(
 		[
-			[-0.74, -0.63],
-			[0.74, -0.63],
-			[0.74, 0.63],
-			[-0.74, 0.63],
+			[-0.64, -0.39],
+			[0.64, -0.39],
+			[0.64, 0.39],
+			[-0.64, 0.39],
 		],
 		0.03,
 		[
 			[
-				[-0.66, -0.55],
-				[0.66, -0.55],
-				[0.66, 0.55],
-				[-0.66, 0.55],
+				[-0.57, -0.32],
+				[0.57, -0.32],
+				[0.57, 0.32],
+				[-0.57, 0.32],
 			],
 		],
 	);
 	const gem = prism(
 		[
-			[0, -0.24],
-			[0.17, 0],
-			[0, 0.24],
-			[-0.17, 0],
+			[0, -0.2],
+			[0.15, 0],
+			[0, 0.2],
+			[-0.15, 0],
 		],
 		0.03,
 	);
-	const finger = prism(roundedRectangle(0.13, 0.055, 0.05), 0.12);
-	const beat = 3;
+	const sleeve = prism(
+		shape([
+			[-0.24, 0.62],
+			[0.1, 0.6],
+			[0.3, 0.1],
+			[0.34, -0.36],
+			[-0.12, -0.4],
+			[-0.34, 0.1],
+		]),
+		0.1,
+	);
+	const belt = prism(
+		[
+			[-0.3, -0.05],
+			[0.34, -0.09],
+			[0.35, 0.05],
+			[-0.3, 0.09],
+		],
+		0.06,
+	);
+	const finger = prism(roundedRectangle(0.12, 0.05, 0.045), 0.08);
+	const feather = prism(
+		shape([
+			[0, -0.7, true],
+			[0.06, -0.3],
+			[0.2, 0.1],
+			[0.16, 0.5],
+			[-0.06, 0.92, true],
+			[-0.16, 0.5],
+			[-0.12, 0.1],
+			[-0.04, -0.3],
+		]),
+		0.05,
+	);
+	const beat = 3.4;
 
 	return {
-		center: [0, 2.05, 0],
+		center: [0, 1.7, 0],
 		period: beat,
 		frame(progress, clock) {
 			const t = (clock / beat) % 1;
-			const hide = (during(t, 0.04, 0.22) - during(t, 0.5, 0.74)) * progress;
-			const shut = (during(t, 0.76, 0.8) - during(t, 0.84, 0.9)) * progress;
+			const hide = (during(t, 0.04, 0.2) - during(t, 0.5, 0.7)) * progress;
+			// He blinks once behind the book and looks around it.
+			const shut = (during(t, 0.2, 0.22) - during(t, 0.32, 0.34)) * progress;
+			const glance = (during(t, 0.36, 0.42) - during(t, 0.62, 0.72)) * progress;
 			const stand = compose(
-				turn("y", 0.52),
-				compose(place(0, 2.2, 0), turn("x", -0.12)),
+				turn("y", 0.56),
+				compose(place(0, 1.62, 0), turn("x", -0.2)),
 			);
-			const { parts, lines } = bust(stand, -hide, Math.max(shut, hide * 0.3));
+			const { parts, lines } = bust(stand, -glance, shut, hide * 0.05);
+			const lift = hide * 0.92;
 			const book = compose(
 				stand,
-				compose(place(0.1, -0.52 + hide * 0.62, 0.5), turn("z", 0.1)),
+				compose(place(0.04, -1.02 + lift, 0.5), turn("z", 0.06)),
 			);
-			const on = (
+			const add = (
+				base: Matrix,
 				mesh: Part["mesh"],
 				tone: number,
 				x: number,
 				y: number,
 				z: number,
-			): Part => ({ mesh, tone, matrix: compose(book, place(x, y, z)) });
+				shaped?: Matrix,
+			): Part => {
+				const spot = compose(base, place(x, y, z));
+				return { mesh, tone, matrix: shaped ? compose(spot, shaped) : spot };
+			};
 			return {
 				parts: [
 					{
 						mesh: foot,
 						tone: white,
-						matrix: compose(turn("y", 0.52), stretch(1.25, 1, 0.62)),
+						matrix: compose(turn("y", 0.56), stretch(1, 1, 0.5)),
 					},
 					...parts,
-					on(pages, paper, 0.03, 0.05, -0.1),
-					on(cover, black * 1.3, 0, 0, 0.03),
-					on(frame, paper, 0, 0, 0.14),
-					on(gem, paper, 0, 0, 0.14),
+					...[-1, 1].flatMap((side) => {
+						const flip = side < 0 ? stretch(-1, 1, 1) : undefined;
+						const y = -0.92 + lift * 0.8;
+						return [
+							add(stand, sleeve, grey * 1.5, side * 0.98, y, 0.3, flip),
+							add(stand, belt, solid, side * 0.96, y + 0.02, 0.38, flip),
+							add(stand, belt, solid, side * 0.98, y - 0.22, 0.38, flip),
+						];
+					}),
+					add(book, pages, paper, 0.03, 0.05, -0.06),
+					add(book, cover, black * 1.25, 0, 0, 0.04),
+					add(book, frame, paper, 0, 0, 0.13),
+					add(book, gem, paper, 0, 0, 0.13),
 					...[-1, 1].flatMap((side) =>
-						[-0.42, -0.28, -0.14].map((y) =>
-							on(finger, paper, side * 0.8, y, 0.14),
+						[-0.2, -0.07, 0.06].map((y) =>
+							add(book, finger, paper, side * 0.74, y - 0.1, 0.16),
 						),
+					),
+					add(
+						stand,
+						feather,
+						grey,
+						1.42,
+						-0.42 + lift * 0.8,
+						0.42,
+						turn("z", -0.42),
 					),
 				],
 				strokes: lines,

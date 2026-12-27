@@ -108,6 +108,7 @@ function plain(text?: string) {
 	return (text ?? "")
 		.replace(/<SideNote\b[^>]*>[\s\S]*?<\/SideNote>/g, "")
 		.replace(/<HandName\b[^>]*\btext="([^"]*)"[^>]*>/g, "$1")
+		.replace(/<New \/>/g, " (new!)")
 		.replace(/<\/?[A-Za-z][^>]*>/g, "")
 		.trim();
 }

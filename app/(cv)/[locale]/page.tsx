@@ -20,7 +20,7 @@ export default async function Home({
 	return (
 		<main className="min-h-screen bg-transparent">
 			<div className="flex justify-center p-0">
-				<CVMarkdown data={cvData}>
+				<CVMarkdown data={cvData} locale={locale}>
 					<CV
 						data={cvData}
 						locale={locale}

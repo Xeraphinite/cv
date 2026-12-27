@@ -53,6 +53,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
 			back={t("back")}
 		>
 			<MarkdownDocuments
+				locale={locale}
 				texts={sections.flatMap(({ intro, details, entries }) => [
 					intro,
 					details,

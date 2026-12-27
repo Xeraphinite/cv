@@ -1,5 +1,6 @@
 {
 	"common": {
+		"new": "（新作）",
 		"contents": "目次",
 		"language": "言語",
 		"loading": "読み込み中...",
@@ -8,7 +9,7 @@
 	},
 	"navigation": {
 		"home": "ホーム",
-		"about": "概要",
+		"about": "自己紹介",
 		"contact": "連絡先"
 	},
 	"sections": {
@@ -18,7 +19,7 @@
 		"awards": "受賞歴",
 		"patents": "特許",
 		"copyrights": "ソフトウェア著作権",
-		"publications": "学術成果",
+		"publications": "研究業績",
 		"news": "ニュース",
 		"misc": "その他",
 		"trivia": "トリビア",
@@ -127,6 +128,9 @@
 			"openLink": "リンクを開く：{label}",
 			"switchLanguage": "{language} に切り替える"
 		}
+	},
+	"sheet": {
+		"more": "つづきを読む"
 	},
 	"media": {
 		"appleMusic": "Apple Music で聴く",

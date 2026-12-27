@@ -1,5 +1,6 @@
 {
 	"common": {
+		"new": "(신작)",
 		"contents": "목차",
 		"language": "언어",
 		"loading": "로딩 중...",
@@ -127,6 +128,9 @@
 			"openLink": "링크 열기: {label}",
 			"switchLanguage": "{language}(으)로 변경"
 		}
+	},
+	"sheet": {
+		"more": "계속 읽기"
 	},
 	"media": {
 		"appleMusic": "Apple Music에서 듣기",

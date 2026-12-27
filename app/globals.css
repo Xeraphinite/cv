@@ -50,6 +50,14 @@
 		--cv-section-gap-lg: 3rem;
 		--cv-item-gap: 0.75rem;
 		--cv-item-gap-sm: 0.75rem;
+		/* The size of all body text: larger on a phone, as on Apple's sites. */
+		--cv-text: 1.125rem;
+	}
+
+	@media (min-width: 640px) {
+		:root {
+			--cv-text: 1rem;
+		}
 	}
 
 	.dark {
@@ -160,6 +168,11 @@
 		/* No paragraph ends in a lonely word. */
 		text-wrap: pretty;
 		background: hsl(var(--background));
+	}
+
+	/* An open dialog or sheet locks the page. Its script sets the padding to zero. */
+	html body[data-scroll-locked] {
+		@apply px-5 sm:px-6 md:px-7 lg:px-8;
 	}
 }
 
@@ -279,9 +292,33 @@ a:is(:hover, :focus-visible) .inline-url-link-icon {
 	}
 }
 
+@layer components {
+	.cv-text {
+		font-size: var(--cv-text);
+		line-height: 1.5;
+	}
+}
+
 .markdown-text-root {
 	overflow-wrap: break-word;
 	word-break: normal;
+}
+
+/* Lines end where a phrase ends: `lib/phrases.ts` marks the places with <wbr>. */
+html:is(:lang(zh), :lang(ja)) .markdown-text-root {
+	overflow-wrap: anywhere;
+	word-break: keep-all;
+}
+
+/* A name with the word before it, or with the comma after it. */
+.cv-held {
+	white-space: nowrap;
+	overflow-wrap: normal;
+}
+
+/* Safari breaks before a comma that no longer fits, unless this is a box. */
+.cv-held-box {
+	display: inline-block;
 }
 
 html:is(:lang(zh), :lang(ja), :lang(ko)) .cv-container,
@@ -1188,7 +1225,8 @@ html[lang|="ja"] .cv-section-title {
 }
 
 .cv-body {
-	@apply text-base text-foreground/85 font-en-serif;
+	@apply text-foreground/85 font-en-serif;
+	font-size: var(--cv-text);
 	font-weight: 400;
 	line-height: 1.45;
 	letter-spacing: 0;
@@ -1312,7 +1350,7 @@ html[lang|="ja"] .cv-body {
 .cv-rows > * > :first-child:not(:only-child) {
 	display: block;
 	color: hsl(var(--foreground));
-	font-size: 1rem;
+	font-size: var(--cv-text);
 	font-weight: 500;
 	line-height: 1.45;
 }
@@ -1419,23 +1457,36 @@ html[lang|="ja"] .cv-body {
 	pointer-events: none;
 }
 
-/* One or two models above a text. Names in the text put others here. */
+/* One or two models: beside the text on a phone, above it elsewhere. Names in
+   the text put others here. */
 .cv-model-stage {
 	display: flex;
+	float: right;
 	justify-content: center;
-	/* The spare part of a picture must not widen the page. */
-	overflow-x: clip;
+	width: 7.5rem;
+	/* The spare part of a picture ends at the edge of the page. */
+	margin: -0.25rem -0.25rem 0 0.375rem;
 }
 
 .cv-model-stage .cv-model {
-	flex: 0 1 10rem;
+	--spare: 1rem;
+	flex: 1 1 0;
 	min-width: 0;
-	height: 7.75rem;
+	height: 6.25rem;
 }
 
 @media (min-width: 640px) {
+	.cv-model-stage {
+		float: none;
+		width: auto;
+		margin: 0;
+		/* The spare part of a picture must not widen the page. */
+		overflow-x: clip;
+	}
+
 	.cv-model-stage .cv-model {
-		flex-basis: 12rem;
+		--spare: 2rem;
+		flex: 0 1 12rem;
 		height: 8.75rem;
 	}
 }
@@ -1475,6 +1526,62 @@ html[lang|="ja"] .cv-body {
 @media (hover: hover) {
 	.cv-word:hover {
 		background: hsl(var(--foreground) / 0.08);
+	}
+}
+
+/* The mark of a new song. One dot is two pixels, so its edges stay sharp. */
+.cv-new {
+	display: inline-block;
+	margin-inline: 0.3em 0.1em;
+	vertical-align: -0.16em;
+}
+
+.cv-new svg {
+	display: block;
+	width: 44px;
+	height: 18px;
+}
+
+.cv-new path:last-child {
+	visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.cv-new[data-shining] svg {
+		animation: cv-new-colours 1200ms steps(1) 3;
+	}
+
+	.cv-new[data-shining] path {
+		animation: cv-new-spikes 600ms steps(1) 6;
+	}
+
+	.cv-new[data-shining] path:last-child {
+		animation-delay: -300ms;
+	}
+}
+
+@keyframes cv-new-spikes {
+	0% {
+		visibility: visible;
+	}
+	50%,
+	100% {
+		visibility: hidden;
+	}
+}
+
+@keyframes cv-new-colours {
+	0% {
+		color: #e5177b;
+	}
+	25% {
+		color: #e07a00;
+	}
+	50% {
+		color: #0a93c9;
+	}
+	75% {
+		color: #7c4ddb;
 	}
 }
 
@@ -1808,11 +1915,22 @@ html[lang] .cv-note .cv-note-number {
 	}
 }
 
-.cv-inline-meta {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	column-gap: 1rem;
+/* On a phone the parts run on as text, so none gets a line of its own. */
+.cv-inline-meta > :not(:last-child) {
+	margin-inline-end: 0.3em;
+}
+
+@media (min-width: 640px) {
+	.cv-inline-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 1rem;
+	}
+
+	.cv-inline-meta > :not(:last-child) {
+		margin-inline-end: 0;
+	}
 }
 
 .cv-company > svg {
@@ -2297,6 +2415,146 @@ html[lang] .cv-note .cv-note-number {
 
 .cv-hover-card-wide .cv-card-caption {
 	padding-inline: 1.5rem;
+}
+
+/* The same page on a phone: a sheet from below, pulled down to close. */
+.cv-sheet-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 80;
+	background: rgb(0 0 0 / 40%);
+}
+
+.cv-sheet {
+	position: fixed;
+	inset: auto 0 0;
+	z-index: 80;
+	display: flex;
+	max-height: 88dvh;
+	flex-direction: column;
+	border-radius: 1.25rem 1.25rem 0 0;
+	background: hsl(var(--background));
+	outline: none;
+	box-shadow: 0 -8px 30px rgb(0 0 0 / 12%);
+}
+
+.cv-sheet-handle {
+	width: 2.25rem;
+	height: 0.3125rem;
+	flex-shrink: 0;
+	margin: 0.625rem auto;
+	border-radius: 9999px;
+	background: hsl(var(--foreground) / 0.22);
+}
+
+.cv-sheet-body {
+	position: relative;
+	display: flex;
+	min-height: 0;
+	flex-direction: column;
+}
+
+.cv-sheet-scroller {
+	min-height: 0;
+	overflow-y: auto;
+	/* The page behind must not move along. */
+	overscroll-behavior: contain;
+	padding-bottom: 1.5rem;
+}
+
+.cv-sheet .cv-paper-preview {
+	padding: 0.625rem 1.25rem 0;
+	font-size: 1.0625rem;
+	line-height: 1.5;
+}
+
+.cv-sheet .cv-paper-preview-title {
+	font-size: 1.375rem;
+}
+
+.cv-sheet .cv-paper-preview-label {
+	padding-inline: 0;
+	font-size: 0.9375rem;
+}
+
+.cv-sheet .cv-paper-preview-abstract {
+	overflow: visible;
+	padding: 0;
+	mask-image: none;
+}
+
+/* More to read below: the text fades out, and an arrow points down. */
+.cv-sheet-more {
+	position: absolute;
+	inset: auto 0 0;
+	display: flex;
+	height: 5rem;
+	align-items: flex-end;
+	justify-content: center;
+	gap: 0.25rem;
+	padding-bottom: 0.375rem;
+	background: linear-gradient(
+		to top,
+		hsl(var(--background)) 38%,
+		hsl(var(--background) / 0)
+	);
+	color: hsl(var(--foreground) / 0.8);
+	font-family:
+		var(--font-wakaisho), var(--font-wakaisho-tips),
+		var(--font-ibm-plex-sans), sans-serif;
+	font-size: 0.9375rem;
+	line-height: 1.25rem;
+	opacity: 0;
+	transition: opacity 200ms ease-out;
+	pointer-events: none;
+}
+
+.cv-sheet-body[data-more] > .cv-sheet-more {
+	opacity: 1;
+}
+
+.cv-sheet-more svg {
+	width: 1rem;
+	height: 1rem;
+	margin-bottom: 0.0625rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.cv-sheet-body[data-more] > .cv-sheet-more svg {
+		animation: cv-sheet-more 1100ms cubic-bezier(0.77, 0, 0.175, 1) 600ms 3;
+	}
+}
+
+@keyframes cv-sheet-more {
+	50% {
+		transform: translateY(0.25rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-sheet.cv-sheet,
+	.cv-sheet-overlay {
+		animation-duration: 1ms;
+		transition-duration: 1ms;
+	}
+}
+
+.cv-sheet-link {
+	flex-shrink: 0;
+	padding-bottom: env(safe-area-inset-bottom);
+	background: hsl(var(--muted));
+	color: inherit;
+	text-decoration: none;
+}
+
+.cv-sheet-link .cv-card-caption {
+	padding: 0.75rem 1.25rem;
+	font-size: 0.8125rem;
+}
+
+.cv-sheet-link .cv-card-caption strong {
+	font-size: 1.0625rem;
+	line-height: 1.375rem;
 }
 
 .cv-card.cv-skills,

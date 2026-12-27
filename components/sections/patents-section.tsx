@@ -111,7 +111,7 @@ export function PatentsSection({
 							<div className="order-1 min-w-0 [&>*:not(:last-child)]:mb-0.5">
 								<h3 className="cv-locale-sans cv-subtitle">{patent.title}</h3>
 								{patent.inventors?.length ? (
-									<p className="cv-locale-serif text-base text-foreground/80">
+									<p className="cv-locale-serif cv-text text-foreground/80">
 										{formatAuthors(patent.inventors)}
 									</p>
 								) : null}

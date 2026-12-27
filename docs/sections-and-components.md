@@ -36,6 +36,7 @@
 - Keep every scene in the same style: a few plain solids, one light, a one-dot outline and no small text. For game characters and logos, see [Trivia](#trivia).
 
 ## Texts With Models
+- On phones the model floats at the right and the text runs around it.
 - Skills and Trivia share `components/sections/model-texts.tsx`. A text stands under one general model, which belongs to no name in it: an arcade cabinet, a small television, a joystick (`general.ts`). Each name in it has a small sign, and pointing at it, focusing it or tapping it puts its own model on the stage. Leaving the name brings the general model back.
 - Write a name in Trivia as `<Toy show="scene">name</Toy>`. Two scenes with a space between them stand side by side. The sign comes from `signs` in `scripts/build-icons.mjs` by the name of the first scene. `show="mark:粤"` uses a character as both sign and model.
 - Write a skill as `<Skill name="Docker" />`. It keeps its link and note. A tool that is not in the skill list needs a `url`, and a `note` for its card. The card opens below the name, because the model stands above it.
@@ -46,6 +47,9 @@
 - `[trivia]` in `data/cv.toml` holds an introduction and four items, each with a scene name and its text. The wording comes from the owner's GitHub profile README. Translate it, and do not add tastes or titles that are not there.
 - Fan drawings of game characters and logos are welcome if they are recognisable at once. Check the real machine or official art before drawing: pop'n music is the cabinet with Pop-kun, IIDX is the 2P side, DrumMania is the arena cabinet, DJMAX is the crowned emblem.
 - Use the official local title of a film or game where one exists. Otherwise keep the original title.
+- `<New />` after a name is the sticker of a new song in an arcade (`components/ui/new-mark.tsx`). It is ink at rest and takes the colours of the cabinet for a few seconds when it comes into view or is pointed at. Remove it from all three data files when the game is no longer new. `llms.txt` and screen readers get the word.
+- Albums have no date on their cards. Films do.
+- Mathis Claude is drawn after his official small portrait: long white hair with one loop standing off, a fringe that is open over one eye, a wide hood, black ribbons, and the book that he hides behind.
 
 ## Skills
 - Use `components/sections/skill-item-badge.tsx` as the shared skills chip component.

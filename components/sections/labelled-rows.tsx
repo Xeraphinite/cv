@@ -13,7 +13,7 @@ export function LabelledRows({
 					{label ? <span className="cv-locale-sans">{label}</span> : null}
 					<MarkdownText
 						content={text}
-						className="cv-body text-base text-foreground/80"
+						className="cv-body cv-text text-foreground/80"
 						inline
 					/>
 				</li>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { Fragment } from "react";
 import { SectionTitle } from "@/components/ui/section-title";
 import { DotModel, isSceneName } from "@/components/ui/dot-model";
 import { Icon } from "@/components/ui/icon";
@@ -61,7 +62,8 @@ function uprightBrackets(venue: string) {
 				{part}
 			</span>
 		) : (
-			part
+			// The year of a meeting stays with its name.
+			part.replace(/ (?=\d{4}\b)/g, "\u00a0")
 		),
 	);
 }
@@ -114,15 +116,17 @@ export function PublicationsSection({
 			const isOwner = isOwnerAuthor(author);
 
 			return (
-				<span
-					key={author}
-					className={
-						isOwner ? "font-bold text-foreground" : "text-foreground/80"
-					}
-				>
-					{author}
-					{index < authors.length - 1 && ", "}
-				</span>
+				<Fragment key={author}>
+					<span
+						className={cn(
+							"whitespace-nowrap",
+							isOwner ? "font-bold text-foreground" : "text-foreground/80",
+						)}
+					>
+						{author}
+						{index < authors.length - 1 && ","}
+					</span>{" "}
+				</Fragment>
 			);
 		});
 	};
@@ -198,12 +202,12 @@ export function PublicationsSection({
 							) : null}
 
 							<div className="min-w-0 items-start gap-x-3 sm:grid sm:grid-cols-[minmax(0,1fr)_auto]">
-								<span className="cv-locale-sans hidden whitespace-nowrap font-bold text-base text-foreground/80 tabular-nums sm:order-2 sm:inline sm:justify-self-end">
+								<span className="cv-locale-sans cv-text hidden whitespace-nowrap font-bold text-foreground/80 tabular-nums sm:order-2 sm:inline sm:justify-self-end">
 									{formatToYearMonth(publication.year)}
 								</span>
 
 								<div className="min-w-0 sm:order-1 [&>*:not(:last-child)]:mb-0.5">
-									<h3 className="text-pretty text-base leading-tight sm:text-lg">
+									<h3 className="text-pretty text-lg leading-tight">
 										{publication.url &&
 										!containsMarkdownLink(publication.title) ? (
 											<LinkPreview href={publication.url}>
@@ -232,7 +236,7 @@ export function PublicationsSection({
 									</h3>
 
 									{publication.authors?.length ? (
-										<p className="text-base text-foreground/80">
+										<p className="cv-text text-foreground/80">
 											{formatAuthors(publication.authors)}
 										</p>
 									) : null}
@@ -245,14 +249,16 @@ export function PublicationsSection({
 										}
 
 										return (
-											<p className="cv-inline-meta text-base text-foreground/80">
+											<p className="cv-inline-meta cv-text text-foreground/80">
 												{venue ? (
 													<span className="cv-publication-venue font-bold text-foreground">
 														{uprightBrackets(venue)}
 													</span>
-												) : null}
+												) : null}{" "}
 												{details.map((detail) => (
-													<span key={detail}>{detail}</span>
+													<Fragment key={detail}>
+														<span className="whitespace-nowrap">{detail}</span>{" "}
+													</Fragment>
 												))}
 												<span className="cv-locale-sans font-bold text-sm tabular-nums sm:hidden">
 													{formatToYearMonth(publication.year)}

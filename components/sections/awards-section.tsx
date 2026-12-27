@@ -67,11 +67,11 @@ export function AwardsSection({ data }: AwardsSectionProps) {
 							</p>
 							<div className="order-1 min-w-0 [&>*:not(:last-child)]:mb-1.5 md:[&>*:not(:last-child)]:mb-1">
 								<h3 className="cv-locale-sans cv-subtitle">{award.name}</h3>
-								<p className="cv-locale-serif text-base text-foreground/80 leading-[1.45]">
+								<p className="cv-locale-serif cv-text text-foreground/80 leading-[1.45]">
 									{award.institute}
 								</p>
 								{award.description ? (
-									<p className="cv-body text-base text-foreground/80">
+									<p className="cv-body cv-text text-foreground/80">
 										<MarkdownText content={award.description} inline />
 									</p>
 								) : null}

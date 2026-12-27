@@ -62,7 +62,7 @@ export function ExperienceSection({ data }: ExperienceSectionProps) {
 								<h3 className="cv-locale-sans cv-subtitle mb-1">
 									{experience.position}
 								</h3>
-								<div className="cv-company cv-locale-serif flex items-start gap-1.5 text-base text-foreground/85">
+								<div className="cv-company cv-locale-serif cv-text flex items-start gap-1.5 text-foreground/85">
 									<Icon
 										icon="mingcute:at-fill"
 										aria-hidden="true"
@@ -75,7 +75,7 @@ export function ExperienceSection({ data }: ExperienceSectionProps) {
 							{experience.summary ? (
 								<MarkdownText
 									content={experience.summary}
-									className="col-span-2 font-semibold text-base text-foreground [&_a]:font-semibold [&_p]:font-semibold"
+									className="cv-text col-span-2 font-semibold text-foreground [&_a]:font-semibold [&_p]:font-semibold"
 								/>
 							) : null}
 							{experience.highlights?.length ? (

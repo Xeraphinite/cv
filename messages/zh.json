@@ -1,5 +1,6 @@
 {
 	"common": {
+		"new": "（新）",
 		"contents": "目录",
 		"language": "语言",
 		"loading": "加载中...",
@@ -19,7 +20,7 @@
 		"patents": "专利",
 		"copyrights": "软件著作权",
 		"publications": "学术成果",
-		"news": "新闻动态",
+		"news": "新闻",
 		"misc": "杂项",
 		"trivia": "冷知识",
 		"talks": "学术报告",
@@ -127,6 +128,9 @@
 			"openLink": "打开链接：{label}",
 			"switchLanguage": "切换到 {language}"
 		}
+	},
+	"sheet": {
+		"more": "往下读"
 	},
 	"media": {
 		"appleMusic": "在 Apple Music 上听",

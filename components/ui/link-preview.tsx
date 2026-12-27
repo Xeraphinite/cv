@@ -1,8 +1,16 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { createContext, type ReactNode, useContext, useMemo } from "react";
+import {
+	createContext,
+	type ReactNode,
+	useContext,
+	useEffect,
+	useMemo,
+	useState,
+} from "react";
 import { CardCaption } from "@/components/ui/card-caption";
 import {
 	HoverCard,
@@ -14,8 +22,9 @@ import {
 	getEmailFromMailtoHref,
 	toObfuscatedMailtoHref,
 } from "@/lib/email-obfuscation";
+import { playSoftly } from "@/lib/sound";
 import type { PublicationItem } from "@/lib/types/cv";
-import { cn } from "@/lib/utils";
+import { PaperText, venueOf } from "./paper-text";
 
 // Snapshots of real pages. Retake them when the site changes.
 const sitePreviews = new Map([
@@ -51,37 +60,58 @@ export function LinkPreviewProvider({
 	);
 }
 
-/** Set like the first page of the paper. Without an abstract, show its figure. */
-function PaperPreview({ paper }: { paper: PublicationItem }) {
-	// "Full name (ABBR 2026)" gives the short name first.
-	const [, venue, shortVenue] =
-		paper.publishedIn.match(/^(.+) \((.+)\)$/) ?? [];
+// The sheet and its gestures load on phones only, once the page is quiet.
+const loadPaperSheet = () => import("./paper-sheet");
+const PaperSheet = dynamic(loadPaperSheet, { ssr: false });
+
+/** A card beside the link with a mouse, and a sheet from below after a tap. */
+function PaperLink({
+	paper,
+	href,
+	children,
+}: {
+	paper: PublicationItem;
+	href: string;
+	children: ReactNode;
+}) {
+	const [sheet, setSheet] = useState<"unused" | "open" | "closed">("unused");
+
+	useEffect(() => {
+		if (!window.matchMedia("(pointer: coarse)").matches) return;
+		const timeout = window.setTimeout(loadPaperSheet, 2000);
+		return () => window.clearTimeout(timeout);
+	}, []);
 
 	return (
 		<>
-			<article className="cv-paper-preview font-en-serif" lang="en">
-				<p className="cv-paper-preview-title">{paper.title}</p>
-				<p className="cv-paper-preview-authors">{paper.authors.join(", ")}</p>
-				{paper.abstract ? (
-					<>
-						<p className="cv-paper-preview-label">Abstract</p>
-						{/* Scrolls only when the window is too short for the whole text. */}
-						<p className="cv-paper-preview-abstract">{paper.abstract}</p>
-					</>
-				) : paper.image ? (
-					<Image
-						src={paper.image}
-						alt={paper.imageAlt || ""}
-						width={640}
-						height={360}
-						sizes="528px"
-					/>
-				) : null}
-			</article>
-			<CardCaption
-				title={shortVenue ?? paper.publishedIn}
-				detail={venue ?? (paper.url ? new URL(paper.url).hostname : undefined)}
-			/>
+			<HoverCard
+				openDelay={250}
+				closeDelay={120}
+				onTap={() => {
+					playSoftly("page", 0.3);
+					setSheet("open");
+				}}
+			>
+				<HoverCardTrigger asChild>{children}</HoverCardTrigger>
+				<HoverCardContent
+					side="bottom"
+					align="start"
+					sideOffset={8}
+					collisionPadding={16}
+					className="cv-hover-card cv-hover-card-wide"
+					link={{ href, external: true }}
+				>
+					<PaperText paper={paper} />
+					<CardCaption {...venueOf(paper)} />
+				</HoverCardContent>
+			</HoverCard>
+			{sheet === "unused" ? null : (
+				<PaperSheet
+					paper={paper}
+					open={sheet === "open"}
+					onOpenChange={(open) => setSheet(open ? "open" : "closed")}
+				/>
+			)}
 		</>
 	);
 }
@@ -104,7 +134,15 @@ export function LinkPreview({
 	const paper = useContext(PublicationsContext).get(href ?? "");
 	const snapshot = sitePreviews.get(href ?? "");
 
-	if (!paper && !snapshot) {
+	if (paper && href) {
+		return (
+			<PaperLink paper={paper} href={href}>
+				{children}
+			</PaperLink>
+		);
+	}
+
+	if (!snapshot) {
 		const email = getEmailFromMailtoHref(href ?? "");
 		if (email) {
 			return (
@@ -141,27 +179,21 @@ export function LinkPreview({
 				align="start"
 				sideOffset={8}
 				collisionPadding={16}
-				className={cn("cv-hover-card", paper && "cv-hover-card-wide")}
+				className="cv-hover-card"
 				link={href ? { href, external: true } : undefined}
 			>
-				{paper ? (
-					<PaperPreview paper={paper} />
-				) : snapshot ? (
-					<>
-						<Image
-							className="cv-hover-card-picture"
-							src={snapshot.image}
-							alt=""
-							width={640}
-							height={360}
-							sizes="288px"
-						/>
-						<CardCaption
-							title={t(snapshot.title)}
-							detail={new URL(href ?? "").hostname}
-						/>
-					</>
-				) : null}
+				<Image
+					className="cv-hover-card-picture"
+					src={snapshot.image}
+					alt=""
+					width={640}
+					height={360}
+					sizes="288px"
+				/>
+				<CardCaption
+					title={t(snapshot.title)}
+					detail={new URL(href ?? "").hostname}
+				/>
 			</HoverCardContent>
 		</HoverCard>
 	);

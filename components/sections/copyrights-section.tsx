@@ -102,7 +102,7 @@ export function CopyrightsSection({
 									{copyright.title}
 								</h3>
 								{copyright.holders?.length ? (
-									<p className="cv-locale-serif text-base text-foreground/80">
+									<p className="cv-locale-serif cv-text text-foreground/80">
 										{formatAuthors(copyright.holders)}
 									</p>
 								) : null}

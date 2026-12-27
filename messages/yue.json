@@ -1,5 +1,6 @@
 {
 	"common": {
+		"new": "（新）",
 		"contents": "目錄",
 		"language": "語言",
 		"loading": "載入中...",
@@ -127,6 +128,9 @@
 			"openLink": "打開連結：{label}",
 			"switchLanguage": "切換去 {language}"
 		}
+	},
+	"sheet": {
+		"more": "往下讀"
 	},
 	"media": {
 		"appleMusic": "喺 Apple Music 聽",

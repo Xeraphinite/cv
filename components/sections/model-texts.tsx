@@ -5,6 +5,7 @@ import { useLocale } from "next-intl";
 import {
 	createContext,
 	type FocusEvent,
+	Fragment,
 	type PointerEvent,
 	type ReactNode,
 	useContext,
@@ -17,6 +18,7 @@ import { DotModel, isSceneName } from "@/components/ui/dot-model";
 import { Icon, type IconifyIcon } from "@/components/ui/icon";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { MediaCard } from "@/components/ui/media-card";
+import { New } from "@/components/ui/new-mark";
 import type { SupportedLocale } from "@/lib/config/app-config";
 import { mediaCards } from "@/lib/media-cards";
 import { markNames, readMark } from "@/lib/dot-model/marks";
@@ -114,7 +116,17 @@ function Toy({
 				{sign ? <Icon icon={sign} aria-hidden="true" /> : null}
 				{head}
 			</span>
-			{rest}
+			{/* `lib/phrases.ts` marks where a long name may break, held or not. */}
+			{rest.split("\u200b").map((part, index) => (
+				<Fragment key={part}>
+					{index ? (
+						<span className="whitespace-normal">
+							<wbr />
+						</span>
+					) : null}
+					{part}
+				</Fragment>
+			))}
 		</>
 	);
 
@@ -186,7 +198,7 @@ function Skill({
 	);
 }
 
-const COMPONENTS: MDXComponents = { Toy, Skill };
+const COMPONENTS: MDXComponents = { Toy, Skill, New };
 
 function ModelText({ model, text }: { model: string; text: string }) {
 	const [shown, setShown] = useState(() => model.split(" "));

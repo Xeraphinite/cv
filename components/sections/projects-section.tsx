@@ -32,7 +32,7 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
 						className="cv-body text-foreground leading-relaxed"
 					>
 						<div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2">
-							<span className="cv-locale-sans order-2 col-start-2 row-start-1 justify-self-end whitespace-nowrap text-right font-bold text-base text-foreground/80">
+							<span className="cv-locale-sans cv-text order-2 col-start-2 row-start-1 justify-self-end whitespace-nowrap text-right font-bold text-foreground/80">
 								{formatToYearMonth(project.year)}
 							</span>
 							<div className="order-1 col-start-1 row-start-1 flex min-w-0 flex-wrap items-center gap-2">
@@ -50,7 +50,7 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
 							</div>
 
 							{project.description ? (
-								<div className="cv-locale-serif col-span-2 text-base text-foreground/90">
+								<div className="cv-locale-serif cv-text col-span-2 text-foreground/90">
 									<MarkdownText content={project.description} />
 								</div>
 							) : null}
@@ -97,7 +97,7 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
 												icon={link.icon || "mingcute:arrow-right-up-fill"}
 												className="h-4 w-4"
 											/>
-											<span className="cv-locale-sans text-base">
+											<span className="cv-locale-sans cv-text">
 												{link.label || t("actions.viewMore")}
 											</span>
 										</a>

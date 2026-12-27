@@ -5,7 +5,7 @@ type Localized = Record<SupportedLocale, string>;
 
 export interface MediaCardData {
 	title: Localized;
-	/** Artist or director, and the year. */
+	/** The artist of an album, or the director and year of a film. */
 	by: Localized;
 	/** A file in `public/images/media`. Run `pnpm optimize-images` after adding one. */
 	image: keyof typeof glows;
@@ -33,7 +33,7 @@ const appleMusic = (album: string): Localized => ({
 export const mediaCards: Record<string, MediaCardData> = {
 	"velvet-summer": {
 		title: everywhere("Velvet Summer"),
-		by: everywhere("Red Velvet, 2026"),
+		by: everywhere("Red Velvet"),
 		image: "velvet-summer",
 		width: 496,
 		height: 496,
@@ -42,7 +42,7 @@ export const mediaCards: Record<string, MediaCardData> = {
 	},
 	"cute-anxiety": {
 		title: everywhere("Cute & Anxiety"),
-		by: everywhere("Yves, 2026"),
+		by: everywhere("Yves"),
 		image: "cute-anxiety",
 		width: 496,
 		height: 496,

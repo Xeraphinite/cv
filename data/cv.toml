@@ -363,7 +363,7 @@ intro = "Beyond research, coding, and manifesting my ideas with Codex, my intere
 
 [[trivia.items]]
 model = "arcade"
-text = '''I am fascinated by arcade rhythm games, although I barely have time to play... I have played BEMANI games like <Toy show="popn popkun">pop'n music</Toy>, <Toy show="guitar drums">GITADORA</Toy> (new!), <Toy show="decks">beatmania IIDX</Toy>, <Toy show="panels">jubeat</Toy>, and <Toy show="knobs">SOUND VOLTEX</Toy>; PC games such as <Toy show="djmax">DJMAX Respect V</Toy>, <Toy show="ez2on">EZ2ON</Toy>, and previously <Toy show="tablet">osu!</Toy>; and mobile games like <Toy show="arcaea">Arcaea</Toy>.'''
+text = '''I am fascinated by arcade rhythm games, although I barely have time to play... I have played BEMANI games like <Toy show="popn popkun">pop'n music</Toy>, <Toy show="guitar drums">GITADORA</Toy><New />, <Toy show="decks">beatmania IIDX</Toy>, <Toy show="panels">jubeat</Toy>, and <Toy show="knobs">SOUND VOLTEX</Toy>; PC games such as <Toy show="djmax">DJMAX Respect V</Toy>, <Toy show="ez2on">EZ2ON</Toy>, and previously <Toy show="tablet">osu!</Toy>; and mobile games like <Toy show="arcaea">Arcaea</Toy>.'''
 
 [[trivia.items]]
 model = "blocks"
@@ -375,4 +375,4 @@ text = '''As an indoor nerd, I spend lots of my precious time consuming diverse 
 
 [[trivia.items]]
 model = "joystick"
-text = '''I am still waiting to play <Toy show="kirby">Kirby Air Riders</Toy> and <Toy show="kirby">Kirby and the World Beyond</Toy> (new!), since I do not have a <Toy show="switch2">Nintendo Switch 2</Toy> yet. The adorable <Toy show="kirby">Kirby</Toy> always gets my attention 😇. Recently, I am playing some <Toy show="otome">otome games</Toy> and fell in love with <Toy show="mathis">Mathis Claude</Toy>...'''
+text = '''I am still waiting to play <Toy show="kirby">Kirby Air Riders</Toy> and <Toy show="kirby">Kirby and the World Beyond</Toy><New />, since I do not have a <Toy show="switch2">Nintendo Switch 2</Toy> yet. The adorable <Toy show="kirby">Kirby</Toy> always gets my attention 😇. Recently, I am playing some <Toy show="otome">otome games</Toy> and fell in love with <Toy show="mathis">Mathis Claude</Toy>...'''

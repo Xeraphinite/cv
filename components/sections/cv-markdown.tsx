@@ -7,8 +7,8 @@ import { compileMarkdown } from "@/lib/compile-markdown";
 import type { CVData } from "@/lib/types/cv";
 import { detailsOf, splitLabel } from "./cv-content";
 
-function renderDocument(source: string) {
-	const Content = compileMarkdown(source);
+function renderDocument(source: string, locale: string) {
+	const Content = compileMarkdown(source, locale);
 	const tags = new Set(["a", "p", "ul", "ol", "li", "code", "pre", "InkEmoji"]);
 	for (const [, name] of source.matchAll(/<([A-Z]\w*)\b/g)) tags.add(name);
 
@@ -55,30 +55,35 @@ function cvTexts(data: CVData, full: boolean) {
 /** Renders `texts` on the server for every `MarkdownText` inside. */
 export function MarkdownDocuments({
 	texts,
+	locale,
 	children,
 }: {
 	texts: (string | undefined)[];
+	/** Lines break by the meaning of the words in this language. */
+	locale: string;
 	children: ReactNode;
 }) {
 	const documents = new Map<string, ReactNode>();
 	for (const text of texts) {
 		if (text?.trim() && !documents.has(text))
-			documents.set(text, renderDocument(text));
+			documents.set(text, renderDocument(text, locale));
 	}
 	return <MarkdownProvider documents={documents}>{children}</MarkdownProvider>;
 }
 
 export function CVMarkdown({
 	data,
+	locale,
 	full = false,
 	children,
 }: {
 	data: CVData;
+	locale: string;
 	full?: boolean;
 	children: ReactNode;
 }) {
 	return (
-		<MarkdownDocuments texts={cvTexts(data, full)}>
+		<MarkdownDocuments texts={cvTexts(data, full)} locale={locale}>
 			{children}
 		</MarkdownDocuments>
 	);

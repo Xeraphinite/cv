@@ -151,7 +151,7 @@ function createMarkdownComponents(
 		) : (
 			<p
 				{...props}
-				className={cn("text-base leading-relaxed", serifFontClass, className)}
+				className={cn("cv-text leading-relaxed", serifFontClass, className)}
 			>
 				{children}
 			</p>

@@ -4,11 +4,11 @@ enName = "Keyou (Key) Zheng"
 location = "札幌，北海道"
 age = ""
 bio = """
-你好！我是<HandName text="郑恪悠" reading="Zhèng|Kè|yōu" />，也就是 <SpokenName reading="/sərɑˈfiənət/" audio="/audio/xeraphinite.txt">Xeraphinite</SpokenName>！
+你好！我是<HandName text="郑恪悠" reading="Zhèng|Kè|yōu" />，也叫 <SpokenName reading="/sərɑˈfiənət/" audio="/audio/xeraphinite.txt">Xeraphinite</SpokenName>！
 
-目前，我是一名<BioMark effect="research">科研新手</BioMark>、<BioMark effect="drift">CJK 语言<wbr />漂流者</BioMark><SideNote n="1"><Flag of="china" />中文（zh-CN，母语）、<Flag of="hongKong" />粤语（zh-yue，母语）、<Flag of="unitedStates" />English（en-US）、<Flag of="japan" />日本語（ja-JP，日常会话）、<Flag of="southKorea" />한국어（ko-KR，基础）、<Flag of="china" />潮汕话（基础）。</SideNote>，也是<BioMark effect="craft">初级设计<wbr />工程师</BioMark>。科研和折腾代码<SideNote n="2">偏好的编程语言：TypeScript/JavaScript、Python、Rust（maybe not）。</SideNote>之外，我是个<BioMark effect="beat">音游狂人</BioMark>。我是北海道大学 Laboratory of Media Dynamics 的研究生（research student）。
+我现在是<BioMark effect="research">科研新手</BioMark>、<BioMark effect="drift">CJK 语言<wbr />漂流者</BioMark><SideNote n="1"><Flag of="china" />中文（zh-CN，母语）、<Flag of="hongKong" />粤语（zh-yue，母语）、<Flag of="unitedStates" />English（en-US）、<Flag of="japan" />日本語（ja-JP，日常会话）、<Flag of="southKorea" />한국어（ko-KR，基础）、<Flag of="china" />潮汕话（基础）。</SideNote>，兼<BioMark effect="craft">初级设计<wbr />工程师</BioMark>。不做研究、不折腾代码<SideNote n="2">喜欢用的编程语言：TypeScript/JavaScript、Python、Rust（maybe not）。</SideNote>的时候，我是个<BioMark effect="beat">音游狂人</BioMark>。目前在北海道大学 Laboratory of Media Dynamics 做研究生（research student）。
 
-我的研究兴趣是智能体系统、高效学习和人机交互。你可以在 [GitHub](https://github.com/Xeraphinite)、[Google Scholar](https://scholar.google.com/citations?user=agkWz8MAAAAJ) 和 [Bluesky](https://bsky.app/profile/lonelylight.bsky.social) 找到我，也欢迎给我发 [邮件](mailto:keyouzheng0915@gmail.com)！
+我感兴趣的方向是智能体系统、高效学习和人机交互。你可以在 [GitHub](https://github.com/Xeraphinite)、[Google Scholar](https://scholar.google.com/citations?user=agkWz8MAAAAJ) 和 [Bluesky](https://bsky.app/profile/lonelylight.bsky.social) 上找到我，也欢迎给我发 [邮件](mailto:keyouzheng0915@gmail.com)！
 """
 
 [[education]]
@@ -17,8 +17,8 @@ area = "信息科学"
 degree = "博士"
 startDate = "2027年4月"
 endDate = "2030年4月（预计）"
-summary = "即将开展数据高效学习与 AI 驱动设计自动化研究。"
-highlights = ["即将开展数据高效学习与 AI 驱动设计自动化研究。"]
+summary = "即将入学，研究数据高效学习和 AI 驱动的设计自动化。"
+highlights = ["即将入学，研究数据高效学习和 AI 驱动的设计自动化。"]
 
 [[education]]
 institution = "广东工业大学"
@@ -26,9 +26,9 @@ area = "机械工程"
 degree = "工程硕士"
 startDate = "2023年9月"
 endDate = "2026年6月"
-summary = "GPA：3.62/4.0（前2.5%），导师：冷杰武教授；毕业论文：基于代码生成-测试-修复智能迭代的可控参数化几何设计方法。"
+summary = "GPA：3.62/4.0（前 2.5%），导师：冷杰武教授；毕业论文：基于代码生成-测试-修复智能迭代的可控参数化几何设计方法。"
 highlights = [
-  "GPA：3.62/4.0（前2.5%），导师：冷杰武教授；",
+  "GPA：3.62/4.0（前 2.5%），导师：冷杰武教授；",
   "毕业论文：基于代码生成-测试-修复智能迭代的可控参数化几何设计方法。",
 ]
 
@@ -38,26 +38,26 @@ area = "计算机科学"
 degree = "工学学士"
 startDate = "2019年9月"
 endDate = "2023年6月"
-summary = "GPA：3.5/4.0（前5%）；毕业论文：Design and Implementation of a Mario Game Agent Based on Deep Reinforcement Learning。"
+summary = "GPA：3.5/4.0（前 5%）；毕业论文：Design and Implementation of a Mario Game Agent Based on Deep Reinforcement Learning。"
 highlights = [
-  "GPA：3.5/4.0（前5%）；",
+  "GPA：3.5/4.0（前 5%）；",
   "毕业论文：Design and Implementation of a Mario Game Agent Based on Deep Reinforcement Learning。",
 ]
 
 [[experience]]
-position = "基于代码的 CAD 装配生成"
+position = "基于代码的 CAD 装配体生成"
 role = "项目负责人"
 company = "制造技术与装备国家重点实验室"
 location = ""
 startDate = "2025年8月"
 endDate = "2026年5月"
-summary = "构建了可验证基准与 LLM 智能体，实现可控的代码式 CAD 生成与可执行约束评测。"
+summary = "为可控的代码化 CAD 生成做了一套可验证的基准，以及一个在可执行约束下工作的 LLM 智能体。"
 highlights = [
-  "智能体基础设施：搭建多语言容器化代码执行沙箱，固定工具链并保证可复现运行；设计可横向扩展后端，采集多轨迹与失败样本用于大规模实验可观测；并实现轻量 Web playground 以便快速调试与产物生成。",
-  "基准构建：基于公开仓库与 CAD 社区收集的 20 万人类 CAD 代码语料，结合确定性与启发式规则（如模糊去重）及 LLM 流水线，降低数据污染并控制任务难度；产出 1 万单体任务与 1700 装配任务，附带金标准工作区与可执行测试。",
-  "智能体设计：设计了通过自测与自修复生成/编辑 CAD 程序的 LLM 架构。不同于仅支持单文件的方法，该智能体可在多文件装配工作区调用特定工具（如从自然语言抽取规范的 spec 工具），形成闭环修复。",
-  "评测结果：以可执行测试作为核心指标衡量约束满足度。在装配任务上，方法达到 54.2% 通过率、41.9% 全测通过率、2.4% 无效输出率，并在几何分数保持竞争力的同时优于 GPT-5 等 LLM-only 与工具基线。",
-  "产出：第一作者论文 SPADA 已被 ICML 2026（第 43 届国际机器学习大会）接收为海报论文。",
+  "智能体基础设施：搭建了支持多种语言的容器化代码执行沙箱，工具链版本固定，运行结果可以复现；设计了可水平扩展的后端，记录多个智能体的运行轨迹和失败案例，方便观察大规模实验；还做了一个轻量的网页 Playground，用来快速调试和生成产物。",
+  "基准构建：从公开仓库和 CAD 社区收集了 20 万份人类编写的 CAD 代码，先用确定性规则和启发式规则（如模糊去重）过滤，再用基于 LLM 的流程减少数据污染、控制任务难度。最终得到 1 万个单零件任务和 1700 个装配体任务，都配有标准参考工作区和可执行测试。",
+  "智能体设计：设计了一套架构，让 LLM 通过自测和自修来生成、编辑 CAD 程序。以往的方法只能处理单个文件，这个智能体则能在多文件工作区里处理装配体，并调用专门的工具（如 `spec`、`inspect`、`verify`），在闭环中一步步改对。",
+  "评测与结果：以可执行测试为主要指标，衡量约束满足度。在装配体任务上，通过率 54.2%，全部测试通过的占 41.9%，无效输出仅 2.4%；几何得分不落下风，约束满足度则超过了各个基线。",
+  "成果：一作论文 SPADA 被 ICML 2026 录用为 Poster。",
 ]
 
 [[experience]]
@@ -67,35 +67,35 @@ company = "制造技术与装备国家重点实验室"
 location = ""
 startDate = "2024年12月"
 endDate = "2025年5月"
-summary = "设计了用于代码式 CAD 生成的 HITL 智能体工作流，并以代码有效率与人工偏好进行评估。"
+summary = "为代码化 CAD 生成设计了一套人机协同的智能体工作流，既保证代码有效，也贴合人的偏好。"
 highlights = [
-  "工作流设计：以微调 Qwen2.5-VL-7B 为骨干，融合意图澄清、有效性检查、迭代优化、记忆与安全门控等模式。",
-  "结果：在 200 个真实模型上以无效率与专家两两 Elo 评估，达到 2% 无效率与 1075.5 Elo，优于 Claude、GPT-4o 与非智能体 Qwen 基线。",
-  "产出：一篇论文发表于 Applied Soft Computing。",
+  "工作流设计：以微调后的 `Qwen2.5-VL-7B` 为骨干，组合多种工作流设计模式来生成代码，包括意图澄清、有效性检查、迭代改进、记忆和安全把关。",
+  "结果：在 200 个真实模型上，用无效率和专家两两对比得出的 Elo 分来评估。无效率 2%，Elo 1075.5，两项都是最佳，超过了 Claude、GPT-4o 和不用智能体的 Qwen 基线。",
+  "成果：一篇论文发表于 Applied Soft Computing。",
 ]
 
 [[experience]]
-position = "自动化色差控制与校准"
+position = "色差的自动控制与校准"
 role = "开发负责人"
 company = "Vograce"
 location = "浙江义乌"
 startDate = "2024年12月"
 endDate = "2025年7月"
-summary = "构建了用于定制化印刷生产的机器视觉闭环色彩一致性控制流程。"
+summary = "为定制印刷生产搭建了一套机器视觉流程，闭环控制颜色的一致性。"
 highlights = [
-  "采集与检测：设计光学采集环境，构建特征匹配对齐与 ROI 提取流程，以适配不同印刷图案、光照变化与材料反射差异，实现稳健的 Delta E（CIEDE2000）计算。",
-  "算法：将 sRGB 测量值转换到 CMYK 空间，并通过自适应迭代步长反馈，将测得色差转化为可执行的墨量调节建议，辅助机台操作员快速校正。",
-  "结果：通过高频迭代以 Gradio 快速原型验证，将整条检测与推荐流程优化至 ≤1 秒/图；在试产线上较人工调色提速超过 20 倍。随后以 Next.js + FastAPI 完成全栈工程化并支持企业部署。",
-  "产出：获得两项软件著作权授权。",
+  "采集与检测：设计了光学采集环境，并用特征匹配做图像对齐、提取 ROI。光照和材料反射率不断变化，印刷图案也各不相同，仍能稳定地算出 $\\delta E$（CIEDE2000）。",
+  "算法：把 sRGB 测量值转换到 CMYK 空间，再用自适应步长的迭代反馈，把测得的色差换算成具体的墨量调整建议，印刷操作员可以照着调。",
+  "结果：用 `Gradio` 快速做出原型，反复迭代，把从检测到给出建议的整个流程压到每张图 1 秒以内，在试产线上比人工调色快 20 倍以上。之后用 `Next.js` 和 `FastAPI` 做成完整的系统，供企业部署使用。",
+  "成果：取得两项软件著作权。",
 ]
 
 [[projects]]
 year = "2025"
-name = "基于代码的 CAD 装配生成"
-status = "已接收"
-description = "构建了可验证基准与 LLM 智能体，实现可控的代码式 CAD 生成与可执行约束评测。"
+name = "基于代码的 CAD 装配体生成"
+status = "已录用"
+description = "为可控的代码化 CAD 生成做了一套可验证的基准，以及一个在可执行约束下工作的 LLM 智能体。"
 urls = [
-  { label = "论文（ICML 2026，海报）", url = "https://openreview.net/forum?id=hnV1ku7cd0" },
+  { label = "论文（ICML 2026，Poster）", url = "https://openreview.net/forum?id=hnV1ku7cd0" },
 ]
 tech = [
   { text = "vLLM", url = "https://docs.vllm.ai/", code = true },
@@ -109,7 +109,7 @@ tech = [
 year = "2025"
 name = "人机协同 CAD 生成工作流"
 status = "已发表"
-description = "设计了用于代码式 CAD 生成的 HITL 智能体工作流，并以代码有效率与人工偏好进行评估。"
+description = "为代码化 CAD 生成设计了一套人机协同的智能体工作流，既保证代码有效，也贴合人的偏好。"
 urls = [
   { label = "Applied Soft Computing", url = "https://www.sciencedirect.com/science/article/pii/S1568494625012335" },
 ]
@@ -123,8 +123,8 @@ tech = [
 id = "publication-1"
 authors = ["Keyou Zheng", "Xuyang Su", "Jiewu Leng"]
 type = "会议论文"
-status = "已接收"
-imageAlt = "SPADA 面向参数化 CAD 装配生成的可验证编译、测试与修复流程"
+status = "已录用"
+imageAlt = "SPADA 生成参数化 CAD 装配体的流程：编译、测试、修复，每一步都可验证"
 
 [[publications]]
 id = "publication-2"
@@ -140,41 +140,41 @@ authors = ["Jiewu Leng", "Keyou Zheng", "Rongjie Li", "Chong Chen", "Baicun Wang
 type = "期刊论文"
 status = "已发表"
 indexing = ["JCR Q1"]
-imageAlt = "智能制造 AIGC 研究的检索与综述流程"
+imageAlt = "智能制造领域 AIGC 研究的检索与综述流程"
 
 [[news]]
-title = "从广东工业大学毕业"
+title = "广东工业大学硕士毕业"
 outlet = "广东工业大学"
 date = "2026.6"
-summary = "我已获得机械工程硕士学位，并将于 2027&nbsp;年 4&nbsp;月进入北海道大学攻读博士学位，师从 Guang&nbsp;Li（李广）助理教授。"
+summary = "硕士毕业了！接下来去北海道大学读博，札幌见！"
 url = "https://www-lmd.ist.hokudai.ac.jp/"
 
 [[news]]
-title = "SPADA 被 ICML 2026 接收"
-outlet = "第 43 届国际机器学习大会"
+title = "SPADA 被 ICML 2026 录用"
+outlet = "The Forty-Third International Conference on Machine Learning"
 date = "2026.5"
-summary = "我们的第一作者论文 [SPADA](https://openreview.net/forum?id=hnV1ku7cd0) 已被 ICML&nbsp;2026 接收为海报论文！"
+summary = "我们的论文 [SPADA](https://openreview.net/forum?id=hnV1ku7cd0) 被 ICML 2026 录用为 Poster 了（录用率 26.6%）！"
 url = "https://openreview.net/forum?id=hnV1ku7cd0"
 
 [[news]]
-title = "获评国家奖学金"
+title = "获得国家奖学金"
 outlet = "中华人民共和国教育部"
 date = "2025.12"
-summary = "我很开心获评国家奖学金（前 1.5%）。"
+summary = "拿到了国家奖学金（前 1.5%），很开心！"
 url = ""
 
 [[news]]
 title = "Applied Soft Computing 论文发表"
 outlet = "Applied Soft Computing"
 date = "2025.9"
-summary = "一篇论文发表于 [Applied Soft Computing](https://www.sciencedirect.com/science/article/pii/S1568494625012335)。"
+summary = "有一篇论文在 [Applied Soft Computing](https://www.sciencedirect.com/science/article/pii/S1568494625012335) 上发表了！"
 url = ""
 
 [[news]]
-title = "RCIM 论文录用并收录"
+title = "RCIM 论文录用"
 outlet = "Robotics and Computer-Integrated Manufacturing"
 date = "2025.6"
-summary = "一篇论文被 [Robotics and Computer-Integrated Manufacturing](https://www.sciencedirect.com/science/article/pii/S0736584525001309) 录用。"
+summary = "有一篇论文被 [Robotics and Computer-Integrated Manufacturing](https://www.sciencedirect.com/science/article/pii/S0736584525001309) 录用了！"
 url = ""
 
 [[awards]]
@@ -209,179 +209,179 @@ text = "English"
 category = "语言"
 url = "https://www.ets.org/toefl.html"
 icon = "twemoji:flag-united-states"
-description = "TOEFL iBT: 90。可用于国际场景的学术与技术交流。"
+description = "TOEFL iBT 90 分，能在国际环境里做学术和技术交流。"
 
 [[skills.skills]]
 text = "日本語"
 category = "语言"
 url = "https://www.jlpt.jp/e/"
 icon = "twemoji:flag-japan"
-description = "JLPT N1: 134。具备高级阅读与职业沟通能力。"
+description = "JLPT N1 134 分，能熟练阅读，也能用于工作交流。"
 
 [[skills.skills]]
 text = "中文"
 category = "语言"
 url = "https://en.wikipedia.org/wiki/Mandarin_Chinese"
 icon = "twemoji:flag-china"
-description = "普通话母语水平。"
+description = "母语是普通话。"
 
 [[skills.skills]]
 text = "粵語"
 category = "语言"
 url = "https://en.wikipedia.org/wiki/Cantonese"
 icon = "twemoji:flag-hong-kong-sar-china"
-description = "粤语母语水平。"
+description = "粤语也是母语。"
 
 [[skills.skills]]
 text = "한국어"
 category = "语言"
 url = "https://www.topik.go.kr/usr/cmm/index.do"
 icon = "twemoji:flag-south-korea"
-description = "具备基础会话与入门阅读能力。"
+description = "会基础的日常会话，能读入门级的文章。"
 
 [[skills.skills]]
 text = "Python"
 category = "编程语言"
 url = "https://www.python.org/"
 code = true
-description = "用于机器学习工具与实验的主要脚本语言。"
+description = "最主要的脚本语言，用来写机器学习工具、跑实验。"
 
 [[skills.skills]]
 text = "Rust"
 category = "编程语言"
 url = "https://www.rust-lang.org/"
 code = true
-description = "用于高性能高可靠后端工具的系统编程语言。"
+description = "系统编程语言，用来写又快又可靠的后端工具。"
 
 [[skills.skills]]
 text = "JavaScript"
 category = "编程语言"
 url = "https://developer.mozilla.org/docs/Web/JavaScript"
 code = true
-description = "浏览器与运行时脚本的核心语言。"
+description = "Web 的核心语言，浏览器和各种运行时都能跑。"
 
 [[skills.skills]]
 text = "TypeScript"
 category = "编程语言"
 url = "https://www.typescriptlang.org/"
 code = true
-description = "提升前端与工具代码可维护性的类型系统。"
+description = "给前端和工具代码加上类型，重构起来更放心。"
 
 [[skills.skills]]
 text = "CUDA"
 category = "编程语言"
 url = "https://developer.nvidia.com/cuda-toolkit"
 code = true
-description = "用于训练与推理加速的 GPU 计算栈。"
+description = "GPU 计算平台，用来加速训练和推理。"
 
 [[skills.skills]]
 text = "CLI"
 category = "DevOps"
 url = "https://en.wikipedia.org/wiki/Command-line_interface"
 code = true
-description = "面向自动化与效率提升的命令行工作流。"
+description = "用命令行把重复的事自动化，让开发更高效。"
 
 [[skills.skills]]
 text = "Docker"
 category = "DevOps"
 url = "https://www.docker.com/"
 code = true
-description = "在本地与云端保证可复现运行的容器环境。"
+description = "容器化环境，在本地和云端都能复现同样的结果。"
 
 [[skills.skills]]
 text = "Kubernetes"
 category = "DevOps"
 url = "https://kubernetes.io/"
 code = true
-description = "用于服务与任务扩展的容器编排系统。"
+description = "容器编排，用来扩展服务和任务。"
 
 [[skills.skills]]
 text = "vLLM"
 category = "AI 工程"
 url = "https://docs.vllm.ai/"
 code = true
-description = "用于服务与评测的高吞吐 LLM 推理引擎。"
+description = "高吞吐的 LLM 推理引擎，用来做服务和评测。"
 
 [[skills.skills]]
 text = "SGLang"
 category = "AI 工程"
 url = "https://docs.sglang.ai/"
 code = true
-description = "用于大语言模型和视觉语言模型的高速推理服务框架。"
+description = "大语言模型和视觉语言模型的高速推理框架。"
 
 [[skills.skills]]
 text = "PyTorch"
 category = "AI 工程"
 url = "https://pytorch.org/"
 code = true
-description = "建模与训练的核心深度学习框架。"
+description = "搭建和训练模型用的深度学习框架。"
 
 [[skills.skills]]
 text = "Next.js"
 category = "Web 开发与设计"
 url = "https://nextjs.org/"
 code = true
-description = "支持路由、SSG、SSR 的 React 框架。"
+description = "React 框架，负责路由、SSG 和 SSR。"
 
 [[skills.skills]]
 text = "React"
 category = "Web 开发与设计"
 url = "https://react.dev/"
 code = true
-description = "构建交互式界面的组件化架构。"
+description = "用组件搭出可以交互的界面。"
 
 [[skills.skills]]
 text = "Tailwind CSS"
 category = "Web 开发与设计"
 url = "https://tailwindcss.com/"
 code = true
-description = "用于快速 UI 迭代的原子化 CSS 体系。"
+description = "原子化 CSS，改界面很快。"
 
 [[skills.skills]]
 text = "Vite"
 category = "Web 开发与设计"
 url = "https://vite.dev/"
 code = true
-description = "现代前端的高速构建与开发工具。"
+description = "现代前端的构建和开发工具，速度很快。"
 
 [[skills.skills]]
 text = "PWA"
 category = "Web 开发与设计"
 url = "https://web.dev/explore/progressive-web-apps"
 code = true
-description = "为网页提供可安装等渐进式应用能力。"
+description = "让网页像应用一样可以安装。"
 
 [[skills.skills]]
 text = "Figma"
 category = "Web 开发与设计"
 url = "https://www.figma.com/"
 code = true
-description = "界面设计与原型工具。"
+description = "界面设计和原型工具。"
 
 [[skills.skills]]
 text = "Typography"
 category = "Misc"
 url = "https://en.wikipedia.org/wiki/Typography"
-description = "界面中的字体系统、层级与可读性设计。"
+description = "界面里的字体、层级和可读性。"
 
 [[skills.skills]]
 text = "Graphic Design"
 category = "Misc"
 url = "https://en.wikipedia.org/wiki/Graphic_design"
-description = "通过版式、色彩与构图进行视觉表达。"
+description = "用版式、色彩和构图讲故事。"
 
 [[skills.skills]]
 text = "UI/UX Design"
 category = "Misc"
 url = "https://en.wikipedia.org/wiki/User_experience_design"
-description = "关注清晰性、可用性与流程连贯性的体验设计。"
+description = "追求清晰、好用、顺手的交互设计。"
 
 [[skills.skills]]
 text = "Rhythm Games"
 category = "Misc"
 url = "https://en.wikipedia.org/wiki/Rhythm_game"
 icon = "mingcute:medal-line"
-description = "以节奏判定精度和音乐游戏机制为核心的兴趣。"
+description = "一个讲究节奏精准度和玩法机制的爱好。"
 
 [toolbox]
 
@@ -389,25 +389,25 @@ description = "以节奏判定精度和音乐游戏机制为核心的兴趣。"
 text = '''我主要使用 <Skill name="Codex" url="https://openai.com/codex/" note="OpenAI 的编程智能体，能读、改、运行代码。" /> 和 <Skill name="Claude Code" url="https://claude.com/product/claude-code" note="Anthropic 的编程智能体，在终端和编辑器里工作。" /> 进行许愿式编码。在古法编程时代，作为前端区，本人曾经使用 <Skill name="TypeScript" />、<Skill name="JavaScript" />、<Skill name="Python" /> 等……'''
 
 [[toolbox.items]]
-text = '''AI 工程方面，用 <Skill name="PyTorch" /> 搭建和训练模型，也写一点 <Skill name="CUDA" />，用 <Skill name="vLLM" /> 和 <Skill name="SGLang" /> 做推理服务。'''
+text = '''做 AI 工程时，我用 <Skill name="PyTorch" /> 搭建和训练模型，也写一点 <Skill name="CUDA" />，再用 <Skill name="vLLM" /> 和 <Skill name="SGLang" /> 把模型部署成服务。'''
 
 [[toolbox.items]]
-text = '''DevOps 方面，平时泡在 <Skill name="CLI" /> 里，用 <Skill name="Docker" /> 和 <Skill name="Kubernetes" /> 部署。'''
+text = '''做 DevOps 时，我基本住在 <Skill name="CLI" /> 里，上线靠 <Skill name="Docker" /> 和 <Skill name="Kubernetes" />。'''
 
 [[toolbox.items]]
-text = '''Web 开发与设计用 <Skill name="Next.js" />、<Skill name="React" />、<Skill name="Tailwind CSS" />、<Skill name="Vite" />、<Skill name="PWA" /> 和 <Skill name="Figma" />。也喜欢 <Skill name="Typography" />、<Skill name="Graphic Design" /> 和 <Skill name="UI/UX Design" />。'''
+text = '''做网页开发和设计时，我用 <Skill name="Next.js" />、<Skill name="React" />、<Skill name="Tailwind CSS" />、<Skill name="Vite" />、<Skill name="PWA" /> 和 <Skill name="Figma" />，也喜欢 <Skill name="Typography" />、<Skill name="Graphic Design" /> 和 <Skill name="UI/UX Design" />。'''
 
 [trivia]
-intro = "除了做研究、写代码和用 Codex 把想法变成现实，我的兴趣横跨各种室内活动：打街机音游、在 CJK 语言之间漂流，还有看 CJK 的各种内容。"
+intro = "除了做研究、写代码、用 Codex 把想法变成现实，我的兴趣基本都在室内：打街机音游，在 CJK 语言之间漂流，看 CJK 圈的各种作品。"
 
 [[trivia.items]]
-text = '''我沉迷街机音游，虽然几乎没时间打……BEMANI 系玩过 <Toy show="popn popkun">pop'n music</Toy>、<Toy show="guitar drums">GITADORA</Toy>（新坑！）、<Toy show="decks">beatmania IIDX</Toy>、<Toy show="panels">jubeat</Toy> 和 <Toy show="knobs">SOUND VOLTEX</Toy>；PC 上玩 <Toy show="djmax">DJMAX Respect V</Toy>、<Toy show="ez2on">EZ2ON</Toy>，以前还打 <Toy show="tablet">osu!</Toy>；手机上有 <Toy show="arcaea">Arcaea</Toy>。'''
+text = '''我特别迷街机音游，虽然几乎没时间打……BEMANI 系列玩过 <Toy show="popn popkun">pop'n music</Toy>、<Toy show="guitar drums">GITADORA</Toy><New />、<Toy show="decks">beatmania IIDX</Toy>、<Toy show="panels">jubeat</Toy> 和 <Toy show="knobs">SOUND VOLTEX</Toy>；PC 上玩 <Toy show="djmax">DJMAX Respect V</Toy>、<Toy show="ez2on">EZ2ON</Toy>，以前还打过 <Toy show="tablet">osu!</Toy>；手机上玩 <Toy show="arcaea">Arcaea</Toy>。'''
 
 [[trivia.items]]
-text = '''语言是我生活的另一部分。我从小说 <Toy show="mark:普">普通话</Toy>、<Toy show="mark:粤">粤语</Toy>和 <Toy show="mark:潮">潮汕话</Toy>，学过 <Toy show="mark:あ">日语</Toy>，最近开始学 <Toy show="mark:가">韩语</Toy>和 <Toy show="mark:闽">闽南语</Toy>。希望有一天，无论是日常生活还是做研究，我都能在所有 CJK 语言之间自由切换，没有障碍。'''
+text = '''语言是我生活的另一部分。我说着 <Toy show="mark:普">普通话</Toy>、<Toy show="mark:粤">粤语</Toy>和 <Toy show="mark:潮">潮汕话</Toy>长大，学过 <Toy show="mark:あ">日语</Toy>，最近开始学 <Toy show="mark:가">韩语</Toy>和 <Toy show="mark:闽">闽南语</Toy>。希望有一天，不管是日常生活还是做研究，我都能在所有 CJK 语言之间自由切换，没有障碍。'''
 
 [[trivia.items]]
-text = '''作为一个室内宅，我把大量宝贵时间花在各种内容上。音乐偏爱 K-pop、J-pop、VOCALOID 和同人音乐，最近在听 <Toy show="record" card="velvet-summer">Red Velvet - Velvet Summer</Toy> 和 <Toy show="record" card="cute-anxiety">Yves - Cute & Anxiety</Toy>。播客、电影、剧集、书和其他游戏，也主要看 CJK 地区的。最近很喜欢李沧东的 <Toy show="clapper" card="possible-love">可能的爱</Toy>，滨口龙介的新片 <Toy show="clapper" card="all-of-a-sudden">All of a Sudden</Toy> 也看了！'''
+text = '''作为一个室内宅，我把很多宝贵的时间花在了各种作品上。音乐喜欢 K-pop、J-pop、VOCALOID 和同人音乐，最近在听 <Toy show="record" card="velvet-summer">Red Velvet - Velvet Summer</Toy> 和 <Toy show="record" card="cute-anxiety">Yves - Cute & Anxiety</Toy>。播客、电影、剧、书和其他游戏，也主要看 CJK 地区的。最近很喜欢李沧东的 <Toy show="clapper" card="possible-love">可能的爱</Toy>，也看了滨口龙介的新片 <Toy show="clapper" card="all-of-a-sudden">All of a Sudden</Toy>！'''
 
 [[trivia.items]]
-text = '''我还在等着玩 <Toy show="kirby">卡比的驭天飞行者</Toy> 和 <Toy show="kirby">星之卡比 跃然世界</Toy>（新作！），因为我还没有 <Toy show="switch2">Nintendo Switch 2</Toy>。可爱的 <Toy show="kirby">卡比</Toy>总能吸引我的注意 😇。最近在玩一些 <Toy show="otome">乙女游戏</Toy>，爱上了 <Toy show="mathis">Mathis Claude</Toy>……'''
+text = '''我还在等着玩 <Toy show="kirby">卡比的驭天飞行者</Toy> 和 <Toy show="kirby">星之卡比 跃然世界</Toy><New />，因为我还没有 <Toy show="switch2">Nintendo Switch 2</Toy>。可爱的 <Toy show="kirby">卡比</Toy>总能吸引我的注意 😇。最近在玩一些 <Toy show="otome">乙女游戏</Toy>，爱上了 <Toy show="mathis">Mathis Claude</Toy>……'''

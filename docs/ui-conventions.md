@@ -24,7 +24,7 @@
 - Do not use one language's serif as a fallback for another. Characters differ between Chinese and Japanese.
 - Use `Maple Mono` for code-like text.
 - Keep section titles at `text-2xl` in every language.
-- Default body and description/detail copy to `text-base`; keep `text-sm` as the minimum size.
+- Set running text with `cv-text`: 18px on phones and 16px from `sm` upward (`--cv-text` in `app/globals.css`). Keep `text-sm` as the minimum size.
 - In rendered Markdown, keep clear paragraph-to-paragraph spacing.
 - Keep prose and inline Markdown links in normal text flow. For trailing icons, wrap the SVG in an ordinary inline `span.cv-inline-icon`. Inline padding reserves its width, and absolute positioning keeps it out of line breaking. Inside the span, a word joiner with `white-space: nowrap` holds the icon to the last word. Either of them alone lets the icon go to the next line by itself in Chromium.
 - Protect meaningful short Chinese units within BioMark. Use `<wbr />` for optional breaks between units. Preserve punctuation and allow long links and paragraphs to wrap naturally. Check the Chinese column from 260 to 940px using `pnpm cv:layout` with the dev server running (set `CV_URL` for a custom origin).
@@ -32,12 +32,15 @@
 - Keep About paragraphs aligned to the right edge of the other sections in every locale. Use the full content column without a second line-length cap.
 - Present typeface changes as separate samples in English, Chinese and Japanese. Wait for the owner's approval before adding fonts or switching site typography. Preserve the original handwritten names independently.
 - Keep Chinese and Japanese publication citations upright on the website and in Typst. Preserve English publication emphasis.
-- Use strict locale-aware line breaking for CJK prose and `text-wrap: pretty` for rendered Markdown.
+- Lines end where a phrase ends, as on Apple's sites. `lib/phrases.ts` finds the phrases while the page is prerendered (BudouX, and for Chinese a dictionary that has to agree), and `lib/rehype-phrases.ts` puts a `<wbr>` between them. Write texts as usual, without marks. If a line breaks at a bad place, add the word to `data/line-breaks.toml`: a word on the list stays whole, and a `|` in it is a place for a break.
+- Chrome and Safari disagree about boxes in a line. A short name is held to its comma by `cv-held-box`, and a place to break inside a held name is a `<wbr>` in a `whitespace-normal` span. After a change to the phrases, compare the lines of both engines at 390px in the three languages: no line may start with a comma or a sticker.
+- Use `text-wrap: pretty` for rendered Markdown.
 - Keep readable contrast for muted UI text; avoid overly faint muted text on badges or dense metadata.
 - A tooltip is a slip of paper in the hand of the margin (`cv-tip`, 14px, the colour of the page). It comes with a small turn and leaves faster than it came. Every tooltip uses `components/ui/tooltip.tsx`. Its characters are in `BRWakaishoTips.woff2`, which loads when the pointer reaches the first trigger, so run `pnpm fonts:build` after changing a tooltip or a skill description.
 - What can be pressed is set in the sans of the language, and what is only read is set in the serif. This includes the whole left column: the place, the contacts, the CV, the PDF and the way back.
 - `body` sets `text-wrap: pretty`, so every paragraph avoids a lonely last word. Short centred titles use `balance`. Do not justify English text: without reliable hyphenation it opens wide gaps between words.
 - What opens on hover opens with a tap on a touch screen. A tap on a trigger with a hover card opens the card and never follows the link. A tap on the card follows it, so give `HoverCardContent` the `link`. A keyboard or screen reader press still follows the link directly. Every link that leaves the page behaves so. One without a preview gets a `TapCard` (`components/ui/tap-card.tsx`), which a mouse never opens: `LinkPreview` adds it to links in texts, and `NotedLink` to a page of this site that has a tooltip. The contents, the languages and the way back to the home page lead on at once. Decide by `pointerType`, not by `(hover: none)`, because some phones claim to hover.
+- A text that is longer than a card opens in a sheet from below on a touch screen (`components/ui/paper-sheet.tsx`, for the abstracts). The sheet scrolls by itself, fades at the end and says so while there is more to read. Do not put a scrolling text into a hover card on a phone.
 - Hover card and tooltip panels should use theme-aware popover surfaces.
 - Tooltip copy should add context beyond visible labels; avoid repeating button/link text.
 - Keep tooltip copy concise (typically one short phrase) and action-oriented.

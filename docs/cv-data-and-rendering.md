@@ -6,6 +6,7 @@
 - Localized overrides live in `data/cv.{locale}.toml` and should contain locale-specific overrides only.
 - When `data/cv.toml` changes, keep localized files aligned to the same record structure and item parity.
 - For `data/cv.ja.toml` and `data/cv.zh.toml`, keep parity with English by translation, not by copying raw English text.
+- The English file is the source of the facts. Write Chinese and Japanese as a person would say it, above all the news and the projects: short sentences, verbs before nouns, no word-for-word order. Keep sentences that the owner wrote in Chinese as they are, such as the one about 许愿式编码.
 - `lib/load-cv-data.ts` maps TOML into `CVData`.
 - TOML text fields preserve Markdown and render through `components/ui/markdown-text.tsx`.
 - Match translated publications by `id` to the base table key, for example `publication-1` for `[publications.publication-1]`. Keep shared titles, years, URLs, DOIs and impact factors in the base table. Other translated arrays still follow base order.

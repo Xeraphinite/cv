@@ -51,7 +51,7 @@ export async function FullPage({ locale }: { locale: Locale }) {
 			contents={fullSectionsOf(data).map((id) => ({ id, title: tSection(id) }))}
 			back={t("back")}
 		>
-			<CVMarkdown data={data} full>
+			<CVMarkdown data={data} locale={locale} full>
 				<FullCV data={data} />
 			</CVMarkdown>
 		</SecondaryPage>

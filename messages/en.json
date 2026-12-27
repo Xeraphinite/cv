@@ -1,5 +1,6 @@
 {
 	"common": {
+		"new": "(new!)",
 		"contents": "Contents",
 		"language": "Language",
 		"loading": "Loading...",
@@ -127,6 +128,9 @@
 			"openLink": "Open link: {label}",
 			"switchLanguage": "Change language to {language}"
 		}
+	},
+	"sheet": {
+		"more": "Keep reading"
 	},
 	"media": {
 		"appleMusic": "Listen on Apple Music",

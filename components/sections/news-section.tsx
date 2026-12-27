@@ -79,8 +79,9 @@ export function NewsSection({ data }: NewsSectionProps) {
 						key={`${item.title}-${index}`}
 						className="cv-body text-foreground leading-relaxed"
 					>
-						<div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-0.5 md:gap-y-0">
-							<span className="cv-locale-sans order-2 justify-self-end whitespace-nowrap text-right font-bold text-base text-foreground/80">
+						{/* On a phone the date follows the last word, as in the papers. */}
+						<div className="items-start gap-x-3 sm:grid sm:grid-cols-[minmax(0,1fr)_auto]">
+							<span className="cv-locale-sans hidden whitespace-nowrap text-right font-bold text-base text-foreground/80 sm:order-2 sm:inline sm:justify-self-end">
 								{renderYearMonthWithSup(item.date)}
 							</span>
 							{item.url &&
@@ -92,7 +93,7 @@ export function NewsSection({ data }: NewsSectionProps) {
 										href={item.url}
 										target="_blank"
 										rel="noopener noreferrer"
-										className="order-1 no-underline hover:no-underline"
+										className="no-underline hover:no-underline sm:order-1"
 									>
 										<MarkdownText
 											content={item.summary || item.title || item.outlet}
@@ -105,11 +106,18 @@ export function NewsSection({ data }: NewsSectionProps) {
 							) : (
 								<MarkdownText
 									content={item.summary || item.title || item.outlet}
-									className="order-1 text-foreground/90 text-lg"
+									className="text-foreground/90 text-lg sm:order-1"
 									inline
 									showLinkIcon={false}
 								/>
 							)}
+							{/* Tied to the last word, so that it never stands alone. */}
+							<span className="sm:hidden">
+								{"\u00a0"}
+								<span className="cv-locale-sans ms-1 whitespace-nowrap font-bold text-foreground/80 text-sm tabular-nums">
+									{renderYearMonthWithSup(item.date)}
+								</span>
+							</span>
 						</div>
 					</div>
 				))}

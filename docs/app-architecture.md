@@ -28,7 +28,7 @@
 - `CVMarkdown` evaluates trusted CV text during prerendering, so the MDX compiler never reaches the browser. Register new Markdown fields in `cvTexts` in `components/sections/cv-markdown.tsx`. A page with other texts wraps them in `MarkdownDocuments`. The client resolves the interactive components in their original contexts. The build stops when a text is missing.
 - The CV route imports KaTeX and Maple Mono CSS. If another page gains math or code, include the corresponding CSS there too. Markdown math is enabled via `remark-math` + `rehype-katex`; support inline `$...$` and block `$$...$$` in TOML/Markdown content.
 - Keep KaTeX sizing in Markdown aligned to body text (`.markdown-text-root .katex { font-size: 1em; }`).
-- `MarkdownText` block paragraphs should default to `text-base`.
+- `MarkdownText` block paragraphs default to `cv-text`. `compileMarkdown` takes the locale, because the phrases of a line depend on it.
 - Do not wrap `MarkdownText` content in an outer `<a>` when the markdown may already contain links.
 - For `.md` and `.toml` raw imports in Next.js dev with Turbopack, keep `raw-loader` rules mapped with `as: "*.js"`.
 - On Next.js 16 in this repo, keep those rules under top-level `turbopack.rules`.

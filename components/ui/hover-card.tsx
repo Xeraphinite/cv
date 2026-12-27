@@ -12,6 +12,7 @@ interface CardState {
 	/** A finger used the trigger last, so the card is a stop on the way. */
 	byTouch: boolean;
 	setByTouch: (byTouch: boolean) => void;
+	onTap?: () => void;
 }
 
 const CardContext = React.createContext<CardState | null>(null);
@@ -25,10 +26,13 @@ function HoverCard({
 	defaultOpen = false,
 	onOpenChange,
 	touchOnly = false,
+	onTap,
 	...props
 }: React.ComponentPropsWithoutRef<typeof HoverCardPrimitive.Root> & {
 	/** Never opens on hover or focus, for links that need no preview there. */
 	touchOnly?: boolean;
+	/** Takes the tap of a finger, for what is too long to read in a card. */
+	onTap?: () => void;
 }) {
 	const [ownOpen, setOwnOpen] = React.useState(defaultOpen);
 	const [byTouch, setByTouch] = React.useState(false);
@@ -41,7 +45,7 @@ function HoverCard({
 	};
 
 	return (
-		<CardContext.Provider value={{ open, setOpen, byTouch, setByTouch }}>
+		<CardContext.Provider value={{ open, setOpen, byTouch, setByTouch, onTap }}>
 			<HoverCardPrimitive.Root
 				open={open}
 				onOpenChange={(next) => {
@@ -89,7 +93,8 @@ const HoverCardTrigger = React.forwardRef<
 				// Keyboards and screen readers click without a pointer and follow the link.
 				if (!press.current.byTouch || event.detail === 0) return;
 				event.preventDefault();
-				card?.setOpen(!press.current.wasOpen);
+				if (card?.onTap) card.onTap();
+				else card?.setOpen(!press.current.wasOpen);
 			}}
 		/>
 	);
