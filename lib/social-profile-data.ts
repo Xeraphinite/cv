@@ -8,45 +8,43 @@ import type {
 } from "@/lib/types/cv";
 
 const PROFILE_REQUEST_TIMEOUT_MS = 4_000;
-const VERIFIED_AT = "2026-07-25";
+// Google refuses requests from Cloudflare, so the live site always shows this Scholar data.
+// Copy new values from /api/social-profiles on a local server.
+const VERIFIED_AT = "2026-12-27";
 
 const VERIFIED_GITHUB_SNAPSHOT: GitHubProfileData = {
 	login: "Xeraphinite",
 	name: "Xeraphinite",
 	bio: "꿈에서 깨워주지 마",
 	avatarUrl: "https://avatars.githubusercontent.com/u/54465460?s=64&v=4",
-	followers: 2,
+	followers: 1,
 	following: 2,
-	publicRepos: 11,
-	contributions: 386,
-	contributionStart: "2026-02-01",
-	contributionEnd: "2026-07-25",
+	publicRepos: 10,
+	contributions: 819,
+	contributionStart: "2026-07-06",
+	contributionEnd: "2026-12-27",
 	contributionLevels: [
-		0, 1, 1, 2, 3, 0, 0, 3, 2, 0, 0, 0, 1, 1, 1, 0, 4, 2, 3, 1, 3, 2, 0, 0, 1,
-		0, 2, 4, 4, 3, 4, 3, 4, 2, 2, 2, 1, 1, 2, 0, 0, 0, 1, 1, 0, 0, 4, 0, 0, 0,
-		1, 2, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 2, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0,
-		0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-		0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-		0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-		0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 2, 1, 0, 0,
+		0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0,
+		0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0,
+		0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+		0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+		1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+		0, 0, 0, 0, 0, 0, 0, 0, 3, 2, 4, 3, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 2,
+		1, 0, 0, 3, 1, 1, 2, 2, 1, 0, 1, 4, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
 	],
 	verifiedAt: VERIFIED_AT,
 };
 
 const VERIFIED_SCHOLAR_SNAPSHOT: GoogleScholarProfileData = {
 	name: "Keyou Zheng",
-	affiliation: "Guangdong University of Technology",
-	interests: [
-		"Large Language Model",
-		"Human-Computer Interaction",
-		"LLM Agent",
-	],
-	citations: 75,
-	hIndex: 2,
+	affiliation: "Hokkaido University",
+	interests: ["Agentic Systems"],
+	citations: 128,
+	hIndex: 3,
 	i10Index: 2,
 	citationsByYear: [
-		{ year: 2025, citations: 16 },
-		{ year: 2026, citations: 58 },
+		{ year: 2025, citations: 15 },
+		{ year: 2026, citations: 108 },
 	],
 	verifiedAt: VERIFIED_AT,
 };
@@ -57,9 +55,9 @@ const VERIFIED_BLUESKY_SNAPSHOT: BlueskyProfileData = {
 	description: "大语言模型塞满嘴",
 	avatarUrl:
 		"https://cdn.bsky.app/img/avatar/plain/did:plc:7ikgqgoiezgrvaowfphhjldi/bafkreidt44p4thlcgi4ewdeaoz2xpoy6xt3b6b2mthwmbsedmrkdhu3s2m",
-	followersCount: 0,
+	followersCount: 6,
 	followsCount: 2,
-	postsCount: 12,
+	postsCount: 110,
 	verifiedAt: VERIFIED_AT,
 };
 
