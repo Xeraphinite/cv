@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Silent } from "@/components/layout/reading-text";
 import { lauraLatinGlyphs } from "./laura-latin-glyphs";
 import { lauraSignatureGlyphs } from "./laura-signature-glyphs";
 
@@ -108,6 +109,7 @@ export function HandName({
 					);
 				})}
 			</svg>
+			<Silent>{text}</Silent>
 		</span>
 	);
 }

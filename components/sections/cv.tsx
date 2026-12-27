@@ -1,4 +1,5 @@
 import { CVFooter } from "@/components/layout/cv-footer";
+import { ReadingSection, ReadingText } from "@/components/layout/reading-text";
 import { LinkPreviewProvider } from "@/components/ui/link-preview";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { CVData, SocialProfileData } from "@/lib/types/cv";
@@ -37,10 +38,7 @@ export function CV({ data, locale, lastUpdated, socialProfiles }: CVProps) {
 									id="hero"
 									className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto"
 								>
-									<HeroSection
-										data={data.hero}
-										locale={locale}
-									/>
+									<HeroSection data={data.hero} locale={locale} />
 								</section>
 
 								<div className="hidden lg:block">
@@ -53,51 +51,51 @@ export function CV({ data, locale, lastUpdated, socialProfiles }: CVProps) {
 								</div>
 							</div>
 
-							<div className="cv-sections-stack pt-4 lg:pb-4">
+							<ReadingText>
 								{data.hero.bio && (
-									<section id="about">
+									<ReadingSection id="about">
 										<BioSection bio={data.hero.bio} />
-									</section>
+									</ReadingSection>
 								)}
 
 								{data.news && data.news.length > 0 && (
-									<section id="news">
+									<ReadingSection id="news">
 										<NewsSection data={data.news} />
-									</section>
+									</ReadingSection>
 								)}
 
 								{publicationsData.length > 0 && (
-									<section id="publications">
+									<ReadingSection id="publications">
 										<PublicationsSection
 											data={publicationsData}
 											{...ownerOf(data)}
 										/>
-									</section>
+									</ReadingSection>
 								)}
 
 								{data.toolbox?.items.length ? (
-									<section id="skills">
+									<ReadingSection id="skills">
 										<SkillsSection
 											data={data.toolbox}
 											skills={skillsOf(data)}
 										/>
-									</section>
+									</ReadingSection>
 								) : null}
 
 								{data.trivia?.items.length ? (
-									<section id="trivia">
+									<ReadingSection id="trivia">
 										<TriviaSection data={data.trivia} />
-									</section>
+									</ReadingSection>
 								) : null}
 
 								{projectsData.length > 0 && (
-									<section id="projects">
+									<ReadingSection id="projects">
 										<ProjectsSection data={projectsData} />
-									</section>
+									</ReadingSection>
 								)}
 
 								<PleadingMark />
-							</div>
+							</ReadingText>
 						</div>
 					</div>
 				</LinkPreviewProvider>

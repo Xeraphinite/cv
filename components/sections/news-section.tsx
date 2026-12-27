@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { ItemsStack } from "@/components/layout/reading-text";
 import { SectionTitle } from "@/components/ui/section-title";
 import { LinkPreview } from "@/components/ui/link-preview";
 import { MarkdownText } from "@/components/ui/markdown-text";
@@ -70,17 +71,17 @@ export function NewsSection({ data }: NewsSectionProps) {
 	};
 
 	return (
-		<section className="cv-section">
+		<>
 			<SectionTitle icon="news">{t("sections.news")}</SectionTitle>
 
-			<div className="cv-items-stack">
+			<ItemsStack>
 				{sortedItems.map((item, index) => (
-					<div
+					<article
 						key={`${item.title}-${index}`}
 						className="cv-body text-foreground leading-relaxed"
 					>
 						{/* On a phone the date follows the last word, as in the papers. */}
-						<div className="items-start gap-x-3 sm:grid sm:grid-cols-[minmax(0,1fr)_auto]">
+						<p className="items-start gap-x-3 sm:grid sm:grid-cols-[minmax(0,1fr)_auto]">
 							<span className="cv-locale-sans hidden whitespace-nowrap text-right font-bold text-base text-foreground/80 sm:order-2 sm:inline sm:justify-self-end">
 								{renderYearMonthWithSup(item.date)}
 							</span>
@@ -118,10 +119,10 @@ export function NewsSection({ data }: NewsSectionProps) {
 									{renderYearMonthWithSup(item.date)}
 								</span>
 							</span>
-						</div>
-					</div>
+						</p>
+					</article>
 				))}
-			</div>
-		</section>
+			</ItemsStack>
+		</>
 	);
 }

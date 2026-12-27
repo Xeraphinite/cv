@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { ItemsStack } from "@/components/layout/reading-text";
 import { SectionTitle } from "@/components/ui/section-title";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { formatToYearMonth } from "@/lib/date-format";
@@ -52,20 +53,20 @@ export function AwardsSection({ data }: AwardsSectionProps) {
 	if (!data || data.length === 0) return null;
 
 	return (
-		<section className="cv-section">
+		<>
 			<SectionTitle icon="awards">{t("sections.awards")}</SectionTitle>
 
-			<div className="cv-items-stack">
+			<ItemsStack>
 				{data.map((award, index) => (
-					<div
+					<article
 						key={`${award.name}-${award.institute}-${index}`}
 						className="cv-card transition-all duration-300"
 					>
-						<div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1.5 md:gap-y-1">
+						<header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1.5 md:gap-y-1">
 							<p className="cv-meta cv-meta-strong cv-locale-sans order-2 justify-self-end text-right text-foreground/80 leading-tight">
 								{renderAwardDate(award.date)}
 							</p>
-							<div className="order-1 min-w-0 [&>*:not(:last-child)]:mb-1.5 md:[&>*:not(:last-child)]:mb-1">
+							<hgroup className="order-1 min-w-0 [&>*:not(:last-child)]:mb-1.5 md:[&>*:not(:last-child)]:mb-1">
 								<h3 className="cv-locale-sans cv-subtitle">{award.name}</h3>
 								<p className="cv-locale-serif cv-text text-foreground/80 leading-[1.45]">
 									{award.institute}
@@ -75,11 +76,11 @@ export function AwardsSection({ data }: AwardsSectionProps) {
 										<MarkdownText content={award.description} inline />
 									</p>
 								) : null}
-							</div>
-						</div>
-					</div>
+							</hgroup>
+						</header>
+					</article>
 				))}
-			</div>
-		</section>
+			</ItemsStack>
+		</>
 	);
 }

@@ -8,6 +8,7 @@ import { createLocalizedPath } from "@/lib/i18n-utils";
 import { getCVLastUpdated } from "@/lib/load-cv-data";
 import { CVFooter } from "./cv-footer";
 import { PageContents } from "./page-contents";
+import { ReadingText } from "./reading-text";
 
 /**
  * The frame of every page besides the home page. It has the same columns, so
@@ -79,10 +80,10 @@ export async function SecondaryPage({
 
 					<PageContents label={t("contents")} entries={contents} />
 
-					<div className="cv-sections-stack pt-4 lg:pb-4">
+					<ReadingText>
 						{children}
 						<PleadingMark />
-					</div>
+					</ReadingText>
 				</div>
 			</div>
 		</main>

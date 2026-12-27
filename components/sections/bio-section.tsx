@@ -37,7 +37,7 @@ export function BioSection({ bio }: BioSectionProps) {
 	if (!bio?.trim()) return null;
 
 	return (
-		<section className="cv-section">
+		<>
 			<SectionTitle icon="about">{t("navigation.about")}</SectionTitle>
 
 			<div className="cv-body text-foreground leading-relaxed">
@@ -49,6 +49,6 @@ export function BioSection({ bio }: BioSectionProps) {
 					mdxComponents={BIO_MDX_COMPONENTS}
 				/>
 			</div>
-		</section>
+		</>
 	);
 }

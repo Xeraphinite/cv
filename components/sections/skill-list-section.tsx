@@ -1,6 +1,9 @@
 "use client";
 
+import { ItemsStack, Silent } from "@/components/layout/reading-text";
 import { SectionTitle } from "@/components/ui/section-title";
+import { KEPT_IN_READER } from "@/lib/reader";
+import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { SkillItemBadge, type SkillItemBadgeData } from "./skill-item-badge";
 
@@ -19,16 +22,24 @@ interface SkillRowProps {
 
 function SkillRow({ category, skills }: SkillRowProps) {
 	return (
-		<div className="cv-skill-row grid min-w-0 items-center gap-x-4 sm:grid-cols-[9rem_minmax(0,1fr)]">
+		<div
+			className={cn(
+				"cv-skill-row grid min-w-0 items-center gap-x-4 sm:grid-cols-[9rem_minmax(0,1fr)]",
+				KEPT_IN_READER,
+			)}
+		>
 			<h3 className="cv-locale-sans cv-subtitle text-left">{category}</h3>
-			<div className="flex min-w-0 flex-wrap items-center gap-x-4 sm:gap-x-5">
+			<p className="flex min-w-0 flex-wrap items-center gap-x-4 sm:gap-x-5">
 				{skills.map((skill, index) => (
-					<SkillItemBadge
+					<span
 						key={`${category}-${skill.text}-${index}`}
-						item={skill}
-					/>
+						className="inline-flex items-center"
+					>
+						<SkillItemBadge item={skill} />
+						{index < skills.length - 1 ? <Silent>, </Silent> : null}
+					</span>
 				))}
-			</div>
+			</p>
 		</div>
 	);
 }
@@ -41,16 +52,16 @@ export function SkillListSection({ data }: SkillListSectionProps) {
 	}
 
 	return (
-		<section className="cv-section">
+		<>
 			<SectionTitle icon="skills">{t("sections.skills")}</SectionTitle>
 
-			<div className="cv-card cv-skills">
-				<div className="cv-items-stack">
+			<div className={cn("cv-card cv-skills", KEPT_IN_READER)}>
+				<ItemsStack>
 					{Object.entries(data.skills).map(([category, skills]) => (
 						<SkillRow key={category} category={category} skills={skills} />
 					))}
-				</div>
+				</ItemsStack>
 			</div>
-		</section>
+		</>
 	);
 }

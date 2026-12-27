@@ -1,5 +1,7 @@
 "use client";
 
+import { ItemsStack } from "@/components/layout/reading-text";
+import { PaperFacts } from "./paper-facts";
 import { SectionTitle } from "@/components/ui/section-title";
 import { useTranslations } from "next-intl";
 import { formatToYearMonth } from "@/lib/date-format";
@@ -84,20 +86,20 @@ export function CopyrightsSection({
 	};
 
 	return (
-		<section className="cv-section">
+		<>
 			<SectionTitle icon="copyrights">{t("sections.copyrights")}</SectionTitle>
 
-			<div className="cv-items-stack">
+			<ItemsStack>
 				{sortedItems.map((copyright, index) => (
-					<div
+					<article
 						key={`${copyright.title}-${copyright.year}-${index}`}
 						className="cv-paper cv-body text-foreground leading-relaxed"
 					>
-						<div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5">
+						<header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5">
 							<span className="cv-meta cv-meta-strong cv-locale-sans order-2 justify-self-end whitespace-nowrap text-right text-foreground/80 leading-tight">
 								{renderYearMonthWithSup(copyright.year)}
 							</span>
-							<div className="order-1 min-w-0 [&>*:not(:last-child)]:mb-0.5">
+							<hgroup className="order-1 min-w-0 [&>*:not(:last-child)]:mb-0.5">
 								<h3 className="cv-locale-sans cv-subtitle">
 									{copyright.title}
 								</h3>
@@ -106,15 +108,15 @@ export function CopyrightsSection({
 										{formatAuthors(copyright.holders)}
 									</p>
 								) : null}
-								<ul className="cv-paper-facts cv-paper-facts--plain cv-locale-sans">
-									<li>{copyright.status}</li>
-									<li>{copyright.country}</li>
-								</ul>
-							</div>
-						</div>
-					</div>
+								<PaperFacts
+									plain
+									facts={[copyright.status, copyright.country]}
+								/>
+							</hgroup>
+						</header>
+					</article>
 				))}
-			</div>
-		</section>
+			</ItemsStack>
+		</>
 	);
 }

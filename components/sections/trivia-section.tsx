@@ -11,9 +11,9 @@ export function TriviaSection({ data }: { data?: ModelTextsData }) {
 	if (!data?.items.length) return null;
 
 	return (
-		<section className="cv-section">
+		<>
 			<SectionTitle icon="trivia">{t("sections.trivia")}</SectionTitle>
 			<ModelTexts data={data} />
-		</section>
+		</>
 	);
 }

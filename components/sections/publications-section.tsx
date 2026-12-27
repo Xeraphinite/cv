@@ -2,7 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { Fragment } from "react";
+import { ItemsStack } from "@/components/layout/reading-text";
 import { SectionTitle } from "@/components/ui/section-title";
+import { KEPT_IN_READER } from "@/lib/reader";
+import { PaperFacts } from "./paper-facts";
 import { DotModel, isSceneName } from "@/components/ui/dot-model";
 import { Icon } from "@/components/ui/icon";
 import { LinkPreview } from "@/components/ui/link-preview";
@@ -159,25 +162,26 @@ export function PublicationsSection({
 	];
 
 	return (
-		<section className="cv-section">
+		<>
 			<SectionTitle icon="publications">
 				{t("sections.publications")}
 			</SectionTitle>
 
-			<div className="cv-items-stack">
+			<ItemsStack>
 				{sortedItems.map((publication, index) => (
-					<div
+					<article
 						key={`${publication.title}-${index}`}
 						className="cv-paper cv-body text-foreground leading-relaxed"
 					>
 						<div
-							className={
+							className={cn(
+								KEPT_IN_READER,
 								hasModel(publication)
 									? "sm:grid sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-center sm:gap-x-4"
 									: !plain && publication.image
 										? "grid grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-stretch sm:gap-4"
-										: ""
-							}
+										: undefined,
+							)}
 						>
 							{hasModel(publication) ? (
 								<DotModel
@@ -201,12 +205,12 @@ export function PublicationsSection({
 								</>
 							) : null}
 
-							<div className="min-w-0 items-start gap-x-3 sm:grid sm:grid-cols-[minmax(0,1fr)_auto]">
+							<header className="min-w-0 items-start gap-x-3 sm:grid sm:grid-cols-[minmax(0,1fr)_auto]">
 								<span className="cv-locale-sans cv-text hidden whitespace-nowrap font-bold text-foreground/80 tabular-nums sm:order-2 sm:inline sm:justify-self-end">
 									{formatToYearMonth(publication.year)}
 								</span>
 
-								<div className="min-w-0 sm:order-1 [&>*:not(:last-child)]:mb-0.5">
+								<hgroup className="min-w-0 sm:order-1 [&>*:not(:last-child)]:mb-0.5">
 									<h3 className="text-pretty text-lg leading-tight">
 										{publication.url &&
 										!containsMarkdownLink(publication.title) ? (
@@ -257,7 +261,9 @@ export function PublicationsSection({
 												) : null}{" "}
 												{details.map((detail) => (
 													<Fragment key={detail}>
-														<span className="whitespace-nowrap">{detail}</span>{" "}
+														<span className="whitespace-nowrap">
+															{detail}
+														</span>{" "}
 													</Fragment>
 												))}
 												<span className="cv-locale-sans font-bold text-sm tabular-nums sm:hidden">
@@ -267,39 +273,17 @@ export function PublicationsSection({
 										);
 									})()}
 
-									<ul
-										className={cn(
-											"cv-paper-facts cv-locale-sans",
-											plain && "cv-paper-facts--plain",
-										)}
-									>
-										{getPublicationFacts(publication).map((fact) => (
-											<li key={fact}>{fact}</li>
-										))}
-										{publication.doi ? (
-											<li>
-												<LinkPreview
-													href={`https://doi.org/${publication.doi}`}
-													title={publication.doi}
-												>
-													<a
-														href={`https://doi.org/${publication.doi}`}
-														target="_blank"
-														rel="noopener noreferrer"
-														className="inline-url-link"
-													>
-														<span className="inline-url-link-text">DOI</span>
-													</a>
-												</LinkPreview>
-											</li>
-										) : null}
-									</ul>
-								</div>
-							</div>
+									<PaperFacts
+										plain={plain}
+										facts={getPublicationFacts(publication)}
+										doi={publication.doi}
+									/>
+								</hgroup>
+							</header>
 						</div>
-					</div>
+					</article>
 				))}
-			</div>
-		</section>
+			</ItemsStack>
+		</>
 	);
 }

@@ -330,6 +330,11 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	font-size: 1em;
 }
 
+/* Hidden already, but Safari's Reader only knows this way and prints it twice. */
+.katex .katex-mathml {
+	clip: rect(1px, 1px, 1px, 1px);
+}
+
 #about .markdown-text-root {
 	container-type: inline-size;
 }
@@ -467,6 +472,8 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
    when pressed. It looks like the other words that do something (.cv-word). */
 .cv-spoken-name {
 	position: relative;
+	display: inline-block;
+	cursor: pointer;
 	white-space: nowrap;
 	-webkit-tap-highlight-color: transparent;
 	touch-action: manipulation;
@@ -1777,14 +1784,6 @@ html[lang|="ja"] .cv-body {
 	line-height: 1.55;
 }
 
-.cv-paper-facts > li:not(:last-child)::after {
-	content: ",";
-}
-
-.cv-paper-facts:is(:lang(zh), :lang(ja)) > li:not(:last-child)::after {
-	content: "、";
-}
-
 /* The margin is written by hand. Hangul and the number stay in the sans. */
 :is(.cv-note, .cv-paper-facts, .cv-margin-text) {
 	--cv-hand:
@@ -1870,8 +1869,13 @@ html[lang] .cv-note .cv-note-number {
 		width: var(--cv-margin-width);
 	}
 
-	.cv-paper .cv-paper-facts.cv-paper-facts > li:not(:last-child)::after {
-		content: none;
+	.cv-paper-facts > span {
+		display: block;
+	}
+
+	/* Each fact has a line here. The comma stays for copied text. */
+	.cv-paper .cv-paper-facts.cv-paper-facts .cv-fact-comma {
+		font-size: 0;
 	}
 
 	.cv-paper > .cv-margin-text {

@@ -121,3 +121,9 @@
 - TOC trigger should show text and chevron only.
 - Do not render a sticky/mobile TOC header in locale layouts.
 - Keep mobile locale/theme controls in `CVFooter`; do not maintain parallel `CVControls` or TOC-header control UIs.
+
+## Safari's Reader
+- Every page has one `ReadingText` (`components/layout/reading-text.tsx`): an `article` marked as a schema.org Article, with the class `instapaper_body`. Safari offers the Reader for the first and takes the second as its text. The left column is outside it.
+- Put a section into `ReadingSection` and its entries into `ItemsStack`. The Reader drops a `div` or `section` that is short, or mostly links or lists. Write an entry as `article`, `header`, `hgroup` and `p`, which it keeps, or add `KEPT_IN_READER` from `lib/reader.ts` to a `div`.
+- It removes every `<button>` with its text. A word in a sentence that can be pressed is a `span` with `role="button"`, `tabIndex={0}` and the keys Enter and Space.
+- It shows the text without our styles. Commas and colons that the layout replaces go into `Silent`, which also helps a copied text. A class or id that starts with `comment` is left out: the sidenotes use it, and a guestbook should.

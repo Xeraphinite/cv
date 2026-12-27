@@ -11,6 +11,7 @@ const petalAngles = [-10, 62, 134, 206, 278];
  * `<SpokenName reading="/…/" audio="/audio/name.txt">Name</SpokenName>`.
  * The recording is a data URL in a text file. Download managers take over
  * requests for sound files, and the name would stay silent.
+ * It is not a <button>, which Safari's Reader leaves out of the sentence.
  * It looks like the other words with a sign. Pointing at it shows the reading above. Pressing it plays the recording.
  */
 export function SpokenName({
@@ -75,14 +76,20 @@ export function SpokenName({
 	};
 
 	return (
-		<button
-			type="button"
+		<span
+			role="button"
+			tabIndex={0}
 			className="cv-spoken-name cv-word cv-locale-sans font-medium"
 			data-active={isTapped || undefined}
 			data-playing={isPlaying || undefined}
 			data-sound-ignore
 			onPointerEnter={load}
 			onClick={speak}
+			onKeyDown={(event) => {
+				if (event.key !== "Enter" && event.key !== " ") return;
+				event.preventDefault();
+				speak();
+			}}
 		>
 			<svg viewBox="0 0 24 24" aria-hidden="true">
 				{/* The flower that Saya of Arcaea has for a right eye: five pointed petals around a hard, jagged centre. */}
@@ -100,6 +107,6 @@ export function SpokenName({
 			</svg>
 			{children}
 			<span className="cv-spoken-reading">{reading}</span>
-		</button>
+		</span>
 	);
 }

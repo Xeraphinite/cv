@@ -17,6 +17,7 @@ const hasMargin = () => window.matchMedia(MARGIN_QUERY).matches;
 /**
  * A numbered note for About MDX: `phrase<SideNote n="1">…</SideNote>`.
  * It sits in the page margin when there is one, and opens under its line otherwise.
+ * The class `comment` keeps it out of Safari's Reader, where it would cut the sentence.
  */
 export function SideNote({ children, n }: { children: ReactNode; n: string }) {
 	const t = useTranslations();
@@ -40,7 +41,7 @@ export function SideNote({ children, n }: { children: ReactNode; n: string }) {
 			<a
 				href={`#${id}`}
 				role="button"
-				className="cv-note-ref cv-locale-sans"
+				className="comment cv-note-ref cv-locale-sans"
 				aria-controls={id}
 				aria-describedby={id}
 				aria-expanded={inMargin || isOpen}
@@ -64,7 +65,7 @@ export function SideNote({ children, n }: { children: ReactNode; n: string }) {
 			<span
 				id={id}
 				role="note"
-				className="cv-note cv-locale-sans"
+				className="comment cv-note cv-locale-sans"
 				data-lit={isLit || undefined}
 				data-open={isOpen || undefined}
 				{...light}

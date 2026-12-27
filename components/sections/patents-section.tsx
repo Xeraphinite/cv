@@ -1,5 +1,7 @@
 "use client";
 
+import { ItemsStack } from "@/components/layout/reading-text";
+import { PaperFacts } from "./paper-facts";
 import { SectionTitle } from "@/components/ui/section-title";
 import { useTranslations } from "next-intl";
 import { formatToYearMonth } from "@/lib/date-format";
@@ -95,35 +97,38 @@ export function PatentsSection({
 	};
 
 	return (
-		<section className="cv-section">
+		<>
 			<SectionTitle icon="patents">{t("sections.patents")}</SectionTitle>
 
-			<div className="cv-items-stack">
+			<ItemsStack>
 				{sortedItems.map((patent, index) => (
-					<div
+					<article
 						key={`${patent.number}-${patent.title}-${index}`}
 						className="cv-paper cv-body text-foreground leading-relaxed"
 					>
-						<div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5">
+						<header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5">
 							<span className="cv-meta cv-meta-strong cv-locale-sans order-2 justify-self-end whitespace-nowrap text-right text-foreground/80 leading-tight">
 								{renderYearMonthWithSup(patent.filed)}
 							</span>
-							<div className="order-1 min-w-0 [&>*:not(:last-child)]:mb-0.5">
+							<hgroup className="order-1 min-w-0 [&>*:not(:last-child)]:mb-0.5">
 								<h3 className="cv-locale-sans cv-subtitle">{patent.title}</h3>
 								{patent.inventors?.length ? (
 									<p className="cv-locale-serif cv-text text-foreground/80">
 										{formatAuthors(patent.inventors)}
 									</p>
 								) : null}
-								<ul className="cv-paper-facts cv-paper-facts--plain cv-locale-sans">
-									<li>{patent.status}</li>
-									<li>{formatPatentNumber(patent.country, patent.number)}</li>
-								</ul>
-							</div>
-						</div>
-					</div>
+								<PaperFacts
+									plain
+									facts={[
+										patent.status,
+										formatPatentNumber(patent.country, patent.number),
+									]}
+								/>
+							</hgroup>
+						</header>
+					</article>
 				))}
-			</div>
-		</section>
+			</ItemsStack>
+		</>
 	);
 }

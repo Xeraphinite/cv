@@ -1,3 +1,4 @@
+import { ReadingSection } from "@/components/layout/reading-text";
 import { LinkPreviewProvider } from "@/components/ui/link-preview";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { CVData } from "@/lib/types/cv";
@@ -33,30 +34,30 @@ export function FullCV({ data }: { data: CVData }) {
 	return (
 		<TooltipProvider delayDuration={120}>
 			<LinkPreviewProvider publications={publications}>
-				<section id="education">
+				<ReadingSection id="education">
 					<EducationSection
 						data={data.education}
 						config={data.sectionConfig?.education}
 					/>
-				</section>
-				<section id="publications">
+				</ReadingSection>
+				<ReadingSection id="publications">
 					<PublicationsSection data={publications} plain {...owner} />
-				</section>
-				<section id="experience">
+				</ReadingSection>
+				<ReadingSection id="experience">
 					<ExperienceSection data={data.experience} />
-				</section>
-				<section id="awards">
+				</ReadingSection>
+				<ReadingSection id="awards">
 					<AwardsSection data={data.awards} />
-				</section>
-				<section id="patents">
+				</ReadingSection>
+				<ReadingSection id="patents">
 					<PatentsSection data={data.patents ?? []} {...owner} />
-				</section>
-				<section id="copyrights">
+				</ReadingSection>
+				<ReadingSection id="copyrights">
 					<CopyrightsSection data={data.copyrights ?? []} {...owner} />
-				</section>
-				<section id="skills">
+				</ReadingSection>
+				<ReadingSection id="skills">
 					<SkillListSection data={{ skills: skillGroupsOf(data) }} />
-				</section>
+				</ReadingSection>
 			</LinkPreviewProvider>
 		</TooltipProvider>
 	);

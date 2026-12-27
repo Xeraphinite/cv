@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { ReadingSection } from "@/components/layout/reading-text";
 import { SecondaryPage } from "@/components/layout/secondary-page";
 import { MarkdownDocuments } from "@/components/sections/cv-markdown";
 import { DotModel } from "@/components/ui/dot-model";
@@ -7,7 +8,9 @@ import { MarkdownText } from "@/components/ui/markdown-text";
 import { SectionTitle } from "@/components/ui/section-title";
 import type { Locale } from "@/i18n";
 import { appConfig } from "@/lib/config/app-config";
+import { KEPT_IN_READER } from "@/lib/reader";
 import { getSiteStatementSections } from "@/lib/site-statement";
+import { cn } from "@/lib/utils";
 
 const pageCopy: Record<Locale, { title: string; description: string }> = {
 	en: {
@@ -21,8 +24,7 @@ const pageCopy: Record<Locale, { title: string; description: string }> = {
 	},
 	ja: {
 		title: "このウェブサイトについて",
-		description:
-			"このサイトのアクセシビリティとプライバシーについて。",
+		description: "このサイトのアクセシビリティとプライバシーについて。",
 	},
 };
 
@@ -61,21 +63,21 @@ export async function AboutPage({ locale }: { locale: Locale }) {
 				])}
 			>
 				{sections.map(({ title, intro, details, entries }, index) => (
-					<section id={sectionIds[index]} key={title}>
+					<ReadingSection id={sectionIds[index]} key={title}>
 						<SectionTitle icon={sectionIds[index]}>{title}</SectionTitle>
-						<div className="cv-paper cv-body">
+						<div className={cn("cv-paper cv-body", KEPT_IN_READER)}>
 							<MarkdownText content={intro} />
-							<div className="cv-rows">
+							<div className={cn("cv-rows", KEPT_IN_READER)}>
 								{entries.map((entry) => (
-									<div key={entry.title}>
+									<article key={entry.title}>
 										<h3 className="cv-locale-sans">{entry.title}</h3>
 										<MarkdownText content={entry.content} />
-									</div>
+									</article>
 								))}
 							</div>
 							<MarkdownText content={details} className="cv-margin-text" />
 						</div>
-					</section>
+					</ReadingSection>
 				))}
 			</MarkdownDocuments>
 		</SecondaryPage>

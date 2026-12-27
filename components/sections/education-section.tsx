@@ -1,6 +1,9 @@
 "use client";
 
+import { ItemsStack } from "@/components/layout/reading-text";
 import { SectionTitle } from "@/components/ui/section-title";
+import { KEPT_IN_READER } from "@/lib/reader";
+import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import { formatToYearMonth } from "@/lib/date-format";
@@ -72,18 +75,23 @@ export function EducationSection({ data, config }: EducationSectionProps) {
 	};
 
 	return (
-		<section className="cv-section">
+		<>
 			<SectionTitle icon="education">{tSection("education")}</SectionTitle>
 
-			<div className="cv-items-stack">
+			<ItemsStack>
 				{data.map((education, index) => {
 					const endDateParts = splitExpectedLabel(education.endDate);
 					return (
-						<div
+						<article
 							key={`${education.institution}-${education.degree}-${index}`}
 							className="cv-card transition-all duration-300"
 						>
-							<div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1.5 md:gap-y-1">
+							<div
+								className={cn(
+									"grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1.5 md:gap-y-1",
+									KEPT_IN_READER,
+								)}
+							>
 								<p className="cv-meta cv-meta-strong cv-locale-sans order-2 justify-self-end text-right text-foreground/80 leading-tight">
 									<span className="block whitespace-nowrap">
 										{renderYearMonthWithSup(education.startDate)}
@@ -96,9 +104,9 @@ export function EducationSection({ data, config }: EducationSectionProps) {
 										</span>
 									) : null}
 								</p>
-								<div className="order-1 min-w-0 [&>*:not(:last-child)]:mb-1.5 md:[&>*:not(:last-child)]:mb-1">
+								<header className="order-1 min-w-0 [&>*:not(:last-child)]:mb-1.5 md:[&>*:not(:last-child)]:mb-1">
 									{/* Institution and Degree */}
-									<div>
+									<hgroup>
 										<h3 className="cv-locale-sans cv-subtitle mb-1">
 											{education.institution}
 										</h3>
@@ -108,25 +116,25 @@ export function EducationSection({ data, config }: EducationSectionProps) {
 												area: education.area,
 											})}
 										</p>
-									</div>
+									</hgroup>
 
 									{education.supervisor && (
-										<div className="cv-meta flex items-center gap-2">
+										<p className="cv-meta flex items-center gap-2">
 											<Icon icon="mingcute:user-3-line" className="h-4 w-4" />
 											<span>
 												{tLabel("supervisor")}: {education.supervisor}
 											</span>
-										</div>
+										</p>
 									)}
-								</div>
+								</header>
 								{education.highlights?.length ? (
 									<LabelledRows rows={detailsOf(education.highlights)} />
 								) : null}
 							</div>
-						</div>
+						</article>
 					);
 				})}
-			</div>
-		</section>
+			</ItemsStack>
+		</>
 	);
 }

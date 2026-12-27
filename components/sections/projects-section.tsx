@@ -1,5 +1,6 @@
 "use client";
 
+import { ItemsStack } from "@/components/layout/reading-text";
 import { SectionTitle } from "@/components/ui/section-title";
 import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
@@ -8,6 +9,8 @@ import { MarkdownText } from "@/components/ui/markdown-text";
 import { PaperTextureImage } from "@/components/ui/paper-texture-image";
 import { formatToYearMonth } from "@/lib/date-format";
 import type { ProjectItem } from "@/lib/types/cv";
+import { KEPT_IN_READER } from "@/lib/reader";
+import { cn } from "@/lib/utils";
 import { SkillItemBadge } from "./skill-item-badge";
 
 interface ProjectsSectionProps {
@@ -20,18 +23,23 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
 	if (projects.length === 0) return null;
 
 	return (
-		<section className="cv-section">
+		<>
 			<SectionTitle icon="patents">
 				{t("sections.selectedProjects")}
 			</SectionTitle>
 
-			<div className="cv-items-stack">
+			<ItemsStack>
 				{projects.map((project) => (
-					<div
+					<article
 						key={project.name}
 						className="cv-body text-foreground leading-relaxed"
 					>
-						<div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2">
+						<div
+							className={cn(
+								"grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2",
+								KEPT_IN_READER,
+							)}
+						>
 							<span className="cv-locale-sans cv-text order-2 col-start-2 row-start-1 justify-self-end whitespace-nowrap text-right font-bold text-foreground/80">
 								{formatToYearMonth(project.year)}
 							</span>
@@ -105,9 +113,9 @@ export function ProjectsSection({ data }: ProjectsSectionProps) {
 								</div>
 							) : null}
 						</div>
-					</div>
+					</article>
 				))}
-			</div>
-		</section>
+			</ItemsStack>
+		</>
 	);
 }

@@ -1,7 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { ItemsStack } from "@/components/layout/reading-text";
 import { SectionTitle } from "@/components/ui/section-title";
+import { KEPT_IN_READER } from "@/lib/reader";
+import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/icon";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { formatToYearMonth } from "@/lib/date-format";
@@ -44,33 +47,38 @@ export function ExperienceSection({ data }: ExperienceSectionProps) {
 	}
 
 	return (
-		<section className="cv-section">
+		<>
 			<SectionTitle icon="experience">{t("sections.experience")}</SectionTitle>
 
-			<div className="cv-items-stack">
+			<ItemsStack>
 				{data.map((experience, index) => (
-					<div
+					<article
 						key={`${experience.company}-${experience.position}-${index}`}
 						className="cv-card transition-all duration-300"
 					>
-						<div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-2">
+						<div
+							className={cn(
+								"grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-2",
+								KEPT_IN_READER,
+							)}
+						>
 							<p className="cv-meta cv-meta-strong cv-locale-sans order-2 col-start-2 row-start-1 justify-self-end whitespace-nowrap text-right text-foreground/80 leading-tight">
 								{renderYearMonthWithSup(experience.startDate)} -{" "}
 								{renderYearMonthWithSup(experience.endDate || "Present")}
 							</p>
-							<div className="order-1 col-start-1 row-start-1 min-w-0">
+							<hgroup className="order-1 col-start-1 row-start-1 min-w-0">
 								<h3 className="cv-locale-sans cv-subtitle mb-1">
 									{experience.position}
 								</h3>
-								<div className="cv-company cv-locale-serif cv-text flex items-start gap-1.5 text-foreground/85">
+								<p className="cv-company cv-locale-serif cv-text flex items-start gap-1.5 text-foreground/85">
 									<Icon
 										icon="mingcute:at-fill"
 										aria-hidden="true"
 										className="shrink-0"
 									/>
 									<span>{experience.company}</span>
-								</div>
-							</div>
+								</p>
+							</hgroup>
 
 							{experience.summary ? (
 								<MarkdownText
@@ -82,9 +90,9 @@ export function ExperienceSection({ data }: ExperienceSectionProps) {
 								<LabelledRows rows={experience.highlights.map(splitLabel)} />
 							) : null}
 						</div>
-					</div>
+					</article>
 				))}
-			</div>
-		</section>
+			</ItemsStack>
+		</>
 	);
 }

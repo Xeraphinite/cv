@@ -20,6 +20,7 @@ import {
 	toObfuscatedMailtoHref,
 } from "@/lib/email-obfuscation";
 import { inkEmoji } from "@/lib/emoji";
+import { KEPT_IN_READER } from "@/lib/reader";
 import { cn, getFontClass } from "@/lib/utils";
 
 /** Icons by host name, with `mailto` for email links. */
@@ -246,7 +247,7 @@ export function MarkdownText({
 	const Wrapper = inline ? "span" : "div";
 	const blockSpacingClass = inline
 		? ""
-		: "[&_ol+*]:mt-4 [&_p+p]:mt-4 [&_ul+*]:mt-4";
+		: `[&_ol+*]:mt-4 [&_p+p]:mt-4 [&_ul+*]:mt-4 ${KEPT_IN_READER}`;
 
 	return (
 		<Wrapper

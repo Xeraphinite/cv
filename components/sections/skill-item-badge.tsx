@@ -63,13 +63,20 @@ export function SkillItemBadge({ item, inline }: SkillItemBadgeProps) {
 		return (
 			<Popover>
 				<PopoverTrigger asChild>
-					<button
-						type="button"
+					{/* Safari's Reader leaves a <button> out of the text. */}
+					<span
+						role="button"
+						tabIndex={0}
 						className={className}
 						data-hover-sound="tick"
+						onKeyDown={(event) => {
+							if (event.key !== "Enter" && event.key !== " ") return;
+							event.preventDefault();
+							event.currentTarget.click();
+						}}
 					>
 						{content}
-					</button>
+					</span>
 				</PopoverTrigger>
 				<PopoverContent
 					aria-label={item.text}

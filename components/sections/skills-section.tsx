@@ -18,9 +18,9 @@ export function SkillsSection({
 	if (!data?.items.length) return null;
 
 	return (
-		<section className="cv-section">
+		<>
 			<SectionTitle icon="skills">{t("sections.skills")}</SectionTitle>
 			<ModelTexts data={data} skills={skills} />
-		</section>
+		</>
 	);
 }

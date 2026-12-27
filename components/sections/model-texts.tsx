@@ -22,6 +22,8 @@ import { New } from "@/components/ui/new-mark";
 import type { SupportedLocale } from "@/lib/config/app-config";
 import { mediaCards } from "@/lib/media-cards";
 import { markNames, readMark } from "@/lib/dot-model/marks";
+import { KEPT_IN_READER } from "@/lib/reader";
+import { cn } from "@/lib/utils";
 import signs from "@/lib/skill-icons.generated.json";
 import type { ModelTexts as ModelTextsData } from "@/lib/types/cv";
 import { SkillItemBadge, type SkillItemBadgeData } from "./skill-item-badge";
@@ -225,7 +227,7 @@ function ModelText({ model, text }: { model: string; text: string }) {
 	);
 
 	return (
-		<div>
+		<article>
 			<div className="cv-model-stage">
 				{shown.filter(isSceneName).map((scene, index) => (
 					<DotModel
@@ -239,7 +241,7 @@ function ModelText({ model, text }: { model: string; text: string }) {
 			<StageContext.Provider value={stage}>
 				<MarkdownText content={text} mdxComponents={COMPONENTS} />
 			</StageContext.Provider>
-		</div>
+		</article>
 	);
 }
 
@@ -258,9 +260,14 @@ export function ModelTexts({
 
 	return (
 		<SkillsContext.Provider value={byName}>
-			<div className="cv-body text-foreground">
+			<div className={cn("cv-body text-foreground", KEPT_IN_READER)}>
 				{data.intro ? <MarkdownText content={data.intro} /> : null}
-				<div className="mt-2 grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
+				<div
+					className={cn(
+						"mt-2 grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2",
+						KEPT_IN_READER,
+					)}
+				>
 					{data.items.map(({ model, text }) => (
 						<ModelText key={model} model={model} text={text} />
 					))}

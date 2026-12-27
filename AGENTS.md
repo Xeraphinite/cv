@@ -26,6 +26,8 @@ This file is now a table of contents for agent instructions. Detailed convention
    - Keep each [footer preference group](docs/footer-pages-integrations.md#footer) on one row with full labels in every locale.
    - For the animated name, follow the [hero signature rules](docs/sections-and-components.md#hero-shell-toc) and verify both name forms and theme changes.
    - Keep the website borderless. Do not use middle dots or bullets as separators. Group items with whitespace, align item headings to the content edge, and keep overlays rounded.
+   - Keep the pages readable in [Safari's Reader](docs/sections-and-components.md#safaris-reader).
+   - Lines break by meaning. Correct a bad break in `data/line-breaks.toml`, not with marks in the text. See [UI conventions](docs/ui-conventions.md#typography).
    - Skills and Trivia are [texts with models](docs/sections-and-components.md#texts-with-models). Run `node scripts/build-marks.mjs` after adding a name to them.
    - Follow the [Skills layout rules](docs/sections-and-components.md#skills) for local monochrome logos, keyboard and touch behavior.
    - Follow [UI conventions](docs/ui-conventions.md) for full-width text, local icons and inline punctuation. Preview typeface proposals separately and get the user's approval before adding them to the site. Run `pnpm cv:layout` for typography changes.
