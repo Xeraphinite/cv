@@ -9,6 +9,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/i18n";
 import { createLocalizedPath } from "@/lib/i18n-utils";
+import type { CVData } from "@/lib/types/cv";
 import { getResponsiveImageProps } from "@/lib/image-utils";
 import {
 	Tooltip,
@@ -30,6 +31,7 @@ import {
 import { HeroLocation } from "@/components/sections/hero-location";
 import { AnimatedHanziSignature } from "@/components/sections/animated-hanzi-signature";
 import { LauraTitle } from "@/components/sections/laura-title";
+import { ShareCard } from "@/components/sections/share-card";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { DotPortrait } from "@/components/ui/dot-portrait";
 import { getFontClass, getTypographyClasses } from "@/lib/utils";
@@ -42,19 +44,7 @@ const PhotoWriting = dynamic(() =>
 );
 
 interface HeroSectionProps {
-	data: {
-		name: string;
-		enName?: string;
-		furiganaName?: string;
-		furigana?: string;
-		avatar: string;
-		portrait?: string;
-		location: string;
-		age: string | number;
-		position?: string;
-		bio?: string;
-		description?: string;
-	};
+	data: CVData["hero"];
 	locale?: string;
 }
 
@@ -251,6 +241,8 @@ export function HeroSection({ data, locale }: HeroSectionProps) {
 										<span>{t("full.title")}</span>
 									</Link>
 								</NotedLink>
+
+								<ShareCard hero={data} />
 
 								{data.age && (
 									<HoverTip tip={t("tooltips.hero.age")}>

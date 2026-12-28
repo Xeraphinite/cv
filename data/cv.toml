@@ -9,6 +9,7 @@ aliases = ["Zheng K."]
 avatar = "/images/avatar/avatar-illustrated.png"
 portrait = "/images/avatar/portrait-instant.webp"
 location_label = "Sapporo, Hokkaido"
+affiliation = ["Hokkaido University", "Laboratory of Media Dynamics"]
 show_icons = false
 summary = """
 Hi! I am <SpokenName reading="/sərɑˈfiənət/" audio="/audio/xeraphinite.txt">Xeraphinite</SpokenName>!

@@ -612,7 +612,9 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 .cv-laura-title {
 	display: block;
 	width: 9.25rem;
-	aspect-ratio: 8072 / 1000;
+	aspect-ratio: 8072 / 1080;
+	/* The tail of the g hangs below the line. */
+	margin-bottom: -0.092rem;
 	background: currentColor;
 	-webkit-mask:
 		url("/images/laura-english-title.svg") center / contain no-repeat;
@@ -3042,6 +3044,242 @@ html[lang] .cv-note .cv-note-number {
 @media (prefers-reduced-motion: reduce) {
 	.cv-media-card-body > * {
 		animation: none;
+	}
+}
+
+/* The name card. It lies on a sheet of the page's own paper, and stays white
+   paper in the dark, like the portrait. */
+.cv-name-card-veil {
+	position: fixed;
+	inset: 0;
+	z-index: 90;
+	background: hsl(var(--cv-page) / 0.98);
+	animation: cv-name-card-fade 200ms ease-out;
+}
+
+.cv-name-card-veil[data-state="closed"],
+.cv-name-card-stage[data-state="closed"] {
+	animation: cv-name-card-fade 140ms ease-out reverse forwards;
+}
+
+.cv-name-card-stage {
+	--card: min(22.5rem, 100vw - 2.5rem, (100svh - 9.5rem) * 0.604);
+	position: fixed;
+	inset: 0;
+	z-index: 91;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1.25rem;
+	padding-top: 1.5rem;
+	outline: none;
+	perspective: 75rem;
+	overscroll-behavior: contain;
+}
+
+/* It is handed over from below. */
+.cv-name-card {
+	width: var(--card);
+	aspect-ratio: 360 / 596;
+	container-type: inline-size;
+	cursor: grab;
+	touch-action: pinch-zoom;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: transparent;
+	perspective: 75rem;
+	animation: cv-name-card-hand 420ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.cv-name-card:active {
+	cursor: grabbing;
+}
+
+.cv-name-card-sheet {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	transform-style: preserve-3d;
+	-webkit-transform-style: preserve-3d;
+}
+
+.cv-name-card-face {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	border-radius: 0.5rem;
+	background: #fff;
+	color: #1a1a1a;
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 8%),
+		0 12px 36px rgb(0 0 0 / 14%);
+}
+
+.dark .cv-name-card-face {
+	background: #e8e5de;
+	box-shadow: 0 12px 36px rgb(0 0 0 / 40%);
+}
+
+.cv-name-card-face > svg,
+.cv-name-card-portrait,
+.cv-name-card-name,
+.cv-name-card-latin {
+	position: absolute;
+}
+
+.cv-name-card-face > svg {
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	fill: currentColor;
+	pointer-events: none;
+}
+
+.cv-name-card-face > svg a {
+	pointer-events: auto;
+}
+
+.cv-name-card-face > svg a:is(:hover, :focus-visible) {
+	outline: none;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.cv-name-card-name .cv-hanzi-signature.cv-hanzi-signature {
+	width: 100%;
+	margin-left: 0;
+	color: inherit;
+}
+
+.cv-name-card-name .cv-hanzi-signature-reading {
+	margin-bottom: 0;
+	color: inherit;
+}
+
+.cv-name-card-latin {
+	opacity: 0.72;
+}
+
+.cv-name-card-latin .cv-laura-title {
+	width: 100%;
+}
+
+.cv-name-card-back {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: 10cqi 7.2cqi 5.5cqi;
+	transform: rotateY(180deg);
+	visibility: hidden;
+	--foreground: 0 0% 10%;
+}
+
+.cv-name-card-back ul {
+	display: grid;
+	gap: 4cqi;
+	font-size: 5.6cqi;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+.cv-name-card-back .cv-model {
+	align-self: flex-end;
+}
+
+.cv-name-card-tools {
+	display: flex;
+	justify-content: center;
+	width: 100%;
+	max-width: 26rem;
+	padding-inline: 0.5rem;
+}
+
+.cv-name-card-tool {
+	display: grid;
+	flex: 1 1 0;
+	justify-items: center;
+	align-content: start;
+	gap: 0.3125rem;
+	min-height: 3.5rem;
+	border-radius: 0.75rem;
+	padding: 0.5rem 0.25rem;
+	color: hsl(var(--foreground) / 0.8);
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1.2;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+	transition:
+		color 150ms ease-out,
+		background-color 150ms ease-out,
+		scale 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.cv-name-card-tool svg {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+
+.cv-name-card-tool:active {
+	scale: 0.97;
+}
+
+.cv-name-card-tool:focus-visible,
+.cv-name-card-close:focus-visible {
+	outline: 2px solid hsl(var(--ring));
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.cv-name-card-tool:hover {
+		background: hsl(var(--foreground) / 0.06);
+		color: hsl(var(--foreground));
+	}
+}
+
+.cv-name-card-close {
+	position: absolute;
+	top: 0.25rem;
+	right: 0.5rem;
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: 0.75rem;
+	color: hsl(var(--foreground) / 0.7);
+}
+
+.cv-name-card-close svg {
+	width: 1.375rem;
+	height: 1.375rem;
+}
+
+@media (max-width: 359px) {
+	.cv-name-card-tool {
+		font-size: 0.8125rem;
+	}
+}
+
+@keyframes cv-name-card-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes cv-name-card-hand {
+	from {
+		opacity: 0;
+		transform: translateY(2.5rem) rotateX(-14deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-name-card {
+		animation-name: cv-name-card-fade;
+	}
+
+	.cv-name-card-tool:active {
+		scale: 1;
 	}
 }
 

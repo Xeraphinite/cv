@@ -177,5 +177,18 @@
 		"description": "Education, projects, awards, patents and software copyrights, with a PDF to take along.",
 		"back": "Back to home",
 		"top": "Back to top"
+	},
+	"card": {
+		"share": "Share my card",
+		"note": "Take it as a picture or as text.",
+		"title": "Name card",
+		"copyImage": "Copy image",
+		"copyText": "Copy text",
+		"save": "Save image",
+		"send": "Share",
+		"flip": "Turn over",
+		"close": "Close",
+		"done": "Done",
+		"failed": "Did not work"
 	}
 }

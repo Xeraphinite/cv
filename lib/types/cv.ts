@@ -73,6 +73,8 @@ export interface Hero {
 	location: string;
 	age: string;
 	position?: string;
+	/** The university, then the lab. They stand on the name card. */
+	affiliation?: string[];
 	bio?: string;
 	description?: string;
 	social: SocialLinks;

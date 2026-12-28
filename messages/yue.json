@@ -177,5 +177,18 @@
 		"description": "教育、項目、獎項、專利、軟著都喺呢度，亦有 PDF。",
 		"back": "返回主頁",
 		"top": "返去頂部"
+	},
+	"card": {
+		"share": "分享名片",
+		"note": "圖片同文字都可以複製走。",
+		"title": "名片",
+		"copyImage": "複製圖片",
+		"copyText": "複製文字",
+		"save": "儲存圖片",
+		"send": "分享",
+		"flip": "反轉",
+		"close": "關閉",
+		"done": "搞掂",
+		"failed": "唔成功"
 	}
 }

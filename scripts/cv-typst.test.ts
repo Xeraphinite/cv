@@ -7,6 +7,7 @@ import { parse, stringify } from "smol-toml";
 import { appConfig, cvPdfPath } from "../lib/config/app-config";
 import { getCVData } from "../lib/load-cv-data";
 import { mergePublications } from "../lib/merge-publications";
+import { siteQr } from "../lib/site-qr";
 import en from "../messages/en.json";
 import { toTypst } from "./cv-typst";
 
@@ -72,4 +73,13 @@ test("legacy translations keep positional matching", () => {
 		mergePublications([paper], [{ title: "論文" }])[0].title,
 		"論文",
 	);
+});
+
+test("the QR codes on the name card lead to this site", () => {
+	const { metadataBase } = appConfig.site;
+	const { defaultLocale, locales } = appConfig.intl;
+	for (const locale of locales) {
+		const path = locale === defaultLocale ? "" : `/${locale}`;
+		assert.equal(siteQr[locale].address, metadataBase + path);
+	}
 });

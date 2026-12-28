@@ -66,7 +66,7 @@ for (let code = 32; code < 127; code++) notes.add(String.fromCharCode(code));
 for (const locale of ["", ".zh", ".ja"]) {
 	const cv = readFileSync(`data/cv${locale}.toml`, "utf8");
 	const statement = readFileSync(`data/statement${locale}.md`, "utf8");
-	const { full, publications, tooltips } = JSON.parse(
+	const { card, full, publications, tooltips } = JSON.parse(
 		readFileSync(`messages/${locale.slice(1) || "en"}.json`, "utf8"),
 	);
 	const texts = [
@@ -83,6 +83,7 @@ for (const locale of ["", ".zh", ".ja"]) {
 			.map((section) => section.trim().split(/\r?\n/).at(-1)),
 	];
 	const said = [
+		card.note,
 		full.description,
 		full.top,
 		...Object.values(languageHint[locale.slice(1) || "en"]),

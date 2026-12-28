@@ -235,7 +235,10 @@ export function mountModel(
 			getComputedStyle(handle).color.match(/[\d.]+/g) ?? ["0", "0", "0"]
 		).map(Number);
 		ink = ((255 << 24) | (blue << 16) | (green << 8) | red) >>> 0;
-		dark = document.documentElement.classList.contains("dark");
+		// The name card stays white paper in the dark.
+		dark =
+			document.documentElement.classList.contains("dark") &&
+			!handle.closest("[data-white-paper]");
 		return ink !== previous;
 	};
 

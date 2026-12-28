@@ -122,6 +122,15 @@
 - Do not render a sticky/mobile TOC header on the home page. The long pages have their [contents](footer-pages-integrations.md) at the end of the title.
 - Keep mobile locale/theme controls in `CVFooter`; do not maintain parallel `CVControls` or TOC-header control UIs.
 
+## Name Card
+- Below CV in the left column, `ShareCard` opens the owner's name card (`name-card-dialog.tsx`). It has the shape of a Japanese name card, 55 by 91 mm. The front has the portrait in ink dots, the handwritten name, the university and the lab, the city, the email, the address and its QR code. The back has the four words of the About text (`<BioMark>`) and the keycap.
+- It turns when dragged, and a tap shows the other side (`use-turning-card.ts`). It leans a little towards a mouse. With reduced motion it changes sides at once. The code shows and hides the sides by the angle, because WebKit does not always hide the back of a face.
+- The still version is a PNG of 1080 by 1788, drawn in the browser (`lib/name-card-image.ts`). The page and the picture share one layout, `lib/name-card.ts`. Change positions and texts there, never in one of the two alone.
+- Touch screens that can share files get Share in place of Save image. The picture is drawn when the card opens, because Safari shares and copies only right after a tap.
+- The name writes itself in 1.5 seconds, because a visitor may take a screenshot.
+- The card stays white paper in the dark. Mark such a place with `data-white-paper`, so that the models on it stay light.
+- University and lab come from `affiliation` in `data/cv*.toml`. The QR codes are in `lib/site-qr.ts`. `pnpm cv:test` stops you when the address of the site changes without them.
+
 ## Safari's Reader
 - Every page has one `ReadingText` (`components/layout/reading-text.tsx`): an `article` marked as a schema.org Article, with the class `instapaper_body`. Safari offers the Reader for the first and takes the second as its text. The left column is outside it.
 - Put a section into `ReadingSection` and its entries into `ItemsStack`. The Reader drops a `div` or `section` that is short, or mostly links or lists. Write an entry as `article`, `header`, `hgroup` and `p`, which it keeps, or add `KEPT_IN_READER` from `lib/reader.ts` to a `div`.

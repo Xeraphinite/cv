@@ -96,6 +96,7 @@ type TomlCVData = {
 		portrait?: string;
 		location_label?: string;
 		position?: string;
+		affiliation?: string[];
 		summary?: string;
 		contacts?: TomlContact[];
 	};
@@ -476,6 +477,7 @@ function mapTomlToCVData(source: TomlCVData): CVData {
 			location: cleanText(profile.location_label ?? ""),
 			age: "",
 			position: cleanText(profile.position ?? ""),
+			affiliation: (profile.affiliation ?? []).map(cleanText).filter(Boolean),
 			bio: cleanText(profile.summary ?? ""),
 			social: mapContactsToSocial(profile.contacts ?? []),
 		},

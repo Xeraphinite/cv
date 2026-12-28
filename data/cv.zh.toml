@@ -2,6 +2,7 @@
 name = "郑恪悠"
 enName = "Keyou (Key) Zheng"
 location = "札幌，北海道"
+affiliation = ["北海道大学", "Laboratory of Media Dynamics"]
 age = ""
 bio = """
 你好！我是<HandName text="郑恪悠" reading="Zhèng|Kè|yōu" />，也叫 <SpokenName reading="/sərɑˈfiənət/" audio="/audio/xeraphinite.txt">Xeraphinite</SpokenName>！

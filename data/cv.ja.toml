@@ -3,6 +3,7 @@ name = "鄭恪悠"
 enName = "Keyou (Key) Zheng"
 furiganaName = "鄭|恪|悠"
 location = "北海道札幌市"
+affiliation = ["北海道大学", "メディアダイナミクス研究室"]
 age = ""
 bio = """
 こんにちは！<HandName text="鄭恪悠" reading="チェン|コッ|ヤオ" />です。<SpokenName reading="/sərɑˈfiənət/" audio="/audio/xeraphinite.txt">Xeraphinite</SpokenName> とも名乗っています！
