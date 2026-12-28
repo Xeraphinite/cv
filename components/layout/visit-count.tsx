@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/hover-card";
 import { Icon } from "@/components/ui/icon";
 import { hereNow, watchHere } from "@/lib/here";
-import type { Visits } from "@/lib/visits";
+import type { Visits } from "@/lib/visit-keeper";
 
 const loadCard = () => import("./visit-card");
 // The world is only for those who ask.

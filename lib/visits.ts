@@ -1,20 +1,13 @@
 import "server-only";
 
+import { database } from "./board/server";
+import { createVisitKeeper, type Visits } from "./visit-keeper";
+
 const ENDPOINT = "https://api.cloudflare.com/client/v4/graphql";
 const HOST = "keyzh.pages.dev";
 /** Cloudflare Web Analytics was switched on that day. */
 const COUNTED_SINCE = Date.UTC(2026, 11, 27);
 const DAY = 86_400_000;
-const FRESH_FOR = 3_600_000;
-
-export interface Visits {
-	visits: number;
-	countries: number;
-	/** Their codes, such as "JP". */
-	places: string[];
-	/** The first counted day. Cloudflare forgets days older than its limit. */
-	since: string;
-}
 
 interface Group {
 	sum: { visits: number };
@@ -31,7 +24,7 @@ interface Limits {
 	};
 }
 
-let latest: { at: number; value: Visits } | undefined;
+const remember = createVisitKeeper();
 
 /** Asks for some fields of the account that has the site. */
 async function ask<T>(fields: string): Promise<T> {
@@ -113,19 +106,12 @@ export async function getVisits(): Promise<{
 	if (missing.length) {
 		return { visits: null, state: `missing ${missing.join(" and ")}` };
 	}
-	let state = "counted";
-	const now = Date.now();
-	if (!latest || now - latest.at > FRESH_FOR) {
-		try {
-			latest = { at: now, value: await count(now) };
-		} catch (error) {
-			const reason = error instanceof Error ? error.message : String(error);
-			console.error("Visits:", reason);
-			state = reason
-				.replace(/[0-9a-f-]{16,}/gi, "…")
-				.replace(/[^\x20-\x7e]/g, "")
-				.slice(0, 160);
-		}
-	}
-	return { visits: latest?.value ?? null, state };
+	const { visits, state } = await remember(() => count(Date.now()), database());
+	return {
+		visits,
+		state: state
+			.replace(/[0-9a-f-]{16,}/gi, "…")
+			.replace(/[^\x20-\x7e]/g, "")
+			.slice(0, 160),
+	};
 }

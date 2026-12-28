@@ -59,7 +59,7 @@ const isDatabase = (thing: unknown): thing is Database =>
 	typeof (thing as Database | undefined)?.prepare === "function";
 
 /** The database of the wall. A project with only one may call it anything. */
-function binding(): Database | undefined {
+export function database(): Database | undefined {
 	if (process.env.NODE_ENV === "development" && process.env.BOARD_DEV_DB) {
 		return devDatabase(process.env.BOARD_DEV_DB);
 	}
@@ -96,7 +96,7 @@ function whatThereIs() {
 
 /** The wall, or what is missing before it can open. */
 export async function openBoard(request: Request) {
-	const db = binding();
+	const db = database();
 	const key = findKey();
 	const missing = [
 		!db && "the database BOARD",

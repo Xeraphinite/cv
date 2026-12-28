@@ -8,9 +8,11 @@ export async function GET() {
 	const { visits, state } = await getVisits();
 	return NextResponse.json(visits, {
 		headers: {
-			"Cache-Control": visits
-				? "public, max-age=600, s-maxage=3600"
-				: "no-store",
+			"Cache-Control": !visits
+				? "no-store"
+				: state === "counted" || state === "remembered"
+					? "public, max-age=600, s-maxage=3600"
+					: "public, max-age=60",
 			"X-Visits": state,
 		},
 	});

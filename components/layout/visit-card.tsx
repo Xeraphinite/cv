@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import { agoOf } from "@/lib/ago";
 import { placeName } from "@/lib/city-names";
 import type { Here } from "@/lib/guests";
-import type { Visits } from "@/lib/visits";
+import type { Visits } from "@/lib/visit-keeper";
 import { COLUMNS, DOTS, ROWS } from "@/lib/world";
 
 /** The dots of some countries as one line of round points. */
