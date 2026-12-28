@@ -1791,7 +1791,7 @@ html[lang|="ja"] .cv-body {
 	}
 }
 
-/* What pressing it does, in the hand of the margin. It hangs below the mark. */
+/* What pressing it does. It hangs below the mark. */
 .cv-pleading-top {
 	display: none;
 }
@@ -1803,10 +1803,7 @@ html[lang|="ja"] .cv-body {
 		right: 0;
 		display: block;
 		color: hsl(var(--foreground) / 0.8);
-		font-family:
-			var(--font-wakaisho), var(--font-wakaisho-tips),
-			var(--font-ibm-plex-sans), sans-serif;
-		font-size: 0.875rem;
+		font-size: 0.8125rem;
 		line-height: 1.25rem;
 		white-space: nowrap;
 		opacity: 0;
@@ -2610,10 +2607,7 @@ html[lang] .cv-note .cv-note-number {
 		hsl(var(--background) / 0)
 	);
 	color: hsl(var(--foreground) / 0.8);
-	font-family:
-		var(--font-wakaisho), var(--font-wakaisho-tips), var(--font-ibm-plex-sans),
-		sans-serif;
-	font-size: 0.9375rem;
+	font-size: 0.875rem;
 	line-height: 1.25rem;
 	opacity: 0;
 	transition: opacity 200ms ease-out;
@@ -2777,22 +2771,17 @@ html[lang] .cv-note .cv-note-number {
 	}
 }
 
-/* A slip of paper with a few words, in the hand that writes the margin. */
+/* A slip of paper that says what a control does. It is a part of the control,
+   so it is set in the sans, not in the hand of the margin. */
 .cv-tip[data-side] {
-	/* The second file holds what only the tooltips say. */
-	--cv-hand:
-		var(--font-wakaisho), var(--font-wakaisho-tips), var(--font-ibm-plex-sans),
-		var(--font-frex-sans-gb), var(--font-ibm-plex-sans-jp), sans-serif;
 	--tip-turn: -1.2deg;
 	max-width: min(23rem, 100vw - 2rem);
 	border-radius: 0.625rem;
 	padding: 0.375rem 0.75rem 0.4375rem;
 	background: hsl(var(--background));
 	color: hsl(var(--foreground) / 0.85);
-	font-family: var(--cv-hand);
-	font-size: 0.875rem;
-	font-synthesis: none;
-	line-height: 1.45;
+	font-size: 0.8125rem;
+	line-height: 1.5;
 	line-break: strict;
 	text-wrap: pretty;
 	box-shadow:
@@ -2801,6 +2790,8 @@ html[lang] .cv-note .cv-note-number {
 }
 
 .cv-tip[data-side]:lang(ja) {
+	/* Lines end after a phrase, so a wide slip would stand half empty. */
+	max-width: min(20rem, 100vw - 2rem);
 	word-break: auto-phrase;
 }
 
@@ -2894,10 +2885,7 @@ html[lang] .cv-note .cv-note-number {
 
 .cv-language-hint p {
 	padding-inline: 0.25rem;
-	font-family:
-		var(--font-wakaisho), var(--font-wakaisho-tips), var(--font-ibm-plex-sans),
-		sans-serif;
-	font-size: 1rem;
+	font-size: 0.9375rem;
 	line-height: 1.5;
 }
 
@@ -2941,6 +2929,7 @@ html[lang] .cv-note .cv-note-number {
 	width: auto;
 	max-width: min(20rem, 100vw - 2rem);
 	padding: 0.625rem 0.875rem;
+	font-size: 0.875rem;
 }
 
 /* The edge of the card leads on as well. */
@@ -2954,7 +2943,6 @@ html[lang] .cv-note .cv-note-number {
 	align-items: center;
 	gap: 0.25rem;
 	margin-top: 0.25rem;
-	font-family: var(--font-ibm-plex-sans), var(--font-frex-sans-gb), sans-serif;
 	font-weight: 600;
 }
 

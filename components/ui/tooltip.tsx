@@ -9,34 +9,7 @@ const TooltipProvider = TooltipPrimitive.Provider;
 
 const Tooltip = TooltipPrimitive.Root;
 
-let isHandWarm = false;
-
-/** Fetches the hand of the tooltips while the first one is still waiting. */
-function warmHand() {
-	const root = document.documentElement;
-	// The other file, which the margin uses, already holds all of Latin.
-	if (isHandWarm || root.lang.startsWith("en")) return;
-	isHandWarm = true;
-	const family = getComputedStyle(root).getPropertyValue(
-		"--font-wakaisho-tips",
-	);
-	if (family) void document.fonts.load(`1em ${family}`);
-}
-
-const TooltipTrigger = React.forwardRef<
-	React.ElementRef<typeof TooltipPrimitive.Trigger>,
-	React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Trigger>
->((props, ref) => (
-	<TooltipPrimitive.Trigger
-		ref={ref}
-		{...props}
-		onPointerEnter={(event) => {
-			props.onPointerEnter?.(event);
-			warmHand();
-		}}
-	/>
-));
-TooltipTrigger.displayName = TooltipPrimitive.Trigger.displayName;
+const TooltipTrigger = TooltipPrimitive.Trigger;
 
 const TooltipContent = React.forwardRef<
 	React.ElementRef<typeof TooltipPrimitive.Content>,
@@ -47,7 +20,7 @@ const TooltipContent = React.forwardRef<
 			ref={ref}
 			sideOffset={sideOffset}
 			className={cn(
-				"cv-tip z-[120] origin-[--radix-tooltip-content-transform-origin] outline-none",
+				"cv-tip cv-locale-sans z-[120] origin-[--radix-tooltip-content-transform-origin] outline-none",
 				className,
 			)}
 			{...props}

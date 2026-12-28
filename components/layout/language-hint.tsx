@@ -46,9 +46,13 @@ export function LanguageHint() {
 	const { text, read, stay } = languageHint[offered];
 
 	return (
-		<aside className="cv-language-hint" lang={offered} aria-label={text}>
+		<aside
+			className="cv-language-hint cv-locale-sans"
+			lang={offered}
+			aria-label={text}
+		>
 			<p>{text}</p>
-			<div className="cv-locale-sans">
+			<div>
 				<Link
 					prefetch={false}
 					href={createLocalizedPath(pathname, offered)}

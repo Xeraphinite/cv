@@ -57,7 +57,7 @@ export default function PaperSheet({
 							<PaperText paper={paper} Title={Drawer.Title} />
 							<span ref={setEnd} className="block h-px" />
 						</div>
-						<p className="cv-sheet-more" aria-hidden="true">
+						<p className="cv-sheet-more cv-locale-sans" aria-hidden="true">
 							{t("more")}
 							<Icon icon="mingcute:down-line" />
 						</p>

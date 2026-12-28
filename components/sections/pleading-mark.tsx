@@ -100,7 +100,7 @@ export function PleadingMark() {
 				}}
 			>
 				<canvas ref={canvas} aria-hidden="true" />
-				<span className="cv-pleading-top" aria-hidden="true">
+				<span className="cv-pleading-top cv-locale-sans" aria-hidden="true">
 					{t("top")}
 				</span>
 				<span

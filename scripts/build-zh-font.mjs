@@ -23,8 +23,6 @@ const wakaisho = {
 };
 const hand = "app/fonts/BRWakaisho.woff2";
 const handList = "app/fonts/BRWakaisho.txt";
-const tipsHand = "app/fonts/BRWakaishoTips.woff2";
-const tipsList = "app/fonts/BRWakaishoTips.txt";
 const font = "app/fonts/KingHwaOldSong.woff2";
 const list = "app/fonts/KingHwaOldSong.txt";
 
@@ -57,16 +55,13 @@ for (const file of [
 }
 
 // Everything written in the margin, in three languages: notes, the facts of
-// papers and patents, and the dates of the statements. What only the tooltips
-// say has a file of its own, which few visits load.
-const languageHint = JSON.parse(readFileSync("lib/language-hint.json", "utf8"));
+// papers and patents, and the dates of the statements.
 const notes = new Set("、。，：；（）？！「」…—");
-const tips = new Set();
 for (let code = 32; code < 127; code++) notes.add(String.fromCharCode(code));
 for (const locale of ["", ".zh", ".ja"]) {
 	const cv = readFileSync(`data/cv${locale}.toml`, "utf8");
 	const statement = readFileSync(`data/statement${locale}.md`, "utf8");
-	const { card, full, publications, tooltips } = JSON.parse(
+	const { publications } = JSON.parse(
 		readFileSync(`messages/${locale.slice(1) || "en"}.json`, "utf8"),
 	);
 	const texts = [
@@ -82,25 +77,10 @@ for (const locale of ["", ".zh", ".ja"]) {
 			.slice(1)
 			.map((section) => section.trim().split(/\r?\n/).at(-1)),
 	];
-	const said = [
-		card.note,
-		full.description,
-		full.top,
-		...Object.values(languageHint[locale.slice(1) || "en"]),
-		...Object.values(tooltips).flatMap((group) => Object.values(group)),
-		...[...cv.matchAll(/\b(?:description = |note=)"([^"]*)"/g)].map(
-			([, text]) => text,
-		),
-	];
 	// The face has no Hangul. Korean falls to the sans of the page.
-	const add = (set, text) => {
-		for (const char of text)
-			if (char >= " " && !/\p{Script=Hangul}/u.test(char)) set.add(char);
-	};
-	add(notes, texts.join(""));
-	add(tips, said.join(""));
+	for (const char of texts.join(""))
+		if (char >= " " && !/\p{Script=Hangul}/u.test(char)) notes.add(char);
 }
-for (const char of notes) tips.delete(char);
 
 const frexList = "app/fonts/FrexSansGB.txt";
 const weights = ["Regular", "Medium", "SemiBold", "Bold"];
@@ -134,18 +114,13 @@ if (process.argv.includes("--check")) {
 			process.exitCode = 1;
 		}
 	}
-	for (const [file, textFile, set] of [
-		[hand, handList, notes],
-		[tipsHand, tipsList, tips],
-	]) {
-		const [written, hash] = readFileSync(textFile, "utf8").split(/\r?\n/);
-		const unwritten = [...set].filter((char) => !written.includes(char));
-		if (unwritten.length || checksum(file) !== hash) {
-			console.error(
-				`${file} needs ${unwritten.join("") || "a new subset"}. Run pnpm fonts:build.`,
-			);
-			process.exitCode = 1;
-		}
+	const [written, hash] = readFileSync(handList, "utf8").split(/\r?\n/);
+	const unwritten = [...notes].filter((char) => !written.includes(char));
+	if (unwritten.length || checksum(hand) !== hash) {
+		console.error(
+			`${hand} needs ${unwritten.join("") || "a new subset"}. Run pnpm fonts:build.`,
+		);
+		process.exitCode = 1;
 	}
 	if (!process.exitCode)
 		console.log("Frex Sans GB and BR Wakaisho subsets are current.");
@@ -187,15 +162,10 @@ async function original({ url, sha256, file }) {
 	return file;
 }
 
-for (const [file, textFile, set] of [
-	[hand, handList, notes],
-	[tipsHand, tipsList, tips],
-]) {
-	const text = [...set].sort().join("");
-	subset(await original(wakaisho), file, text, "--name-IDs=*");
-	writeFileSync(textFile, [text, checksum(file), ""].join("\n"));
-	console.log(`Wrote ${file} with ${set.size} characters.`);
-}
+const handText = [...notes].sort().join("");
+subset(await original(wakaisho), hand, handText, "--name-IDs=*");
+writeFileSync(handList, [handText, checksum(hand), ""].join("\n"));
+console.log(`Wrote ${hand} with ${notes.size} characters.`);
 
 const sansText = [...sans].sort().join("");
 const hashes = frexFiles.map((file) => {

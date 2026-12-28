@@ -83,7 +83,7 @@ export function SkillItemBadge({ item, inline }: SkillItemBadgeProps) {
 					side="top"
 					sideOffset={6}
 					collisionPadding={14}
-					className="cv-tip cv-tip-card"
+					className="cv-tip cv-tip-card cv-locale-sans"
 				>
 					<p>{item.description}</p>
 				</PopoverContent>
@@ -123,7 +123,7 @@ function SkillLink({
 		<TapCard
 			link={{ href, external: true }}
 			side={side}
-			className="cv-tip cv-tip-card"
+			className="cv-tip cv-tip-card cv-locale-sans"
 			card={
 				<>
 					<p>
