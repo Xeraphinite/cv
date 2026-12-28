@@ -57,3 +57,5 @@
 ## 著作権
 
 © 2026 Xeraphinite. All rights reserved.
+
+名前を読み上げているのは、[東北ずん子・ずんだもんプロジェクト](https://zunko.jp/)のずんだもんです。日本語は VOICEVOX:ずんだもん、ほかの言語は Voiceger:Zundamon の声です。小さなアイコンは公式イラストをもとに描き起こしました。

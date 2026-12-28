@@ -1,9 +1,11 @@
-import { measure, render, type Vec } from "./render";
+import { measure, render, sight, type Vec } from "./render";
 import { clamp, type Scene } from "./scene";
 
 const restPitch = 0.45;
-/** The share of the handle that every model fills at rest, whichever is reached first. */
+/** The share of the handle that a model may fill at rest. */
 const fill = { width: 0.92, height: 0.83 };
+/** How large every model looks, as a share of the room it may fill. See `sight`. */
+const even = { width: 0.53, height: 0.69 };
 /** Radians per pixel dragged. */
 const drag = 0.012;
 /** How long a tap keeps a model running, in milliseconds. */
@@ -36,6 +38,8 @@ export function mountModel(
 	handle: HTMLElement,
 	canvas: HTMLCanvasElement,
 	create: () => Scene,
+	/** As large as the handle allows, for a model that has no neighbours. */
+	alone = false,
 ): Model | undefined {
 	let scene = create();
 	const context = canvas.getContext("2d");
@@ -73,18 +77,28 @@ export function mountModel(
 	let changed = 0;
 	let isBlank = true;
 
-	/** Shows every model at the same size, in the middle of the handle. */
+	/** Shows every model as large to the eye as the others, in the middle of the handle. */
 	const fitScene = () => {
-		const box = measure(
-			scene.frame(scene.widest ?? 0, 0),
-			restPitch,
-			scene.center,
-		);
+		const widest = scene.frame(scene.widest ?? 0, 0);
+		const width = handle.clientWidth * fill.width;
+		const height = handle.clientHeight * fill.height;
+		if (!width || !height) return;
+		if (alone) {
+			const box = measure(widest, restPitch, scene.center);
+			middle = box.middle;
+			span =
+				Math.max(box.width / width, box.height / height) * canvas.clientWidth;
+			return;
+		}
+		const box = sight(scene.frame(0, 0), restPitch, scene.center, widest);
 		middle = box.middle;
 		span =
 			Math.max(
-				box.width / (handle.clientWidth * fill.width),
-				box.height / (handle.clientHeight * fill.height),
+				box.width / width,
+				box.height / height,
+				box.size / Math.min(width * even.width, height * even.height),
+				box.reach.width / canvas.clientWidth,
+				box.reach.height / canvas.clientHeight,
 			) * canvas.clientWidth;
 	};
 

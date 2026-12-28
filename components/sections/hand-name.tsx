@@ -1,7 +1,12 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { Silent } from "@/components/layout/reading-text";
+import { LEFT_OUT_OF_READER } from "@/lib/reader";
+import { cn } from "@/lib/utils";
 import { lauraLatinGlyphs } from "./laura-latin-glyphs";
 import { lauraSignatureGlyphs } from "./laura-signature-glyphs";
+import { useVoice, Zundamon } from "./voice";
 
 type Glyph = { x: number; width: number; body: ReactNode };
 
@@ -63,24 +68,42 @@ function reading(syllable: string, name: string): Glyph {
 
 /**
  * A name in the signature hand with its reading above, for About MDX:
- * `<HandName text="郑恪悠" reading="Zhèng|Kè|yōu" />`.
+ * `<HandName text="郑恪悠" reading="Zhèng|Kè|yōu" audio="/audio/name-zh.txt" />`.
+ * Pressing it says the name. `origin` is the reading that the first one comes
+ * from: it stands over it while the second recording of `audio` plays.
  */
 export function HandName({
+	audio,
+	origin,
 	text,
 	reading: sounds,
 }: {
+	audio: string;
+	origin?: string;
 	text: string;
 	reading: string;
 }) {
+	const { part, voice } = useVoice(audio);
 	const characters = Array.from(text);
 	const syllables = sounds.split("|");
 
 	return (
 		<span
+			{...voice}
 			className="cv-hand-name"
-			role="img"
+			data-origin={(origin && part === 1) || undefined}
 			aria-label={`${text} (${syllables.join(" ")})`}
 		>
+			<Zundamon />
+			{origin ? (
+				<span
+					className={cn(LEFT_OUT_OF_READER, "cv-hand-origin")}
+					aria-hidden="true"
+				>
+					<Zundamon />
+					{origin}
+				</span>
+			) : null}
 			<svg
 				viewBox={`0 ${-readingHeight} ${characters.length * cell} ${readingHeight + 1024}`}
 				style={{ width: `${(characters.length * cell) / 1024}em` }}

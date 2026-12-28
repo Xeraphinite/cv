@@ -62,8 +62,9 @@ const CITIES: Record<
 /** Cities that are named like their country say it once. */
 const ALONE = /^(HK|MO|SG|MC|VA)$/;
 const LANGUAGES = ["zh", "yue", "ja", "ko"];
+const COMMAS = ["，", "，", "、", ", "];
 
-/** "日本 札幌" and "Sapporo, Japan". */
+/** The city comes first in every language: "Sapporo, Japan", "札幌，日本" and "札幌、日本". */
 export function placeName(
 	{ country, city }: { country: string; city?: string | null },
 	locale: string,
@@ -90,5 +91,5 @@ export function placeName(
 	if (!city) return name;
 	const language = LANGUAGES.indexOf(locale.split("-")[0]);
 	const own = CITIES[city.normalize("NFD").replace(/\p{M}/gu, "")]?.[language];
-	return language < 0 ? `${city}, ${name}` : `${name} ${own ?? city}`;
+	return `${own ?? city}${COMMAS[language] ?? ", "}${name}`;
 }

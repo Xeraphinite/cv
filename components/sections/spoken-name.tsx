@@ -1,17 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import { showSiteIcon } from "@/lib/site-icon";
+import { useVoice, Zundamon } from "./voice";
 
-const TAP_DURATION_MS = 2600;
 const petalAngles = [-10, 62, 134, 206, 278];
 
 /**
  * A name that says itself, for About MDX:
  * `<SpokenName reading="/…/" audio="/audio/name.txt">Name</SpokenName>`.
- * The recording is a data URL in a text file. Download managers take over
- * requests for sound files, and the name would stay silent.
- * It is not a <button>, which Safari's Reader leaves out of the sentence.
  * It looks like the other words with a sign. Pointing at it shows the reading above. Pressing it plays the recording.
  */
 export function SpokenName({
@@ -23,19 +20,8 @@ export function SpokenName({
 	children: string;
 	reading: string;
 }) {
-	const recording = useRef<Promise<string> | null>(null);
-	const player = useRef<HTMLAudioElement | null>(null);
-	const timeout = useRef<number | undefined>(undefined);
-	const [isTapped, setIsTapped] = useState(false);
-	const [isPlaying, setIsPlaying] = useState(false);
-
-	useEffect(
-		() => () => {
-			window.clearTimeout(timeout.current);
-			player.current?.pause();
-		},
-		[],
-	);
+	const { part, voice } = useVoice(audio);
+	const isPlaying = part !== undefined;
 
 	// Seraph: the keycap in the tab gets a halo while the name is spoken.
 	useEffect(() => {
@@ -44,52 +30,10 @@ export function SpokenName({
 		return () => showSiteIcon(document.hidden ? "asleep" : "awake");
 	}, [isPlaying]);
 
-	/** Fetches the recording once, when someone is about to ask for it. */
-	const load = () => {
-		recording.current ??= fetch(audio).then((response) =>
-			response.ok ? response.text() : Promise.reject(response.status),
-		);
-		recording.current.catch(() => {
-			recording.current = null;
-		});
-		return recording.current;
-	};
-
-	const speak = async () => {
-		window.clearTimeout(timeout.current);
-		setIsTapped(true);
-		timeout.current = window.setTimeout(
-			() => setIsTapped(false),
-			TAP_DURATION_MS,
-		);
-
-		try {
-			const source = await load();
-			player.current ??= new Audio(source);
-			player.current.onended = () => setIsPlaying(false);
-			player.current.currentTime = 0;
-			setIsPlaying(true);
-			await player.current.play();
-		} catch {
-			setIsPlaying(false);
-		}
-	};
-
 	return (
 		<span
-			role="button"
-			tabIndex={0}
+			{...voice}
 			className="cv-spoken-name cv-word cv-locale-sans font-medium"
-			data-active={isTapped || undefined}
-			data-playing={isPlaying || undefined}
-			data-sound-ignore
-			onPointerEnter={load}
-			onClick={speak}
-			onKeyDown={(event) => {
-				if (event.key !== "Enter" && event.key !== " ") return;
-				event.preventDefault();
-				speak();
-			}}
 		>
 			<svg viewBox="0 0 24 24" aria-hidden="true">
 				{/* The flower that Saya of Arcaea has for a right eye: five pointed petals around a hard, jagged centre. */}
@@ -106,7 +50,10 @@ export function SpokenName({
 				</g>
 			</svg>
 			{children}
-			<span className="cv-spoken-reading">{reading}</span>
+			<span className="cv-spoken-reading">
+				<Zundamon />
+				{reading}
+			</span>
 		</span>
 	);
 }

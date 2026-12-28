@@ -526,11 +526,32 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 
 /* The owner's name in the signature hand, with its reading above. */
 .cv-hand-name {
+	position: relative;
 	display: inline-block;
 	margin-inline: 0.15em;
+	cursor: pointer;
 	font-size: 1.15em;
 	line-height: 0;
 	vertical-align: -0.18em;
+	border-radius: 0.25rem;
+	transition: background-color 150ms ease-out;
+	-webkit-tap-highlight-color: transparent;
+	touch-action: manipulation;
+}
+
+.cv-hand-name:focus-visible {
+	outline: 2px solid hsl(var(--ring));
+	outline-offset: 2px;
+}
+
+.cv-hand-name:active {
+	background: hsl(var(--foreground) / 0.08);
+}
+
+@media (hover: hover) {
+	.cv-hand-name:hover {
+		background: hsl(var(--foreground) / 0.08);
+	}
 }
 
 .cv-hand-name svg {
@@ -544,6 +565,152 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 
 .cv-hand-reading {
 	stroke-width: 26;
+}
+
+/* The reading that the written one comes from stands over it while it sounds. */
+.cv-hand-origin {
+	position: absolute;
+	bottom: calc(100% - 0.0625rem);
+	left: 50%;
+	z-index: 32;
+	color: hsl(var(--foreground) / 0.8);
+	font-family: "Segoe UI", "Helvetica Neue", "Noto Sans", sans-serif;
+	font-size: 0.75rem;
+	line-height: 1.1;
+	opacity: 0;
+	pointer-events: none;
+	translate: -50% 0;
+	user-select: none;
+	-webkit-user-select: none;
+	white-space: nowrap;
+}
+
+.cv-hand-name[data-origin] .cv-hand-origin {
+	opacity: 1;
+}
+
+/* Zundamon says the names. She stands before the reading, like the sign before
+   any other word, and her mouth moves while the name sounds. */
+.cv-zundamon.cv-zundamon {
+	display: inline-block;
+	width: 1.25rem;
+	height: 1.106rem;
+	margin: 0 0.3125rem 0 0;
+	overflow: visible;
+	color: hsl(var(--foreground));
+	fill: none;
+	stroke: none;
+	vertical-align: -0.25rem;
+}
+
+/* The written reading is part of the drawing, so she stands before it. */
+.cv-hand-name > .cv-zundamon.cv-zundamon {
+	position: absolute;
+	right: 100%;
+	bottom: calc(100% - 0.5rem);
+	z-index: 32;
+	margin: 0 0.125rem 0 0;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.cv-hand-name:is(:focus-visible, [data-active], [data-playing])
+	> .cv-zundamon.cv-zundamon {
+	opacity: 1;
+}
+
+@media (hover: hover) {
+	.cv-hand-name:hover > .cv-zundamon.cv-zundamon {
+		opacity: 1;
+	}
+}
+
+/* She has moved up to the other reading. */
+.cv-hand-name[data-origin][data-origin] > .cv-zundamon.cv-zundamon {
+	opacity: 0;
+	transition: none;
+}
+
+.cv-zundamon-open {
+	opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.cv-hand-name > .cv-zundamon.cv-zundamon {
+		transition: opacity 160ms ease-out;
+	}
+
+	[data-playing] .cv-zundamon-open {
+		animation: cv-zundamon-speaks 280ms steps(1) infinite;
+	}
+
+	[data-playing] .cv-zundamon-shut {
+		animation: cv-zundamon-speaks 280ms steps(1) -140ms infinite;
+	}
+}
+
+@keyframes cv-zundamon-speaks {
+	0% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0;
+	}
+}
+
+/* The names in the sidebar. Their readings stand to the right of them. */
+.cv-voiced {
+	position: relative;
+	display: block;
+	width: max-content;
+	max-width: 100%;
+	border-radius: 0.25rem;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+	touch-action: manipulation;
+}
+
+.cv-voiced:focus-visible {
+	outline: 2px solid hsl(var(--ring));
+	outline-offset: 3px;
+}
+
+.cv-voiced-side {
+	position: absolute;
+	bottom: 0.0625rem;
+	left: calc(100% + 0.625rem);
+	color: hsl(var(--foreground) / 0.8);
+	font-family: "Segoe UI", "Helvetica Neue", "Noto Sans", sans-serif;
+	font-size: 0.8125rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.2;
+	opacity: 0;
+	pointer-events: none;
+	user-select: none;
+	-webkit-user-select: none;
+	white-space: nowrap;
+}
+
+.cv-voiced--signature .cv-voiced-side {
+	bottom: 0.625rem;
+}
+
+.cv-voiced:is(:focus-visible, [data-active], [data-playing]) .cv-voiced-side {
+	opacity: 1;
+}
+
+@media (hover: hover) {
+	.cv-voiced:hover .cv-voiced-side {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.cv-voiced-side {
+		transition: opacity 160ms ease-out;
+	}
 }
 
 .cv-hand-tone {
@@ -610,9 +777,18 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	}
 }
 
+/* The line above may reach below them. A piece of paper keeps them readable. */
+.cv-spoken-reading,
+.cv-hand-origin {
+	padding: 0.0625rem 0.25rem;
+	border-radius: 0.25rem;
+	background: hsl(var(--background));
+}
+
 /* Out of the flow, so that the line keeps its place when it appears. */
 .cv-spoken-reading {
 	position: absolute;
+	z-index: 32;
 	bottom: calc(100% - 0.12em);
 	left: 50%;
 	opacity: 0;
@@ -2246,21 +2422,42 @@ html[lang] .cv-note .cv-note-number {
 	object-position: top;
 }
 
-/* The bird by the city wags its tail. */
+/* The bird by the city wags its tail, three times and again after a rest. The
+   first wag waits for the solid bird, and the map may hold it up as it loads. */
+.cv-contact-link svg:has(.cv-bird-tail) {
+	overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.cv-contact-link:is(:focus-visible, [data-state="open"]) .cv-bird-tail {
+		animation: cv-bird-tail 1500ms ease-in-out 120ms 4;
+		transform-origin: 18.2px 9.2px;
+	}
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
 	.cv-contact-link:hover .cv-bird-tail {
-		animation: cv-bird-tail 420ms ease-in-out 2;
+		animation: cv-bird-tail 1500ms ease-in-out 120ms 4;
 		transform-origin: 18.2px 9.2px;
 	}
 }
 
 @keyframes cv-bird-tail {
-	30% {
-		transform: rotate(14deg);
+	8%,
+	24%,
+	40% {
+		transform: rotate(24deg);
 	}
 
-	70% {
-		transform: rotate(-12deg);
+	16%,
+	32%,
+	48% {
+		transform: rotate(-34deg);
+	}
+
+	56%,
+	100% {
+		transform: none;
 	}
 }
 
@@ -3723,6 +3920,8 @@ html[lang] .cv-note .cv-note-number {
 	scale: 1;
 }
 
+/* The slip rolls down from the lines and rolls back up to them. The fade comes
+   last, so that the way back can be seen. */
 @media (max-width: 1023px) {
 	.cv-toc-names.cv-toc-names {
 		top: 100%;
@@ -3735,19 +3934,29 @@ html[lang] .cv-note .cv-note-number {
 		border-radius: 1rem;
 		font-size: 1.0625rem;
 		visibility: hidden;
+		/* Room for the shadow at the sides and below. */
+		clip-path: inset(-1rem -2rem 100%);
 		transform-origin: calc(100% - 1.5rem) top;
 		translate: 0 -0.5rem;
+		scale: 1;
 		transition:
-			opacity 140ms ease-out,
-			translate 240ms cubic-bezier(0.23, 1, 0.32, 1),
-			scale 240ms cubic-bezier(0.23, 1, 0.32, 1),
-			visibility 0s 140ms;
+			clip-path 300ms cubic-bezier(0.77, 0, 0.175, 1),
+			translate 300ms cubic-bezier(0.77, 0, 0.175, 1),
+			opacity 100ms ease-out 200ms,
+			visibility 0s 300ms;
 	}
 
 	.cv-toc[data-open] .cv-toc-names {
 		visibility: visible;
+		clip-path: inset(-1rem -2rem -3rem);
 		translate: 0;
+		transition-duration: 320ms, 320ms, 80ms, 0s;
+		transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
 		transition-delay: 0s;
+	}
+
+	.cv-toc-ticks {
+		transition-duration: 300ms;
 	}
 
 	.cv-toc-names a {
@@ -3781,8 +3990,16 @@ html[lang] .cv-note .cv-note-number {
 	}
 
 	.cv-toc-names.cv-toc-names {
+		clip-path: none;
 		translate: 0;
 		scale: 1;
+		transition:
+			opacity 140ms ease-out,
+			visibility 0s 140ms;
+	}
+
+	.cv-toc[data-open] .cv-toc-names {
+		transition-delay: 0s;
 	}
 }
 

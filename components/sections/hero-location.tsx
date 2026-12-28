@@ -19,9 +19,9 @@ interface HeroLocationProps {
 // The pin marks a fixed building, so show it only while the CV is in its city.
 const MAPPED_LOCATIONS = new Set([
 	"sapporo, hokkaido",
-	"北海道 札幌",
-	"홋카이도 삿포로",
 	"札幌，北海道",
+	"札幌、北海道",
+	"삿포로, 홋카이도",
 ]);
 const HeroLocationMap = dynamic(
 	() =>

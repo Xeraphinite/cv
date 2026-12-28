@@ -40,7 +40,7 @@ export function PleadingMark({ lastUpdated }: { lastUpdated: string }) {
 					import("@/lib/dot-model/plea"),
 					import("@/lib/dot-model/mount"),
 				]).then(([{ plea }, { mountModel }]) => {
-					if (!disposed) ball = mountModel(handle, surface, plea);
+					if (!disposed) ball = mountModel(handle, surface, plea, true);
 				});
 			},
 			{ rootMargin: "800px" },

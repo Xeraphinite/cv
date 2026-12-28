@@ -12,7 +12,7 @@ location_label = "Sapporo, Hokkaido"
 affiliation = ["Hokkaido University", "Laboratory of Media Dynamics"]
 show_icons = false
 summary = """
-Hi! I am <SpokenName reading="/sərɑˈfiənət/" audio="/audio/xeraphinite.txt">Xeraphinite</SpokenName>!
+Hi! I am <SpokenName reading="/seɾaɸinaito/" audio="/audio/xeraphinite.txt">Xeraphinite</SpokenName>!
 
 Currently, I am a <BioMark effect="research">novice researcher</BioMark>, a <BioMark effect="drift">CJK language drifter</BioMark><SideNote n="1"><Flag of="china" />中文 (zh-CN, native), <Flag of="hongKong" />粤语 (zh-yue, native), <Flag of="unitedStates" />English (en-US), <Flag of="japan" />日本語 (ja-JP, conversational), <Flag of="southKorea" />한국어 (ko-KR, basic), <Flag of="china" />Teochew Dialect (basic).</SideNote>, and a <BioMark effect="craft">junior design engineer</BioMark>. Outside of research and hacking<SideNote n="2">Preferred programming languages: TypeScript/JavaScript, Python, Rust (maybe not).</SideNote>, I am a <BioMark effect="beat">rhythm game maniac</BioMark>. I am a research student at Hokkaido University, Laboratory of Media Dynamics.
 

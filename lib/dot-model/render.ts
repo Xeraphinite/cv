@@ -661,3 +661,91 @@ export function render(
 		pixels[at] = amount > threshold ? color : 0;
 	}
 }
+
+const cells = 72;
+const small = new Uint32Array(cells * cells);
+
+/**
+ * How large a model looks, which its box does not say: a flat controller fills a
+ * wide box and still looks small, and a keycap fills its box to the corners. The
+ * outline counts most, then how much of it is solid and how bright it is.
+ * `width`, `height` and `middle` are those of the solid parts, without steam.
+ * `reach` is the room around `middle` that the scene needs when it is `widest`.
+ */
+export function sight(frame: Frame, pitch: number, pivot: Vec, widest = frame) {
+	const room = measure(frame, pitch, pivot);
+	const span = Math.max(room.width, room.height) * 1.1;
+	const view = { span, center: room.middle, pivot, yaw: 0, pitch, dark: true };
+	render(frame, { ...view, width: cells, height: cells }, 1, small);
+
+	const edge: [number, number][] = [];
+	let solid = 0;
+	let bright = 0;
+	let left = cells;
+	let right = 0;
+	for (let y = 0; y < cells; y++) {
+		let first = -1;
+		let last = -1;
+		for (let x = 0; x < cells; x++) {
+			const at = y * cells + x;
+			if (buffers.face[at] < 0) continue;
+			if (first < 0) first = x;
+			last = x;
+			solid++;
+			bright += frame.logo
+				? Math.min(1, ink[at])
+				: Math.max(0, 1 - ink[at]) ** 1.6 * 0.97;
+		}
+		if (first < 0) continue;
+		edge.push([first, y], [last + 1, y], [first, y + 1], [last + 1, y + 1]);
+		left = Math.min(left, first);
+		right = Math.max(right, last + 1);
+	}
+
+	const top = edge[0][1];
+	const bottom = edge[edge.length - 1][1];
+	const unit = span / cells;
+	const [x, y] = [(left + right) / 2, (top + bottom) / 2].map(
+		(at) => (at - cells / 2) * unit,
+	);
+	const { right: across, up } = look(eye(pitch));
+	const middle = room.middle.map(
+		(at, i) => at + across[i] * x - up[i] * y,
+	) as Vec;
+	const far = measure(widest, pitch, pivot);
+	const off = far.middle.map((at, i) => at - middle[i]) as Vec;
+	return {
+		width: (right - left) * unit,
+		height: (bottom - top) * unit,
+		middle,
+		reach: {
+			width: far.width + 2 * Math.abs(dot(off, across)),
+			height: far.height + 2 * Math.abs(dot(off, up)),
+		},
+		size:
+			Math.sqrt(hull(edge)) ** 0.55 *
+			Math.sqrt(solid) ** 0.17 *
+			Math.sqrt(bright) ** 0.28 *
+			unit,
+	};
+}
+
+/** The area of a rubber band around the points. */
+function hull(points: [number, number][]) {
+	const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+	const half = (list: [number, number][]) => {
+		const band: [number, number][] = [];
+		for (const p of list) {
+			while (band.length > 1) {
+				const [a, b] = band.slice(-2);
+				const side =
+					(b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
+				if (side > 0) break;
+				band.pop();
+			}
+			band.push(p);
+		}
+		return band.slice(0, -1);
+	};
+	return Math.abs(area([...half(sorted), ...half(sorted.reverse())])) / 2;
+}

@@ -57,3 +57,5 @@ Written on February 27, 2026. Updated on December 28, 2026.
 ## Copyright
 
 © 2026 Xeraphinite. All rights reserved.
+
+My names are said by Zundamon, a character of the [Tohoku Zunko & Zundamon Project](https://zunko.jp/). The Japanese is VOICEVOX:ずんだもん, and the other languages are Voiceger:Zundamon. I drew the small figure after the official pictures.

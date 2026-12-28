@@ -32,6 +32,7 @@ import { HeroLocation } from "@/components/sections/hero-location";
 import { AnimatedHanziSignature } from "@/components/sections/animated-hanzi-signature";
 import { LauraTitle } from "@/components/sections/laura-title";
 import { ShareCard } from "@/components/sections/share-card";
+import { VoicedName } from "@/components/sections/voice";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { DotPortrait } from "@/components/ui/dot-portrait";
 import { getFontClass, getTypographyClasses } from "@/lib/utils";
@@ -42,6 +43,18 @@ const PhotoWriting = dynamic(() =>
 		(module) => module.PhotoWriting,
 	),
 );
+
+/** How the names are read aloud, see `public/audio/README.txt`. */
+const ENGLISH_NAME = {
+	audio: "/audio/name-en.txt",
+	reading: "/kəˈjoʊ kiː dʒʌŋ/",
+};
+const HANZI_NAME = { audio: "/audio/name-zh.txt", readings: ["Zhèng Kè yōu"] };
+/** The Japanese reading comes from the Cantonese one, which follows it. */
+const KANJI_NAME = {
+	audio: "/audio/name-ja.txt /audio/name-yue.txt",
+	readings: ["チェン コッ ヤオ", "Zeng⁶ Kok³ Jau⁴"],
+};
 
 interface HeroSectionProps {
 	data: CVData["hero"];
@@ -142,15 +155,27 @@ export function HeroSection({ data, locale }: HeroSectionProps) {
 					<div className="min-w-0 [&>*:not(:last-child)]:mb-4">
 						<div>
 							<h1 className="mb-2">
-								<AnimatedHanziSignature
-									key={resolvedTheme}
-									text={signatureText}
-									reading={locale === "ja" ? data.furigana : undefined}
-								/>
+								<VoicedName
+									{...(locale === "ja" ? KANJI_NAME : HANZI_NAME)}
+									label={signatureText}
+									className="cv-voiced--signature"
+								>
+									<AnimatedHanziSignature
+										key={resolvedTheme}
+										text={signatureText}
+										reading={locale === "ja" ? data.furigana : undefined}
+									/>
+								</VoicedName>
 							</h1>
 
 							<h2 className="cv-hero-english-name text-muted-foreground/85">
-								<LauraTitle text={englishName} />
+								<VoicedName
+									audio={ENGLISH_NAME.audio}
+									readings={[ENGLISH_NAME.reading]}
+									label={englishName}
+								>
+									<LauraTitle text={englishName} />
+								</VoicedName>
 							</h2>
 						</div>
 

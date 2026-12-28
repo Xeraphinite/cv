@@ -57,3 +57,5 @@
 ## 版权
 
 © 2026 Xeraphinite. All rights reserved.
+
+念我名字的是俊达萌（ずんだもん），来自[东北俊子与俊达萌企划](https://zunko.jp/)。日语的声音是 VOICEVOX:ずんだもん，其他语言是 Voiceger:Zundamon。小图标照着官方立绘重新画成。

@@ -2,11 +2,11 @@
 name = "鄭恪悠"
 enName = "Keyou (Key) Zheng"
 furiganaName = "鄭|恪|悠"
-location = "北海道 札幌"
+location = "札幌、北海道"
 affiliation = ["北海道大学", "メディアダイナミクス研究室"]
 age = ""
 bio = """
-こんにちは！<HandName text="鄭恪悠" reading="チェン|コッ|ヤオ" />です。<SpokenName reading="/sərɑˈfiənət/" audio="/audio/xeraphinite.txt">Xeraphinite</SpokenName> とも名乗っています！
+こんにちは！<HandName text="鄭恪悠" reading="チェン|コッ|ヤオ" origin="Zeng⁶ Kok³ Jau⁴" audio="/audio/name-ja.txt /audio/name-yue.txt" />です。<SpokenName reading="セラフィナイト" audio="/audio/xeraphinite.txt">Xeraphinite</SpokenName> とも名乗っています！
 
 <BioMark effect="research">駆け出しの研究者</BioMark>で、<BioMark effect="drift">CJK 言語の漂流者</BioMark><SideNote n="1"><Flag of="china" />中文（zh-CN、母語）、<Flag of="hongKong" />粤语（zh-yue、母語）、<Flag of="unitedStates" />English（en-US）、<Flag of="japan" />日本語（ja-JP、日常会話）、<Flag of="southKorea" />한국어（ko-KR、初級）、<Flag of="china" />潮州語（初級）。</SideNote>、そして<BioMark effect="craft">ジュニアデザインエンジニア</BioMark>です。研究やコーディング<SideNote n="2">好きなプログラミング言語：TypeScript/JavaScript、Python、Rust（maybe not）。</SideNote>をしていないときは、<BioMark effect="beat">音ゲー狂</BioMark>です。いまは北海道大学 メディアダイナミクス研究室で研究生をしています。
 
