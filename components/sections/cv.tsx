@@ -1,3 +1,4 @@
+import { MessageWall } from "@/components/board/message-wall";
 import { CVFooter } from "@/components/layout/cv-footer";
 import { ReadingSection, ReadingText } from "@/components/layout/reading-text";
 import { LinkPreviewProvider } from "@/components/ui/link-preview";
@@ -93,6 +94,8 @@ export function CV({ data, locale, lastUpdated, socialProfiles }: CVProps) {
 										<ProjectsSection data={projectsData} />
 									</ReadingSection>
 								)}
+
+								<MessageWall />
 
 								<PleadingMark />
 							</ReadingText>

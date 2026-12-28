@@ -45,5 +45,7 @@
 - Visitors are counted by Cloudflare Web Analytics, which is switched on for the Pages project in the Cloudflare dashboard. The code holds no script for it. It needs no cookie and no storage.
 - The footer shows the visits since 2026-12-27 (`components/layout/visit-count.tsx`). `/api/visits` asks the GraphQL service of Cloudflare once an hour, without bots, and passes on only the number of visits and countries. Cloudflare keeps about half a year, so later the first month moves on.
 - It needs two variables in the Pages project: `CF_ACCOUNT_ID`, and `CF_ANALYTICS_TOKEN` as a secret (an API token with Account, Account Analytics, Read, and nothing else). Without them, or when Cloudflare gives an error, the footer shows no number. Do not show a made-up or an old number instead.
+- The message wall keeps its pieces in a Cloudflare D1 database. The Pages project needs the D1 binding `BOARD`, and `BOARD_KEY` as a secret: the word of the owner for `/zh/desk`, at least 8 characters. `lib/board/store.ts` makes the tables itself. Without both, the wall does not show. `pnpm dev` runs a local database with the word `local-desk`.
+- One address can send six pieces an hour, and 300 can wait. The address is stored only as a keyed hash, for about a day. The statement says so: change both together.
 - Save Playwright screenshots and artifacts under `output/playwright/`.
 - Keep Playwright artifacts gitignored: `output/playwright/`, `playwright-report/`, `test-results/`, and `tmp-playwright-*.png`.

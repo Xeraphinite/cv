@@ -28,6 +28,7 @@ This file is now a table of contents for agent instructions. Detailed convention
    - Keep the website borderless. Do not use middle dots or bullets as separators. Group items with whitespace, align item headings to the content edge, and keep overlays rounded.
    - Keep the pages readable in [Safari's Reader](docs/sections-and-components.md#safaris-reader).
    - The [name card](docs/sections-and-components.md#name-card) and its still picture share one layout.
+   - The [message wall](docs/sections-and-components.md#message-wall) shows nothing that the owner has not seen first.
    - Lines break by meaning. Correct a bad break in `data/line-breaks.toml`, not with marks in the text. See [UI conventions](docs/ui-conventions.md#typography).
    - Skills and Trivia are [texts with models](docs/sections-and-components.md#texts-with-models). Run `node scripts/build-marks.mjs` after adding a name to them.
    - Follow the [Skills layout rules](docs/sections-and-components.md#skills) for local monochrome logos, keyboard and touch behavior.

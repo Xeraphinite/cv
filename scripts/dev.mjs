@@ -1,6 +1,7 @@
 import { spawn, spawnSync } from "node:child_process";
 import { watch } from "node:fs";
 import { createRequire } from "node:module";
+import { serveBoard } from "./board-db.mjs";
 import { watchIcons } from "./build-icons.mjs";
 
 const require = createRequire(import.meta.url);
@@ -14,10 +15,15 @@ function rebuild() {
 
 watchIcons();
 if (!rebuild()) process.exit(1);
+const board = await serveBoard();
 const server = spawn(
 	process.execPath,
 	[require.resolve("next/dist/bin/next"), "dev", ...process.argv.slice(2)],
-	{ stdio: "inherit" },
+	{
+		stdio: "inherit",
+		// The message wall, with a key for its desk that is only good here.
+		env: { BOARD_KEY: "local-desk", ...process.env, BOARD_DEV_DB: board.url },
+	},
 );
 
 // Watch directories so that atomic saves (write then rename) keep working.

@@ -89,7 +89,7 @@
 - On non-`lg`, use the sticky mobile `CVHeader` behavior for controls.
 - CV page shell is one column by default and two columns at `lg`, with hero in column 1 and all other sections in column 2.
 - Keep second-column vertical padding at `py-2 sm:py-4 lg:py-6`.
-- Right column order on the home page is `about` -> `news` -> `publications` -> `skills` -> `trivia` -> `projects`, then the 🥺 end mark. Everything else is on the [CV page](#cv-page).
+- Right column order on the home page is `about` -> `news` -> `publications` -> `skills` -> `trivia` -> `projects` -> the [message wall](#message-wall), then the 🥺 end mark. Everything else is on the [CV page](#cv-page).
 - `Xeraphinite` in the About text looks like the other names with a sign: sans, medium weight, with a flower before it whose petals light up in turn while it speaks. The flower is drawn after the one that Saya of Arcaea has for a right eye: five separate pointed petals and a jagged centre. It shows no reading at rest. `<SpokenName>` shows the phonetic reading on hover, focus or tap, and pressing it plays `public/audio/xeraphinite.txt`, an MP3 as a data URL. Do not request `.mp3`, `.wav` or `.ogg` files from the page, because download managers such as IDM take them over. The recording loads when the pointer first reaches the name. Keep the reading out of the flow so that no text moves.
 - Profile links in the About text look like the names in Skills: a small sign and the locale sans. `LINK_SIGNS` in `bio-section.tsx` maps each host to its icon.
 - `section#about` should use the locale `navigation.about` label.
@@ -130,6 +130,17 @@
 - The name writes itself in 1.5 seconds, because a visitor may take a screenshot.
 - The card stays white paper in the dark. Mark such a place with `data-white-paper`, so that the models on it stay light.
 - University and lab come from `affiliation` in `data/cv*.toml`. The QR codes are in `lib/site-qr.ts`. `pnpm cv:test` stops you when the address of the site changes without them.
+
+## Message Wall
+- The home page ends with a wall (`components/board`) where visitors stick a note that they type or a sticker that they draw. Typing comes first, because most people have a mouse and a keyboard. Nothing is public before the owner has seen it.
+- `message-wall.tsx` asks `/api/board` only when the wall is near, and shows nothing when the board is not open. `/zh?board=try` shows it without a database: nothing is saved or sent.
+- The drawing has a small sheet in the page and a full screen one (`studio.tsx`) with colours, three pens, an eraser, undo, redo and ready-made stickers. The ready-made ones are pictures only, never texts. Draw new ones as strokes in `lib/board/stamps.ts`, so that they are written stroke by stroke like the rest, and name them under `board.stamps` in every message file.
+- A drawing is strokes, not a picture: `lib/board/post.ts` holds the format and its limits, and reads whatever arrives strictly. `lib/board/draw.ts` draws it and cuts the white paper around it.
+- Unfinished work is kept in the browser (`use-draft.ts`) until it is sent.
+- `Press` is a button that can be felt. Android shakes through `knock()` in `lib/touch.ts`. An iPhone gives a knock only when a finger moves a real switch, so an unseen one lies on the button. The pen makes the sound of paper only when sounds are on.
+- Visitors write any character. The hand of the wall is therefore cut into slices (`scripts/build-wall-font.py` to `public/fonts/hand`), and the browser loads only those that it shows. Check a new face for simplified, traditional and Cantonese characters, kana and punctuation, and fill what it lacks with the face that looks closest.
+- The owner decides at `/zh/desk` (`desk.tsx`): let a piece up, take it down, or delete it. The page is in Chinese only, is not indexed, and no page links to it.
+- Class names here start with `cv-board`, `cv-wall`, `cv-slip` or `cv-sticker`. `cv-note`, `cv-press` and `cv-sheet` belong to other parts of the site.
 
 ## Safari's Reader
 - Every page has one `ReadingText` (`components/layout/reading-text.tsx`): an `article` marked as a schema.org Article, with the class `instapaper_body`. Safari offers the Reader for the first and takes the second as its text. The left column is outside it.

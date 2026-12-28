@@ -20,7 +20,7 @@ If you find something you cannot read or reach, please write to [keyouzheng0915@
 
 ### Dates
 
-Written on February 22, 2026. Updated on December 27, 2026.
+Written on February 22, 2026. Updated on December 28, 2026.
 
 ## Privacy
 
@@ -34,6 +34,10 @@ I use [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) to s
 
 Your choice of theme and sound is kept in your browser only. On your first visit, the page looks at the language and time zone of your browser to decide whether to offer another language. All of this happens on your device and is sent to nobody.
 
+### Guestbook
+
+What you write or draw, your name and the time are stored on Cloudflare, and they become public only after I have seen them. Unfinished work stays in your browser. To keep out floods of messages, the site turns your IP address into characters that nobody can read back, and deletes them after about a day. To have a message removed, please write to me.
+
 ### Other services
 
 The site is hosted by Cloudflare, and some pages load their fonts from Google Fonts. The map card loads its map from CARTO when you open it, and the GitHub and Bluesky cards load the profile pictures from there. As with any website, these services see your IP address.
@@ -44,4 +48,4 @@ For questions about privacy, please write to [keyouzheng0915@gmail.com](mailto:k
 
 ### Dates
 
-Written on February 27, 2026. Updated on December 27, 2026.
+Written on February 27, 2026. Updated on December 28, 2026.

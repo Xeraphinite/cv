@@ -1035,6 +1035,11 @@ html[lang|="ja"] .cv-section-title {
 		animation: cv-title-roll 560ms cubic-bezier(0.45, 0, 0.35, 1);
 	}
 
+	& .cv-title-sticker {
+		transform-origin: 128px 128px;
+		animation: cv-title-stick 560ms cubic-bezier(0.23, 1, 0.32, 1);
+	}
+
 	& .cv-title-tassel {
 		transform-origin: 184px 126px;
 		animation: cv-title-swing 800ms ease-in-out;
@@ -1142,6 +1147,13 @@ html[lang|="ja"] .cv-section-title {
 @keyframes cv-title-roll {
 	to {
 		transform: rotate(90deg);
+	}
+}
+
+@keyframes cv-title-stick {
+	from,
+	20% {
+		transform: rotate(-12deg) scale(1.12);
 	}
 }
 
