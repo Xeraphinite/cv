@@ -13,6 +13,8 @@ export interface SiteStatementSection {
 	title: string;
 	/** What comes before the first heading. */
 	intro: string;
+	/** What comes after a line `---` in the intro: credits, in small print. */
+	finePrint: string;
 	entries: { title: string; content: string }[];
 	/** The last entry of a section with entries says when it was written. */
 	details: string;
@@ -57,10 +59,12 @@ export function getSiteStatementSections(
 		.slice(1)
 		.map(({ title, content }) => {
 			const [intro, ...rest] = content.split(/^(?=### )/m);
+			const [lead, finePrint = ""] = intro.split(/^---$/m);
 			const entries = splitAt(/^### /m, rest.join("")).slice(1);
 			return {
 				title,
-				intro: intro.trim(),
+				intro: lead.trim(),
+				finePrint: finePrint.trim(),
 				entries: entries.slice(0, -1),
 				details: keepDates(entries.at(-1)?.content ?? ""),
 			};

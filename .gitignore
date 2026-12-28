@@ -22,6 +22,9 @@ tmp-playwright-*.png
 /public/files/cv.zh.webp
 /public/files/cv.ja.webp
 
+# Written by `pnpm licenses:build`
+/public/licenses.txt
+
 # next.js
 /.next/
 /out/

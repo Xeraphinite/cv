@@ -108,6 +108,20 @@
 		--cv-item-gap: 0.75rem;
 		--cv-item-gap-sm: 0.75rem;
 	}
+	/* OpenStreetMap and CARTO ask to be named where the map can be seen. The styles
+	   of the map arrive later, so these name one class twice. */
+	.hero-location-map .maplibregl-ctrl-attrib.maplibregl-ctrl-attrib {
+		border-start-start-radius: 0.375rem;
+		padding: 0 0.375rem;
+		background: hsl(var(--popover) / 0.75);
+		color: hsl(var(--popover-foreground) / 0.72);
+		font-family: var(--font-ibm-plex-sans), sans-serif;
+		font-size: 0.5625rem;
+		line-height: 1rem;
+	}
+	.hero-location-map .maplibregl-ctrl-attrib.maplibregl-ctrl-attrib a {
+		color: inherit;
+	}
 	.hero-location-map .maplibregl-popup-content {
 		@apply bg-transparent shadow-none p-0 rounded-none;
 	}
@@ -1757,6 +1771,17 @@ html[lang] :is(.cv-label, .cv-contact-link) {
 	color: hsl(var(--foreground) / 0.8);
 	font-size: 0.875rem;
 	line-height: 1.55;
+}
+
+/* Credits that have to be there, but that few people read. */
+.cv-paper .cv-fine-print.cv-fine-print {
+	margin-top: 0.5rem;
+	color: hsl(var(--foreground) / 0.72);
+}
+
+.cv-fine-print.cv-fine-print p {
+	font-size: 0.8125rem;
+	line-height: 1.65;
 }
 
 .cv-paper .cv-margin-text.cv-margin-text p + p {

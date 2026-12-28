@@ -24,7 +24,7 @@ export function HeroLocationMap({ label }: HeroLocationMapProps) {
 				className="h-full w-full"
 				center={MAP_MARKER_COORDINATES}
 				zoom={15}
-				attributionControl={false}
+				attributionControl={{ compact: false }}
 				dragPan
 				dragRotate={false}
 				scrollZoom

@@ -30,8 +30,13 @@
 - On a phone the slip of the contents rolls down from the lines and rolls back up to them, on the same path. The fade comes last. Before, it faded at once, and the way back could not be seen.
 - Give a long section `items` in `contents`, such as the projects and the parts of a statement. Only a phone lists them.
 - A link to a section ends with its title at the top (`scroll-margin-top` in `globals.css`), so that the title and the lines agree.
-- Each `###` of a statement becomes a row: its title in the label column, its text beside it (`cv-rows`). The last `###` of a section holds the dates and goes to the margin. A section without any, such as the copyright, is one paragraph.
+- Each `###` of a statement becomes a row: its title in the label column, its text beside it (`cv-rows`). The last `###` of a section holds the dates and goes to the margin. A section without any, such as the copyright, is one paragraph. What follows a line `---` is small print (`cv-fine-print`).
 - The statements speak in the owner's first person, in short plain sentences, and say only what is true of the site today. Change them together with anything that stores, sends or loads something: cookies (none), browser storage, analytics, fonts, maps, profile pictures.
+
+## Licenses
+- `/licenses.txt` lists everything on the site that others made, with the notices that its licenses ask for. `scripts/build-licenses.mjs` writes it on each build. It finds the packages by itself. Typefaces, icons, maps and voices stand in `data/licenses.json`: change that file together with them, and take the words from the license itself.
+- The Copyright section of About names only what has to be named on a page: the voices, the map, the flags and MiSans. It stays a few lines of small print, with a link to the list.
+- CARTO serves its vector styles without a key (December 2026). Its image tiles need one.
 
 ## Language Of A First Visit
 - `components/layout/language-hint.tsx` lays one slip of paper at the top of the page (at the bottom a hand covers it on a phone) when the browser asks for another language of the site (`lib/preferred-locale.ts`). The time zone decides only if the browser asks for none of them.

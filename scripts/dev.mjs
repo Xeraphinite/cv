@@ -14,6 +14,9 @@ function rebuild() {
 }
 
 watchIcons();
+spawnSync(process.execPath, ["scripts/build-licenses.mjs"], {
+	stdio: "inherit",
+});
 if (!rebuild()) process.exit(1);
 const board = await serveBoard();
 const server = spawn(

@@ -1,0 +1,220 @@
+{
+	"intro": "WHAT KEYZH.PAGES.DEV IS MADE OF\n\nThe texts, the design and the dot models are © 2026 Xeraphinite. All rights\nreserved. Everything below belongs to other people, with thanks.\nscripts/build-licenses.mjs writes this file.",
+	"sections": [
+		{
+			"title": "Voices",
+			"items": [
+				{
+					"name": "Zundamon, Tohoku Zunko & Zundamon Project",
+					"license": "VOICEVOX:ずんだもん (Japanese), Voiceger:Zundamon (other languages)",
+					"url": "https://zunko.jp/con_ongen_kiyaku.html",
+					"note": "The small figure was drawn after the official pictures."
+				},
+				{
+					"name": "Cuelume, the sounds of the buttons",
+					"license": "MIT, with the software below",
+					"url": "https://www.npmjs.com/package/cuelume"
+				}
+			]
+		},
+		{
+			"title": "Maps",
+			"items": [
+				{
+					"name": "OpenStreetMap",
+					"by": "© OpenStreetMap contributors",
+					"license": "Open Database License (ODbL) 1.0",
+					"url": "https://www.openstreetmap.org/copyright"
+				},
+				{
+					"name": "CARTO basemaps, Positron and Dark Matter",
+					"by": "© CARTO",
+					"license": "Basemap terms: https://www.carto.com/legal/basemap-terms/",
+					"url": "https://carto.com/attribution/"
+				},
+				{
+					"name": "Natural Earth, the world in dots",
+					"license": "Public domain",
+					"url": "https://www.naturalearthdata.com/"
+				}
+			]
+		},
+		{
+			"title": "Icons and pictures",
+			"items": [
+				{
+					"name": "Twemoji, the flags",
+					"by": "Copyright Twitter, Inc and other contributors",
+					"license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+					"url": "https://github.com/jdecked/twemoji",
+					"note": "Changed: a flag is grey until the pointer is on it or its language is in use."
+				},
+				{
+					"name": "MingCute Icon",
+					"by": "MingCute Design",
+					"license": "Apache-2.0",
+					"url": "https://github.com/Richard9394/MingCute",
+					"note": "Changed: some icons were cut into parts that move."
+				},
+				{
+					"name": "Simple Icons",
+					"license": "CC0 1.0. The marks belong to their owners.",
+					"url": "https://github.com/simple-icons/simple-icons"
+				},
+				{
+					"name": "LobeHub Icons, the mark of Codex",
+					"by": "Copyright (c) 2023 LobeHub",
+					"license": "MIT",
+					"url": "https://github.com/lobehub/lobe-icons"
+				},
+				{
+					"name": "SGLang, its mark",
+					"license": "Apache-2.0",
+					"url": "https://github.com/sgl-project/sglang",
+					"note": "Changed: redrawn in one color."
+				},
+				{
+					"name": "Academicons, the mark of ORCID",
+					"by": "James Walsh",
+					"license": "SIL Open Font License 1.1",
+					"url": "https://github.com/jpswalsh/academicons"
+				},
+				{
+					"name": "Fluent Emoji",
+					"by": "Copyright (c) Microsoft Corporation",
+					"license": "MIT",
+					"url": "https://github.com/microsoft/fluentui-emoji",
+					"note": "Changed: the pleading face is printed in dots."
+				}
+			]
+		},
+		{
+			"title": "Covers and names",
+			"items": [
+				{
+					"name": "Posters of films and series, covers of music, names of games and products",
+					"note": "They belong to their owners and stand here only to say what they are."
+				}
+			]
+		},
+		{
+			"title": "Typefaces",
+			"items": [
+				{
+					"name": "Spectral",
+					"by": "Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)",
+					"license": "SIL Open Font License 1.1"
+				},
+				{
+					"name": "IBM Plex Sans, IBM Plex Sans JP",
+					"by": "Copyright © 2017 IBM Corp. with Reserved Font Name \"Plex\"",
+					"license": "SIL Open Font License 1.1",
+					"url": "https://github.com/IBM/plex"
+				},
+				{
+					"name": "Frex Sans GB",
+					"by": "Copyright © 2025 The Flex Sans GB Project Authors (https://gitee.com/NightFurySL2001/flex-sc). Copyright © 2017 IBM Corp. with Reserved Font Name \"Plex\"",
+					"license": "SIL Open Font License 1.1",
+					"note": "Cut down to the characters of the site."
+				},
+				{
+					"name": "京華老宋体 (KingHwa OldSong) 2.002",
+					"license": "Free for commercial use and for embedding. The shapes must not be changed, and the font must not be sold.",
+					"url": "https://www.maoken.com/freefonts/19417.html",
+					"note": "Cut down to the characters of the site. No shape was changed."
+				},
+				{
+					"name": "悠哉字体 (Yozai)",
+					"by": "Copyright 2020, 2024 LXGW (https://github.com/lxgw/yozai-font). Copyright (c) 2021-03-07, Y.Oz (Y.OzVox) (http://yozvox.web.fc2.com), words containing \"Y.Oz\" or \"YOz\" are reserved as font names.",
+					"license": "SIL Open Font License 1.1",
+					"note": "Cut down to the characters of the notes, as MarginHand."
+				},
+				{
+					"name": "851手書き雑フォント (851 Tegaki Zatsu) 0.883",
+					"by": "8:51:22 pm",
+					"license": "Changes, redistribution and web fonts are allowed. The copyright stays with the author.",
+					"url": "https://pm85122.onamae.jp/851fontpage.html",
+					"note": "Changed for the message wall. See /fonts/hand/LICENSES.txt."
+				},
+				{
+					"name": "학교안심 더하기펜 (Hakgyoansim Deohagipen) 1.000",
+					"by": "Copyright (c) 2026 by KERIS. All rights reserved.",
+					"license": "SIL Open Font License 1.1",
+					"url": "https://copyright.keris.or.kr/wft/fntDwnld",
+					"note": "Changed for the message wall. See /fonts/hand/LICENSES.txt."
+				},
+				{
+					"name": "Maple Mono",
+					"by": "Copyright (c) 2022, subframe7536 (https://github.com/subframe7536), with Reserved Font Name Maple Mono.",
+					"license": "SIL Open Font License 1.1"
+				},
+				{
+					"name": "壱城ラウラfont 1.1, the signature",
+					"by": "spacesupercat",
+					"license": "Only the outlines of the name are on the site. The font is not given away."
+				},
+				{
+					"name": "Cubic 11, the words on the back of the name card",
+					"by": "The Cubic 11 authors, after JF Dot M+H 12: Copyright(c) 2005 M+ FONTS PROJECT, Copyright (C) 2002-2004 COZ",
+					"license": "SIL Open Font License 1.1",
+					"url": "https://github.com/ACh-K/Cubic-11",
+					"note": "Only the pixels of the words are on the site."
+				},
+				{
+					"name": "寒蝉活楷体 (ChillHuoKai), the last word of a page",
+					"license": "SIL Open Font License 1.1",
+					"note": "Only the word is on the site, printed in dots."
+				},
+				{
+					"name": "Noto Serif SC, Zen Old Mincho",
+					"license": "SIL Open Font License 1.1",
+					"url": "https://fonts.google.com/",
+					"note": "Google Fonts sends them. The site holds no copy."
+				}
+			]
+		},
+		{
+			"title": "The CV as a PDF",
+			"items": [
+				{
+					"name": "MiSans",
+					"by": "Xiaomi Inc.",
+					"license": "The PDFs use the MiSans typeface, free for commercial use.",
+					"url": "https://hyperos.mi.com/font/"
+				},
+				{
+					"name": "Rethink Sans",
+					"by": "Copyright 2022 The Rethink Sans Project Authors (https://github.com/hans-thiessen/Rethink-Sans)",
+					"license": "SIL Open Font License 1.1"
+				},
+				{
+					"name": "Inconsolata",
+					"by": "Copyright 2006 The Inconsolata Project Authors",
+					"license": "SIL Open Font License 1.1"
+				},
+				{
+					"name": "Typst",
+					"license": "Apache-2.0",
+					"url": "https://github.com/typst/typst"
+				}
+			]
+		}
+	],
+	"texts": [
+		{
+			"name": "SIL Open Font License 1.1",
+			"file": "app/fonts/OFL-FrexSansGB.txt",
+			"from": "SIL OPEN FONT LICENSE Version 1.1"
+		},
+		{
+			"name": "Apache License 2.0",
+			"file": "node_modules/class-variance-authority/LICENSE",
+			"from": "Apache License"
+		},
+		{
+			"name": "MIT License",
+			"file": "node_modules/react/LICENSE",
+			"from": "Permission is hereby granted"
+		}
+	]
+}

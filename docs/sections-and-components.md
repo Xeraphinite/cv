@@ -62,7 +62,7 @@
 - Use `components/sections/skill-item-badge.tsx` as the shared skills chip component.
 - Keep the main paper visible. Use whitespace between categories. Give the interactive target a soft rounded highlight on hover and focus.
 - Before adding or updating skills icon IDs, verify them through the Iconify API and keep only IDs that resolve.
-- Use local SVG marks without background plates. Resolve explicit icon IDs first, then the technical name in `lib/skill-icons.generated.json`. Use a local link glyph for unknown links. Update the mappings in `scripts/build-icons.mjs` and run `pnpm icons:build`. Keep attribution in `public/skill-icon-licenses.txt`.
+- Use local SVG marks without background plates. Resolve explicit icon IDs first, then the technical name in `lib/skill-icons.generated.json`. Use a local link glyph for unknown links. Update the mappings in `scripts/build-icons.mjs` and run `pnpm icons:build`. Keep attribution in [`data/licenses.json`](footer-pages-integrations.md#licenses).
 - Use the same locale sans typography and icon size across Skills, project tech lists, and Misc. Technical labels do not switch into a separate code font.
 - Show the same annotation on hover and keyboard focus with `Tooltip`. The slip lies above the start of the name. Keep the link directly usable. A tap shows the description and the name on the same slip of paper (`cv-tip-card`), and a tap on the slip follows the link. In a sentence the slip opens below, so that the model above stays in view. A skill without a description shows its host. The note must not change the row height.
 - Skills tooltip descriptions are plain strings (do not use `MarkdownText`).
@@ -132,7 +132,7 @@
 - Do not transform hero location display strings by prefix replacement; render source text directly.
 - A place is written one way in every language, the city first and then a comma of that language: `Sapporo, Hokkaido`, `札幌，北海道`, `札幌、北海道`. `placeName()` in `lib/city-names.ts` does the same for the city of the last visitor.
 - The bird by the address wags its tail while it is pointed at, and on a phone while its card is open. A sign is 16px, so a wag below about 20 degrees cannot be seen.
-- For the hero location hover map, keep the card within the sidebar footprint and show the map as the sole preview. Mark the lab building with one centered pin whose tip sits on the building, labeled with `content.lab` from `messages/*`. Do not repeat the city or region. Keep the marker high-contrast, keep wheel zoom enabled, and hide attribution text.
+- For the hero location hover map, keep the card within the sidebar footprint and show the map as the sole preview. Mark the lab building with one centered pin whose tip sits on the building, labeled with `content.lab` from `messages/*`. Do not repeat the city or region. Keep the marker high-contrast, and keep wheel zoom enabled. The names of OpenStreetMap and CARTO stand small in the corner of the map: their terms ask for it, so do not hide them.
 - Build TOC items from rendered `main section[id]` headings instead of hardcoding them.
 - TOC trigger should show text and chevron only.
 - Do not render a sticky/mobile TOC header on the home page. The long pages have their [contents](footer-pages-integrations.md) at the end of the title.

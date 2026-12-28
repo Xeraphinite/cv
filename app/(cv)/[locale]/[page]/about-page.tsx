@@ -60,36 +60,42 @@ export async function AboutPage({ locale }: { locale: Locale }) {
 		>
 			<MarkdownDocuments
 				locale={locale}
-				texts={sections.flatMap(({ intro, details, entries }) => [
+				texts={sections.flatMap(({ intro, finePrint, details, entries }) => [
 					intro,
+					finePrint,
 					details,
 					...entries.map(({ content }) => content),
 				])}
 			>
-				{sections.map(({ title, intro, details, entries }, index) => (
-					<ReadingSection id={sectionIds[index]} key={title}>
-						<SectionTitle icon={sectionIds[index]}>{title}</SectionTitle>
-						<div className={cn("cv-paper cv-body", KEPT_IN_READER)}>
-							<MarkdownText content={intro} />
-							{entries.length ? (
-								<div className={cn("cv-rows", KEPT_IN_READER)}>
-									{entries.map((entry, part) => (
-										<article
-											key={entry.title}
-											id={`${sectionIds[index]}-${part + 1}`}
-										>
-											<h3 className="cv-locale-sans">{entry.title}</h3>
-											<MarkdownText content={entry.content} />
-										</article>
-									))}
-								</div>
-							) : null}
-							{details ? (
-								<MarkdownText content={details} className="cv-margin-text" />
-							) : null}
-						</div>
-					</ReadingSection>
-				))}
+				{sections.map(
+					({ title, intro, finePrint, details, entries }, index) => (
+						<ReadingSection id={sectionIds[index]} key={title}>
+							<SectionTitle icon={sectionIds[index]}>{title}</SectionTitle>
+							<div className={cn("cv-paper cv-body", KEPT_IN_READER)}>
+								<MarkdownText content={intro} />
+								{finePrint ? (
+									<MarkdownText content={finePrint} className="cv-fine-print" />
+								) : null}
+								{entries.length ? (
+									<div className={cn("cv-rows", KEPT_IN_READER)}>
+										{entries.map((entry, part) => (
+											<article
+												key={entry.title}
+												id={`${sectionIds[index]}-${part + 1}`}
+											>
+												<h3 className="cv-locale-sans">{entry.title}</h3>
+												<MarkdownText content={entry.content} />
+											</article>
+										))}
+									</div>
+								) : null}
+								{details ? (
+									<MarkdownText content={details} className="cv-margin-text" />
+								) : null}
+							</div>
+						</ReadingSection>
+					),
+				)}
 			</MarkdownDocuments>
 		</SecondaryPage>
 	);
