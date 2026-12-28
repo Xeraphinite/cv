@@ -1,8 +1,8 @@
 // Written by scripts/build-zh-font.mjs. Do not edit.
-// 605ee138dbf706f2
+// e9aedbe342c79f0f
 export const firstSong = "/fonts/first/song-fb5c14fd.woff2";
 export const firstSans: [weight: number, file: string][] = [
-	[500, "/fonts/first/sans-500-0eac87cd.woff2"],
-	[600, "/fonts/first/sans-600-ddcb3211.woff2"],
-	[700, "/fonts/first/sans-700-78dc816c.woff2"],
+	[500, "/fonts/first/sans-500-839be385.woff2"],
+	[600, "/fonts/first/sans-600-b14473d5.woff2"],
+	[700, "/fonts/first/sans-700-3d8a61d6.woff2"],
 ];

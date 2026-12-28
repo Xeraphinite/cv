@@ -3427,6 +3427,10 @@ html[lang] .cv-note .cv-note-number {
 	line-height: 1.4rem;
 }
 
+.cv-media-card-body > strong > span {
+	white-space: nowrap;
+}
+
 .cv-media-card-body > span {
 	color: rgb(255 255 255 / 85%);
 }
@@ -3478,8 +3482,8 @@ html[lang] .cv-note .cv-note-number {
 	}
 }
 
-/* The name card. It lies on a sheet of the page's own paper, and stays white
-   paper in the dark, like the portrait. */
+/* The name card. It lies on a sheet of the page's own paper. Its front stays
+   white paper in the dark, like the portrait, and its back is always black. */
 .cv-name-card-veil {
 	position: fixed;
 	inset: 0;
@@ -3494,7 +3498,6 @@ html[lang] .cv-note .cv-note-number {
 }
 
 .cv-name-card-stage {
-	--card: min(22.5rem, 100vw - 2.5rem, (100svh - 9.5rem) * 0.604);
 	position: fixed;
 	inset: 0;
 	z-index: 91;
@@ -3511,9 +3514,8 @@ html[lang] .cv-note .cv-note-number {
 
 /* It is handed over from below. */
 .cv-name-card {
-	width: var(--card);
+	width: min(22.5rem, 100vw - 2.5rem, (100svh - 9.5rem) * 0.604);
 	aspect-ratio: 360 / 596;
-	container-type: inline-size;
 	cursor: grab;
 	touch-action: pinch-zoom;
 	user-select: none;
@@ -3521,6 +3523,12 @@ html[lang] .cv-note .cv-note-number {
 	-webkit-tap-highlight-color: transparent;
 	perspective: 75rem;
 	animation: cv-name-card-hand 420ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.cv-name-card[data-shape="wide"] {
+	width: min(37.25rem, 100vw - 2.5rem, (100svh - 9.5rem) * 1.6556);
+	aspect-ratio: 596 / 360;
+	perspective: 110rem;
 }
 
 .cv-name-card:active {
@@ -3540,7 +3548,7 @@ html[lang] .cv-note .cv-note-number {
 	inset: 0;
 	overflow: hidden;
 	border-radius: 0.5rem;
-	background: #fff;
+	background: #fdfdfc url("/images/paper-day.webp") 0 0 / 32rem;
 	color: #1a1a1a;
 	box-shadow:
 		0 1px 2px rgb(0 0 0 / 8%),
@@ -3548,15 +3556,28 @@ html[lang] .cv-note .cv-note-number {
 }
 
 .dark .cv-name-card-face {
-	background: #e8e5de;
+	background-color: #e8e5de;
+	background-blend-mode: multiply;
 	box-shadow: 0 12px 36px rgb(0 0 0 / 40%);
 }
 
+.cv-name-card-face > canvas,
 .cv-name-card-face > svg,
-.cv-name-card-portrait,
 .cv-name-card-name,
 .cv-name-card-latin {
 	position: absolute;
+}
+
+.cv-name-card-face > canvas {
+	top: 0;
+	left: 0;
+	width: 100%;
+	opacity: 0;
+}
+
+.cv-name-card-face > canvas:is([data-printed], [role]) {
+	opacity: 1;
+	transition: opacity 300ms ease-out;
 }
 
 .cv-name-card-face > svg {
@@ -3596,26 +3617,24 @@ html[lang] .cv-note .cv-note-number {
 	width: 100%;
 }
 
-.cv-name-card-back {
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	padding: 10cqi 7.2cqi 5.5cqi;
+.cv-name-card-face.cv-name-card-back {
+	background: #1a1a1a;
 	transform: rotateY(180deg);
 	visibility: hidden;
-	--foreground: 0 0% 10%;
 }
 
-.cv-name-card-back ul {
-	display: grid;
-	gap: 4cqi;
-	font-size: 5.6cqi;
-	line-height: 1.4;
-	white-space: nowrap;
+/* Deeper than the dark page, or its edge is lost. */
+.dark .cv-name-card-face.cv-name-card-back {
+	background: #0c0c0b;
 }
 
-.cv-name-card-back .cv-model {
-	align-self: flex-end;
+/* At rest nothing is turned, so that every dot keeps its own pixels. */
+.cv-name-card-sheet[data-at-rest] > .cv-name-card-back {
+	transform: none;
+}
+
+.cv-name-card-back > canvas {
+	image-rendering: pixelated;
 }
 
 .cv-name-card-tools {
@@ -3623,7 +3642,6 @@ html[lang] .cv-note .cv-note-number {
 	justify-content: center;
 	width: 100%;
 	max-width: 26rem;
-	padding-inline: 0.5rem;
 }
 
 .cv-name-card-tool {
@@ -3634,11 +3652,12 @@ html[lang] .cv-note .cv-note-number {
 	gap: 0.3125rem;
 	min-height: 3.5rem;
 	border-radius: 0.75rem;
-	padding: 0.5rem 0.25rem;
+	padding-block: 0.5rem;
 	color: hsl(var(--foreground) / 0.8);
 	font-size: 0.875rem;
 	font-weight: 500;
 	line-height: 1.2;
+	word-break: keep-all;
 	touch-action: manipulation;
 	-webkit-tap-highlight-color: transparent;
 	transition:
@@ -3685,9 +3704,15 @@ html[lang] .cv-note .cv-note-number {
 	height: 1.375rem;
 }
 
-@media (max-width: 359px) {
+@media (max-width: 399px) {
 	.cv-name-card-tool {
 		font-size: 0.8125rem;
+	}
+}
+
+@media (max-width: 359px) {
+	.cv-name-card-tool {
+		font-size: 0.75rem;
 	}
 }
 

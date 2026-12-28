@@ -25,7 +25,7 @@ export async function generateMetadata({
 		localeTyped === appConfig.intl.defaultLocale ? "/" : `/${localeTyped}`;
 
 	const currentTitle = appConfig.site.namesByLocale[localeTyped];
-	const currentDescription = appConfig.site.namesByLocale[localeTyped];
+	const currentDescription = appConfig.site.descriptionsByLocale[localeTyped];
 
 	return {
 		metadataBase: new URL(appConfig.site.metadataBase),
@@ -72,7 +72,7 @@ export async function generateMetadata({
 			type: "profile",
 			locale: localeTyped,
 			alternateLocale: locales.filter((loc) => loc !== localeTyped),
-			siteName: "Keyou Zheng - Professional CV",
+			siteName: currentTitle,
 			images: [
 				{
 					url: "/icon.png",

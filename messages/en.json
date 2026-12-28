@@ -182,7 +182,7 @@
 	},
 	"card": {
 		"share": "Share my card",
-		"note": "Take it as a picture or as text.",
+		"note": "Lying or standing, both sides, to take with you.",
 		"title": "Name card",
 		"copyImage": "Copy image",
 		"copyText": "Copy text",
@@ -191,7 +191,11 @@
 		"flip": "Turn over",
 		"close": "Close",
 		"done": "Done",
-		"failed": "Did not work"
+		"failed": "Did not work",
+		"email": "Email",
+		"website": "Website",
+		"stand": "Portrait",
+		"lie": "Landscape"
 	},
 	"board": {
 		"title": "Guestbook",

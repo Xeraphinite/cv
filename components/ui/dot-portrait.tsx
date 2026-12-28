@@ -11,16 +11,7 @@ export const SIZE = 320;
  * zoom the browser would make some dots wider than others, so it is printed
  * again here with whole screen pixels for each dot.
  */
-export function DotPortrait({
-	src,
-	alt,
-	width = SIZE,
-}: {
-	src: string;
-	alt: string;
-	/** In CSS pixels. Another width gets fewer dots, not smaller ones. */
-	width?: number;
-}) {
+export function DotPortrait({ src, alt }: { src: string; alt: string }) {
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const [isPrinted, setIsPrinted] = useState(false);
 
@@ -34,7 +25,7 @@ export function DotPortrait({
 		const print = async () => {
 			const density = window.devicePixelRatio || 1;
 			const dot = Math.max(1, Math.floor(density + 0.4));
-			const size = Math.round((width * density) / dot);
+			const size = Math.round((SIZE * density) / dot);
 			if (size === SIZE) {
 				setIsPrinted(false);
 				return;
@@ -69,13 +60,13 @@ export function DotPortrait({
 			disposed = true;
 			window.removeEventListener("resize", update);
 		};
-	}, [src, width]);
+	}, [src]);
 
 	return (
 		<span
 			className="cv-dot-portrait"
 			data-printed={isPrinted || undefined}
-			style={{ "--portrait-size": `${width}px` } as React.CSSProperties}
+			style={{ "--portrait-size": `${SIZE}px` } as React.CSSProperties}
 		>
 			{/* biome-ignore lint/performance/noImgElement: its dots must not be resampled. */}
 			<img

@@ -5,7 +5,9 @@ type Localized = Record<SupportedLocale, string>;
 
 export interface MediaCardData {
 	title: Localized;
-	/** The artist of an album, or the director and year of a film. */
+	/** The year of a film, after its title. */
+	year?: number;
+	/** The artist of an album, or the director of a film. */
 	by: Localized;
 	/** A file in `public/images/media`. Run `pnpm optimize-images` after adding one. */
 	image: keyof typeof glows;
@@ -51,11 +53,8 @@ export const mediaCards: Record<string, MediaCardData> = {
 	},
 	"possible-love": {
 		title: { en: "Possible Love", zh: "可能的爱", ja: "もしもの愛" },
-		by: {
-			en: "Lee Chang-dong, 2026",
-			zh: "李沧东，2026",
-			ja: "イ・チャンドン、2026",
-		},
+		year: 2026,
+		by: { en: "Lee Chang-dong", zh: "李沧东", ja: "イ・チャンドン" },
 		image: "possible-love",
 		width: 400,
 		height: 593,
@@ -68,11 +67,8 @@ export const mediaCards: Record<string, MediaCardData> = {
 			zh: "All of a Sudden",
 			ja: "急に具合が悪くなる",
 		},
-		by: {
-			en: "Hamaguchi Ryusuke, 2026",
-			zh: "滨口龙介，2026",
-			ja: "濱口竜介、2026",
-		},
+		year: 2026,
+		by: { en: "Hamaguchi Ryusuke", zh: "滨口龙介", ja: "濱口竜介" },
 		image: "all-of-a-sudden",
 		width: 400,
 		height: 564,

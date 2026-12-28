@@ -23,14 +23,13 @@ export const siteQr: Record<Locale, { address: string; rows: string }> = {
 
 export const QR_SIZE = 25;
 
-/** The dark modules as one path, with a module as the unit. */
-export function qrPath(locale: Locale) {
+/** The rows of the code, with true for a dark module. */
+export function qrModules(locale: Locale) {
 	return siteQr[locale].rows
 		.split(" ")
-		.flatMap((row, y) =>
+		.map((row) =>
 			[...Number.parseInt(row, 16).toString(2).padStart(QR_SIZE, "0")].map(
-				(bit, x) => (bit === "1" ? `M${x} ${y}h1v1h-1z` : ""),
+				(bit) => bit === "1",
 			),
-		)
-		.join("");
+		);
 }

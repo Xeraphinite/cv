@@ -2,6 +2,7 @@
 
 ## Config And Routing
 - `lib/config/app-config.ts` is the centralized source for locales, metadata labels, and CV data source settings.
+- The website is named after the owner alone (`namesByLocale`). CV is the name of one page, not of the site. Do not add it to the name again.
 - Always pass `locale` to `NextIntlClientProvider` in locale layouts.
 - Active locales are `en`, `zh`, and `ja`; keep `yue` / `ko` files in the repo for future re-enable.
 - Locale routing uses `as-needed` prefixing: `en` is unprefixed, non-default locales are prefixed, and middleware locale auto-detection redirect is disabled.

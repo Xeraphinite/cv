@@ -18,7 +18,9 @@ const NameCardDialog = dynamic(loadDialog, { ssr: false });
 /** Hands over the owner's name card. Its code comes with the first interest. */
 export function ShareCard({ hero }: { hero: CVData["hero"] }) {
 	const t = useTranslations("card");
-	const email = useContacts().find(({ platform }) => platform === "email");
+	const contacts = useContacts();
+	const valueOf = (name: string) =>
+		contacts.find(({ platform }) => platform === name)?.value ?? "";
 	const button = useRef<HTMLButtonElement>(null);
 	const [open, setOpen] = useState(false);
 	const [wasOpened, setWasOpened] = useState(false);
@@ -51,7 +53,10 @@ export function ShareCard({ hero }: { hero: CVData["hero"] }) {
 			{wasOpened ? (
 				<NameCardDialog
 					hero={hero}
-					email={email?.value ?? ""}
+					contact={{
+						email: valueOf("email"),
+						github: valueOf("github").replace(/^.*github\.com\//, ""),
+					}}
 					open={open}
 					onOpenChange={setOpen}
 					onClosed={() => button.current?.focus({ preventScroll: true })}

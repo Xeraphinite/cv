@@ -63,7 +63,10 @@ export function MediaCard({
 						height={media.height}
 						unoptimized
 					/>
-					<strong>{media.title[locale]}</strong>
+					<strong>
+						{media.title[locale]}
+						{media.year ? <span> ({media.year})</span> : null}
+					</strong>
 					<span>{media.by[locale]}</span>
 					<p>
 						<Icon icon={PLACE_SIGNS[media.place]} aria-hidden="true" />

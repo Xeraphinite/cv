@@ -4,34 +4,31 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { useLocale, useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatedHanziSignature } from "@/components/sections/animated-hanzi-signature";
-import { BioMark, type BioMarkEffect } from "@/components/sections/bio-mark";
 import { LauraTitle } from "@/components/sections/laura-title";
-import { DotModel } from "@/components/ui/dot-model";
-import { DotPortrait } from "@/components/ui/dot-portrait";
 import { Icon } from "@/components/ui/icon";
-import { CARD, nameCardOf, PORTRAIT, QR } from "@/lib/name-card";
-import { drawNameCard } from "@/lib/name-card-image";
-import { qrPath } from "@/lib/site-qr";
+import { mountBack } from "@/lib/name-card/back";
+import { mountFront } from "@/lib/name-card/front";
+import { CARDS, nameCardOf, type Shape } from "@/lib/name-card/layout";
+import { drawNameCard } from "@/lib/name-card/picture";
 import type { CVData, Locale } from "@/lib/types/cv";
 import { useTurningCard } from "./use-turning-card";
 
-const percent = (value: number, whole: number) => `${(value / whole) * 100}%`;
-const across = (value: number) => percent(value, CARD.width);
-const down = (value: number) => percent(value, CARD.height);
-
 /** What the owner calls themself in the About text: `<BioMark effect="…">`. */
-function marksOf(bio = "") {
-	return Array.from(
-		bio.matchAll(/<BioMark effect="(\w+)">([^]*?)<\/BioMark>/g),
-		([, effect, text]) => ({
-			effect: effect as BioMarkEffect,
-			text: text.replace(/<[^>]+>|[\u200b\u2060]/g, ""),
-		}),
+const marksOf = (bio = "") =>
+	Array.from(bio.matchAll(/<BioMark[^>]*>([^]*?)<\/BioMark>/g), ([, text]) =>
+		text.replace(/<[^>]+>|[\u200b\u2060]/g, ""),
 	);
-}
+
+/** A lying card where there is room for it, and a standing one on a phone. */
+const shapeOfWindow = (): Shape =>
+	window.innerWidth >= 640 || window.innerWidth > window.innerHeight
+		? "wide"
+		: "tall";
 
 /** Quick, because a screenshot may come at any time. */
 const WRITING_MS = 1500;
+/** About the time that the card needs to turn. */
+const TURNING_MS = 450;
 
 type Outcome = "done" | "failed";
 
@@ -68,17 +65,18 @@ function Tool({
 
 /**
  * The owner's name card. It turns when it is dragged, and a tap shows its back.
- * The tools below make still copies of the front, as a picture or as text.
+ * The tools below make a still picture of the side that is up, and copy the text.
  */
 export default function NameCardDialog({
 	hero,
-	email,
+	contact,
 	open,
 	onOpenChange,
 	onClosed,
 }: {
 	hero: CVData["hero"];
-	email: string;
+	/** The address and the name on GitHub. */
+	contact: { email: string; github: string };
 	/** Puts the focus back where it came from. */
 	onClosed: () => void;
 	open: boolean;
@@ -98,7 +96,7 @@ export default function NameCardDialog({
 					}
 				>
 					<Dialog.Title className="sr-only">{t("title")}</Dialog.Title>
-					<Card hero={hero} email={email} />
+					<Card hero={hero} contact={contact} />
 					<Dialog.Close className="cv-name-card-close" aria-label={t("close")}>
 						<Icon icon="mingcute:close-line" />
 					</Dialog.Close>
@@ -108,49 +106,109 @@ export default function NameCardDialog({
 	);
 }
 
-function Card({ hero, email }: { hero: CVData["hero"]; email: string }) {
+function Card({
+	hero,
+	contact: { email, github },
+}: {
+	hero: CVData["hero"];
+	contact: { email: string; github: string };
+}) {
 	const t = useTranslations("card");
 	const locale = useLocale() as Locale;
+	const [shape, setShape] = useState(shapeOfWindow);
 	const card = useMemo(
-		() => nameCardOf(hero, email, locale),
-		[hero, email, locale],
+		() =>
+			nameCardOf(
+				hero,
+				{ email, github },
+				{ email: t("email"), website: t("website") },
+				locale,
+				shape,
+			),
+		[hero, email, github, t, locale, shape],
 	);
-	const { side, flip, sheet, figure, handlers } = useTurningCard();
+	const { side, flip, sheet, handlers } = useTurningCard();
+	const frame = useRef<HTMLDivElement>(null);
+	const net = useRef<HTMLCanvasElement>(null);
+	const boardCanvas = useRef<HTMLCanvasElement>(null);
+	const board = useRef<ReturnType<typeof mountBack>>(undefined);
 	const picture = useRef<Promise<Blob>>(undefined);
-	const [portraitWidth, setPortraitWidth] = useState<number>();
 	const [canSend, setCanSend] = useState(false);
-	const avatar = hero.avatar;
-	const fileName = `${card.latin.text.replace(/\s*\([^)]*\)/g, "").replaceAll(" ", "-")}.png`;
+	const fileName = [
+		card.latin.text.replace(/\s*\([^)]*\)/g, "").replaceAll(" ", "-"),
+		side === "back" && "back",
+	]
+		.filter(Boolean)
+		.join("-")
+		.concat(".png");
 
-	// Safari shares and copies only right after a tap, so the picture is ready
-	// before that.
 	useEffect(() => {
-		const drawing = drawNameCard(card, { avatar, locale });
+		const canvas = net.current;
+		const face = canvas?.parentElement;
+		return face ? mountFront(face, canvas, shape, locale) : undefined;
+	}, [shape, locale]);
+
+	useEffect(() => {
+		const canvas = boardCanvas.current;
+		const face = canvas?.parentElement;
+		if (!face) return;
+		const mounted = mountBack(face, canvas, shape, locale);
+		board.current = mounted;
+		return mounted.remove;
+	}, [shape, locale]);
+
+	// biome-ignore lint/correctness/useExhaustiveDependencies: a new shape has a new board.
+	useEffect(() => {
+		// The lines wait until the card has turned.
+		const timeout = window.setTimeout(
+			() => board.current?.run(side === "back"),
+			side === "back" ? TURNING_MS : 0,
+		);
+		return () => window.clearTimeout(timeout);
+	}, [side, shape, locale]);
+
+	// Safari shares and copies only right after a tap, so the picture of the side
+	// that is up is ready before that.
+	useEffect(() => {
+		let isOver = false;
+		const drawing = new Promise<void>((resolve) => {
+			window.setTimeout(resolve, side === "back" ? 2 * TURNING_MS : 0);
+		}).then(() => {
+			if (isOver) throw new Error("Another side is up");
+			return drawNameCard(card, side, locale);
+		});
 		picture.current = drawing;
 		drawing
 			.then((blob) => {
-				const files = [new File([blob], fileName, { type: blob.type })];
+				const files = [new File([blob], "card.png", { type: blob.type })];
 				setCanSend(
 					window.matchMedia("(pointer: coarse)").matches &&
 						(navigator.canShare?.({ files }) ?? false),
 				);
 			})
 			.catch(() => {});
-	}, [card, avatar, locale, fileName]);
+		return () => {
+			isOver = true;
+		};
+	}, [card, side, locale]);
 
-	// The portrait keeps whole pixels for its dots at any width of the card.
-	useEffect(() => {
-		const target = sheet.current;
-		if (!target) return;
-		const observer = new ResizeObserver(() => {
-			const density = window.devicePixelRatio || 1;
-			const dot = Math.max(1, Math.floor(density + 0.4));
-			const width = (target.offsetWidth * PORTRAIT.size) / CARD.width;
-			setPortraitWidth((Math.round((width * density) / dot) * dot) / density);
-		});
-		observer.observe(target);
-		return () => observer.disconnect();
-	}, [sheet]);
+	const turnShape = () => {
+		setShape(shape === "wide" ? "tall" : "wide");
+		const isCalm = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
+		const lean = shape === "wide" ? -14 : 14;
+		frame.current?.animate(
+			[
+				{
+					opacity: 0,
+					transform: isCalm ? "none" : `rotate(${lean}deg) scale(0.94)`,
+				},
+				{ opacity: 1, transform: "none" },
+			],
+			{ duration: 360, easing: "cubic-bezier(0.32, 0.72, 0, 1)" },
+		);
+	};
 
 	const blob = () => picture.current ?? Promise.reject(new Error("No picture"));
 
@@ -208,6 +266,19 @@ function Card({ hero, email }: { hero: CVData["hero"]; email: string }) {
 			}}
 		/>,
 		<Tool
+			key="shape"
+			icon={
+				shape === "wide"
+					? "mingcute:rectangle-vertical-line"
+					: "mingcute:rectangle-line"
+			}
+			label={t(shape === "wide" ? "stand" : "lie")}
+			onUse={() => {
+				turnShape();
+				return undefined;
+			}}
+		/>,
+		<Tool
 			key="flip"
 			icon="mingcute:refresh-1-line"
 			label={t("flip")}
@@ -218,26 +289,21 @@ function Card({ hero, email }: { hero: CVData["hero"]; email: string }) {
 		/>,
 	];
 
+	const { width, height } = CARDS[shape];
+	const across = (value: number) => `${(value / width) * 100}%`;
+	const down = (value: number) => `${(value / height) * 100}%`;
+
 	return (
 		<>
-			<div className="cv-name-card" {...handlers}>
-				<div ref={sheet} className="cv-name-card-sheet">
+			<div
+				ref={frame}
+				className="cv-name-card"
+				data-shape={shape}
+				{...handlers}
+			>
+				<div ref={sheet} className="cv-name-card-sheet" data-at-rest="">
 					<div className="cv-name-card-face" inert={side === "back"}>
-						<div
-							ref={figure}
-							className="cv-name-card-portrait"
-							style={{
-								left: across(PORTRAIT.x + PORTRAIT.size / 2),
-								top: down(PORTRAIT.y),
-								width: portraitWidth,
-								height: portraitWidth,
-								marginLeft: portraitWidth && -portraitWidth / 2,
-							}}
-						>
-							{portraitWidth ? (
-								<DotPortrait src={avatar} alt="" width={portraitWidth} />
-							) : null}
-						</div>
+						<canvas ref={net} aria-hidden="true" />
 						<div
 							className="cv-name-card-name"
 							style={{
@@ -267,7 +333,7 @@ function Card({ hero, email }: { hero: CVData["hero"]; email: string }) {
 							<LauraTitle text={card.latin.text} />
 						</div>
 						{/* biome-ignore lint/a11y/noSvgWithoutTitle: its texts are real text. */}
-						<svg viewBox={`0 0 ${CARD.width} ${CARD.height}`}>
+						<svg viewBox={`0 0 ${width} ${height}`}>
 							{card.lines.map((line) => {
 								const text = (
 									<text
@@ -281,34 +347,31 @@ function Card({ hero, email }: { hero: CVData["hero"]; email: string }) {
 										{line.text}
 									</text>
 								);
-								return line.key === "email" ? (
-									<a key={line.key} href={`mailto:${line.text}`}>
+								return line.href ? (
+									<a
+										key={line.key}
+										href={line.href}
+										{...(line.href.startsWith("http")
+											? { target: "_blank", rel: "noreferrer" }
+											: {})}
+									>
 										{text}
 									</a>
 								) : (
 									<g key={line.key}>{text}</g>
 								);
 							})}
-							<path
-								d={qrPath(locale)}
-								transform={`translate(${QR.x} ${QR.y}) scale(${QR.module})`}
-								shapeRendering="crispEdges"
-							/>
 						</svg>
 					</div>
 					<div
 						className="cv-name-card-face cv-name-card-back"
-						data-white-paper
 						inert={side === "front"}
 					>
-						<ul className="cv-locale-serif">
-							{marksOf(hero.bio).map(({ effect, text }) => (
-								<li key={effect}>
-									<BioMark effect={effect}>{text}</BioMark>
-								</li>
-							))}
-						</ul>
-						<DotModel scene="keycap" />
+						<canvas
+							ref={boardCanvas}
+							role="img"
+							aria-label={marksOf(hero.bio).join(locale === "en" ? ", " : "、")}
+						/>
 					</div>
 				</div>
 			</div>

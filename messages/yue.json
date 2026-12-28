@@ -182,7 +182,7 @@
 	},
 	"card": {
 		"share": "分享名片",
-		"note": "圖片同文字都可以複製走。",
+		"note": "橫版直版、正面背面，都可以攞走。",
 		"title": "名片",
 		"copyImage": "複製圖片",
 		"copyText": "複製文字",
@@ -191,7 +191,11 @@
 		"flip": "反轉",
 		"close": "關閉",
 		"done": "搞掂",
-		"failed": "唔成功"
+		"failed": "唔成功",
+		"email": "電郵",
+		"website": "網站",
+		"stand": "轉直版",
+		"lie": "轉橫版"
 	},
 	"board": {
 		"title": "留言板",

@@ -405,7 +405,7 @@ function fill(faces: Placed[], camera: Camera, { depth, face }: Buffers) {
 }
 
 // An 8 × 8 ordered screen, built by nesting the 2 × 2 one.
-const screen = Array.from({ length: 64 }, (_, i) => {
+export const screen = Array.from({ length: 64 }, (_, i) => {
 	let x = i % 8;
 	let y = i >> 3;
 	let value = 0;
@@ -465,6 +465,7 @@ export function measure(
 let buffers: Buffers = { depth: new Float32Array(0), face: new Int16Array(0) };
 let ink = new Float32Array(0);
 let cover = new Float32Array(0);
+let tones = new Float32Array(0);
 const shadow: Buffers = {
 	depth: new Float32Array(shadowSize ** 2),
 	face: new Int16Array(shadowSize ** 2),
@@ -477,12 +478,26 @@ export function render(
 	color: number,
 	pixels: Uint32Array,
 ) {
+	const { width } = view;
+	const amounts = shade(frame, view);
+	for (let at = 0; at < amounts.length; at++) {
+		const threshold = screen[((at / width) & 7) * 8 + ((at % width) & 7)];
+		pixels[at] = amounts[at] > threshold ? color : 0;
+	}
+}
+
+/**
+ * How much of each dot is printed, from 0 to 1, for a picture that is lit again
+ * before the screen decides. The next call uses the same array.
+ */
+export function shade(frame: Frame, view: View) {
 	const { width, height, span, center, pivot, dark } = view;
 	const size = width * height;
 	if (buffers.depth.length !== size) {
 		buffers = { depth: new Float32Array(size), face: new Int16Array(size) };
 		ink = new Float32Array(size);
 		cover = new Float32Array(size);
+		tones = new Float32Array(size);
 	}
 
 	const spin = turn("y", view.yaw);
@@ -652,18 +667,16 @@ export function render(
 	}
 
 	for (let at = 0; at < size; at++) {
-		const threshold = screen[((at / width) & 7) * 8 + ((at % width) & 7)];
-		const amount = !dark
+		tones[at] = !dark
 			? ink[at]
 			: frame.logo
 				? cover[at] * ink[at]
 				: cover[at] * Math.max(0, 1 - ink[at]) ** 1.6 * 0.97;
-		pixels[at] = amount > threshold ? color : 0;
 	}
+	return tones;
 }
 
 const cells = 72;
-const small = new Uint32Array(cells * cells);
 
 /**
  * How large a model looks, which its box does not say: a flat controller fills a
@@ -676,7 +689,7 @@ export function sight(frame: Frame, pitch: number, pivot: Vec, widest = frame) {
 	const room = measure(frame, pitch, pivot);
 	const span = Math.max(room.width, room.height) * 1.1;
 	const view = { span, center: room.middle, pivot, yaw: 0, pitch, dark: true };
-	render(frame, { ...view, width: cells, height: cells }, 1, small);
+	const lit = shade(frame, { ...view, width: cells, height: cells });
 
 	const edge: [number, number][] = [];
 	let solid = 0;
@@ -692,9 +705,7 @@ export function sight(frame: Frame, pitch: number, pivot: Vec, widest = frame) {
 			if (first < 0) first = x;
 			last = x;
 			solid++;
-			bright += frame.logo
-				? Math.min(1, ink[at])
-				: Math.max(0, 1 - ink[at]) ** 1.6 * 0.97;
+			bright += Math.min(1, lit[at]);
 		}
 		if (first < 0) continue;
 		edge.push([first, y], [last + 1, y], [first, y + 1], [last + 1, y + 1]);

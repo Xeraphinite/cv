@@ -5,7 +5,7 @@
 	"packageManager": "pnpm@10.10.0",
 	"scripts": {
 		"cv:pdf": "tsx scripts/build-cv.ts",
-		"cv:test": "tsx --test scripts/cv-typst.test.ts scripts/board.test.ts && node scripts/build-zh-font.mjs --check",
+		"cv:test": "tsx --test scripts/cv-typst.test.ts scripts/board.test.ts scripts/name-card.test.ts && node scripts/build-zh-font.mjs --check",
 		"fonts:build": "node scripts/build-zh-font.mjs",
 		"cv:layout": "node scripts/check-layout.mjs",
 		"dev": "node scripts/dev.mjs",

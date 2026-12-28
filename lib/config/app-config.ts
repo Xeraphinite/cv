@@ -2,9 +2,14 @@ export const appConfig = {
 	site: {
 		metadataBase: "https://keyzh.pages.dev",
 		namesByLocale: {
-			en: "Keyou Zheng - CV",
-			zh: "郑恪悠 - 简历",
-			ja: "鄭恪悠 - 履歴書",
+			en: "Keyou Zheng",
+			zh: "郑恪悠",
+			ja: "鄭恪悠",
+		} as const,
+		descriptionsByLocale: {
+			en: "Keyou (Key) Zheng, Laboratory of Media Dynamics, Hokkaido University. News, papers, skills and trivia.",
+			zh: "郑恪悠，北海道大学 Laboratory of Media Dynamics。这里有新闻、论文、技能和冷知识。",
+			ja: "鄭恪悠、北海道大学 Laboratory of Media Dynamics。ニュース、論文、スキル、トリビアを載せています。",
 		} as const,
 	},
 	intl: {

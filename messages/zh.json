@@ -182,7 +182,7 @@
 	},
 	"card": {
 		"share": "分享名片",
-		"note": "图片和文字都可以复制走。",
+		"note": "横版竖版、正面背面，都可以带走。",
 		"title": "名片",
 		"copyImage": "复制图片",
 		"copyText": "复制文字",
@@ -191,7 +191,11 @@
 		"flip": "翻面",
 		"close": "关闭",
 		"done": "好了",
-		"failed": "没有成功"
+		"failed": "没有成功",
+		"email": "邮箱",
+		"website": "网站",
+		"stand": "换竖版",
+		"lie": "换横版"
 	},
 	"board": {
 		"title": "留言板",

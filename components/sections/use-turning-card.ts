@@ -16,16 +16,13 @@ const DAMPING = 17;
 const TURN = 0.55;
 const LEAN = 0.18;
 const MOST_LEAN = 22;
-/** How far the card leans towards a mouse that only passes over it. */
-const REGARD = 8;
-/** The portrait stands a little in front of the paper, in pixels per degree. */
-const DEPTH = 0.22;
 const TAP_PX = 6;
+/** A finger that stays longer looks at the card and does not turn it. */
+const TAP_MS = 350;
 /** How much of a throw counts, in milliseconds of its speed. */
 const THROW_MS = 160;
-/** What is turned by itself, and what a tap is for. A link can still be pulled. */
-const OWN_DRAG = ".cv-model";
-const OWN_TAP = "a, .cv-bio-mark";
+/** What a tap is for. A link can still be pulled. */
+const OWN_TAP = "a";
 
 const isStill = () =>
 	window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -33,7 +30,6 @@ const isStill = () =>
 /** Turns a card with two sides by hand. The angles are in degrees. */
 export function useTurningCard() {
 	const sheet = useRef<HTMLDivElement>(null);
-	const figure = useRef<HTMLDivElement>(null);
 	const [side, setSide] = useState<"front" | "back">("front");
 	const state = useRef({
 		angle: { x: 0, y: 0 },
@@ -49,6 +45,7 @@ export function useTurningCard() {
 					from: { x: number; y: number };
 					angle: { x: number; y: number };
 					last: { x: number; time: number };
+					since: number;
 					/** Degrees for each millisecond. */
 					speed: number;
 					moved: boolean;
@@ -61,8 +58,7 @@ export function useTurningCard() {
 	const paint = () => {
 		const { angle, half, drag } = state.current;
 		const lean = angle.y - half * 180;
-		const atRest =
-			!drag && Math.abs(lean) < 0.01 && Math.abs(angle.x) < 0.01 && !(half % 2);
+		const atRest = !drag && Math.abs(lean) < 0.01 && Math.abs(angle.x) < 0.01;
 		if (sheet.current) {
 			// Not every browser hides the back of a face by itself.
 			const isFront = Math.cos((angle.y * Math.PI) / 180) >= 0;
@@ -73,11 +69,7 @@ export function useTurningCard() {
 			sheet.current.style.transform = atRest
 				? ""
 				: `rotateX(${angle.x}deg) rotateY(${angle.y}deg)`;
-		}
-		if (figure.current) {
-			const shift = Math.max(-30, Math.min(30, lean)) * DEPTH;
-			figure.current.style.transform =
-				atRest || half % 2 ? "" : `translateX(${shift}px)`;
+			sheet.current.toggleAttribute("data-at-rest", atRest);
 		}
 	};
 
@@ -130,7 +122,11 @@ export function useTurningCard() {
 		if (!drag || drag.id !== event.pointerId) return;
 		state.current.drag = undefined;
 		if (!drag.moved) {
-			if (!isTap || (event.target as Element).closest(OWN_TAP)) return settle();
+			const isLook =
+				event.pointerType !== "mouse" && event.timeStamp - drag.since > TAP_MS;
+			if (!isTap || isLook || (event.target as Element).closest(OWN_TAP)) {
+				return settle();
+			}
 			const box = event.currentTarget.getBoundingClientRect();
 			flip(event.clientX < box.left + box.width / 2 ? -1 : 1);
 			return;
@@ -146,7 +142,6 @@ export function useTurningCard() {
 	const handlers = {
 		onPointerDown(event: PointerEvent<HTMLDivElement>) {
 			if (event.button !== 0 || state.current.drag) return;
-			if ((event.target as Element).closest(OWN_DRAG)) return;
 			const current = state.current;
 			cancelAnimationFrame(current.frame);
 			current.frame = 0;
@@ -155,6 +150,7 @@ export function useTurningCard() {
 				from: { x: event.clientX, y: event.clientY },
 				angle: { ...current.angle },
 				last: { x: event.clientX, time: event.timeStamp },
+				since: event.timeStamp,
 				speed: 0,
 				moved: false,
 			};
@@ -162,19 +158,7 @@ export function useTurningCard() {
 		onPointerMove(event: PointerEvent<HTMLDivElement>) {
 			const current = state.current;
 			const { drag } = current;
-			if (!drag) {
-				if (event.pointerType !== "mouse" || isStill()) return;
-				const box = event.currentTarget.getBoundingClientRect();
-				const x = (event.clientX - box.left) / box.width - 0.5;
-				const y = (event.clientY - box.top) / box.height - 0.5;
-				current.goal = {
-					x: -y * REGARD,
-					y: current.half * 180 + x * REGARD * 2,
-				};
-				settle();
-				return;
-			}
-			if (drag.id !== event.pointerId) return;
+			if (drag?.id !== event.pointerId) return;
 			const x = event.clientX - drag.from.x;
 			const y = event.clientY - drag.from.y;
 			if (!drag.moved && Math.hypot(x, y) < TAP_PX) return;
@@ -209,5 +193,5 @@ export function useTurningCard() {
 		},
 	};
 
-	return { side, flip, sheet, figure, handlers };
+	return { side, flip, sheet, handlers };
 }
