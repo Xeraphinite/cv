@@ -69,8 +69,7 @@ async function count(now: number): Promise<Visits> {
 	// Whole days, so that no visit is counted in two spans.
 	const oldest = Math.ceil((now - limits.notOlderThan * 1000) / DAY) * DAY;
 	const since = Math.max(COUNTED_SINCE, oldest);
-	const span =
-		Math.max(1, Math.floor((limits.maxDuration * 1000) / DAY)) * DAY;
+	const span = Math.max(1, Math.floor((limits.maxDuration * 1000) / DAY)) * DAY;
 	const spans: string[] = [];
 	for (let start = since; start < now; start += span) {
 		const from = new Date(start).toISOString();
@@ -95,18 +94,33 @@ async function count(now: number): Promise<Visits> {
 	};
 }
 
-/** Nothing without the read-only token, and the last known count on trouble. */
-export async function getVisits(): Promise<Visits | null> {
-	if (!process.env.CF_ANALYTICS_TOKEN || !process.env.CF_ACCOUNT_ID) {
-		return null;
+/**
+ * Nothing without the read-only token, and the last known count on trouble.
+ * `state` says which, without the IDs that an error may quote.
+ */
+export async function getVisits(): Promise<{
+	visits: Visits | null;
+	state: string;
+}> {
+	const missing = ["CF_ANALYTICS_TOKEN", "CF_ACCOUNT_ID"].filter(
+		(name) => !process.env[name],
+	);
+	if (missing.length) {
+		return { visits: null, state: `missing ${missing.join(" and ")}` };
 	}
+	let state = "counted";
 	const now = Date.now();
 	if (!latest || now - latest.at > FRESH_FOR) {
 		try {
 			latest = { at: now, value: await count(now) };
 		} catch (error) {
-			console.error("Visits:", error instanceof Error ? error.message : error);
+			const reason = error instanceof Error ? error.message : String(error);
+			console.error("Visits:", reason);
+			state = reason
+				.replace(/[0-9a-f-]{16,}/gi, "…")
+				.replace(/[^\x20-\x7e]/g, "")
+				.slice(0, 160);
 		}
 	}
-	return latest?.value ?? null;
+	return { visits: latest?.value ?? null, state };
 }
