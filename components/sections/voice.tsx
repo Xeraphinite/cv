@@ -16,7 +16,7 @@ const TAP_DURATION_MS = 2600;
 const PAUSE_MS = 180;
 
 const recordings = new Map<string, Promise<string>>();
-/** Ends the name that sounds now, so that two never speak at once. */
+/** Ends the last name and puts its reading away, so that only one speaks. */
 let hush: (() => void) | undefined;
 
 /**
@@ -62,7 +62,6 @@ export function useVoice(audio: string) {
 
 	const speak = async () => {
 		hush?.();
-		window.clearTimeout(timeout.current);
 		setIsTapped(true);
 		timeout.current = window.setTimeout(
 			() => setIsTapped(false),
@@ -77,9 +76,12 @@ export function useVoice(audio: string) {
 			isOver = true;
 			player.pause();
 			setPart(undefined);
-			if (hush === end) hush = undefined;
 		};
-		hush = end;
+		hush = () => {
+			end();
+			window.clearTimeout(timeout.current);
+			setIsTapped(false);
+		};
 		stop.current = end;
 
 		try {

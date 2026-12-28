@@ -782,7 +782,12 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 .cv-hand-origin {
 	padding: 0.0625rem 0.25rem;
 	border-radius: 0.25rem;
-	background: hsl(var(--background));
+	/* The mean colour of the paper with its grain, so that no edge shows. */
+	background: #f9f9f9;
+}
+
+.dark :is(.cv-spoken-reading, .cv-hand-origin) {
+	background: #22201f;
 }
 
 /* Out of the flow, so that the line keeps its place when it appears. */
