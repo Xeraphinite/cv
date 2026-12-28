@@ -136,7 +136,10 @@ export function PublicationsSection({
 
 			return (
 				<Fragment key={author}>
-					{startsGap ? <span className="sm:hidden">… </span> : null}
+					{/* The Chinese face would lift the dots to the middle of the line. */}
+					{startsGap ? (
+						<span className="font-en-serif sm:hidden">… </span>
+					) : null}
 					<span
 						className={cn(
 							"whitespace-nowrap",

@@ -44,7 +44,7 @@ const breaksInside = (name: string) =>
 	CJK.test(name) && (/[ \u200b]/.test(name) || name.length > 11);
 /** Notes and pictures have no words of their own in the sentence. */
 const SILENT = new Set(["SideNote", "Flag"]);
-const BOXES = new Set(["SpokenName", "HandName"]);
+const BOXES = new Set(["SpokenName", "HandName", "Say"]);
 
 const isElement = (node: Node) =>
 	node.type === "element" || node.type.startsWith("mdxJsx");

@@ -60,4 +60,4 @@
 
 ---
 
-念我名字、用各种语言打招呼的是俊达萌（ずんだもん），来自[东北俊子与俊达萌企划](https://zunko.jp/)：日语是 VOICEVOX:ずんだもん，其他语言是 Voiceger:Zundamon，小图标照着官方立绘重新画成。地图来自 [OpenStreetMap](https://www.openstreetmap.org/copyright) 和 [CARTO](https://carto.com/attribution/)，国旗来自 [Twemoji](https://github.com/jdecked/twemoji)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），PDF 里的中文和日文用的是 MiSans。用到的字体、图标和软件，连同许可原文，都在[这份清单](/licenses.txt)里。
+念我名字、用各种语言打招呼、念 Kick 里那几个词的是俊达萌（ずんだもん），来自[东北俊子与俊达萌企划](https://zunko.jp/)：日语是 VOICEVOX:ずんだもん，潮汕话和闽南语也是，用日语音节拼成，其他语言是 Voiceger:Zundamon，小图标照着官方立绘重新画成。地图来自 [OpenStreetMap](https://www.openstreetmap.org/copyright) 和 [CARTO](https://carto.com/attribution/)，国旗来自 [Twemoji](https://github.com/jdecked/twemoji)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），PDF 里的中文和日文用的是 MiSans。用到的字体、图标和软件，连同许可原文，都在[这份清单](/licenses.txt)里。

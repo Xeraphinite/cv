@@ -387,7 +387,7 @@ description = "一个讲究节奏精准度和玩法机制的爱好。"
 [making]
 
 [[making.items]]
-text = '''我正在做一个韩语学习软件，叫 <Toy show="kick" sign="한">Kick</Toy>（킥），思路是用好你已有的 prior。会普通话、粤语或日语的人，本来就能猜出不少韩语词：比如「学生」，粤语念 hok6 saang1，韩语念 haksaeng（학생）。生词先写成汉字，上面标着韩文，越熟汉字越少。'''
+text = '''我正在做一个韩语学习软件，叫 <Toy show="kick" sign="한">Kick</Toy>（킥），思路是用好你已有的 prior。会普通话、粤语或日语的人，本来就能猜出不少韩语词：比如「学生」，普通话念 <Say lang="zh-CN" word="学生" audio="/audio/student-zh.txt">xuésheng</Say>，粤语念 <Say lang="yue" word="學生" audio="/audio/student-yue.txt">hok6 saang1</Say>，日语念 <Say lang="ja" word="学生" audio="/audio/student-ja.txt">gakusei</Say>，韩语念 <Say lang="ko" word="학생" audio="/audio/student-ko.txt">haksaeng</Say>（학생）。生词先写成汉字，上面标着韩文，越熟汉字越少。'''
 
 [toolbox]
 

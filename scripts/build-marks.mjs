@@ -188,8 +188,7 @@ async function character(text) {
 			`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 -9 80 80">${rects.join("")}${circle}</svg>`,
 		);
 	}
-	// So many strokes run together when they are bold.
-	const weight = text === "漢" ? "Regular" : "Bold";
+	const weight = "Bold";
 	const image = sharp({
 		text: {
 			text,
@@ -215,7 +214,9 @@ const marks = {};
 for (const name of [
 	...find(/<Skill name="([^"]+)"/g),
 	...find(/<Toy show="[^"]+" sign="([^"]+)"/g),
-	"漢",
+	"加",
+	"か",
+	"가",
 ]) {
 	marks[name] = await (icons[name]
 		? trace(icons[name])

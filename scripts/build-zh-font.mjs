@@ -57,6 +57,17 @@ for (const file of [
 	}
 }
 
+// How long ago something was, which the browser says in its own words.
+const ago = new Intl.RelativeTimeFormat("zh", { numeric: "auto" });
+for (const unit of ["minute", "hour", "day", "week", "month", "year"]) {
+	for (const count of [0, -1, -2, -9]) {
+		for (const char of ago.format(count, unit)) {
+			if (/\p{Script=Han}/u.test(char)) wanted.add(char);
+			sans.add(char);
+		}
+	}
+}
+
 // Everything written in the margin, in three languages: notes, the facts of
 // papers and patents, and the dates of the statements.
 const notes = new Set("、。，：；（）？！「」…—");
@@ -116,7 +127,7 @@ const firstSans = [
 const firstDir = "public/fonts/first";
 const firstModule = "app/fonts/first.generated.ts";
 const firstKey = createHash("sha256")
-	.update(JSON.stringify([firstSong, firstSans]))
+	.update(JSON.stringify([firstSong, firstSans, "400-700"]))
 	.digest("hex")
 	.slice(0, 16);
 const firstIsCurrent =
@@ -240,11 +251,13 @@ if (!firstIsCurrent) {
 		return `/fonts/first/${file}`;
 	};
 	const song = cut("song", await original(kingHwa), firstSong);
-	const sans = [500, 600, 700].map((weight, index) => [
+	// All four: without its own weight a text takes the next one for the characters
+	// in these files, and the right one for the others.
+	const sans = [400, 500, 600, 700].map((weight, index) => [
 		weight,
 		cut(
 			`sans-${weight}`,
-			join("scripts/fonts", frexFiles[index + 1]),
+			join("scripts/fonts", frexFiles[index]),
 			firstSans,
 			"--name-IDs=*",
 		),

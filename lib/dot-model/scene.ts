@@ -14,6 +14,13 @@ export interface Scene {
 	widest?: number;
 	/** Restart on every visit and always play to the end. */
 	once?: boolean;
+	/** For a block with something to read on each side. */
+	sides?: {
+		/** They stand around it at equal angles, counted to the right. */
+		count: number;
+		/** The side that is turned to the front while the clock runs. */
+		at: (clock: number) => number;
+	};
 }
 
 /** Bare paper in any light. */

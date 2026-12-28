@@ -385,7 +385,7 @@ description = "タイミングの正確さとゲーム性を楽しむ趣味。"
 [making]
 
 [[making.items]]
-text = '''<Toy show="kick" sign="한">Kick</Toy>（킥）という韓国語学習アプリを作っています。すでに持っている prior（予備知識）を活かす、という発想です。普通話、広東語、日本語が分かる人なら、韓国語の単語もかなり推測できます。たとえば「学生」は、広東語で hok6 saang1、韓国語で haksaeng（학생）です。新しい単語は漢字で書かれ、上にハングルが付きます。慣れるほど、漢字は減っていきます。'''
+text = '''<Toy show="kick" sign="한">Kick</Toy>（킥）という韓国語学習アプリを作っています。すでに持っている prior（予備知識）を活かす、という発想です。普通話、広東語、日本語が分かる人なら、韓国語の単語もかなり推測できます。たとえば「学生」は、普通話で <Say lang="zh-CN" word="学生" audio="/audio/student-zh.txt">xuésheng</Say>、広東語で <Say lang="yue" word="學生" audio="/audio/student-yue.txt">hok6 saang1</Say>、日本語で <Say lang="ja" word="学生" audio="/audio/student-ja.txt">gakusei</Say>、韓国語で <Say lang="ko" word="학생" audio="/audio/student-ko.txt">haksaeng</Say>（학생）です。新しい単語は漢字で書かれ、上にハングルが付きます。慣れるほど、漢字は減っていきます。'''
 
 [toolbox]
 

@@ -21,8 +21,12 @@ export interface Model {
 	show: (create: () => Scene) => void;
 	/** Run or rest the scene, as if the pointer were on the model. */
 	play: (on: boolean) => void;
+	/** Hold one of its sides to the front, or let it go back to the first. */
+	face: (side?: number) => void;
 	remove: () => void;
 }
+
+const wholeTurn = Math.PI * 2;
 
 const near = (value: number, goal: number) => Math.abs(value - goal) < 0.002;
 
@@ -73,6 +77,7 @@ export function mountModel(
 	let request = 0;
 	let before = 0;
 	let tap = 0;
+	let held: number | undefined;
 	let previous: Uint32Array | undefined;
 	let changed = 0;
 	let isBlank = true;
@@ -143,6 +148,13 @@ export function mountModel(
 		handle.setAttribute("aria-valuetext", `${value}°`);
 	};
 
+	/** Rests with a side to the front, the short way round from the first one. */
+	const turnTo = (side: number) => {
+		const count = scene.sides?.count ?? 1;
+		const steps = side > count / 2 ? side - count : side;
+		yawRest = (Math.round(yawRest / wholeTurn) - steps / count) * wholeTurn;
+	};
+
 	const step = (now: number) => {
 		// The first frame can carry a time from just before it was requested.
 		const seconds = Math.min(0.04, Math.max(0, now - before) / 1000);
@@ -164,6 +176,11 @@ export function mountModel(
 			} else {
 				clock = next;
 			}
+		}
+
+		// Once a hand has turned it, it stays there until the pointer leaves.
+		if (scene.sides && active && !finished && !grabbed && held === undefined) {
+			turnTo(scene.sides.at(clock));
 		}
 
 		if (!grabbed) {
@@ -209,6 +226,10 @@ export function mountModel(
 		if (on !== active) {
 			active = on;
 			finished = on ? false : finished;
+			if (scene.sides && !on) {
+				turnTo(held ?? 0);
+				announce(yawRest);
+			}
 			wake();
 		}
 	};
@@ -223,9 +244,20 @@ export function mountModel(
 		}
 		wake();
 	};
+	const face = (side?: number) => {
+		if (side === held) return;
+		held = side;
+		turnTo(side ?? 0);
+		announce(yawRest);
+		wake();
+	};
+	const restLater = () => {
+		window.clearTimeout(tap);
+		tap = window.setTimeout(() => play(false), tapRun);
+	};
 	const playForTap = () => {
 		play(true);
-		tap = window.setTimeout(() => play(false), tapRun);
+		restLater();
 	};
 
 	const fit = () => {
@@ -269,6 +301,7 @@ export function mountModel(
 	let lastY = 0;
 	let lastTime = 0;
 	let travelled = 0;
+	let released = 0;
 	handle.addEventListener(
 		"pointerdown",
 		(event) => {
@@ -317,14 +350,16 @@ export function mountModel(
 			return;
 		}
 		grabbed = false;
+		released = event.timeStamp;
 		delete handle.dataset.grabbed;
 		if (event.timeStamp - lastTime > 90) {
 			yawSpeed = 0;
 		}
 		yawSpeed = Math.min(14, Math.max(-14, yawSpeed));
 		// A throw may carry the model through whole turns before it settles.
-		const turn = Math.PI * 2;
-		if (calm.matches) {
+		const turn = wholeTurn / (scene.sides?.count ?? 1);
+		if (scene.sides && travelled > 6) finished = true;
+		if (calm.matches && !scene.sides) {
 			// Swinging back is motion, so the model stays where it was left.
 			yawRest = yaw;
 			pitchRest = pitch;
@@ -349,7 +384,13 @@ export function mountModel(
 	);
 	handle.addEventListener(
 		"pointerleave",
-		(event) => event.pointerType !== "touch" && play(false),
+		(event) => {
+			if (event.pointerType === "touch") return;
+			// The hand let go beside the block. Leave time to read the new side.
+			const isThrown = travelled > 6 && event.timeStamp - released < 100;
+			if (scene.sides && isThrown) restLater();
+			else play(false);
+		},
 		{ signal },
 	);
 	handle.addEventListener(
@@ -361,7 +402,7 @@ export function mountModel(
 		"blur",
 		() => {
 			if (!calm.matches) {
-				yawRest = Math.round(yawRest / (Math.PI * 2)) * Math.PI * 2;
+				yawRest = Math.round(yawRest / wholeTurn) * wholeTurn;
 				pitchRest = restPitch;
 				announce(yawRest);
 			}
@@ -374,11 +415,13 @@ export function mountModel(
 		"keydown",
 		(event) => {
 			if (!turns) return;
-			const quarter = Math.PI / 12;
+			// The left key shows what is on the left of a block with sides.
+			const turn = scene.sides ? -wholeTurn / scene.sides.count : Math.PI / 12;
+			if (scene.sides) finished = true;
 			if (event.key === "ArrowLeft") {
-				yawRest -= quarter;
+				yawRest -= turn;
 			} else if (event.key === "ArrowRight") {
-				yawRest += quarter;
+				yawRest += turn;
 			} else if (event.key === "ArrowUp") {
 				pitchRest = Math.min(1.2, pitchRest + 0.15);
 			} else if (event.key === "ArrowDown") {
@@ -424,5 +467,5 @@ export function mountModel(
 		window.clearTimeout(tap);
 		cancelAnimationFrame(request);
 	};
-	return { show, play, remove };
+	return { show, play, face, remove };
 }

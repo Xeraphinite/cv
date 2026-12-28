@@ -61,6 +61,8 @@ interface DotModelProps {
 	scene: SceneName;
 	/** Play or rest from outside, for example while a word in the text is pointed at. */
 	playing?: boolean;
+	/** The side of a block that a word in the text asks for. */
+	side?: number;
 	className?: string;
 }
 
@@ -68,13 +70,14 @@ interface DotModelProps {
  * A small solid printed in ink dots. Point at it to play, drag to turn it.
  * When `scene` changes, one model dissolves into the next.
  */
-export function DotModel({ scene, playing, className }: DotModelProps) {
+export function DotModel({ scene, playing, side, className }: DotModelProps) {
 	const t = useTranslations("models");
 	const handle = useRef<HTMLDivElement>(null);
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const model = useRef<Model>(undefined);
 	const shown = useRef(scene);
 	const requested = useRef(playing);
+	const asked = useRef(side);
 	const registry = useRef<typeof import("@/lib/dot-model").scenes>(undefined);
 
 	useEffect(() => {
@@ -94,6 +97,7 @@ export function DotModel({ scene, playing, className }: DotModelProps) {
 					if (disposed) return;
 					registry.current = scenes;
 					model.current = mountModel(target, surface, scenes[shown.current]);
+					model.current?.face(asked.current);
 					if (requested.current || target.matches(":focus-visible, :hover")) {
 						model.current?.play(true);
 					}
@@ -116,6 +120,11 @@ export function DotModel({ scene, playing, className }: DotModelProps) {
 		shown.current = scene;
 		if (registry.current) model.current?.show(registry.current[scene]);
 	}, [scene]);
+
+	useEffect(() => {
+		asked.current = side;
+		model.current?.face(side);
+	}, [side]);
 
 	useEffect(() => {
 		requested.current = playing;

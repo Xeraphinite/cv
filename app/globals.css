@@ -885,6 +885,28 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	opacity: 1;
 }
 
+/* A word in its own script, in the letters of that language. */
+.cv-said > .cv-spoken-reading {
+	/* As high as the line above, so that no half letters look out. */
+	padding-top: 0.45em;
+	font-size: 0.85em;
+	font-weight: 500;
+	line-height: 1.2;
+}
+
+.cv-said > .cv-spoken-reading:lang(zh),
+.cv-said > .cv-spoken-reading:lang(yue) {
+	@apply font-zh-sans;
+}
+
+.cv-said > .cv-spoken-reading:lang(ja) {
+	@apply font-ja-sans;
+}
+
+.cv-said > .cv-spoken-reading:lang(ko) {
+	@apply font-ko-sans;
+}
+
 @media (hover: hover) {
 	.cv-spoken-name:hover .cv-spoken-reading {
 		opacity: 1;
@@ -3558,6 +3580,19 @@ html[lang] .cv-note .cv-note-number {
 		hsl(var(--foreground)) 9%
 	);
 	box-shadow: 0 8px 28px rgb(0 0 0 / 40%);
+}
+
+/* It is in another language than the page, and so are its letters. */
+.cv-language-hint.cv-language-hint:lang(en) {
+	@apply font-en-sans;
+}
+
+.cv-language-hint.cv-language-hint:lang(zh) {
+	@apply font-zh-sans;
+}
+
+.cv-language-hint.cv-language-hint:lang(ja) {
+	@apply font-ja-sans;
 }
 
 .cv-language-hint p {

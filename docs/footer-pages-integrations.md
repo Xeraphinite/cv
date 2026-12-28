@@ -40,7 +40,7 @@
 
 ## Language Of A First Visit
 - `components/layout/language-hint.tsx` lays one slip of paper at the top of the page (at the bottom a hand covers it on a phone) when the browser asks for another language of the site (`lib/preferred-locale.ts`). The time zone decides only if the browser asks for none of them.
-- It is written in the language it offers (`lib/language-hint.json`), leads to the same page, is shown once, and sends nothing. Nobody is redirected.
+- It is written in the language it offers (`lib/language-hint.json`), in the letters of that language and not of the page, leads to the same page, is shown once, and sends nothing. Nobody is redirected.
 
 ## Analytics And Artifacts
 - Visitors are counted by Cloudflare Web Analytics, which is switched on for the Pages project in the Cloudflare dashboard. The code holds no script for it. It needs no cookie and no storage.

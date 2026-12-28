@@ -23,13 +23,13 @@ import { New } from "@/components/ui/new-mark";
 import type { SupportedLocale } from "@/lib/config/app-config";
 import { mediaCards } from "@/lib/media-cards";
 import { markNames, readMark } from "@/lib/dot-model/marks";
-import { KEPT_IN_READER } from "@/lib/reader";
+import { KEPT_IN_READER, LEFT_OUT_OF_READER } from "@/lib/reader";
 import { prepareSpeech, speak } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import signs from "@/lib/skill-icons.generated.json";
 import type { ModelTexts as ModelTextsData } from "@/lib/types/cv";
 import { SkillItemBadge, type SkillItemBadgeData } from "./skill-item-badge";
-import { Zundamon } from "./voice";
+import { useVoice, Zundamon } from "./voice";
 
 const TAP_DURATION_MS = 2600;
 /** Long enough to move on to the next name without a detour. */
@@ -51,18 +51,28 @@ const PLACES: Record<string, "left" | "wide" | "low" | "large" | "row"> = {
 interface GreetingText {
 	lang: string;
 	text: string;
-	/** Zundamon says it. Her voice has no Teochew and no Hokkien. */
-	audio?: string;
+	/** Zundamon says it. Teochew and Hokkien are put together from Japanese syllables. */
+	audio: string;
 }
 /** "Have you eaten?", and in Teochew "Come and have tea!" */
 const GREETINGS: Record<string, GreetingText> = {
 	noodles: { lang: "zh-CN", text: "吃了吗？", audio: "/audio/eaten-zh.txt" },
 	dimsum: { lang: "yue", text: "食咗饭未呀？", audio: "/audio/eaten-yue.txt" },
-	gongfu: { lang: "nan", text: "来食茶！" },
+	gongfu: {
+		lang: "nan",
+		text: "来食茶！",
+		audio: "/audio/eaten-teochew.txt",
+	},
 	sushi: { lang: "ja", text: "ご飯食べた？", audio: "/audio/eaten-ja.txt" },
 	bibimbap: { lang: "ko", text: "밥 먹었어?", audio: "/audio/eaten-ko.txt" },
-	zongzi: { lang: "nan", text: "食饱未？" },
+	zongzi: {
+		lang: "nan",
+		text: "食饱未？",
+		audio: "/audio/eaten-hokkien.txt",
+	},
 };
+/** The side of the Kick model that has the script of a language (`kick.ts`). */
+const SIDES: Record<string, number> = { ko: 0, ja: 1, "zh-CN": 2, yue: 2 };
 /** On a phone some models stand in a row, and a name plays its own one there. */
 const ROWS: Record<string, string[]> = { arcade: ["popn", "arcade", "decks"] };
 
@@ -94,6 +104,8 @@ const useIsPhone = () =>
 interface Stage {
 	/** Puts the scenes of a name on the stage, or plays what is there. */
 	show: (scenes?: string[]) => void;
+	/** Turns the model to the script of a language. */
+	face: (lang: string) => void;
 	/** Goes back to the scene that stands for the whole text. */
 	rest: (delay?: number) => void;
 	/** Says what stands beside the scene, if there is a recording of it. */
@@ -270,7 +282,58 @@ function Skill({
 	);
 }
 
-const COMPONENTS: MDXComponents = { Toy, Skill, New };
+/**
+ * A word of another language that Zundamon says:
+ * `<Say lang="ko" word="학생" audio="/audio/student-ko.txt">haksaeng</Say>`.
+ * The text has it in Latin letters. Pointing at it shows how it is written, and
+ * turns the model to that script.
+ */
+function Say({
+	audio,
+	children,
+	lang,
+	word,
+}: {
+	audio: string;
+	children: string;
+	lang: string;
+	word: string;
+}) {
+	const stage = useContext(StageContext);
+	const { voice } = useVoice(audio);
+
+	return (
+		<span
+			{...voice}
+			className="cv-spoken-name cv-said cv-word cv-locale-sans font-medium"
+			onPointerEnter={(event) => {
+				voice.onPointerEnter();
+				if (event.pointerType === "mouse") stage?.face(lang);
+			}}
+			onPointerLeave={(event) => {
+				if (event.pointerType === "mouse") stage?.rest();
+			}}
+			onFocus={(event) => {
+				voice.onFocus();
+				if (event.currentTarget.matches(":focus-visible")) stage?.face(lang);
+			}}
+			onBlur={() => stage?.rest()}
+			onClick={() => {
+				voice.onClick();
+				stage?.face(lang);
+				stage?.rest(TAP_DURATION_MS);
+			}}
+		>
+			{children}
+			<span className={cn(LEFT_OUT_OF_READER, "cv-spoken-reading")} lang={lang}>
+				<Zundamon />
+				{word}
+			</span>
+		</span>
+	);
+}
+
+const COMPONENTS: MDXComponents = { Toy, Skill, Say, New };
 
 /** What people say at the table with the dish on the stage. */
 function Greeting({ scene, speaks }: { scene: string; speaks: boolean }) {
@@ -296,6 +359,7 @@ function Greeting({ scene, speaks }: { scene: string; speaks: boolean }) {
 function ModelText({ model, text }: { model: string; text: string }) {
 	const [shown, setShown] = useState(() => model.split(" "));
 	const [playing, setPlaying] = useState(false);
+	const [side, setSide] = useState<number>();
 	const [speaks, setSpeaks] = useState(false);
 	const hush = useRef<(() => void) | undefined>(undefined);
 	const timeout = useRef<number | undefined>(undefined);
@@ -314,12 +378,19 @@ function ModelText({ model, text }: { model: string; text: string }) {
 			show(scenes) {
 				window.clearTimeout(timeout.current);
 				if (scenes) setShown(scenes);
+				setSide(undefined);
 				setPlaying(true);
+			},
+			face(lang) {
+				window.clearTimeout(timeout.current);
+				setPlaying(false);
+				setSide(SIDES[lang]);
 			},
 			rest(delay = REST_DELAY_MS) {
 				window.clearTimeout(timeout.current);
 				timeout.current = window.setTimeout(() => {
 					setPlaying(false);
+					setSide(undefined);
 					setShown(model.split(" "));
 				}, delay);
 			},
@@ -345,6 +416,7 @@ function ModelText({ model, text }: { model: string; text: string }) {
 						key={index}
 						scene={scene}
 						playing={playing && !isStill(scene)}
+						side={side}
 					/>
 				))}
 				{model === "blocks" ? (

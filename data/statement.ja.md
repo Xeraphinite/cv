@@ -60,4 +60,4 @@
 
 ---
 
-名前と、言語のところのあいさつを読み上げているのは、[東北ずん子・ずんだもんプロジェクト](https://zunko.jp/)のずんだもんです。日本語は VOICEVOX:ずんだもん、ほかの言語は Voiceger:Zundamon の声で、小さなアイコンは公式イラストをもとに描き起こしました。地図は [OpenStreetMap](https://www.openstreetmap.org/copyright) と [CARTO](https://carto.com/attribution/)、国旗は [Twemoji](https://github.com/jdecked/twemoji)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）のものです。PDF の漢字とかなには MiSans を使っています。書体、アイコン、ソフトウェアとそのライセンスは[一覧](/licenses.txt)にまとめました。
+名前と、言語のところのあいさつ、Kick の紹介にある単語を読み上げているのは、[東北ずん子・ずんだもんプロジェクト](https://zunko.jp/)のずんだもんです。日本語は VOICEVOX:ずんだもん（潮州語と閩南語も、日本語の音で近づけたもの）、ほかの言語は Voiceger:Zundamon の声で、小さなアイコンは公式イラストをもとに描き起こしました。地図は [OpenStreetMap](https://www.openstreetmap.org/copyright) と [CARTO](https://carto.com/attribution/)、国旗は [Twemoji](https://github.com/jdecked/twemoji)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）のものです。PDF の漢字とかなには MiSans を使っています。書体、アイコン、ソフトウェアとそのライセンスは[一覧](/licenses.txt)にまとめました。

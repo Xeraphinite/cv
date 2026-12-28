@@ -4,7 +4,7 @@
 - Time-based sections show the date in muted sans text beside the name. In the code it comes after the name, for screen readers and the Reader.
 - Use `yyyymm` when month exists; otherwise show `yyyy`.
 - Date parsing should support CJK and Korean year/month markers.
-- Write every month with `YearMonth` (`components/ui/year-month.tsx`): the year with a small raised month. A copy and the Reader get `2026.06`.
+- Write every month with `YearMonth` (`components/ui/year-month.tsx`): the year with a small raised month. A copy and the Reader get `2026.06`. It is no `<time>`, because the Reader takes the one nearest to the title for the date of the page and moves it to the top.
 - Avoid calendar/date icons for row timestamps.
 - In two-column time layouts, keep non-time content aligned to the second column.
 
@@ -40,7 +40,8 @@
 ## Project
 - `project` tells what the owner is making now (`project-section.tsx`, `[making]` in `data/cv*.toml`), in a text with a model like Skills. The `projects` of the data are the finished ones of the CV page and the PDFs.
 - Kick is a private repository. Say what the app does for a learner, and give no link and no details of the code until the owner publishes it.
-- Its model (`lib/dot-model/kick.ts`) is the slider of the app: the key says 漢 and turns to 한 on its way.
+- Its model (`lib/dot-model/kick.ts`) is a tetrahedron with one syllable, ka, in three scripts: 가 in front, 加 on its left and か on its right. Pointing at it shows the left side, then the right one, then Korean again. A hand or the arrow keys turn it from side to side (`sides` in `scene.ts`), and it goes back to Korean when the pointer leaves.
+- Write a word that Zundamon says as `<Say lang="ko" word="학생" audio="/audio/student-ko.txt">haksaeng</Say>`. Pointing at it shows the word in its own script and turns the model to that script. A press plays the recording. Name the language in the text itself, for the Reader and `llms.txt`.
 
 ## Texts With Models
 - On phones the text runs around the model, and the models change places so that the column has a rhythm: right, left, wide above the text, low in the text, large, or three in a row. `PLACES` and `ROWS` in `model-texts.tsx` deal them out, and `globals.css` holds the places. No two neighbours stand alike. A name tapped in a row takes the place in the middle, and two names at once take the outer places. The papers alternate right and left.
@@ -48,7 +49,7 @@
 - A row of machines is for phones only (`ROWS`). A name whose machine stands in it plays that one in its place, so that no machine is there twice (`placesIn`).
 - Skills and Trivia share `components/sections/model-texts.tsx`. A text stands beside one general model, which belongs to no name in it: an arcade cabinet, a small television, a joystick (`general.ts`). Each name in it has a small sign, and pointing at it, focusing it or tapping it puts its own model on the stage. Leaving the name brings the general model back.
 - Write a name in Trivia as `<Toy show="scene">name</Toy>`. Two scenes with a space between them stand side by side. The sign comes from `signs` in `scripts/build-icons.mjs` by the name of the first scene. `sign="粤"` puts a character before the name in place of that sign.
-- The six languages of the owner are six things on a table (`table.ts`), because letters alone looked alike: a bowl of noodles, dim sum, gongfu tea, sushi, bibimbap and zongzi. Beside the dish somebody asks in that language whether you have eaten (`GREETINGS` in `model-texts.tsx`), in the hand of the message wall. A press lets Zundamon say it, with her sign before the words, in the four languages that her voice can speak. She has no recording for Teochew and Hokkien, so nobody pretends. Phones have no room for the words, but the voice is there.
+- The six languages of the owner are six things on a table (`table.ts`), because letters alone looked alike: a bowl of noodles, dim sum, gongfu tea, sushi, bibimbap and zongzi. Beside the dish somebody asks in that language whether you have eaten (`GREETINGS` in `model-texts.tsx`), in the hand of the message wall. A press lets Zundamon say it, with her sign before the words, in all six languages. No model of her voice speaks Teochew or Hokkien, so VOICEVOX says those two in kana, with the pitch of each syllable set to the tones of the language (`public/audio/README.txt`). The credits on the page about the site say so. Phones have no room for the words, but the voice is there.
 - Both Kirby games show Kirby, and are told apart by what happens (`flights.ts`): Kirby sits in a small racer for the one with races, and walks over a small land with a parasol for the one with a world. All of them use the figure in `kirby.ts` (`kirbyAt`). Do not draw another one.
 - The texts have the size of the About text, 18px.
 - Write a skill as `<Skill name="Docker" />`. It keeps its link and note. A tool that is not in the skill list needs a `url`, and a `note` for its card. The card opens below the name, because the model stands above it.
