@@ -36,27 +36,55 @@ function devDatabase(url: string): Database {
 	};
 }
 
+/** The bindings, the secrets and the variables of the Pages project. */
+function projectEnv(): Record<string, unknown> {
+	return (
+		(globalThis as { [REQUEST_CONTEXT]?: { env?: Record<string, unknown> } })[
+			REQUEST_CONTEXT
+		]?.env ?? {}
+	);
+}
+
 function binding(): Database | undefined {
 	if (process.env.NODE_ENV === "development" && process.env.BOARD_DEV_DB) {
 		return devDatabase(process.env.BOARD_DEV_DB);
 	}
-	const context = (
-		globalThis as { [REQUEST_CONTEXT]?: { env?: { BOARD?: Database } } }
-	)[REQUEST_CONTEXT];
-	return context?.env?.BOARD;
+	return projectEnv().BOARD as Database | undefined;
+}
+
+/** The owner types the name by hand, so small letters, a space or a dash in it
+    do no harm. */
+function findKey() {
+	const env = projectEnv();
+	const name = Object.keys(env).find(
+		(name) =>
+			typeof env[name] === "string" &&
+			name.replace(/[^a-z]/gi, "").toUpperCase() === "BOARDKEY",
+	);
+	return process.env.BOARD_KEY || (name ? (env[name] as string) : "");
+}
+
+/** What the project has instead: names that speak of the board, and how many
+    texts there are. Never a value, and never another name. */
+function whatThereIs() {
+	const env = projectEnv();
+	const names = Object.keys(env);
+	const near = names.filter((name) => /board/i.test(name));
+	const texts = names.filter((name) => typeof env[name] === "string");
+	return `(found ${near.join(", ") || "no board"}; ${texts.length} texts)`;
 }
 
 /** The wall, or what is missing before it can open. */
 export async function openBoard(request: Request) {
 	const db = binding();
-	const key = process.env.BOARD_KEY ?? "";
+	const key = findKey();
 	const missing = [
 		!db && "the database BOARD",
 		!key && "BOARD_KEY",
 		key && key.length < SHORTEST_KEY && "a longer BOARD_KEY",
 	].filter(Boolean);
 	if (!db || missing.length) {
-		return { state: `missing ${missing.join(" and ")}` };
+		return { state: `missing ${missing.join(" and ")} ${whatThereIs()}` };
 	}
 	const address = request.headers.get("cf-connecting-ip") ?? "local";
 	return {
