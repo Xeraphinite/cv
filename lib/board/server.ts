@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { Place } from "@/lib/guests";
 import { type Database, open, whoIs } from "./store";
 
 /** Short enough to type, too long to guess ten times an hour. */
@@ -36,13 +37,22 @@ function devDatabase(url: string): Database {
 	};
 }
 
+interface RequestContext {
+	env?: Record<string, unknown>;
+	/** What Cloudflare knows of the request. */
+	cf?: { country?: string; city?: string };
+}
+
+const requestContext = () =>
+	(globalThis as { [REQUEST_CONTEXT]?: RequestContext })[REQUEST_CONTEXT];
+
 /** The bindings, the secrets and the variables of the Pages project. */
-function projectEnv(): Record<string, unknown> {
-	return (
-		(globalThis as { [REQUEST_CONTEXT]?: { env?: Record<string, unknown> } })[
-			REQUEST_CONTEXT
-		]?.env ?? {}
-	);
+const projectEnv = () => requestContext()?.env ?? {};
+
+/** Where the visitor roughly is, from the address. */
+export function placeOfRequest(): Place {
+	const { country = "", city = "" } = requestContext()?.cf ?? {};
+	return { country, city };
 }
 
 const isDatabase = (thing: unknown): thing is Database =>

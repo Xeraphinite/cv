@@ -1,6 +1,12 @@
+import { getTranslations } from "next-intl/server";
+import {
+	publicationsOf,
+	skillGroupsOf,
+} from "@/components/sections/cv-content";
 import { defaultLocale, type Locale, locales } from "@/i18n";
 import { appConfig, cvPdfPath } from "@/lib/config/app-config";
-import { getBundledCVData } from "@/lib/load-cv-data-edge";
+import { getCVData } from "@/lib/load-cv-data";
+import type { ModelTexts } from "@/lib/types/cv";
 
 /** A file and what is in it. */
 type FileLabel = readonly [title: string, description: string];
@@ -108,26 +114,10 @@ function plain(text?: string) {
 	return (text ?? "")
 		.replace(/<SideNote\b[^>]*>[\s\S]*?<\/SideNote>/g, "")
 		.replace(/<HandName\b[^>]*\btext="([^"]*)"[^>]*>/g, "$1")
+		.replace(/<\w+\b[^>]*\bname="([^"]*)"[^>]*\/>/g, "$1")
 		.replace(/<New \/>/g, " (new!)")
 		.replace(/<\/?[A-Za-z][^>]*>/g, "")
 		.trim();
-}
-
-function formatEducationLine(item: {
-	institution: string;
-	area: string;
-	degree: string;
-	startDate: string;
-	endDate: string;
-}) {
-	const degreeLabel = compact(
-		[item.degree, item.area].filter(Boolean).join(", "),
-	);
-	const dateLabel = compact(
-		[item.startDate, item.endDate].filter(Boolean).join(" - "),
-	);
-
-	return [degreeLabel, item.institution, dateLabel].filter(Boolean).join(", ");
 }
 
 function formatPublicationLine(item: {
@@ -152,11 +142,34 @@ function formatPublicationLine(item: {
 		.join(" ");
 }
 
+/** The two ends of a time, or the one that there is. */
+const period = (start: string, end?: string) =>
+	[start, end].map(compact).filter(Boolean).join(" - ");
+
+/** An entry with what belongs to it, one step further in. */
+const entry = (
+	title: (string | undefined)[],
+	notes: (string | undefined)[],
+) => [
+	`- ${title.map(compact).filter(Boolean).join(", ")}`,
+	...notes
+		.map(compact)
+		.filter(Boolean)
+		.map((text) => `  - ${text}`),
+];
+
+/**
+ * Everything that the website says about its owner, for language models. The
+ * pages point to it, so that a program does not have to read their markup.
+ */
 export async function buildLlmsText(inputLocale?: string) {
 	const locale = normalizeLocale(inputLocale);
 	const labels = llmsLabels[locale];
-	const { hero, education, experience, publications } =
-		await getBundledCVData(locale);
+	const [data, name] = await Promise.all([
+		getCVData(locale, { strict: true }),
+		getTranslations({ locale, namespace: "sections" }),
+	]);
+	const { hero, education, experience } = data;
 	const { social } = hero;
 	const site = appConfig.site.metadataBase.replace(/\/$/, "");
 	const urlOf = (path: string, language = locale) =>
@@ -169,6 +182,11 @@ export async function buildLlmsText(inputLocale?: string) {
 			.map(([label, value]) => `- ${label}: ${compact(value)}`);
 	const section = (title: string, lines: string[]) =>
 		lines.length > 0 ? ["", `## ${title}`, "", ...lines] : [];
+	const texts = (from?: ModelTexts) =>
+		[from?.intro, ...(from?.items ?? []).map(({ text }) => text)]
+			.map(plain)
+			.filter(Boolean)
+			.flatMap((text, index) => (index ? ["", text] : [text]));
 
 	const lines = [
 		`# ${compact(hero.enName || hero.name)}`,
@@ -188,6 +206,7 @@ export async function buildLlmsText(inputLocale?: string) {
 				["English name", hero.enName === hero.name ? "" : hero.enName],
 				["Also written", hero.aliases?.join(", ")],
 				["Location", hero.location],
+				["Affiliation", hero.affiliation?.join(", ")],
 			]),
 		),
 		...section(
@@ -201,27 +220,93 @@ export async function buildLlmsText(inputLocale?: string) {
 			]),
 		),
 		...section(
-			labels.education,
-			education.map((item) => `- ${formatEducationLine(item)}`),
+			name("news"),
+			(data.news ?? []).map(
+				(item) =>
+					`- ${compact(item.date)}: ${plain(item.summary || item.title)}`,
+			),
 		),
 		...section(
-			labels.research,
-			experience.map(
-				({ position, company, startDate, endDate }) =>
-					`- ${[
-						position,
-						company,
-						[startDate, endDate].filter(Boolean).join(" - "),
-					]
-						.map(compact)
-						.filter(Boolean)
-						.join(", ")}`,
+			labels.education,
+			education.flatMap((item) =>
+				entry(
+					[
+						item.degree,
+						item.area === item.degree ? "" : item.area,
+						item.institution,
+						period(item.startDate, item.endDate),
+					],
+					item.highlights,
+				),
 			),
 		),
 		...section(
 			labels.publications,
-			publications.map((item) => `- ${formatPublicationLine(item)}`),
+			publicationsOf(data).flatMap((item) => [
+				`- ${formatPublicationLine(item)}`,
+				...[
+					[
+						item.type,
+						...(item.indexing ?? []),
+						...(item.metadata ?? []),
+						item.impactFactor ? `IF ${item.impactFactor}` : "",
+					]
+						.map(compact)
+						.filter(Boolean)
+						.join(", "),
+					compact(item.abstract),
+				]
+					.filter(Boolean)
+					.map((text) => `  - ${text}`),
+			]),
 		),
+		...section(
+			labels.research,
+			experience.flatMap((item) =>
+				entry(
+					[item.position, item.company, period(item.startDate, item.endDate)],
+					[item.summary, ...(item.highlights ?? [])],
+				),
+			),
+		),
+		...section(
+			name("awards"),
+			(data.awards ?? []).flatMap((item) =>
+				entry([item.name, item.institute, item.date], [item.description]),
+			),
+		),
+		...section(
+			name("patents"),
+			(data.patents ?? []).flatMap((item) =>
+				entry(
+					[
+						item.title,
+						`${item.country} ${item.number}`,
+						item.status,
+						item.filed,
+					],
+					[item.inventors.join(", ")],
+				),
+			),
+		),
+		...section(
+			name("copyrights"),
+			(data.copyrights ?? []).flatMap((item) =>
+				entry(
+					[item.title, item.country, item.status, item.year],
+					[item.holders.join(", ")],
+				),
+			),
+		),
+		...section(name("skills"), [
+			...Object.entries(skillGroupsOf(data)).map(
+				([category, items]) =>
+					`- ${category}: ${items.map(({ text }) => text).join(", ")}`,
+			),
+			"",
+			...texts(data.toolbox),
+		]),
+		...section(name("trivia"), texts(data.trivia)),
 		...section(
 			labels.others,
 			locales

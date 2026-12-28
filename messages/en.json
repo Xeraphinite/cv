@@ -8,7 +8,6 @@
 		"lastUpdated": "Updated"
 	},
 	"footer": {
-		"forRobots": "For Robots",
 		"aboutWebsite": "About this website",
 		"preferences": "Preferences",
 		"appearance": "Appearance",
@@ -120,9 +119,11 @@
 			"preferences": "Open language, appearance, and sound preferences",
 			"language": "Change language, current: {language}",
 			"theme": "Change theme, current: {theme}",
-			"forRobots": "Read machine-friendly profile and website files",
 			"aboutWebsite": "Accessibility, privacy and visitor statistics",
-			"visits": "Since {since}, from {countries, plural, one {# country} other {# countries}}"
+			"visits": "Since {since}, from {countries, plural, one {# country} other {# countries}}",
+			"online": "{count, plural, =1 {You are the only one here now} other {# people are here now}}",
+			"lastVisitor": "The last visitor came from {place}, {when}",
+			"lastVisitorNow": "The last visitor came from {place}, just now"
 		},
 		"links": {
 			"openEvent": "Open event page",
@@ -175,8 +176,7 @@
 	"full": {
 		"title": "CV",
 		"description": "Education, projects, awards, patents and software copyrights, with a PDF to take along.",
-		"back": "Back to home",
-		"top": "Back to top"
+		"back": "Back to home"
 	},
 	"card": {
 		"share": "Share my card",

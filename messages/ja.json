@@ -82,7 +82,6 @@
 		"writing": "文章"
 	},
 	"footer": {
-		"forRobots": "ロボット向け",
 		"aboutWebsite": "このサイトについて",
 		"preferences": "環境設定",
 		"appearance": "外観",
@@ -120,9 +119,11 @@
 			"preferences": "言語、外観、効果音の設定を開く",
 			"language": "言語を変更 現在：{language}",
 			"theme": "テーマを変更 現在：{theme}",
-			"forRobots": "機械可読プロフィールとサイト文書を見る",
 			"aboutWebsite": "アクセシビリティ、プライバシー、アクセス統計",
-			"visits": "{since}から、{countries} の国と地域より"
+			"visits": "{since}から、{countries} の国と地域より",
+			"online": "{count, plural, =1 {いま見ているのはあなただけです} other {いま # 人が見ています}}",
+			"lastVisitor": "ひとつ前の訪問者は{place} から（{when}）",
+			"lastVisitorNow": "ひとつ前の訪問者は{place} から（ついさっき）"
 		},
 		"links": {
 			"openEvent": "イベントページを開く",
@@ -175,8 +176,7 @@
 	"full": {
 		"title": "CV",
 		"description": "学歴、プロジェクト、受賞、特許、ソフトウェア著作権。PDF でも持ち帰れます。",
-		"back": "ホームに戻る",
-		"top": "トップへ戻る"
+		"back": "ホームに戻る"
 	},
 	"card": {
 		"share": "名刺をシェア",

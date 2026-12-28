@@ -39,9 +39,15 @@ export function ItemsStack({ children }: { children: ReactNode }) {
 }
 
 /** Text for a copy and for the Reader, where the layout does not say it. */
-export function Silent({ children }: { children: string }) {
+export function Silent({
+	className,
+	children,
+}: {
+	className?: string;
+	children: string;
+}) {
 	return (
-		<span aria-hidden="true" className="absolute text-[0px]">
+		<span aria-hidden="true" className={cn("absolute text-[0px]", className)}>
 			{children}
 		</span>
 	);

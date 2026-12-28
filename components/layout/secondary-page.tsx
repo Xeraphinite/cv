@@ -42,7 +42,7 @@ export async function SecondaryPage({
 				{/* Outside the columns, so that it can stay at the top all the way. */}
 				<PageContents label={t("contents")} entries={contents} />
 				<div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-10">
-					<div className="pt-4 lg:sticky lg:top-4 lg:bottom-4 lg:flex lg:h-[calc(100vh-2rem)] lg:flex-col">
+					<div className="cv-rail pt-4 lg:sticky lg:top-4 lg:bottom-4 lg:flex lg:h-[calc(100vh-2rem)] lg:flex-col">
 						<header className="cv-aside mb-4 lg:mb-0 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
 							<Link
 								prefetch={false}

@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import type { SceneName } from "@/lib/dot-model";
 import { markNames } from "@/lib/dot-model/marks";
 import type { Model } from "@/lib/dot-model/mount";
+import { LEFT_OUT_OF_READER } from "@/lib/reader";
 import { cn } from "@/lib/utils";
 
 // Check the small registry against the full scene table at type check time.
@@ -127,7 +128,7 @@ export function DotModel({ scene, playing, className }: DotModelProps) {
 			aria-valuemax={359}
 			aria-valuenow={0}
 			aria-valuetext="0°"
-			className={cn("cv-model", className)}
+			className={cn(LEFT_OUT_OF_READER, "cv-model", className)}
 		>
 			<canvas ref={canvas} aria-hidden="true" />
 		</div>

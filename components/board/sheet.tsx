@@ -24,7 +24,8 @@ import {
 	SHEET,
 	type Stamp,
 } from "@/lib/board/post";
-import { knock, scratch } from "@/lib/touch";
+import { landPencil, liftPencil, movePencil, readyPencil } from "@/lib/pencil";
+import { knock } from "@/lib/touch";
 
 export type Tool = "pen" | "eraser" | "stamps";
 
@@ -186,7 +187,34 @@ export function Sheet({
 		};
 	}, [draw, drawSoon]);
 
-	useEffect(() => () => scratch(0), []);
+	// A press brought the sheet here, so the sound may start.
+	useEffect(() => {
+		if (soundEnabled) readyPencil();
+		return liftPencil;
+	}, [soundEnabled]);
+
+	/**
+	 * An iPad reads the strokes of a pencil as handwriting. It keeps them from
+	 * the sheet, and puts the cursor into the nearest field to write there. Only
+	 * a touch that is refused is left alone. The pointer events still come.
+	 */
+	useEffect(() => {
+		const target = canvas.current?.parentElement;
+		if (!target) return;
+		const listeners = new AbortController();
+		const refuse = (event: TouchEvent) => {
+			const isPressed = (event.target as Element).closest(
+				".cv-board-sheet-off",
+			);
+			if (event.cancelable && !isPressed) event.preventDefault();
+		};
+		for (const name of ["touchstart", "touchmove", "touchend"] as const)
+			target.addEventListener(name, refuse, {
+				passive: false,
+				signal: listeners.signal,
+			});
+		return () => listeners.abort();
+	}, []);
 
 	const placeOf = (event: { clientX: number; clientY: number }) => {
 		const box = canvas.current?.getBoundingClientRect() ?? new DOMRect();
@@ -212,7 +240,7 @@ export function Sheet({
 		line.pressure += (wanted - line.pressure) * (last ? 0.35 : 1);
 		line.time = event.timeStamp;
 		line.points.push([x, y, line.pressure]);
-		if (soundEnabled) scratch(speed);
+		if (soundEnabled) movePencil(speed, line.pressure);
 	};
 
 	const rub = (event: { clientX: number; clientY: number }) => {
@@ -278,6 +306,10 @@ export function Sheet({
 	const down = (event: ReactPointerEvent<HTMLCanvasElement>) => {
 		if (event.button > 0) return;
 		if (event.pointerType === "pen") hasPen.current = true;
+		// A refused touch takes no focus either, so an open keyboard would stay.
+		const field = document.activeElement;
+		if (field instanceof HTMLElement && field.matches("input, textarea"))
+			field.blur();
 		const [x, y] = placeOf(event);
 		if (tool === "stamps") {
 			const hand = grip.current;
@@ -314,6 +346,8 @@ export function Sheet({
 		setIsDrawing(true);
 		if (tool === "eraser") rub(event);
 		else {
+			if (soundEnabled)
+				landPencil(event.pointerType === "pen" ? event.pressure : 0.4);
 			addPoint(event.nativeEvent);
 			drawSoon();
 		}
@@ -350,7 +384,7 @@ export function Sheet({
 		if (line?.id !== event.pointerId) return;
 		live.current = undefined;
 		setIsDrawing(false);
-		scratch(0);
+		liftPencil();
 		if (tool === "eraser") {
 			settle();
 			return;

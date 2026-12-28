@@ -7,7 +7,7 @@ import { KEPT_IN_READER } from "@/lib/reader";
 import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/icon";
 import { MarkdownText } from "@/components/ui/markdown-text";
-import { formatToYearMonth } from "@/lib/date-format";
+import { YearMonth } from "@/components/ui/year-month";
 import { splitLabel } from "./cv-content";
 import { LabelledRows } from "./labelled-rows";
 
@@ -27,20 +27,6 @@ interface ExperienceSectionProps {
 
 export function ExperienceSection({ data }: ExperienceSectionProps) {
 	const t = useTranslations();
-
-	const renderYearMonthWithSup = (value: string) => {
-		const formatted = formatToYearMonth(value);
-		const match = formatted.match(/^(\d{4})\.?(\d{2})$/);
-		if (!match) return <>{formatted}</>;
-		return (
-			<>
-				<span>{match[1]}</span>
-				<sup className="relative top-[0.04em] ml-0.5 align-super font-semibold text-[0.72em]">
-					{match[2]}
-				</sup>
-			</>
-		);
-	};
 
 	if (!data || data.length === 0) {
 		return null;
@@ -63,10 +49,6 @@ export function ExperienceSection({ data }: ExperienceSectionProps) {
 								KEPT_IN_READER,
 							)}
 						>
-							<p className="cv-meta cv-meta-strong cv-locale-sans order-2 whitespace-nowrap text-foreground/80 leading-tight sm:col-start-2 sm:row-start-1 sm:justify-self-end sm:text-right">
-								{renderYearMonthWithSup(experience.startDate)} -{" "}
-								{renderYearMonthWithSup(experience.endDate || "Present")}
-							</p>
 							<hgroup className="order-1 min-w-0 sm:col-start-1 sm:row-start-1">
 								<h3 className="cv-locale-sans cv-subtitle mb-1">
 									{experience.position}
@@ -80,6 +62,10 @@ export function ExperienceSection({ data }: ExperienceSectionProps) {
 									<span>{experience.company}</span>
 								</p>
 							</hgroup>
+							<p className="cv-meta cv-meta-strong cv-locale-sans order-2 whitespace-nowrap text-foreground/80 leading-tight sm:col-start-2 sm:row-start-1 sm:justify-self-end sm:text-right">
+								<YearMonth value={experience.startDate} /> -{" "}
+								<YearMonth value={experience.endDate || "Present"} />
+							</p>
 
 							{experience.summary ? (
 								<MarkdownText

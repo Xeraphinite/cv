@@ -4,7 +4,7 @@ import { ItemsStack, Silent } from "@/components/layout/reading-text";
 import { SectionTitle } from "@/components/ui/section-title";
 import { KEPT_IN_READER } from "@/lib/reader";
 import { cn } from "@/lib/utils";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { SkillItemBadge, type SkillItemBadgeData } from "./skill-item-badge";
 
 interface SkillListSectionProps {
@@ -21,6 +21,8 @@ interface SkillRowProps {
 }
 
 function SkillRow({ category, skills }: SkillRowProps) {
+	const comma = /^(zh|ja|yue)/.test(useLocale()) ? "、" : ", ";
+
 	return (
 		<div
 			className={cn(
@@ -36,7 +38,7 @@ function SkillRow({ category, skills }: SkillRowProps) {
 						className="inline-flex items-center"
 					>
 						<SkillItemBadge item={skill} />
-						{index < skills.length - 1 ? <Silent>, </Silent> : null}
+						{index < skills.length - 1 ? <Silent>{comma}</Silent> : null}
 					</span>
 				))}
 			</p>

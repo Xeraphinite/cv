@@ -1,5 +1,7 @@
 import { useLocale } from "next-intl";
 import { LinkPreview } from "@/components/ui/link-preview";
+import { Silent } from "@/components/layout/reading-text";
+import { formatToYearDotMonth } from "@/lib/date-format";
 import { cn } from "@/lib/utils";
 
 /**
@@ -9,10 +11,13 @@ import { cn } from "@/lib/utils";
 export function PaperFacts({
 	facts,
 	doi,
+	date,
 	plain,
 }: {
 	facts: string[];
 	doi?: string;
+	/** Closes the line where the layout does not show the date beside it. */
+	date?: string;
 	/** Always part of the column, on phones too. */
 	plain?: boolean;
 }) {
@@ -55,6 +60,7 @@ export function PaperFacts({
 					) : null}
 				</span>
 			))}
+			{date ? <Silent>{comma + formatToYearDotMonth(date)}</Silent> : null}
 		</p>
 	);
 }

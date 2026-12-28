@@ -13,6 +13,8 @@
 	/* What stands off the wall is darker below it. */
 	--shade: 0 0 0;
 	--off: 1;
+	--film: hsl(40 9% 66% / 0.42);
+	--gleam: 0.28;
 }
 
 :is(.cv-wall, .cv-studio):lang(ja) {
@@ -24,6 +26,8 @@
 	--slip: color-mix(in srgb, hsl(var(--background)), hsl(var(--foreground)) 9%);
 	--lift: 0 6px 20px rgb(0 0 0 / 30%);
 	--off: 2.2;
+	--film: hsl(40 6% 82% / 0.24);
+	--gleam: 0.05;
 }
 
 .cv-wall-lead {
@@ -47,7 +51,8 @@
 
 .cv-place > div {
 	container-type: inline-size;
-	padding-bottom: 1.375rem;
+	/* The tape stands out above a note. */
+	padding-block: 0.625rem 1rem;
 }
 
 .cv-place[data-new] > div {
@@ -61,7 +66,7 @@
 	}
 
 	.cv-place > div {
-		padding-bottom: 1.75rem;
+		padding-bottom: 1.25rem;
 	}
 }
 
@@ -81,8 +86,8 @@
 .cv-sticky {
 	--round: 0.875rem;
 	--fold: 1.75rem;
-	/* The band of the glue ends here, and the text begins below it. */
-	--glue: 1.25rem;
+	/* So far the tape reaches down, and the text begins below it. */
+	--tape: 1rem;
 	--paper: var(--slip);
 	position: relative;
 	isolation: isolate;
@@ -120,14 +125,7 @@
 	inset: 0;
 	border-radius: var(--round);
 	background:
-		linear-gradient(
-			rgb(var(--shade) / 5.5%),
-			rgb(var(--shade) / 4%) calc(var(--glue) - 0.25rem),
-			transparent calc(var(--glue) + 0.125rem),
-			transparent 62%,
-			rgb(var(--shade) / 3%)
-		),
-		var(--paper);
+		linear-gradient(transparent 62%, rgb(var(--shade) / 3%)), var(--paper);
 	clip-path: polygon(
 		0 0,
 		100% 0,
@@ -157,6 +155,67 @@
 	content: "";
 }
 
+/* Matt tape over the upper edge, half on the paper and half on the wall. It was
+   torn off at a saw, and takes the colour of what is below. */
+.cv-tape {
+	position: absolute;
+	top: calc(var(--tape) - 1.625rem);
+	left: 50%;
+	width: clamp(3.5rem, 34%, 6rem);
+	height: 1.5rem;
+	margin-left: calc(clamp(3.5rem, 34%, 6rem) / -2);
+	rotate: var(--askew, -1.5deg);
+	filter: drop-shadow(0 0.5px 0.5px rgb(var(--shade) / calc(14% * var(--off))));
+	pointer-events: none;
+}
+
+.cv-tape::before {
+	position: absolute;
+	inset: 0;
+	background:
+		linear-gradient(
+			rgb(255 255 255 / var(--gleam)),
+			transparent 0.125rem calc(100% - 0.125rem),
+			rgb(var(--shade) / 5%)
+		),
+		linear-gradient(
+			90deg,
+			rgb(255 255 255 / var(--gleam)),
+			transparent 30% 64%,
+			rgb(255 255 255 / var(--gleam))
+		),
+		var(--film);
+	clip-path: polygon(
+		calc(100% - 0.125rem) 0%,
+		100% 8.33%,
+		calc(100% - 0.125rem) 16.67%,
+		100% 25%,
+		calc(100% - 0.125rem) 33.33%,
+		100% 41.67%,
+		calc(100% - 0.125rem) 50%,
+		100% 58.33%,
+		calc(100% - 0.125rem) 66.67%,
+		100% 75%,
+		calc(100% - 0.125rem) 83.33%,
+		100% 91.67%,
+		calc(100% - 0.125rem) 100%,
+		0.125rem 100%,
+		0 91.67%,
+		0.125rem 83.33%,
+		0 75%,
+		0.125rem 66.67%,
+		0 58.33%,
+		0.125rem 50%,
+		0 41.67%,
+		0.125rem 33.33%,
+		0 25%,
+		0.125rem 16.67%,
+		0 8.33%,
+		0.125rem 0%
+	);
+	content: "";
+}
+
 /* A note. It is square, and grows when there is more to say. */
 .cv-slip {
 	--write: 6.9cqi;
@@ -164,7 +223,7 @@
 	flex-direction: column;
 	justify-content: space-between;
 	aspect-ratio: 1;
-	padding: calc(var(--glue) + 0.5rem) 1rem 0.75rem;
+	padding: calc(var(--tape) + 0.625rem) 1rem 0.75rem;
 	color: hsl(var(--foreground) / 0.9);
 	font-family: var(--hand);
 	font-size: max(1.125rem, var(--write));
@@ -195,16 +254,30 @@
 		transition: transform 280ms var(--out);
 	}
 
-	/* It lands with the glue first, and then the paper comes down. */
+	/* It lands with the upper edge first, then the paper comes down, and then the
+	   tape holds it. */
 	.cv-place[data-new] .cv-slip {
 		animation: cv-slip-settle 760ms var(--out);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
-		/* A breath under the paper. The glue holds. */
+		/* A breath under the paper. The tape holds. */
 		.cv-slip:hover {
 			transform: perspective(34rem) rotateX(9deg);
 		}
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.cv-place[data-new] .cv-tape {
+		animation: cv-tape-press 240ms 420ms var(--out) backwards;
+	}
+}
+
+@keyframes cv-tape-press {
+	from {
+		opacity: 0;
+		transform: translateY(-0.375rem) scale(1.08);
 	}
 }
 
@@ -307,7 +380,7 @@
 	display: block;
 	width: 100%;
 	height: 13.5rem;
-	padding: calc(var(--glue) + 0.625rem) 1.25rem 1.75rem;
+	padding: calc(var(--tape) + 0.875rem) 1.25rem 1.75rem;
 	background: none;
 	color: hsl(var(--foreground) / 0.9);
 	font-family: var(--hand);

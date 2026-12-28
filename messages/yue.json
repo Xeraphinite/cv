@@ -82,7 +82,6 @@
 		"writing": "寫作"
 	},
 	"footer": {
-		"forRobots": "俾機械人",
 		"aboutWebsite": "關於本網站",
 		"preferences": "偏好設定",
 		"appearance": "外觀",
@@ -120,9 +119,11 @@
 			"preferences": "打開語言、外觀同音效偏好設定",
 			"language": "切換語言，而家：{language}",
 			"theme": "切換主題，而家：{theme}",
-			"forRobots": "睇機器可讀檔案同網站文件",
 			"aboutWebsite": "睇無障礙、私隱同統計說明",
-			"visits": "{since}至今，嚟自 {countries} 個國家同地區"
+			"visits": "{since}至今，嚟自 {countries} 個國家同地區",
+			"online": "{count, plural, =1 {而家得你一個人睇緊} other {而家有 # 個人睇緊}}",
+			"lastVisitor": "上一位訪客嚟自{place}，{when}",
+			"lastVisitorNow": "上一位訪客嚟自{place}，啱啱仲喺度"
 		},
 		"links": {
 			"openEvent": "打開活動頁面",
@@ -175,8 +176,7 @@
 	"full": {
 		"title": "CV",
 		"description": "教育、項目、獎項、專利、軟著都喺呢度，亦有 PDF。",
-		"back": "返回主頁",
-		"top": "返去頂部"
+		"back": "返回主頁"
 	},
 	"card": {
 		"share": "分享名片",

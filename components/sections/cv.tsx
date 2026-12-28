@@ -34,7 +34,7 @@ export function CV({ data, locale, lastUpdated, socialProfiles }: CVProps) {
 				<LinkPreviewProvider publications={publicationsData}>
 					<div className="cv-container cv-container--margin pt-4 sm:pt-0 lg:pt-4 lg:pb-6">
 						<div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-10">
-							<div className="pt-4 lg:sticky lg:top-4 lg:bottom-4 lg:flex lg:h-[calc(100vh-2rem)] lg:flex-col">
+							<div className="cv-rail pt-4 lg:sticky lg:top-4 lg:bottom-4 lg:flex lg:h-[calc(100vh-2rem)] lg:flex-col">
 								<section
 									id="hero"
 									className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto"
@@ -95,9 +95,10 @@ export function CV({ data, locale, lastUpdated, socialProfiles }: CVProps) {
 									</ReadingSection>
 								)}
 
-								<MessageWall />
-
+								{/* The end of what the owner says. The visitors follow. */}
 								<PleadingMark />
+
+								<MessageWall />
 							</ReadingText>
 						</div>
 					</div>

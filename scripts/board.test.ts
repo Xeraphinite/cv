@@ -10,6 +10,7 @@ import {
 	open,
 	whoIs,
 } from "../lib/board/store";
+import { meetGuests } from "../lib/guests";
 import { serveBoard } from "./board-db.mjs";
 
 const HOUR = 3_600_000;
@@ -163,4 +164,38 @@ test("the desk opens only with the key, and guessing ends soon", async () => {
 		.prepare("SELECT COUNT(*) AS count FROM tries")
 		.first<{ count: number }>();
 	assert.equal(left?.count, 0);
+});
+
+test("the footer knows who is here, and forgets them after a day", async () => {
+	const db = await open(await shared, NOW);
+	const sapporo = { country: "JP", city: "Sapporo" };
+	assert.deepEqual(await meetGuests(db, "a", sapporo, NOW), {
+		online: 1,
+		last: undefined,
+	});
+	assert.deepEqual(
+		await meetGuests(db, "b", { country: "CN", city: "" }, NOW + 1000),
+		{ online: 2, last: { ...sapporo, at: NOW } },
+	);
+	// Who does not want to be counted hears of the others and leaves no trace.
+	assert.equal((await meetGuests(db, "c", undefined, NOW + 2000)).online, 3);
+	assert.equal(
+		(await meetGuests(db, "a", sapporo, NOW + 3000)).last?.country,
+		"CN",
+	);
+	// The page of `b` is closed.
+	assert.equal((await meetGuests(db, "a", sapporo, NOW + HOUR)).online, 1);
+	// Two days later only the place and the time of the last visit are left.
+	const later = NOW + 48 * HOUR;
+	assert.deepEqual(await meetGuests(db, "d", sapporo, later), {
+		online: 1,
+		last: { ...sapporo, at: NOW + HOUR },
+	});
+	const { results } = await db
+		.prepare("SELECT who FROM guests ORDER BY seen")
+		.all<{ who: string }>();
+	assert.deepEqual(
+		results.map(({ who }) => who),
+		["-", "d"],
+	);
 });

@@ -2,9 +2,9 @@
 
 import { useTranslations } from "next-intl";
 import { Fragment } from "react";
-import { ItemsStack } from "@/components/layout/reading-text";
+import { ItemsStack, Silent } from "@/components/layout/reading-text";
 import { SectionTitle } from "@/components/ui/section-title";
-import { KEPT_IN_READER } from "@/lib/reader";
+import { KEPT_IN_READER, LEFT_OUT_OF_READER } from "@/lib/reader";
 import { PaperFacts } from "./paper-facts";
 import { DotModel, isSceneName } from "@/components/ui/dot-model";
 import { Icon } from "@/components/ui/icon";
@@ -206,7 +206,12 @@ export function PublicationsSection({
 							) : null}
 
 							<header className="min-w-0 items-start gap-x-3 sm:grid sm:grid-cols-[minmax(0,1fr)_auto]">
-								<span className="cv-locale-sans cv-text hidden whitespace-nowrap font-bold text-foreground/80 tabular-nums sm:order-2 sm:inline sm:justify-self-end">
+								<span
+									className={cn(
+										LEFT_OUT_OF_READER,
+										"cv-locale-sans cv-text hidden whitespace-nowrap font-bold text-foreground/80 tabular-nums sm:order-2 sm:inline sm:justify-self-end",
+									)}
+								>
 									{formatToYearMonth(publication.year)}
 								</span>
 
@@ -269,6 +274,9 @@ export function PublicationsSection({
 												<span className="cv-locale-sans font-bold text-sm tabular-nums sm:hidden">
 													{formatToYearMonth(publication.year)}
 												</span>
+												<Silent className="max-sm:hidden">
+													{formatToYearMonth(publication.year)}
+												</Silent>
 											</p>
 										);
 									})()}

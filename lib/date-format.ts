@@ -75,6 +75,13 @@ export function formatToYearDotMonth(value?: string | number | null): string {
   return formatToYearMonthWithSeparator(value, ".")
 }
 
+/** The two ends of "2024-2025" or "2024.05 - present", or the one date that it is. */
+export function splitDateRange(value: string): string[] {
+  return value
+    .trim()
+    .split(/\s*[-–—~〜]\s*(?=\d{4}|present|current|至今|現在|현재)/i)
+}
+
 export function formatDateRangeToYearMonth(start?: string, end?: string): string {
   const formattedStart = formatToYearMonth(start)
   const formattedEnd = formatToYearMonth(end)

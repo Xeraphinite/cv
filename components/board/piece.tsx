@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef } from "react";
+import { type CSSProperties, useCallback, useEffect, useRef } from "react";
 import {
 	boundsOf,
 	cutPaper,
@@ -137,11 +137,18 @@ function sizeOf(text: string) {
 	return length <= 84 ? "small" : undefined;
 }
 
-/** The paper of a sticky note. Its shadow follows the turned corner. */
-export const StickyPaper = () => (
-	<span className="cv-sticky-paper" aria-hidden="true">
-		<span />
-	</span>
+/** The paper of a note, whose shadow follows the turned corner, and its tape. */
+export const StickyPaper = ({ askew }: { askew?: number }) => (
+	<>
+		<span className="cv-sticky-paper" aria-hidden="true">
+			<span />
+		</span>
+		<span
+			className="cv-tape"
+			style={{ "--askew": askew && `${askew}deg` } as CSSProperties}
+			aria-hidden="true"
+		/>
+	</>
 );
 
 /** The papers of the notes, from white to a light grey. */
@@ -165,7 +172,7 @@ export function Piece({ post, status }: { post: Post; status?: string }) {
 		>
 			{isNote ? (
 				<>
-					<StickyPaper />
+					<StickyPaper askew={turnOf(post.id * 7 + 3, 3.5)} />
 					<blockquote>{post.text}</blockquote>
 				</>
 			) : (

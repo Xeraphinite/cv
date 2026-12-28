@@ -30,6 +30,10 @@ This website has no cookies and no ads, and it does not follow you to other site
 
 I use [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) to see how many people visit, which sites and regions they come from, which browsers they use and how fast the pages load. It sets no cookies, stores nothing on your device and does not identify you.
 
+### Who is here
+
+Point at the number of visits in the footer to see how many people have the site open now, and roughly which city the last visitor came from. To count, the site turns your IP address into characters that nobody can read back, and stores them on Cloudflare with the time and the city that Cloudflare estimates. All of it is deleted after about a day, except the city and the time of the last visitor. If your browser asks not to be tracked (Global Privacy Control or Do Not Track), nothing is noted.
+
 ### Your settings
 
 Your choice of theme and sound is kept in your browser only. On your first visit, the page looks at the language and time zone of your browser to decide whether to offer another language. All of this happens on your device and is sent to nobody.

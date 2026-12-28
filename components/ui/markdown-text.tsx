@@ -19,6 +19,7 @@ import {
 	getEmailFromMailtoHref,
 	toObfuscatedMailtoHref,
 } from "@/lib/email-obfuscation";
+import { Silent } from "@/components/layout/reading-text";
 import { inkEmoji } from "@/lib/emoji";
 import { KEPT_IN_READER } from "@/lib/reader";
 import { cn, getFontClass } from "@/lib/utils";
@@ -128,9 +129,12 @@ function MarkdownAnchor({
 /** An emoji in the ink of the text around it. */
 function InkEmoji({ children }: { children: string }) {
 	return (
-		<span role="img" aria-label={children} className="cv-ink-emoji">
-			<Icon icon={inkEmoji[children]} aria-hidden="true" />
-		</span>
+		<>
+			<span role="img" aria-label={children} className="cv-ink-emoji">
+				<Icon icon={inkEmoji[children]} aria-hidden="true" />
+			</span>
+			<Silent>{children}</Silent>
+		</>
 	);
 }
 

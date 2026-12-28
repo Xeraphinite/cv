@@ -19,7 +19,7 @@
 ## Next.js / Cloudflare Constraints
 - Cloudflare deploys in this repo target Cloudflare Pages via `@cloudflare/next-on-pages@1`.
 - Keep Cloudflare Pages build/deploy scripts aligned with that adapter: `npx @cloudflare/next-on-pages@1` and `wrangler pages deploy .vercel/output/static`.
-- For Cloudflare Pages builds, non-static App Router route handlers, including `llms.txt` and `about.md`, must export `runtime = "edge"`.
+- For Cloudflare Pages builds, route handlers that run at request time, such as `about.md`, must export `runtime = "edge"`. `llms.txt` is static, because it reads the data files. A static route handler below `/[locale]` is refused too, so each language has its own (`app/zh/llms.txt/route.ts`). Add one for a new language.
 - For Cloudflare Pages builds, a prerendered page below `/[locale]` must end in a dynamic segment, or `next-on-pages` refuses the whole build. `/cv`, `/about` and `/desk` are therefore `app/(cv)/[locale]/[page]` with `generateStaticParams` and `dynamicParams = false`. Do not move it to Edge, because MDX is evaluated at render time. `pnpm build` does not catch this: before pushing a new route, run `pnpm dlx @cloudflare/next-on-pages@1` on Linux or WSL.
 - For Cloudflare Pages builds with `next-on-pages`, keep locale routing in root `middleware.ts`.
 - Give links between pages `prefetch={false}`. Cloudflare Pages answers the prefetch with a 404.

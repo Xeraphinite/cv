@@ -86,7 +86,6 @@ export function CVFooter({
 		return { relativeUpdated: text, updateToneClass: toneClass };
 	}, [locale, lastUpdated, now]);
 	const aboutWebsiteHref = createLocalizedPath("/about", locale);
-	const forRobotsHref = createLocalizedPath("/llms.txt", locale);
 	const copyrightYear = useMemo(() => {
 		if (now !== null) return new Date(now).getFullYear();
 		const parsedUpdatedAt = lastUpdated ? new Date(lastUpdated) : null;
@@ -121,7 +120,31 @@ export function CVFooter({
 						compact ? "pt-0 pb-2" : "pt-7 pb-5 sm:pt-6 sm:pb-3",
 					)}
 				>
-					<div className="flex flex-nowrap items-center justify-center gap-x-1 whitespace-nowrap max-[359px]:flex-wrap">
+					{/* What can be pressed comes first. The facts below close the page, as
+					    the last lines of a book do. */}
+					<div className="cv-locale-sans flex flex-wrap items-center justify-center gap-x-2 whitespace-nowrap">
+						{showPreferences ? <PreferencesControl /> : null}
+						<NotedLink
+							href={aboutWebsiteHref}
+							title={t("footer.aboutWebsite")}
+							note={t("tooltips.footer.aboutWebsite")}
+						>
+							<Link
+								prefetch={false}
+								href={aboutWebsiteHref}
+								className="group inline-flex h-7 items-center gap-1.5 px-2 transition-colors hover:text-foreground"
+							>
+								<FillIcon
+									line="mingcute:information-line"
+									fill="mingcute:information-fill"
+									className="h-3.5 w-3.5"
+								/>
+								{t("footer.aboutWebsite")}
+							</Link>
+						</NotedLink>
+					</div>
+
+					<div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 whitespace-nowrap">
 						<Tooltip>
 							<TooltipTrigger asChild>
 								<div className="cv-locale-sans flex items-center gap-1.5">
@@ -137,50 +160,9 @@ export function CVFooter({
 						</Tooltip>
 
 						<VisitCount />
-
-						{showPreferences ? <PreferencesControl /> : null}
 					</div>
 
-					<div className="cv-locale-sans mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-foreground/75">
-						<NotedLink
-							href={forRobotsHref}
-							title={t("footer.forRobots")}
-							note={t("tooltips.footer.forRobots")}
-						>
-							<Link
-								prefetch={false}
-								href={forRobotsHref}
-								className="group inline-flex items-center gap-1 transition-colors hover:text-foreground"
-							>
-								<FillIcon
-									line="mingcute:robot-line"
-									fill="mingcute:robot-fill"
-									className="h-3.5 w-3.5"
-								/>
-								<span>{t("footer.forRobots")}</span>
-							</Link>
-						</NotedLink>
-						<NotedLink
-							href={aboutWebsiteHref}
-							title={t("footer.aboutWebsite")}
-							note={t("tooltips.footer.aboutWebsite")}
-						>
-							<Link
-								prefetch={false}
-								href={aboutWebsiteHref}
-								className="group inline-flex items-center gap-1 transition-colors hover:text-foreground"
-							>
-								<FillIcon
-									line="mingcute:information-line"
-									fill="mingcute:information-fill"
-									className="h-3.5 w-3.5"
-								/>
-								{t("footer.aboutWebsite")}
-							</Link>
-						</NotedLink>
-					</div>
-
-					<div className="mt-2 text-center">
+					<div className="mt-1 text-center">
 						<span className="whitespace-nowrap text-foreground/80">
 							{copyrightText}
 						</span>

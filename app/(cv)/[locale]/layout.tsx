@@ -4,10 +4,11 @@ import { notFound } from "next/navigation";
 import { getMessages } from "next-intl/server";
 import { NextIntlClientProvider } from "next-intl";
 import { fontVariables, getSerifStylesheet } from "@/app/fonts";
-import { getDirection } from "@/lib/i18n-utils";
+import { createLocalizedPath, getDirection } from "@/lib/i18n-utils";
 import { type Locale, locales } from "@/i18n";
 import { appConfig } from "@/lib/config/app-config";
 import { CVFooter } from "@/components/layout/cv-footer";
+import { ForRobots } from "@/components/layout/for-robots";
 import { LanguageHint } from "@/components/layout/language-hint";
 import { SiteIcon } from "@/components/layout/site-icon";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -62,6 +63,9 @@ export async function generateMetadata({
 					loc === appConfig.intl.defaultLocale ? "/" : `/${loc}`,
 				]),
 			),
+			types: {
+				"text/markdown": createLocalizedPath("/llms.txt", localeTyped),
+			},
 		},
 		openGraph: {
 			title: currentTitle,
@@ -129,6 +133,7 @@ export default async function LocaleLayout({
 				) : null}
 			</head>
 			<body className={fontVariables}>
+				<ForRobots locale={localeTyped} />
 				<NextIntlClientProvider locale={localeTyped} messages={messages}>
 					<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
 						<InteractionSoundProvider>

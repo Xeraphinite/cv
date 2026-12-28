@@ -82,7 +82,6 @@
 		"writing": "写作"
 	},
 	"footer": {
-		"forRobots": "面向机器人",
 		"aboutWebsite": "关于本网站",
 		"preferences": "偏好设置",
 		"appearance": "外观",
@@ -120,9 +119,11 @@
 			"preferences": "打开语言、外观与音效偏好设置",
 			"language": "切换语言，当前：{language}",
 			"theme": "切换主题，当前：{theme}",
-			"forRobots": "查看机器可读档案与网站文件",
 			"aboutWebsite": "无障碍、隐私和访问统计",
-			"visits": "{since}以来，来自 {countries} 个国家和地区"
+			"visits": "{since}以来，来自 {countries} 个国家和地区",
+			"online": "{count, plural, =1 {现在只有你一个人在看} other {现在有 # 个人在看}}",
+			"lastVisitor": "上一位访客来自{place}，{when}",
+			"lastVisitorNow": "上一位访客来自{place}，刚刚还在"
 		},
 		"links": {
 			"openEvent": "打开活动页面",
@@ -175,8 +176,7 @@
 	"full": {
 		"title": "CV",
 		"description": "教育、项目、奖项、专利和软著，也可以带走一份 PDF。",
-		"back": "返回首页",
-		"top": "回到顶部"
+		"back": "返回首页"
 	},
 	"card": {
 		"share": "分享名片",

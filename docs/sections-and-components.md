@@ -1,10 +1,10 @@
 # Section And Component Rules
 
 ## Shared Section Layout
-- Time-based sections should render date/time first using muted sans text, followed by content.
+- Time-based sections show the date in muted sans text beside the name. In the code it comes after the name, for screen readers and the Reader.
 - Use `yyyymm` when month exists; otherwise show `yyyy`.
 - Date parsing should support CJK and Korean year/month markers.
-- In Experience and Education, render month as superscript in `yyyymm`.
+- Write every month with `YearMonth` (`components/ui/year-month.tsx`): the year with a small raised month. A copy and the Reader get `2026.06`.
 - Avoid calendar/date icons for row timestamps.
 - In two-column time layouts, keep non-time content aligned to the second column.
 
@@ -81,7 +81,7 @@
 
 ## CV Page
 - `/cv` (`app/(cv)/[locale]/[page]/page.tsx`, `full-cv.tsx`) is called CV in every language. `/full`, its address until December 2026, redirects to it. It lists every record as plain text: education, publications, experience, awards, patents, copyrights and skills. Nothing is folded there, and it says all that the PDF says. The PDF is in its left column (`pdf-link.tsx`), and not on the home page.
-- The 🥺 end mark closes the right column (`pleading-mark.tsx`). Beside the sidebar it stands at the right edge like a signature, 30px high, after 完, おわり or fin. The words are 1-bit pictures of ChillHuoKai (OFL) as tall as the face (`public/images/end-*.png`), so no font is loaded for them. It shows ink dots at rest and its colours on hover, with a note below that says "back to top", and pressing it goes there. In one column it is a ball (`lib/dot-model/plea.ts`), halfway between the last text and the footer. Pressed, it rolls off first and the page follows. Wide screens load no code for it. It is a button, which Safari's Reader leaves out, so the component also writes the end in letters for the Reader.
+- The 🥺 end mark closes what the owner says (`pleading-mark.tsx`): on the home page it stands before the message wall. Beside the sidebar it stands at the right edge like a signature, 30px high, after 完, おわり or fin. The words are 1-bit pictures of ChillHuoKai (OFL) as tall as the face (`public/images/end-*.png`), so no font is loaded for them. It shows ink dots at rest and its colours on hover. In one column it is a ball that turns under the finger (`lib/dot-model/plea.ts`). Wide screens load no code for it. It leads nowhere: the owner found no use for a way back to the top. The component also writes the end in letters for Safari's Reader.
 - Emoji in the texts print in one ink. Add new ones to `lib/emoji.ts` from Fluent Emoji High Contrast.
 
 ## Hero, Shell, TOC
@@ -89,7 +89,7 @@
 - On non-`lg`, use the sticky mobile `CVHeader` behavior for controls.
 - CV page shell is one column by default and two columns at `lg`, with hero in column 1 and all other sections in column 2.
 - Keep second-column vertical padding at `py-2 sm:py-4 lg:py-6`.
-- Right column order on the home page is `about` -> `news` -> `publications` -> `skills` -> `trivia` -> `projects` -> the [message wall](#message-wall), then the 🥺 end mark. Everything else is on the [CV page](#cv-page).
+- Right column order on the home page is `about` -> `news` -> `publications` -> `skills` -> `trivia` -> `projects`, then the 🥺 end mark and the [message wall](#message-wall). Everything else is on the [CV page](#cv-page).
 - `Xeraphinite` in the About text looks like the other names with a sign: sans, medium weight, with a flower before it whose petals light up in turn while it speaks. The flower is drawn after the one that Saya of Arcaea has for a right eye: five separate pointed petals and a jagged centre. It shows no reading at rest. `<SpokenName>` shows the phonetic reading on hover, focus or tap, and pressing it plays `public/audio/xeraphinite.txt`, an MP3 as a data URL. Do not request `.mp3`, `.wav` or `.ogg` files from the page, because download managers such as IDM take them over. The recording loads when the pointer first reaches the name. Keep the reading out of the flow so that no text moves.
 - Profile links in the About text look like the names in Skills: a small sign and the locale sans. `LINK_SIGNS` in `bio-section.tsx` maps each host to its icon.
 - `section#about` should use the locale `navigation.about` label.
@@ -138,7 +138,9 @@
 - A drawing is strokes, not a picture: `lib/board/post.ts` holds the format and its limits, and reads whatever arrives strictly. `lib/board/draw.ts` draws it and cuts the white paper around it.
 - Unfinished work is kept in the browser (`use-draft.ts`) until it is sent.
 - `Press` is a button that can be felt. Android shakes through `knock()` in `lib/touch.ts`. An iPhone gives a knock only when a finger moves a real switch, so an unseen one lies on the button. The pen makes the sound of paper only when sounds are on.
-- A note is a sticky note: square with round corners, without a frame, white or one of two light greys. The glue along the top is a slightly darker band and holds it flat, so the shadow falls below it. Text begins below the band and never touches it. One corner is turned up, and its back has the dots of the models. The paper really ends at the fold: no shadow and no shape stay where the corner was. Few words are written large (`data-size`), and a long note takes two columns. Under a mouse the paper lifts from below. `cv-sticky` with a `StickyPaper` inside draws all of it, also for the empty note.
+- The sound of the pen is a recording of a pencil (CC0), cut by `scripts/pencil.py` into one even line that `lib/pencil.ts` moves with the hand: a fast hand is louder and brighter, and a hand that rests is silent. Noise from a formula was refused for it. It is text in a module and not a sound file, because a download manager takes over requests for media.
+- The sheet refuses every touch (`preventDefault` on `touchstart`, `touchmove` and `touchend`) and works with pointer events. Without this an iPad takes the strokes of an Apple Pencil for handwriting and puts the cursor into the nearest field.
+- A note is a sticky note: square with round corners, without a frame, white or one of two light greys. A strip of matt tape (`cv-tape`) over the upper edge holds it, torn at a saw, a little askew and never coloured, so the shadow falls below. Text begins below the tape and never touches it. Stickers hold by themselves and have none. One corner is turned up, and its back has the dots of the models. The paper really ends at the fold: no shadow and no shape stay where the corner was. Few words are written large (`data-size`), and a long note takes two columns. Under a mouse the paper lifts from below. `cv-sticky` with a `StickyPaper` inside draws all of it, also for the empty note.
 - A note is written by hand and signed in print: names and dates are in the serif, for stickers too. Names may hold any character, so the wall loads Noto Serif SC from Google Fonts. Messages to the visitor are in the sans.
 - The hand of the wall has to feel written in a hurry: joined strokes, a climb to the right, characters of different sizes. Round, tidy hands were refused for it. It is 851手書き雑フォント, set in motion by `scripts/build-wall-font.py`, with English and Hangul from 학교안심 더하기펜 (`public/fonts/hand/LICENSES.txt`).
 - Visitors write any character. The hand is therefore cut into slices in `public/fonts/hand`, and the browser loads only those that it shows. Check a new face for simplified, traditional and Cantonese characters, kana, accents and punctuation, and fill what it lacks with the face that looks closest.
@@ -149,4 +151,4 @@
 - Every page has one `ReadingText` (`components/layout/reading-text.tsx`): an `article` marked as a schema.org Article, with the class `instapaper_body`. Safari offers the Reader for the first and takes the second as its text. The left column is outside it.
 - Put a section into `ReadingSection` and its entries into `ItemsStack`. The Reader drops a `div` or `section` that is short, or mostly links or lists. Write an entry as `article`, `header`, `hgroup` and `p`, which it keeps, or add `KEPT_IN_READER` from `lib/reader.ts` to a `div`.
 - It removes every `<button>` with its text. A word in a sentence that can be pressed is a `span` with `role="button"`, `tabIndex={0}` and the keys Enter and Space.
-- It shows the text without our styles. Commas and colons that the layout replaces go into `Silent`, which also helps a copied text. A class or id that starts with `comment` is left out: the sidenotes use it, and a guestbook should.
+- It shows the text without our styles. Commas and colons that the layout replaces go into `Silent`, which also helps a copied text. A class that starts with `LEFT_OUT_OF_READER` from `lib/reader.ts` (`comment`) is left out: the sidenotes, the dot models, whose canvas would leave a hole, and dates that stand beside a name. Such a date closes the line below the name in `Silent` instead, because the Reader shows everything one below the other in the order of the code.

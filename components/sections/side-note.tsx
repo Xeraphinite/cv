@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { type ReactNode, useId, useState, useSyncExternalStore } from "react";
+import { LEFT_OUT_OF_READER } from "@/lib/reader";
 
 // Matches the margin breakpoint in app/globals.css.
 const MARGIN_QUERY = "(min-width: 87.5rem)";
@@ -17,7 +18,7 @@ const hasMargin = () => window.matchMedia(MARGIN_QUERY).matches;
 /**
  * A numbered note for About MDX: `phrase<SideNote n="1">…</SideNote>`.
  * It sits in the page margin when there is one, and opens under its line otherwise.
- * The class `comment` keeps it out of Safari's Reader, where it would cut the sentence.
+ * It is kept out of Safari's Reader, where it would cut the sentence.
  */
 export function SideNote({ children, n }: { children: ReactNode; n: string }) {
 	const t = useTranslations();
@@ -41,7 +42,7 @@ export function SideNote({ children, n }: { children: ReactNode; n: string }) {
 			<a
 				href={`#${id}`}
 				role="button"
-				className="comment cv-note-ref cv-locale-sans"
+				className={`${LEFT_OUT_OF_READER} cv-note-ref cv-locale-sans`}
 				aria-controls={id}
 				aria-describedby={id}
 				aria-expanded={inMargin || isOpen}
@@ -65,7 +66,7 @@ export function SideNote({ children, n }: { children: ReactNode; n: string }) {
 			<span
 				id={id}
 				role="note"
-				className="comment cv-note cv-locale-sans"
+				className={`${LEFT_OUT_OF_READER} cv-note cv-locale-sans`}
 				data-lit={isLit || undefined}
 				data-open={isOpen || undefined}
 				{...light}

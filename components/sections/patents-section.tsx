@@ -5,6 +5,9 @@ import { PaperFacts } from "./paper-facts";
 import { SectionTitle } from "@/components/ui/section-title";
 import { useTranslations } from "next-intl";
 import { formatToYearMonth } from "@/lib/date-format";
+import { YearMonth } from "@/components/ui/year-month";
+import { LEFT_OUT_OF_READER } from "@/lib/reader";
+import { cn } from "@/lib/utils";
 import { createOwnerNameMatcher } from "./author-name-utils";
 
 interface PatentItem {
@@ -82,20 +85,6 @@ export function PatentsSection({
 		return normalizedCountry || normalizedNumber;
 	};
 
-	const renderYearMonthWithSup = (value: string) => {
-		const formatted = formatToYearMonth(value);
-		const match = formatted.match(/^(\d{4})\.?(\d{2})$/);
-		if (!match) return <>{formatted}</>;
-		return (
-			<>
-				<span>{match[1]}</span>
-				<sup className="relative top-[0.04em] ml-0.5 align-super font-semibold text-[0.7em]">
-					{match[2]}
-				</sup>
-			</>
-		);
-	};
-
 	return (
 		<>
 			<SectionTitle icon="patents">{t("sections.patents")}</SectionTitle>
@@ -107,8 +96,13 @@ export function PatentsSection({
 						className="cv-paper cv-body text-foreground leading-relaxed"
 					>
 						<header className="flow-root items-start gap-x-3 gap-y-1.5 sm:grid sm:grid-cols-[minmax(0,1fr)_auto]">
-							<span className="cv-meta cv-meta-strong cv-locale-sans order-2 float-right ml-4 whitespace-nowrap text-right text-foreground/80 leading-tight sm:float-none sm:ml-0 sm:justify-self-end">
-								{renderYearMonthWithSup(patent.filed)}
+							<span
+								className={cn(
+									LEFT_OUT_OF_READER,
+									"cv-meta cv-meta-strong cv-locale-sans order-2 float-right ml-4 whitespace-nowrap text-right text-foreground/80 leading-tight sm:float-none sm:ml-0 sm:justify-self-end",
+								)}
+							>
+								<YearMonth value={patent.filed} />
 							</span>
 							<hgroup className="order-1 min-w-0 [&>*:not(:last-child)]:mb-0.5">
 								<h3 className="cv-locale-sans cv-subtitle">{patent.title}</h3>
@@ -123,6 +117,7 @@ export function PatentsSection({
 										patent.status,
 										formatPatentNumber(patent.country, patent.number),
 									]}
+									date={patent.filed}
 								/>
 							</hgroup>
 						</header>

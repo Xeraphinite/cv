@@ -1,12 +1,12 @@
 "use client";
 
-import { ItemsStack } from "@/components/layout/reading-text";
+import { ItemsStack, Silent } from "@/components/layout/reading-text";
 import { SectionTitle } from "@/components/ui/section-title";
 import { KEPT_IN_READER } from "@/lib/reader";
 import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
-import { formatToYearMonth } from "@/lib/date-format";
+import { YearMonth } from "@/components/ui/year-month";
 import type { EducationItem, EducationSectionConfig } from "@/lib/types/cv";
 import { detailsOf } from "./cv-content";
 import { LabelledRows } from "./labelled-rows";
@@ -28,20 +28,6 @@ export function EducationSection({ data, config }: EducationSectionProps) {
 	const tSection = useTranslations("sections");
 	const tLabel = useTranslations("labels");
 	const splitExpectedLine = config?.splitExpectedLine ?? true;
-
-	const renderYearMonthWithSup = (value: string) => {
-		const formatted = formatToYearMonth(value);
-		const match = formatted.match(/^(\d{4})\.?(\d{2})$/);
-		if (!match) return <>{formatted}</>;
-		return (
-			<>
-				<span>{match[1]}</span>
-				<sup className="relative top-[0.04em] ml-0.5 align-super font-semibold text-[0.7em]">
-					{match[2]}
-				</sup>
-			</>
-		);
-	};
 
 	if (!data || data.length === 0) return null;
 
@@ -92,18 +78,6 @@ export function EducationSection({ data, config }: EducationSectionProps) {
 									KEPT_IN_READER,
 								)}
 							>
-								<p className="cv-meta cv-meta-strong cv-locale-sans order-2 text-foreground/80 leading-tight sm:justify-self-end sm:text-right">
-									<span className="whitespace-nowrap sm:block">
-										{renderYearMonthWithSup(education.startDate)}
-										<span className="mx-1">-</span>
-										{renderYearMonthWithSup(endDateParts.main)}
-									</span>
-									{endDateParts.expected ? (
-										<span className="cv-date-note whitespace-nowrap sm:block">
-											{endDateParts.expected}
-										</span>
-									) : null}
-								</p>
 								<header className="order-1 min-w-0 [&>*:not(:last-child)]:mb-1.5 md:[&>*:not(:last-child)]:mb-1">
 									{/* Institution and Degree */}
 									<hgroup>
@@ -127,6 +101,20 @@ export function EducationSection({ data, config }: EducationSectionProps) {
 										</p>
 									)}
 								</header>
+								<p className="cv-meta cv-meta-strong cv-locale-sans order-2 text-foreground/80 leading-tight sm:justify-self-end sm:text-right">
+									<span className="whitespace-nowrap sm:block">
+										<YearMonth value={education.startDate} /> -{" "}
+										<YearMonth value={endDateParts.main} />
+									</span>
+									{endDateParts.expected ? (
+										<>
+											<Silent> </Silent>
+											<span className="cv-date-note whitespace-nowrap sm:block">
+												{endDateParts.expected}
+											</span>
+										</>
+									) : null}
+								</p>
 								{education.highlights?.length ? (
 									<LabelledRows rows={detailsOf(education.highlights)} />
 								) : null}

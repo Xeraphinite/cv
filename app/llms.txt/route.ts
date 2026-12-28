@@ -1,8 +1,8 @@
-import { createLlmsTextResponse, buildLlmsText } from "@/lib/llms-txt";
+import { buildLlmsText, createLlmsTextResponse } from "@/lib/llms-txt";
 
-export const runtime = "edge";
+// Written at build time from the same files as the pages.
+export const dynamic = "force-static";
 
 export async function GET() {
-	const body = await buildLlmsText();
-	return createLlmsTextResponse(body);
+	return createLlmsTextResponse(await buildLlmsText());
 }
