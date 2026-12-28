@@ -266,12 +266,12 @@
 		"emoji": "表情"
 	},
 	"visits": {
-		"last": "上一位访客，{when}，来自",
+		"last": "{when}，有位访客来自",
 		"justNow": "刚刚",
 		"online": "{count, plural, =1 {现在只有你一个人在看} other {现在有 # 个人在看}}",
 		"countries": "{since}以来，来自 {count} 个国家和地区"
 	},
 	"colophon": {
-		"updated": "上次更新在<time>{when}</time>"
+		"updated": "<time>{when}</time>更新"
 	}
 }

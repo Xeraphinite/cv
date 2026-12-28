@@ -4,6 +4,8 @@
 	"private": true,
 	"packageManager": "pnpm@10.10.0",
 	"scripts": {
+		"test": "pnpm lint && pnpm typecheck && pnpm cv:test && pnpm cf:build",
+		"typecheck": "next typegen && tsc --noEmit",
 		"cv:pdf": "tsx scripts/build-cv.ts",
 		"cv:test": "tsx --test scripts/cv-typst.test.ts scripts/board.test.ts scripts/name-card.test.ts scripts/visits.test.ts && node scripts/build-zh-font.mjs --check",
 		"fonts:build": "node scripts/build-zh-font.mjs",

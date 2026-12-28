@@ -266,12 +266,12 @@
 		"emoji": "表情"
 	},
 	"visits": {
-		"last": "上一位訪客，{when}，嚟自",
+		"last": "{when}，有位訪客嚟自",
 		"justNow": "啱啱",
 		"online": "{count, plural, =1 {而家得你一個人睇緊} other {而家有 # 個人睇緊}}",
 		"countries": "{since}以嚟，嚟自 {count} 個國家同地區"
 	},
 	"colophon": {
-		"updated": "上次更新係<time>{when}</time>"
+		"updated": "<time>{when}</time>更新"
 	}
 }

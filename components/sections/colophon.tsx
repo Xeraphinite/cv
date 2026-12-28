@@ -24,7 +24,7 @@ export function Colophon({ lastUpdated }: { lastUpdated: string }) {
 				// The server does not know what time it is for the reader.
 				when: now
 					? agoOf((now - Date.parse(lastUpdated)) / 60_000, locale)
-					: ` ${lastUpdated.slice(0, 10)}`,
+					: `${lastUpdated.slice(0, 10)}${/^(zh|yue)/.test(locale) ? " " : ""}`,
 				time: (when) => <time dateTime={lastUpdated}>{when}</time>,
 			})}
 		</p>

@@ -33,8 +33,9 @@ This file is now a table of contents for agent instructions. Detailed convention
    - Skills and Trivia are [texts with models](docs/sections-and-components.md#texts-with-models). Run `node scripts/build-marks.mjs` after adding a name to them.
    - Follow the [Skills layout rules](docs/sections-and-components.md#skills) for local monochrome logos, keyboard and touch behavior.
    - Follow [UI conventions](docs/ui-conventions.md) for full-width text, local icons and inline punctuation. Preview typeface proposals separately and get the user's approval before adding them to the site. Run `pnpm cv:layout` for typography changes.
-4. Validate locally:
-   - Run `pnpm dev` for manual checks.
+4. Validate on the Mac, not on the owner's Windows computer:
+   - Run `rnode test --host mac` before every push. It runs `pnpm test`: lint, types, tests and the whole Cloudflare build.
+   - Run `rnode dev --host mac --port 3188` for manual checks.
    - For UI/layout/style changes, verify in browser with Playwright and include an accessibility check.
 5. Finish with documentation hygiene:
    - If a new reusable rule was introduced, update the relevant `docs/*.md`.

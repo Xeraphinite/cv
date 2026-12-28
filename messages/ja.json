@@ -272,6 +272,6 @@
 		"countries": "{since}から、{count} の国と地域"
 	},
 	"colophon": {
-		"updated": "最終更新は<time>{when}</time>"
+		"updated": "<time>{when}</time>に更新"
 	}
 }

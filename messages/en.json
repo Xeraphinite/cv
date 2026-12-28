@@ -272,6 +272,6 @@
 		"countries": "{count, plural, =1 {From one country} other {From # countries and regions}} since {since}"
 	},
 	"colophon": {
-		"updated": "Last updated <time>{when}</time>"
+		"updated": "Updated <time>{when}</time>"
 	}
 }

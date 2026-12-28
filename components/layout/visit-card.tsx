@@ -25,7 +25,7 @@ const dotsOf = (countries: Iterable<string>) =>
 /** How long ago, or nothing when it is less than two minutes. */
 function sinceOf(at: number, locale: string) {
 	const minutes = Math.round((Date.now() - at) / 60_000);
-	return minutes < 2 ? undefined : agoOf(minutes, locale).trim();
+	return minutes < 2 ? undefined : agoOf(minutes, locale);
 }
 
 /**
