@@ -1711,6 +1711,104 @@ html[lang] :is(.cv-label, .cv-contact-link) {
 	}
 }
 
+/* On a computer two sections of short texts must not be one table of eight equal
+   cells. `DESK_PLACES` in model-texts.tsx says who gets which place. */
+@media (min-width: 640px) {
+	.cv-model-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 2.25rem 2rem;
+	}
+
+	.cv-model-grid
+		> :is(
+			[data-desk="lead"],
+			[data-desk="row"],
+			[data-desk="side"],
+			[data-desk="third"]:last-child
+		) {
+		grid-column: 1 / -1;
+	}
+
+	:is([data-desk="lead"], [data-desk="side"], [data-desk="third"]:last-child) {
+		display: grid;
+		align-items: center;
+		gap: 2rem;
+	}
+
+	[data-desk="lead"] {
+		grid-template-columns: 5fr 7fr;
+	}
+
+	:is([data-desk="lead"], [data-desk="under"]) .cv-model {
+		flex-basis: 17rem;
+		height: 12rem;
+	}
+
+	:is([data-desk="side"], [data-desk="third"]:last-child) {
+		grid-template-columns: 7fr 5fr;
+	}
+
+	:is([data-desk="side"], [data-desk="third"]:last-child, [data-desk="under"])
+		> .cv-model-stage {
+		order: 1;
+	}
+
+	[data-desk="side"] .cv-model {
+		height: 10.5rem;
+	}
+
+	[data-desk="row"] > .cv-model-stage {
+		margin-bottom: 0.5rem;
+	}
+
+	[data-desk="row"] .cv-model {
+		--spare: 1.25rem;
+		flex: 1 1 0;
+		height: 8rem;
+	}
+
+	[data-desk="under"] {
+		display: flex;
+		flex-direction: column;
+	}
+
+	[data-desk="under"] > .cv-model-stage {
+		flex: 1;
+		align-items: center;
+		margin-top: 1rem;
+	}
+}
+
+/* A greeting has no room beside a dish here, so it stands above it. */
+@media (min-width: 640px) and (max-width: 1199px) {
+	[data-desk="side"] > .cv-model-stage {
+		padding-top: 1.5rem;
+	}
+
+	[data-desk="side"] .cv-greeting {
+		top: 0;
+	}
+}
+
+/* The columns are as wide as their texts are long. */
+@media (min-width: 1200px) {
+	.cv-model-grid:has(> [data-desk="third"]) {
+		grid-template-columns: minmax(0, 10fr) minmax(0, 9fr) minmax(0, 12fr);
+	}
+
+	.cv-model-grid > [data-desk="third"][data-desk] {
+		display: block;
+		grid-column: auto;
+	}
+}
+
+/* The row goes on into the margin. */
+@media (min-width: 87.5rem) {
+	[data-desk="row"] > .cv-model-stage {
+		margin-right: calc(-1 * (var(--cv-margin-width) + var(--cv-margin-gap)));
+	}
+}
+
 /* On a phone the models change places, so that the column is not one long
    strip of pictures on the right. `PLACES` in model-texts.tsx deals them out. */
 @media (max-width: 639px) {
@@ -1856,6 +1954,7 @@ html[lang] :is(.cv-label, .cv-contact-link) {
 
 /* The texts of the skills and the trivia are as large as the other text. */
 .cv-model-texts {
+	--cv-text: 1.125rem;
 	font-size: 1.125rem;
 	line-height: 1.6;
 }

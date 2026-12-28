@@ -214,7 +214,9 @@ export function tieSpaces(text: string, locale: string, isEnd = false) {
 		.replace(new RegExp(`(\\d) (?=[${COUNTERS}])`, "gu"), `$1${NBSP}`)
 		.replace(/([前后约近共第超上位率占仅快]) (?=\d)/gu, `$1${NBSP}`)
 		.replace(/(\p{Lu}\S*) (?=\d+(?:[^\d\p{L}]|$))/gu, `$1${NBSP}`)
-		.replace(/\b(Dr|Prof|Fig|No|Vol|pp|vs)\. /g, `$1.${NBSP}`);
+		.replace(/\b(Dr|Prof|Fig|No|Vol|pp|vs)\. /g, `$1.${NBSP}`)
+		// One letter does not end a line: “J-pop”.
+		.replace(/(?<![\p{L}\p{N}-])(\p{L}-)(?=\p{L})/gu, `$1${JOINER}`);
 	if (!languageOf(locale)) {
 		// Apple's English never leaves one short word on the last line.
 		if (isEnd) tied = tied.replace(/ (\S{1,8})\s*$/u, `${NBSP}$1`);

@@ -625,7 +625,10 @@ export function render(
 		const [x, y, d] = project(point);
 		const at = Math.floor(y) * width + Math.floor(x);
 		if (at >= 0 && at < size && d > depth[at] - 0.08) {
-			ink[at] = 2;
+			// On dark paper a line beside the model is drawn in light ink.
+			const isOnPage = dark && face[at] < 0;
+			ink[at] = isOnPage && !frame.logo ? 0 : 2;
+			if (isOnPage) cover[at] = 1;
 		}
 	}
 	for (const { at: point, radius, opacity } of frame.puffs ?? []) {

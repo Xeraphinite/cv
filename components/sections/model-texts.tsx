@@ -58,6 +58,38 @@ const GREETINGS: Record<string, [lang: string, text: string]> = {
 /** The neighbours of a model in a row. A name takes the place in the middle. */
 const ROWS: Record<string, [string, string]> = { arcade: ["popn", "decks"] };
 
+/**
+ * The same on a computer, where the page is wide enough for a layout as in a
+ * magazine: a lead with its picture on the left, three columns, a row over the
+ * whole page, a picture on the right, and one below its text.
+ */
+const DESK_PLACES: Record<string, "lead" | "third" | "row" | "side" | "under"> =
+	{
+		laptop: "lead",
+		gpu: "third",
+		ship: "third",
+		page: "third",
+		arcade: "row",
+		blocks: "side",
+		joystick: "under",
+	};
+/** All machines that the text names stand here, and each answers in its place. */
+const DESK_ROWS: Record<string, string[]> = {
+	arcade: ["popn", "guitar", "drums", "arcade", "decks", "panels", "knobs"],
+};
+
+/** Who stands where in a row while `shown` is on the stage. */
+function placesIn(row: string[], shown: string[]) {
+	const places = [...row];
+	const own = row.indexOf(shown[0]);
+	// What is not in the row comes beside its own machine, or into the middle.
+	const from = own < 0 ? Math.floor(row.length / 2) : own;
+	shown.forEach((scene, index) => {
+		if (!row.includes(scene)) places[from + index] = scene;
+	});
+	return places;
+}
+
 const PHONE = "(max-width: 639px)";
 const watchPhone = (notify: () => void) => {
 	const query = window.matchMedia(PHONE);
@@ -261,8 +293,10 @@ function ModelText({ model, text }: { model: string; text: string }) {
 	const [shown, setShown] = useState(() => model.split(" "));
 	const [playing, setPlaying] = useState(false);
 	const timeout = useRef<number | undefined>(undefined);
+	const isPhone = useIsPhone();
 	const row = ROWS[model];
-	const isRow = useIsPhone() && row !== undefined;
+	const deskRow = DESK_ROWS[model];
+	const isRow = (isPhone ? row : deskRow) !== undefined;
 	useEffect(() => () => window.clearTimeout(timeout.current), []);
 
 	const stage = useMemo<Stage>(
@@ -287,13 +321,15 @@ function ModelText({ model, text }: { model: string; text: string }) {
 	const [left, right] = row ?? [];
 	const places = !isRow
 		? shown
-		: shown.length > 1
-			? [shown[0], model, shown[1]]
-			: [left, shown[0], right];
+		: !isPhone
+			? placesIn(deskRow, shown)
+			: shown.length > 1
+				? [shown[0], model, shown[1]]
+				: [left, shown[0], right];
 	const isStill = (scene: string) => isRow && !shown.includes(scene);
 
 	return (
-		<article data-place={PLACES[model]}>
+		<article data-place={PLACES[model]} data-desk={DESK_PLACES[model]}>
 			<div className="cv-model-stage">
 				{places.filter(isSceneName).map((scene, index) => (
 					<DotModel
@@ -312,7 +348,7 @@ function ModelText({ model, text }: { model: string; text: string }) {
 	);
 }
 
-/** Short texts in two columns, each under a model that answers to its words. */
+/** Short texts, each beside a model that answers to its words. */
 export function ModelTexts({
 	data,
 	skills = [],
@@ -333,7 +369,7 @@ export function ModelTexts({
 				{data.intro ? <MarkdownText content={data.intro} /> : null}
 				<div
 					className={cn(
-						"mt-2 grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2",
+						"cv-model-grid mt-2 grid grid-cols-1 gap-y-6",
 						KEPT_IN_READER,
 					)}
 				>
