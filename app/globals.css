@@ -872,7 +872,9 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	opacity: 0;
 	color: hsl(var(--foreground) / 0.8);
 	/* One face for every phonetic letter; Spectral has no ə or ɑ. */
-	font-family: "Segoe UI", "Helvetica Neue", "Noto Sans", sans-serif;
+	font-family:
+		"Segoe UI", "Helvetica Neue", "Noto Sans", var(--font-ibm-plex-sans-jp),
+		sans-serif;
 	font-size: 0.7em;
 	line-height: 1.1;
 	pointer-events: none;
@@ -1016,6 +1018,21 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	);
 }
 
+/* The grip comes to rest on these. */
+.cv-volume-track > .cv-volume-marks {
+	inset-inline: 1.0625rem;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.cv-volume-marks > span {
+	width: 0.125rem;
+	height: 0.3125rem;
+	border-radius: 1rem;
+	background: hsl(var(--foreground) / 0.16);
+}
+
 /* A full-wide sheet that slides, so the grip stays at the end of the bar. */
 .cv-volume-grip {
 	transform: translateX(calc((var(--volume, 0.7) - 1) * (100% - 1.75rem)));
@@ -1029,18 +1046,31 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	width: 0.125rem;
 	height: 0.875rem;
 	border-radius: 1rem;
-	background: hsl(var(--foreground) / 0.3);
+	/* Solid, so that the mark below does not show. */
+	background: color-mix(
+		in srgb,
+		hsl(var(--foreground)) 30%,
+		hsl(var(--background))
+	);
 	translate: 0 -50%;
 }
 
 .cv-volume:active .cv-volume-grip::after {
-	background: hsl(var(--foreground) / 0.65);
+	background: color-mix(
+		in srgb,
+		hsl(var(--foreground)) 65%,
+		hsl(var(--background))
+	);
 	scale: 1 1.25;
 }
 
 @media (hover: hover) {
 	.cv-volume:hover .cv-volume-grip::after {
-		background: hsl(var(--foreground) / 0.65);
+		background: color-mix(
+			in srgb,
+			hsl(var(--foreground)) 65%,
+			hsl(var(--background))
+		);
 	}
 }
 

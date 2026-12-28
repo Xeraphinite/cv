@@ -21,6 +21,18 @@ const LEVELS: Partial<Record<SoundName, number>> = {
 };
 const OTHER = 0.1;
 
+/**
+ * Safari only. All sounds of the site are short, so they mix with the music or
+ * the film that plays elsewhere on the phone and never stop it. A phone that is
+ * set to silent stays silent.
+ */
+export function mixWithOthers() {
+	const { audioSession } = navigator as Navigator & {
+		audioSession?: { type: string };
+	};
+	if (audioSession) audioSession.type = "ambient";
+}
+
 /** Plays a cue as loud as all the others, and as loud as the visitor wants. */
 export const playCue = (name: SoundName, share = 1) =>
 	play(name, { volume: share * gainNow() * (LEVELS[name] ?? OTHER) });

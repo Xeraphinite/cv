@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import localFont from "next/font/local";
 import { IBM_Plex_Sans, IBM_Plex_Sans_JP, Spectral } from "next/font/google";
 import type { Locale } from "@/i18n";
-import { firstSans, firstSong } from "./fonts/first.generated";
+import { firstSans, firstSong, japaneseGap } from "./fonts/first.generated";
 
 export const spectral = Spectral({
 	subsets: ["latin"],
@@ -128,6 +128,14 @@ export const firstScreen = {
 	variables: {
 		"--font-kinghwa-old-song": `"First Song", ${kingHwaOldSong.style.fontFamily}`,
 		"--font-frex-sans-gb": `"First Sans", ${frexSansGb.style.fontFamily}`,
+	} as CSSProperties,
+};
+
+/** Two characters of the Japanese pages that IBM Plex Sans JP lacks. */
+export const japaneseSans = {
+	css: `@font-face{font-family:"Japanese Gap";font-weight:500;font-display:swap;src:url(${japaneseGap})format("woff2");unicode-range:U+7CB5,U+95A9}`,
+	variables: {
+		"--font-ibm-plex-sans-jp": `${ibmPlexSansJp.style.fontFamily}, "Japanese Gap"`,
 	} as CSSProperties,
 };
 

@@ -3,6 +3,8 @@ import { useSyncExternalStore } from "react";
 const STORAGE_KEY = "minimal-cv-preferences-v1";
 /** Where all sounds are as loud as they were measured (see `sound.ts`). */
 const USUAL = 0.7;
+/** The slider has so many notches after silence, and the usual place is one. */
+export const NOTCHES = 10;
 /** Moving the slider writes the choice down once, when the hand rests. */
 const WRITE_DELAY_MS = 300;
 
@@ -17,14 +19,15 @@ let volume: number | undefined;
 let timer: number | undefined;
 const listeners = new Set<() => void>();
 
-const within = (value: number) => Math.min(1, Math.max(0, value));
+const toNotch = (value: number) =>
+	Math.round(Math.min(1, Math.max(0, value)) * NOTCHES) / NOTCHES;
 
 function readVolume() {
 	try {
 		const saved = JSON.parse(
 			window.localStorage.getItem(STORAGE_KEY) ?? "{}",
 		) as StoredPreferences;
-		if (typeof saved.volume === "number") return within(saved.volume);
+		if (typeof saved.volume === "number") return toNotch(saved.volume);
 		return saved.soundEnabled === false ? 0 : USUAL;
 	} catch {
 		return USUAL;
@@ -37,7 +40,7 @@ export function volumeNow() {
 }
 
 export function setVolume(value: number) {
-	const next = within(value);
+	const next = toNotch(value);
 	if (next === volumeNow()) return;
 	volume = next;
 	for (const notify of listeners) notify();

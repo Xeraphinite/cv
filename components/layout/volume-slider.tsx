@@ -8,7 +8,13 @@ import {
 	useRef,
 } from "react";
 import { playCue } from "@/lib/sound";
-import { setVolume, useVolume, volumeNow, watchVolume } from "@/lib/volume";
+import {
+	NOTCHES,
+	setVolume,
+	useVolume,
+	volumeNow,
+	watchVolume,
+} from "@/lib/volume";
 
 /** The bar is never narrower than its grip, in pixels. */
 const LEAST = 32;
@@ -18,14 +24,17 @@ const REACH = 22;
 const SETTLE = 70;
 /** Pulled over its end the bar gives way by up to so many pixels. */
 const GIVE = 9;
-/** A tick for each part of the way, so that the ear can follow. */
-const PARTS = 10;
+/** A notch keeps the bar until the finger is so far away, in notches. */
+const HOLD = 0.55;
+/** How much of the way to the finger the bar leans out of its notch. */
+const LEAN = 0.6;
+const marks = Array.from({ length: NOTCHES + 1 }, (_, index) => index);
 
 const KEYS: Record<string, number> = {
-	ArrowRight: 0.05,
-	ArrowUp: 0.05,
-	ArrowLeft: -0.05,
-	ArrowDown: -0.05,
+	ArrowRight: 0.1,
+	ArrowUp: 0.1,
+	ArrowLeft: -0.1,
+	ArrowDown: -0.1,
 	PageUp: 0.2,
 	PageDown: -0.2,
 	Home: -1,
@@ -49,8 +58,9 @@ function Loudspeaker() {
 }
 
 /**
- * How loud everything is. The bar follows the finger without delay, glides after
- * a jump, and gives way a little when it is pulled over its end. A press on the
+ * How loud everything is, in notches that hold the bar like a magnet. Near one it
+ * hardly leans towards the finger, then it lets go and glides to the next, with
+ * a tick. It gives way a little when it is pulled over its end. A press on the
  * loudspeaker makes the site silent, and another one brings the sound back.
  */
 export function VolumeSlider() {
@@ -60,6 +70,7 @@ export function VolumeSlider() {
 	const place = useRef<HTMLDivElement>(null);
 	/** What the bar still has to catch up with, and how far it is pulled over. */
 	const lag = useRef(0);
+	const lean = useRef(0);
 	const pull = useRef({ now: 0, goal: 0, speed: 0 });
 	const drag = useRef<{ offset: number; moved: boolean }>(undefined);
 	const beforeSilence = useRef(0.7);
@@ -78,6 +89,7 @@ export function VolumeSlider() {
 			const over = pull.current;
 			if (isCalm.matches) {
 				lag.current = 0;
+				lean.current = 0;
 				over.now = 0;
 				over.speed = 0;
 			} else {
@@ -99,7 +111,10 @@ export function VolumeSlider() {
 				over.speed = 0;
 			}
 			const { style } = surface;
-			style.setProperty("--volume", `${volumeNow() + lag.current}`);
+			style.setProperty(
+				"--volume",
+				`${volumeNow() + lean.current + lag.current}`,
+			);
 			style.setProperty("--pull", `${over.now}`);
 			frame = rests ? 0 : requestAnimationFrame(paint);
 		};
@@ -116,20 +131,27 @@ export function VolumeSlider() {
 		};
 	}, []);
 
-	/** Goes there at once under a finger, and glides after a jump. */
-	const go = (value: number, glides: boolean) => {
+	/** Goes to the notch at `value`, and leans from there towards the finger. */
+	const go = (value: number, finger?: number) => {
 		const from = volumeNow();
+		const shown = from + lean.current;
 		setVolume(value);
 		const to = volumeNow();
-		if (glides) lag.current += from - to;
-		if (Math.floor(from * PARTS) !== Math.floor(to * PARTS)) playCue("tick");
+		if (finger === undefined) lean.current = 0;
+		else {
+			const away = Math.max(-HOLD, Math.min(HOLD, (finger - to) * NOTCHES));
+			// Next to nothing at first, and most of it just before it lets go.
+			lean.current = (LEAN * away * (away / HOLD) ** 2) / NOTCHES;
+		}
+		if (from !== to || !drag.current) lag.current += shown - to - lean.current;
+		if (from !== to) playCue("tick");
 		wake.current();
 	};
 
 	const toggleSilence = () => {
 		const now = volumeNow();
 		if (now) beforeSilence.current = now;
-		go(now ? 0 : beforeSilence.current, true);
+		go(now ? 0 : beforeSilence.current);
 		playCue("ready");
 	};
 
@@ -145,7 +167,7 @@ export function VolumeSlider() {
 		const end = LEAST + volumeNow() * (width - LEAST);
 		const isTaken = Math.abs(x - end) < REACH;
 		drag.current = { offset: isTaken ? x - end : 0, moved: false };
-		if (!isTaken) go((x - LEAST) / (width - LEAST), true);
+		if (!isTaken) go((x - LEAST) / (width - LEAST));
 	};
 
 	const onPointerMove = (event: PointerEvent<HTMLElement>) => {
@@ -155,7 +177,10 @@ export function VolumeSlider() {
 		const end = x - held.offset;
 		if (!held.moved && Math.abs(event.movementX) < 1) return;
 		held.moved = true;
-		go((end - LEAST) / (width - LEAST), false);
+		const finger = Math.min(1, Math.max(0, (end - LEAST) / (width - LEAST)));
+		const now = volumeNow();
+		const isHeld = Math.abs(finger - now) * NOTCHES < HOLD;
+		go(isHeld ? now : finger, finger);
 		const over = Math.min(0, end - LEAST) + Math.max(0, end - width);
 		// The further it is pulled, the less it gives.
 		pull.current.goal =
@@ -168,7 +193,7 @@ export function VolumeSlider() {
 		if (!held) return;
 		drag.current = undefined;
 		pull.current.goal = 0;
-		wake.current();
+		go(volumeNow());
 		if (event.type === "pointerup") playCue("ready");
 	};
 
@@ -176,7 +201,7 @@ export function VolumeSlider() {
 		const step = KEYS[event.key];
 		if (!step) return;
 		event.preventDefault();
-		go(Math.round((volumeNow() + step) * 20) / 20, true);
+		go(volumeNow() + step);
 	};
 
 	return (
@@ -215,6 +240,11 @@ export function VolumeSlider() {
 			>
 				<div className="cv-volume-track">
 					<div className="cv-volume-bar" />
+					<div className="cv-volume-marks" aria-hidden="true">
+						{marks.map((mark) => (
+							<span key={mark} />
+						))}
+					</div>
 					<div className="cv-volume-grip" />
 				</div>
 			</div>

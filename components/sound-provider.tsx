@@ -2,7 +2,7 @@
 
 import { sounds, type SoundName } from "cuelume";
 import { type ReactNode, useEffect } from "react";
-import { playCue, playSoftly } from "@/lib/sound";
+import { mixWithOthers, playCue, playSoftly } from "@/lib/sound";
 
 const INTERACTIVE_SELECTOR =
 	'a[href], button, input, select, textarea, [role="button"], [role="link"], [role="menuitem"], [role="radio"], [role="slider"], [role="switch"], [role="tab"]';
@@ -50,6 +50,8 @@ export function InteractionSoundProvider({
 	children: ReactNode;
 }) {
 	useEffect(() => {
+		mixWithOthers();
+
 		const handlePointerDown = (event: PointerEvent) => {
 			if (event.button !== 0) return;
 			const target = getInteractiveTarget(event);

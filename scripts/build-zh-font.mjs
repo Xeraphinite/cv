@@ -124,10 +124,12 @@ const firstSans = [
 		),
 	]),
 ].sort();
+// IBM Plex Sans JP lacks these two of the Japanese pages (閩南語, 粵語).
+const japaneseGap = ["粵", "閩"];
 const firstDir = "public/fonts/first";
 const firstModule = "app/fonts/first.generated.ts";
 const firstKey = createHash("sha256")
-	.update(JSON.stringify([firstSong, firstSans, "400-700"]))
+	.update(JSON.stringify([firstSong, firstSans, "400-700", japaneseGap]))
 	.digest("hex")
 	.slice(0, 16);
 const firstIsCurrent =
@@ -262,6 +264,7 @@ if (!firstIsCurrent) {
 			"--name-IDs=*",
 		),
 	]);
+	const gap = cut("ja-500", join("scripts/fonts", frexFiles[1]), japaneseGap);
 	writeFileSync(
 		firstModule,
 		[
@@ -273,6 +276,7 @@ if (!firstIsCurrent) {
 				([weight, file]) => `\t[${weight}, ${JSON.stringify(file)}],`,
 			),
 			"];",
+			`export const japaneseGap = ${JSON.stringify(gap)};`,
 			"",
 		].join("\n"),
 	);

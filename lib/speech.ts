@@ -8,10 +8,6 @@ let speaker: { context: AudioContext; out: GainNode } | undefined;
 /** Ends what sounds now, so that only one voice speaks. */
 let hush: (() => void) | undefined;
 
-/** Safari only. Speech is heard on a phone that is set to silent, cues are not. */
-const session = () =>
-	(navigator as Navigator & { audioSession?: { type: string } }).audioSession;
-
 /**
  * Fetches a recording once. It is a data URL in a text file: download managers
  * take over requests for sound files, and the name would stay silent.
@@ -63,8 +59,6 @@ export function speak(
 ) {
 	hush?.();
 	const { context, out } = openSpeaker();
-	const audio = session();
-	if (audio) audio.type = "playback";
 	void context.resume();
 
 	let source: AudioBufferSourceNode | undefined;
@@ -74,7 +68,6 @@ export function speak(
 		isOver = true;
 		if (hush === stop) hush = undefined;
 		source?.stop();
-		if (audio) audio.type = "auto";
 		onPart(undefined);
 	};
 	hush = stop;

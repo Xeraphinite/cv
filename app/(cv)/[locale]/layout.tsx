@@ -3,7 +3,12 @@ import "../../globals.css";
 import { notFound } from "next/navigation";
 import { getMessages } from "next-intl/server";
 import { NextIntlClientProvider } from "next-intl";
-import { firstScreen, fontVariables, getSerifStylesheet } from "@/app/fonts";
+import {
+	firstScreen,
+	fontVariables,
+	getSerifStylesheet,
+	japaneseSans,
+} from "@/app/fonts";
 import { createLocalizedPath, getDirection } from "@/lib/i18n-utils";
 import { type Locale, locales } from "@/i18n";
 import { appConfig } from "@/lib/config/app-config";
@@ -141,6 +146,7 @@ export default async function LocaleLayout({
 						<style>{firstScreen.css}</style>
 					</>
 				) : null}
+				{localeTyped === "ja" ? <style>{japaneseSans.css}</style> : null}
 				{serifStylesheet ? (
 					<>
 						<link href="https://fonts.googleapis.com" rel="preconnect" />
@@ -155,7 +161,13 @@ export default async function LocaleLayout({
 			</head>
 			<body
 				className={fontVariables}
-				style={localeTyped === "zh" ? firstScreen.variables : undefined}
+				style={
+					{
+						zh: firstScreen.variables,
+						ja: japaneseSans.variables,
+						en: undefined,
+					}[localeTyped]
+				}
 			>
 				<ForRobots locale={localeTyped} />
 				<NextIntlClientProvider locale={localeTyped} messages={messages}>
