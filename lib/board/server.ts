@@ -45,33 +45,43 @@ function projectEnv(): Record<string, unknown> {
 	);
 }
 
+const isDatabase = (thing: unknown): thing is Database =>
+	typeof (thing as Database | undefined)?.prepare === "function";
+
+/** The database of the wall. A project with only one may call it anything. */
 function binding(): Database | undefined {
 	if (process.env.NODE_ENV === "development" && process.env.BOARD_DEV_DB) {
 		return devDatabase(process.env.BOARD_DEV_DB);
 	}
-	return projectEnv().BOARD as Database | undefined;
+	const env = projectEnv();
+	if (isDatabase(env.BOARD)) return env.BOARD;
+	const databases = Object.values(env).filter(isDatabase);
+	return databases.length === 1 ? databases[0] : undefined;
 }
 
 /** The owner types the name by hand, so small letters, a space or a dash in it
     do no harm. */
 function findKey() {
-	const env = projectEnv();
-	const name = Object.keys(env).find(
-		(name) =>
-			typeof env[name] === "string" &&
+	const env = { BOARD_KEY: process.env.BOARD_KEY, ...projectEnv() };
+	const found = Object.entries(env).find(
+		([name, value]) =>
+			typeof value === "string" &&
+			value &&
 			name.replace(/[^a-z]/gi, "").toUpperCase() === "BOARDKEY",
 	);
-	return process.env.BOARD_KEY || (name ? (env[name] as string) : "");
+	return (found?.[1] as string | undefined) ?? "";
 }
 
-/** What the project has instead: names that speak of the board, and how many
-    texts there are. Never a value, and never another name. */
+/** What the project has instead: the names that speak of the board, with their
+    kinds. Never a value, and never another name. */
 function whatThereIs() {
-	const env = projectEnv();
-	const names = Object.keys(env);
-	const near = names.filter((name) => /board/i.test(name));
-	const texts = names.filter((name) => typeof env[name] === "string");
-	return `(found ${near.join(", ") || "no board"}; ${texts.length} texts)`;
+	const near = Object.entries(projectEnv())
+		.filter(([name]) => /board/i.test(name))
+		.map(
+			([name, value]) =>
+				`${name} is ${isDatabase(value) ? "a database" : typeof value === "string" ? "a text" : "something else"}`,
+		);
+	return `(${near.join(", ") || "nothing is called board"})`;
 }
 
 /** The wall, or what is missing before it can open. */

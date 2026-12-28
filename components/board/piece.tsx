@@ -137,6 +137,13 @@ function sizeOf(text: string) {
 	return length <= 84 ? "small" : undefined;
 }
 
+/** The paper of a sticky note. Its shadow follows the turned corner. */
+export const StickyPaper = () => (
+	<span className="cv-sticky-paper" aria-hidden="true">
+		<span />
+	</span>
+);
+
 /** The papers of the notes, from white to a light grey. */
 const PAPERS = 3;
 
@@ -158,7 +165,7 @@ export function Piece({ post, status }: { post: Post; status?: string }) {
 		>
 			{isNote ? (
 				<>
-					<span className="cv-sticky-paper" aria-hidden="true" />
+					<StickyPaper />
 					<blockquote>{post.text}</blockquote>
 				</>
 			) : (

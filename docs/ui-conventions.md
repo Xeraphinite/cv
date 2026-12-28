@@ -23,7 +23,7 @@
 - Personal names written in Chinese characters should render in a locale-appropriate serif stack; on the English hero, the secondary Chinese name under the English name should use Chinese serif styling instead of English sans.
 - Do not use one language's serif as a fallback for another. Characters differ between Chinese and Japanese.
 - Use `Maple Mono` for code-like text.
-- Keep section titles at `text-2xl` in every language. Below 1024px a title stays at the top while its section is read, and the next one pushes it away. Its ground is `--cv-page`, the colour of the paper texture, so change both together.
+- Keep section titles at `text-2xl` in every language. Below 1024px a title stays at the top while its section is read, and the next one pushes it away. Its ground is the paper of the page, `--cv-ground`.
 - Set running text with `cv-text`: 18px on phones and 16px from `sm` upward (`--cv-text` in `app/globals.css`). Keep `text-sm` as the minimum size.
 - In rendered Markdown, keep clear paragraph-to-paragraph spacing.
 - Keep prose and inline Markdown links in normal text flow. For trailing icons, wrap the SVG in an ordinary inline `span.cv-inline-icon`. Inline padding reserves its width, and absolute positioning keeps it out of line breaking. Inside the span, a word joiner with `white-space: nowrap` holds the icon to the last word. Either of them alone lets the icon go to the next line by itself in Chromium.
@@ -86,8 +86,9 @@
 - For timeline-style rows, stack on mobile and switch to two-column alignment from `md` upward.
 
 ## Page Surface
-- Use the shared `PaperBackground` shader as the full-page surface on CV and secondary pages.
-- Keep the shader static, decorative, pointer-transparent, theme-aware, and resolution-capped; page content must render above it on transparent main surfaces.
+- The whole site lies on one sheet of paper: a tile for the day and one for the night (`public/images/paper-*.webp`), on the root in `app/globals.css`. It moves with the text, because a ground that stands still while the page scrolls feels like glass. `uv run scripts/paper.py` makes both tiles.
+- The paper has to be felt, but it is new: a fine tooth and a few fibres, white without yellow. No folds, hollows, stains or dark edges. Large bumps look like leather or a wall.
+- What covers text while it scrolls (a title at the top, the veil of the name card, the full screen canvas) uses the same paper, `var(--cv-ground)`. `--cv-page` is its middle colour, so change both together. Sticky notes are smooth, so that they stand out from the page.
 - Keep all page-content surfaces, cards, media frames, and footers transparent so the paper texture remains continuous across the site; reserve filled surfaces for temporary interactive overlays.
 - Render content imagery through the shared `PaperTextureImage` filter while preserving a real image fallback and alt text. The portrait preview has its own photographic print treatment, small icons stay unfiltered, and dot models are already ink on paper.
-- Preserve a solid theme-matched fallback and omit the shader when printing.
+- The paper has a plain colour below it. It is left out in print and for readers who ask for more contrast.

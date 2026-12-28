@@ -9,7 +9,6 @@ import { type Locale, locales } from "@/i18n";
 import { appConfig } from "@/lib/config/app-config";
 import { CVFooter } from "@/components/layout/cv-footer";
 import { LanguageHint } from "@/components/layout/language-hint";
-import { PaperBackground } from "@/components/layout/paper-background";
 import { SiteIcon } from "@/components/layout/site-icon";
 import { ThemeProvider } from "@/components/theme-provider";
 import { InteractionSoundProvider } from "@/components/sound-provider";
@@ -133,7 +132,6 @@ export default async function LocaleLayout({
 				<NextIntlClientProvider locale={localeTyped} messages={messages}>
 					<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
 						<InteractionSoundProvider>
-							<PaperBackground />
 							<SiteIcon />
 							<div className="relative z-10">
 								{children}

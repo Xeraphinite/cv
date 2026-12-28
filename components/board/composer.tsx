@@ -14,6 +14,7 @@ import {
 } from "@/lib/board/post";
 import { playSoftly } from "@/lib/sound";
 import { knock } from "@/lib/touch";
+import { StickyPaper } from "./piece";
 import { Press } from "./press";
 import { Sheet } from "./sheet";
 import { Colors } from "./tools";
@@ -158,7 +159,9 @@ export function Composer({
 					>
 						<Icon
 							icon={
-								kind === "note" ? "mingcute:edit-3-line" : "mingcute:pencil-line"
+								kind === "note"
+									? "mingcute:edit-3-line"
+									: "mingcute:pencil-line"
 							}
 						/>
 						{t(kind)}
@@ -167,7 +170,7 @@ export function Composer({
 			</div>
 			{isNote ? (
 				<div className="cv-board-paper cv-sticky">
-					<span className="cv-sticky-paper" aria-hidden="true" />
+					<StickyPaper />
 					<textarea
 						lang={locale}
 						aria-label={t("note")}

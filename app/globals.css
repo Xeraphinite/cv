@@ -6,7 +6,7 @@
 
 @layer base {
 	:root {
-		--cv-page: 0 0% 96.7%;
+		--cv-page: 60 7% 97.4%;
 		--background: 0 0% 99%;
 		--foreground: 0 0% 11%;
 		--card: 0 0% 95%;
@@ -63,7 +63,7 @@
 
 	.dark {
 		/* What the paper texture amounts to, for a ground that covers text. */
-		--cv-page: 30 6% 12.9%;
+		--cv-page: 30 5% 12.7%;
 		--background: 0 0% 10%;
 		--foreground: 0 0% 82%;
 		--card: 0 0% 10%;
@@ -157,7 +157,7 @@
 	}
 
 	body {
-		@apply bg-background px-5 py-5 text-base text-foreground sm:px-6 sm:py-0 md:px-7 lg:px-8;
+		@apply px-5 py-5 text-base text-foreground sm:px-6 sm:py-0 md:px-7 lg:px-8;
 		font-family: var(--font-spectral), serif;
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
@@ -170,7 +170,8 @@
 		text-rendering: optimizeLegibility;
 		/* No paragraph ends in a lonely word. */
 		text-wrap: pretty;
-		background: hsl(var(--background));
+		/* The paper lies on the root. */
+		background: none;
 	}
 
 	/* An open dialog or sheet locks the page. Its script sets the padding to zero. */
@@ -179,21 +180,26 @@
 	}
 }
 
-.cv-paper-background {
-	position: fixed;
-	inset: 0;
-	z-index: 0;
-	pointer-events: none;
-	background: #fff;
+/* The paper of the whole site (scripts/paper.py). It lies on the root, so it
+   moves with the text and also fills the space beyond the ends of the page. */
+html {
+	--cv-ground: url("/images/paper-day.webp") 0 0 / 32rem hsl(var(--cv-page));
+	background: var(--cv-ground);
 }
 
-.dark .cv-paper-background {
-	background: #191817;
+html.dark {
+	--cv-ground: url("/images/paper-night.webp") 0 0 / 32rem hsl(var(--cv-page));
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+	html:is(html, .dark) {
+		--cv-ground: hsl(var(--cv-page));
+	}
 }
 
 @media print {
-	.cv-paper-background {
-		display: none;
+	html:is(html, .dark) {
+		background: none;
 	}
 }
 
@@ -947,7 +953,7 @@ html[lang|="ja"] .cv-section-title {
 		position: absolute;
 		inset: 0 -1.25rem -0.75rem;
 		z-index: -1;
-		background: hsl(var(--cv-page));
+		background: var(--cv-ground);
 		mask-image: linear-gradient(#000 calc(100% - 1.25rem), transparent);
 		pointer-events: none;
 		content: "";
@@ -1886,8 +1892,8 @@ html[lang|="ja"] .cv-body {
 /* The margin is written by hand. Hangul and the number stay in the sans. */
 :is(.cv-note, .cv-paper-facts, .cv-margin-text) {
 	--cv-hand:
-		var(--font-margin-hand), var(--font-ibm-plex-sans), var(--font-frex-sans-gb),
-		var(--font-ibm-plex-sans-jp), sans-serif;
+		var(--font-margin-hand), var(--font-ibm-plex-sans),
+		var(--font-frex-sans-gb), var(--font-ibm-plex-sans-jp), sans-serif;
 }
 
 html[lang] .cv-note.cv-note {
@@ -3056,7 +3062,7 @@ html[lang] .cv-note .cv-note-number {
 	position: fixed;
 	inset: 0;
 	z-index: 90;
-	background: hsl(var(--cv-page) / 0.98);
+	background: var(--cv-ground);
 	animation: cv-name-card-fade 200ms ease-out;
 }
 
