@@ -931,14 +931,13 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	fill: currentColor;
 }
 
-/* Three columns, equally wide, so that the one in the middle stands in the middle
-   of the page. The items differ in length, and side by side they pulled it left. */
+/* The items differ in length. The white is the same on both sides and between
+   them, so that the line as a whole stands in the middle. */
 .cv-footer-row {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(max-content, 1fr));
+	display: flex;
 	max-width: 20rem;
 	margin-inline: auto;
-	justify-items: center;
+	justify-content: space-evenly;
 	align-items: center;
 	white-space: nowrap;
 }

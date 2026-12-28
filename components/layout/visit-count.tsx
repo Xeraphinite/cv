@@ -44,17 +44,23 @@ export function VisitCount() {
 	const t = useTranslations("footer");
 	const [visits, setVisits] = useState(known);
 	const [isLate] = useState(!known);
+	const [isMissing, setIsMissing] = useState(false);
 	const here = useSyncExternalStore(watchHere, hereNow, () => undefined);
 
 	useEffect(() => {
 		let isHere = true;
 		void loadVisits().then((value) => {
-			if (isHere) setVisits(value);
+			if (!isHere) return;
+			setVisits(value);
+			setIsMissing(!value?.visits);
 		});
 		return () => {
 			isHere = false;
 		};
 	}, []);
+
+	// Without a number the other two stand in the middle.
+	if (isMissing) return null;
 
 	// The number comes later, so its place is kept free.
 	if (!visits?.visits)
