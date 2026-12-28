@@ -14,7 +14,7 @@ export interface SiteStatementSection {
 	/** What comes before the first heading. */
 	intro: string;
 	entries: { title: string; content: string }[];
-	/** The last entry of each section says when it was written. */
+	/** The last entry of a section with entries says when it was written. */
 	details: string;
 }
 

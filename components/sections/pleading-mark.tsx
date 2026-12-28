@@ -4,8 +4,9 @@ import { useLocale } from "next-intl";
 import { useEffect, useRef } from "react";
 import { Silent } from "@/components/layout/reading-text";
 import type { Model } from "@/lib/dot-model/mount";
-import { LEFT_OUT_OF_READER } from "@/lib/reader";
+import { KEPT_IN_READER, LEFT_OUT_OF_READER } from "@/lib/reader";
 import { cn } from "@/lib/utils";
+import { Colophon } from "./colophon";
 
 /** 完, おわり and fin. in ChillHuoKai (OFL), printed in dots like the face. */
 const wordWidths: Record<string, number> = { zh: 28, ja: 76, en: 45 };
@@ -16,9 +17,9 @@ const words: Record<string, string> = { zh: "完", ja: "おわり", en: "fin." }
  * The end mark of the text: Fluent Emoji's pleading face, printed in ink dots.
  * Beside the sidebar it signs the page like a letter, after the word for "the
  * end", and pointing at it shows the colours. In one column the face is a ball
- * that turns under the finger.
+ * that turns under the finger. The colophon stands below it.
  */
-export function PleadingMark() {
+export function PleadingMark({ lastUpdated }: { lastUpdated: string }) {
 	const locale = useLocale();
 	const word = locale in wordWidths ? locale : "en";
 	const mark = useRef<HTMLDivElement>(null);
@@ -53,7 +54,7 @@ export function PleadingMark() {
 	}, []);
 
 	return (
-		<>
+		<div className={cn(KEPT_IN_READER, "cv-end")}>
 			<p className="absolute">
 				<Silent>{`${words[word]} \u{1F97A}`}</Silent>
 			</p>
@@ -82,6 +83,7 @@ export function PleadingMark() {
 					loading="lazy"
 				/>
 			</div>
-		</>
+			<Colophon lastUpdated={lastUpdated} />
+		</div>
 	);
 }

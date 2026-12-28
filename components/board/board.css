@@ -1,18 +1,21 @@
-/* The message wall. Notes are sticky notes of white and grey paper, and stickers
-   are white paper by day and by night. */
+/* The message wall. Notes are sticky notes of white and grey paper. Stickers are
+   white paper by day, and dark paper with light ink by night. */
 .cv-wall,
 .cv-studio {
 	--hand:
 		"Wall Hand", var(--font-ibm-plex-sans), var(--font-frex-sans-gb),
 		var(--font-ibm-plex-sans-jp), sans-serif;
 	--print: var(--font-spectral), "Noto Serif SC", serif;
+	/* The same as in lib/board/colors.ts. */
 	--sheet: #fff;
+	--rim: transparent;
 	--slip: hsl(var(--background));
 	--out: cubic-bezier(0.23, 1, 0.32, 1);
 	--lift: 0 1px 2px rgb(0 0 0 / 7%), 0 6px 20px rgb(0 0 0 / 8%);
 	/* What stands off the wall is darker below it. */
 	--shade: 0 0 0;
 	--off: 1;
+	--grid: rgb(0 0 0 / 13%);
 	--film: hsl(40 9% 66% / 0.42);
 	--gleam: 0.28;
 }
@@ -22,10 +25,12 @@
 }
 
 .dark :is(.cv-wall, .cv-studio) {
-	--sheet: #e8e5de;
+	--sheet: #2d2c2b;
 	--slip: color-mix(in srgb, hsl(var(--background)), hsl(var(--foreground)) 9%);
+	--rim: rgb(255 255 255 / 0.13);
 	--lift: 0 6px 20px rgb(0 0 0 / 30%);
 	--off: 2.2;
+	--grid: rgb(255 255 255 / 13%);
 	--film: hsl(40 6% 82% / 0.24);
 	--gleam: 0.05;
 }
@@ -55,8 +60,22 @@
 	padding-block: 0.625rem 1rem;
 }
 
-.cv-place[data-new] > div {
-	animation: cv-board-stick 460ms var(--out);
+/* Something new needs room: each place glides to where it goes. */
+[data-wall="moving"] .cv-place > div {
+	view-transition-name: var(--place);
+}
+
+[data-wall="moving"]::view-transition-old(root) {
+	display: none;
+}
+
+[data-wall="moving"]::view-transition-new(root) {
+	animation: none;
+}
+
+[data-wall="moving"]::view-transition-group(*) {
+	animation-duration: 420ms;
+	animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @media (min-width: 640px) {
@@ -70,19 +89,11 @@
 	}
 }
 
-@keyframes cv-board-stick {
-	from {
-		opacity: 0;
-		scale: 1.18;
-		rotate: -7deg;
-		translate: 0 -0.75rem;
-	}
-}
-
-/* A sticky note, without its text. The glue along the top holds it flat to the
+/* A sticky note, without its text. The tape along the top holds it flat to the
    wall, and the rest stands off a little, so the shadow falls below it. One
    corner is turned up: the paper ends at the fold, and nothing is left behind
-   it. The back of the paper has the dots of the models. */
+   it. The back of the paper has the dots of the models. The paper is rough: not
+   coated, with some pulp in it (scripts/note-grain.py). */
 .cv-sticky {
 	--round: 0.875rem;
 	--fold: 1.75rem;
@@ -124,8 +135,8 @@
 	position: absolute;
 	inset: 0;
 	border-radius: var(--round);
-	background:
-		linear-gradient(transparent 62%, rgb(var(--shade) / 3%)), var(--paper);
+	background: url("/images/note-grain.webp") 0 0 / 12.5rem var(--paper);
+	background-blend-mode: hard-light;
 	clip-path: polygon(
 		0 0,
 		100% 0,
@@ -224,7 +235,7 @@
 	justify-content: space-between;
 	aspect-ratio: 1;
 	padding: calc(var(--tape) + 0.625rem) 1rem 0.75rem;
-	color: hsl(var(--foreground) / 0.9);
+	color: hsl(var(--foreground) / 0.94);
 	font-family: var(--hand);
 	font-size: max(1.125rem, var(--write));
 	line-height: 1.38;
@@ -254,12 +265,6 @@
 		transition: transform 280ms var(--out);
 	}
 
-	/* It lands with the upper edge first, then the paper comes down, and then the
-	   tape holds it. */
-	.cv-place[data-new] .cv-slip {
-		animation: cv-slip-settle 760ms var(--out);
-	}
-
 	@media (hover: hover) and (pointer: fine) {
 		/* A breath under the paper. The tape holds. */
 		.cv-slip:hover {
@@ -268,23 +273,36 @@
 	}
 }
 
+/* A thumb goes over the tape, and the paper gives way. */
 @media (prefers-reduced-motion: no-preference) {
-	.cv-place[data-new] .cv-tape {
-		animation: cv-tape-press 240ms 420ms var(--out) backwards;
+	.cv-own-up {
+		animation: cv-own-press 420ms 120ms var(--out) backwards;
+	}
+
+	.cv-own-up .cv-tape {
+		animation: cv-tape-press 420ms 120ms var(--out) backwards;
+	}
+}
+
+@keyframes cv-own-press {
+	35% {
+		transform: scale(0.985);
 	}
 }
 
 @keyframes cv-tape-press {
 	from {
-		opacity: 0;
-		transform: translateY(-0.375rem) scale(1.08);
+		transform: translateY(-0.25rem) scale(1.06);
 	}
 }
 
-@keyframes cv-slip-settle {
-	from {
-		transform: perspective(34rem) rotateX(38deg);
-	}
+/* The tooth of the paper leaves gaps in the ink. */
+.cv-slip blockquote,
+.cv-own-text,
+.cv-sticker canvas:last-child,
+.cv-board-sheet > canvas {
+	-webkit-mask: url("/images/note-ink.webp") 0 0 / 12.5rem;
+	mask: url("/images/note-ink.webp") 0 0 / 12.5rem;
 }
 
 .cv-slip blockquote {
@@ -310,6 +328,7 @@
 /* A sticker. */
 .cv-sticker-piece {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	justify-items: center;
 }
 
@@ -318,6 +337,14 @@
 	margin-top: 0.1875rem;
 	padding: 0;
 	text-align: center;
+}
+
+/* The canvases in it take their width from it, and never the other way round. */
+.cv-sticker-room {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	justify-items: center;
+	width: 100%;
 }
 
 .cv-sticker {
@@ -331,11 +358,11 @@
 
 .cv-sticker canvas {
 	display: block;
-	color: var(--sheet);
 }
 
 .cv-sticker canvas:first-child {
-	filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 14%))
+	filter: drop-shadow(0 0 0.5px var(--rim))
+		drop-shadow(0 1px 1.5px rgb(0 0 0 / 14%))
 		drop-shadow(0 5px 9px rgb(0 0 0 / 9%));
 }
 
@@ -344,8 +371,136 @@
 	inset: 0;
 }
 
-.cv-sticker:active {
+button.cv-sticker:active {
 	scale: 0.97;
+}
+
+/* What a visitor makes: twice as wide as other pieces. The text in the field and
+   on the finished note have the same lines, because both lie in one cell. */
+.cv-own {
+	display: flex;
+	flex-direction: column;
+	min-height: 15rem;
+	padding: calc(var(--tape) + 0.875rem) 1.25rem 0.875rem;
+	color: hsl(var(--foreground) / 0.94);
+	transform-origin: 50% 0;
+}
+
+.cv-own-text {
+	display: grid;
+	flex: 1;
+	font-family: var(--hand);
+	font-size: 1.4375rem;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+.cv-own-text[data-text]::after {
+	visibility: hidden;
+	content: attr(data-text) " ";
+}
+
+.cv-own-text > textarea {
+	font: inherit;
+}
+
+.cv-own-text > textarea,
+.cv-own-text[data-text]::after {
+	grid-area: 1 / 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+.cv-own-text > textarea {
+	display: block;
+	width: 100%;
+	padding: 0;
+	background: none;
+	color: inherit;
+	outline: none;
+	overflow: hidden;
+	resize: none;
+}
+
+.cv-own .cv-own-sign,
+.cv-own-sticker > .cv-own-sign {
+	display: flex;
+	column-gap: 0.625rem;
+	margin-top: 0.75rem;
+	padding-right: 1.5rem;
+	color: hsl(var(--foreground) / 0.68);
+	font-family: var(--print);
+	font-size: 1rem;
+	line-height: 1.5rem;
+}
+
+.cv-own-sign > .cv-board-name {
+	border-radius: 0;
+	padding: 0;
+	background: none;
+	color: inherit;
+	line-height: inherit;
+	outline: none;
+}
+
+.cv-place .cv-own-sticker > .cv-own-sign {
+	justify-content: center;
+	margin-top: 0.5rem;
+	padding: 0;
+	text-align: center;
+}
+
+/* Whoever writes sees the cursor. The paper comes a little closer, without a frame. */
+.cv-sticky-paper {
+	transition: filter 200ms ease-out;
+}
+
+.cv-own:focus-within > .cv-sticky-paper {
+	filter: drop-shadow(0 1px 1px rgb(var(--shade) / calc(10% * var(--off))))
+		drop-shadow(0 6px 9px rgb(var(--shade) / calc(8% * var(--off))));
+}
+
+/* In its place on the sheet, with the edge that the scissors leave around it. */
+.cv-sticker-cut {
+	width: 100%;
+	aspect-ratio: 1;
+}
+
+.cv-sticker.cv-sticker-cut > canvas {
+	position: absolute;
+	inset: -7px auto auto -7px;
+}
+
+/* The finished sticker in the corner of the sheet. It makes room for the pen. */
+.cv-sticker-preview {
+	position: absolute;
+	top: -0.625rem;
+	right: -0.5rem;
+	z-index: 1;
+	display: grid;
+	justify-items: end;
+	width: clamp(4.75rem, 23%, 8.5rem);
+	rotate: 4deg;
+	pointer-events: none;
+	transition: opacity 180ms ease-out;
+}
+
+.cv-sticker-preview[hidden] {
+	display: none;
+}
+
+.cv-sticker-preview > canvas {
+	grid-area: 1 / 1;
+}
+
+.cv-sticker-preview > canvas:last-child {
+	position: static;
+}
+
+[data-near-preview] > .cv-sticker-preview {
+	opacity: 0.12;
 }
 
 /* Below the wall. */
@@ -370,26 +525,20 @@
 	font-size: 1rem;
 }
 
+.cv-composer-end {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 0.625rem;
+}
+
 .cv-composer-kinds {
 	display: flex;
 	gap: 0.25rem;
-	margin: 0 0 0.5rem -0.625rem;
+	margin-left: -0.625rem;
 }
 
-.cv-board-paper textarea {
-	display: block;
-	width: 100%;
-	height: 13.5rem;
-	padding: calc(var(--tape) + 0.875rem) 1.25rem 1.75rem;
-	background: none;
-	color: hsl(var(--foreground) / 0.9);
-	font-family: var(--hand);
-	font-size: 1.4375rem;
-	line-height: 1.4;
-	resize: none;
-}
-
-:is(.cv-board-paper textarea, .cv-board-name)::placeholder {
+:is(.cv-own-text > textarea, .cv-board-name)::placeholder {
 	color: hsl(var(--foreground) / 0.62);
 	opacity: 1;
 }
@@ -397,7 +546,20 @@
 .cv-composer-tools {
 	display: flex;
 	align-items: center;
-	margin: 0.375rem -0.375rem 0;
+	margin: 0.25rem -0.375rem 0;
+}
+
+.cv-composer .cv-board-stamps {
+	display: flex;
+	margin: 0.25rem 0 0;
+	border-radius: 0.625rem;
+	padding: 0;
+}
+
+.cv-composer .cv-board-stamp > button {
+	width: 3.25rem;
+	height: 3.25rem;
+	padding: 0.4375rem;
 }
 
 .cv-board-sign {
@@ -576,9 +738,97 @@
 		box-shadow 150ms ease-out;
 }
 
-/* Ink on a dark page needs a rim. */
-.dark .cv-board-color > button::before {
-	box-shadow: 0 0 0 1.5px hsl(var(--foreground) / 0.4);
+/* The last one is mixed by hand. */
+.cv-board-color-own > button:not([style])::before {
+	background: conic-gradient(
+		#ff5a6c,
+		#ffd01a,
+		#12c26b,
+		#16c5e6,
+		#5a63ff,
+		#ff4fa0,
+		#ff5a6c
+	);
+}
+
+.cv-picker {
+	z-index: 95;
+	display: grid;
+	gap: 0.875rem;
+	width: 15rem;
+	border-radius: 0.75rem;
+	padding: 0.75rem;
+	background: hsl(var(--popover));
+	box-shadow:
+		0 4px 8px rgb(0 0 0 / 4%),
+		0 8px 30px rgb(0 0 0 / 12%);
+	outline: none;
+	transform-origin: var(--radix-popover-content-transform-origin);
+	animation: cv-picker-in 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes cv-picker-in {
+	from {
+		opacity: 0;
+		transform: scale(0.96);
+	}
+}
+
+.cv-picker-field {
+	position: relative;
+	height: 9.5rem;
+	border-radius: 0.5rem;
+	background-image:
+		linear-gradient(transparent, #000),
+		linear-gradient(90deg, #fff, transparent);
+	cursor: crosshair;
+	touch-action: none;
+}
+
+.cv-picker-field > span,
+.cv-picker-hue::-webkit-slider-thumb {
+	width: 1.25rem;
+	height: 1.25rem;
+	border-radius: 50%;
+	box-shadow:
+		0 0 0 2.5px #fff,
+		0 0 0 3.5px rgb(0 0 0 / 22%),
+		0 2px 5px rgb(0 0 0 / 25%);
+}
+
+.cv-picker-field > span {
+	position: absolute;
+	translate: -50% -50%;
+}
+
+.cv-picker-hue {
+	width: 100%;
+	height: 0.875rem;
+	margin: 0 0 0.125rem;
+	border-radius: 0.4375rem;
+	background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+	-webkit-appearance: none;
+	appearance: none;
+	touch-action: none;
+}
+
+.cv-picker-hue::-webkit-slider-thumb {
+	background: currentColor;
+	-webkit-appearance: none;
+}
+
+.cv-picker-hue::-moz-range-thumb {
+	width: 1.25rem;
+	height: 1.25rem;
+	border: 2.5px solid #fff;
+	border-radius: 50%;
+	background: currentColor;
+	box-shadow: 0 2px 5px rgb(0 0 0 / 25%);
+}
+
+.cv-picker :is([role="slider"], input):focus-visible {
+	outline: 2px solid hsl(var(--ring));
+	outline-offset: 2px;
 }
 
 .cv-board-color > button[aria-pressed="true"]::before {
@@ -600,9 +850,10 @@
 	aspect-ratio: 1;
 	border-radius: 0.375rem;
 	background:
-		radial-gradient(circle, rgb(0 0 0 / 13%) 0.8px, transparent 1.2px) 0 0 / 5%
-		5%,
+		radial-gradient(circle, var(--grid) 0.8px, transparent 1.2px) 0 0 / 5% 5%,
+		url("/images/note-grain.webp") 0 0 / 12.5rem,
 		var(--sheet);
+	background-blend-mode: normal, hard-light;
 	box-shadow: var(--lift);
 	-webkit-user-select: none;
 	user-select: none;
@@ -637,7 +888,7 @@
 	display: grid;
 	place-items: center;
 	padding: 1.5rem;
-	color: rgb(0 0 0 / 62%);
+	color: hsl(var(--foreground) / 0.68);
 	font-family: var(--hand);
 	font-size: 1.4375rem;
 	text-align: center;
@@ -648,7 +899,7 @@
 	position: absolute;
 	aspect-ratio: 1;
 	border-radius: 0.5rem;
-	background: rgb(0 0 0 / 5%);
+	background: hsl(var(--foreground) / 0.06);
 	translate: -50% -50%;
 	pointer-events: none;
 }
@@ -745,11 +996,6 @@
 	justify-content: space-between;
 }
 
-/* The strip keeps its room, so that the sheet does not move. */
-.cv-studio-kinds + :not(.cv-board-stamps) {
-	padding-top: 4.25rem;
-}
-
 .cv-board-stamps {
 	display: flex;
 	gap: 0.25rem;
@@ -765,7 +1011,7 @@
 	height: 4rem;
 	border-radius: 0.625rem;
 	padding: 0.5rem;
-	/* The sticker is white paper, so its lines stay readable at night. */
+	/* They lie on the paper that they will be cut from. */
 	background: var(--sheet);
 	transition:
 		background-color 150ms ease-out,
@@ -804,10 +1050,6 @@
 		gap: 0.375rem;
 	}
 
-	.cv-studio-kinds + :not(.cv-board-stamps) {
-		padding-top: 0;
-	}
-
 	.cv-board-stamps {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
@@ -820,15 +1062,15 @@
 	}
 }
 
-:is(.cv-wall, .cv-studio) :is(button, input, textarea):focus-visible,
+:is(.cv-wall, .cv-studio) :is(button, .cv-board-sign input):focus-visible,
 .cv-wall-more:focus-visible {
 	outline: 2px solid hsl(var(--ring));
 	outline-offset: 1px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.cv-place[data-new] > div,
-	.cv-studio {
+	.cv-studio,
+	.cv-picker {
 		animation-name: cv-name-card-fade;
 	}
 

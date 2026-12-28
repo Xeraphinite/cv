@@ -1,6 +1,7 @@
 import { MessageWall } from "@/components/board/message-wall";
 import { CVFooter } from "@/components/layout/cv-footer";
 import { ReadingSection, ReadingText } from "@/components/layout/reading-text";
+import { StandingFoot, StandingRail } from "@/components/layout/turning-page";
 import { LinkPreviewProvider } from "@/components/ui/link-preview";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { CVData, SocialProfileData } from "@/lib/types/cv";
@@ -18,7 +19,7 @@ import { TriviaSection } from "./trivia-section";
 interface CVProps {
 	data: CVData | null;
 	locale?: string;
-	lastUpdated?: string;
+	lastUpdated: string;
 	socialProfiles?: SocialProfileData;
 }
 
@@ -34,23 +35,26 @@ export function CV({ data, locale, lastUpdated, socialProfiles }: CVProps) {
 				<LinkPreviewProvider publications={publicationsData}>
 					<div className="cv-container cv-container--margin pt-4 sm:pt-0 lg:pt-4 lg:pb-6">
 						<div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-10">
-							<div className="cv-rail pt-4 lg:sticky lg:top-4 lg:bottom-4 lg:flex lg:h-[calc(100vh-2rem)] lg:flex-col">
-								<section
-									id="hero"
-									className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto"
-								>
-									<HeroSection data={data.hero} locale={locale} />
-								</section>
+							<StandingRail>
+								<div className="cv-rail pt-4 lg:sticky lg:top-4 lg:bottom-4 lg:flex lg:h-[calc(100vh-2rem)] lg:flex-col">
+									<section
+										id="hero"
+										className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto"
+									>
+										<HeroSection data={data.hero} locale={locale} />
+									</section>
 
-								<div className="hidden lg:block">
-									<CVFooter
-										compact
-										showPreferences
-										className="block max-w-none"
-										lastUpdated={lastUpdated}
-									/>
+									<StandingFoot>
+										<div className="hidden lg:block">
+											<CVFooter
+												compact
+												showPreferences
+												className="block max-w-none"
+											/>
+										</div>
+									</StandingFoot>
 								</div>
-							</div>
+							</StandingRail>
 
 							<ReadingText>
 								{data.hero.bio && (
@@ -96,7 +100,7 @@ export function CV({ data, locale, lastUpdated, socialProfiles }: CVProps) {
 								)}
 
 								{/* The end of what the owner says. The visitors follow. */}
-								<PleadingMark />
+								<PleadingMark lastUpdated={lastUpdated} />
 
 								<MessageWall />
 							</ReadingText>

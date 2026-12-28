@@ -122,14 +122,12 @@ tech = [
 
 [[publications]]
 id = "publication-1"
-authors = ["Keyou Zheng", "Xuyang Su", "Jiewu Leng"]
 type = "会议论文"
 status = "已录用"
 imageAlt = "SPADA 生成参数化 CAD 装配体的流程：编译、测试、修复，每一步都可验证"
 
 [[publications]]
 id = "publication-2"
-authors = ["Keyou Zheng", "Yuanwei Zhong", "Xuyang Su", "Jiewu Leng", "Qiang Liu", "Xin Chen"]
 type = "期刊论文"
 status = "已发表"
 indexing = ["JCR Q1"]
@@ -137,7 +135,6 @@ imageAlt = "面向几何建模的人机协同智能体工作流"
 
 [[publications]]
 id = "publication-3"
-authors = ["Jiewu Leng", "Keyou Zheng", "Rongjie Li", "Chong Chen", "Baicun Wang", "Qiang Liu", "Xin Chen", "Weiming Shen"]
 type = "期刊论文"
 status = "已发表"
 indexing = ["JCR Q1"]
@@ -405,10 +402,10 @@ intro = "除了做研究、写代码、用 Codex 把想法变成现实，我的�
 text = '''我特别迷街机音游，虽然几乎没时间打……BEMANI 系列玩过 <Toy show="popn popkun">pop'n music</Toy>、<Toy show="guitar drums">GITADORA</Toy><New />、<Toy show="decks">beatmania IIDX</Toy>、<Toy show="panels">jubeat</Toy> 和 <Toy show="knobs">SOUND VOLTEX</Toy>；PC 上玩 <Toy show="djmax">DJMAX Respect V</Toy>、<Toy show="ez2on">EZ2ON</Toy>，以前还打过 <Toy show="tablet">osu!</Toy>；手机上玩 <Toy show="arcaea">Arcaea</Toy>。'''
 
 [[trivia.items]]
-text = '''语言是我生活的另一部分。我说着 <Toy show="mark:普">普通话</Toy>、<Toy show="mark:粤">粤语</Toy>和 <Toy show="mark:潮">潮汕话</Toy>长大，学过 <Toy show="mark:あ">日语</Toy>，最近开始学 <Toy show="mark:가">韩语</Toy>和 <Toy show="mark:闽">闽南语</Toy>。希望有一天，不管是日常生活还是做研究，我都能在所有 CJK 语言之间自由切换，没有障碍。'''
+text = '''语言是我生活的另一部分。我说着 <Toy show="haws" sign="普">普通话</Toy>、<Toy show="dimsum" sign="粤">粤语</Toy>和 <Toy show="gongfu" sign="潮">潮汕话</Toy>长大，学过 <Toy show="taiyaki" sign="あ">日语</Toy>，最近开始学 <Toy show="bibimbap" sign="가">韩语</Toy>和 <Toy show="zongzi" sign="闽">闽南语</Toy>。希望有一天，不管是日常生活还是做研究，我都能在所有 CJK 语言之间自由切换，没有障碍。'''
 
 [[trivia.items]]
 text = '''作为一个室内宅，我把很多宝贵的时间花在了各种作品上。音乐喜欢 K-pop、J-pop、VOCALOID 和同人音乐，最近在听 <Toy show="record" card="velvet-summer">Red Velvet - Velvet Summer</Toy> 和 <Toy show="record" card="cute-anxiety">Yves - Cute & Anxiety</Toy>。播客、电影、剧、书和其他游戏，也主要看 CJK 地区的。最近很喜欢李沧东的 <Toy show="clapper" card="possible-love">可能的爱</Toy>，也看了滨口龙介的新片 <Toy show="clapper" card="all-of-a-sudden">All of a Sudden</Toy>！'''
 
 [[trivia.items]]
-text = '''我还在等着玩 <Toy show="kirby">卡比的驭天飞行者</Toy> 和 <Toy show="kirby">星之卡比 跃然世界</Toy><New />，因为我还没有 <Toy show="switch2">Nintendo Switch 2</Toy>。可爱的 <Toy show="kirby">卡比</Toy>总能吸引我的注意 😇。最近在玩一些 <Toy show="otome">乙女游戏</Toy>，爱上了 <Toy show="mathis">Mathis Claude</Toy>……'''
+text = '''我还在等着玩 <Toy show="racer">卡比的驭天飞行者</Toy> 和 <Toy show="parasol">星之卡比 跃然世界</Toy><New />，因为我还没有 <Toy show="switch2">Nintendo Switch 2</Toy>。可爱的 <Toy show="kirby">卡比</Toy>总能吸引我的注意 😇。最近在玩一些 <Toy show="otome">乙女游戏</Toy>，爱上了 <Toy show="mathis">Mathis Claude</Toy>……'''

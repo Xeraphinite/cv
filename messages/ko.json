@@ -4,8 +4,7 @@
 		"contents": "목차",
 		"language": "언어",
 		"loading": "로딩 중...",
-		"error": "오류",
-		"lastUpdated": "마지막 업데이트"
+		"error": "오류"
 	},
 	"navigation": {
 		"home": "홈",
@@ -115,15 +114,10 @@
 			"age": "출생 연월 기준 계산"
 		},
 		"footer": {
-			"lastUpdated": "내 로컬 시간 기준 업데이트 표시",
 			"preferences": "언어, 화면 및 효과음 설정 열기",
 			"language": "언어 변경 현재: {language}",
 			"theme": "테마 변경 현재: {theme}",
-			"aboutWebsite": "접근성, 개인정보 및 분석 정보 보기",
-			"visits": "{since}부터, {countries}개 국가와 지역에서",
-			"online": "{count, plural, =1 {지금은 혼자 보고 있어요} other {지금 #명이 보고 있어요}}",
-			"lastVisitor": "이전 방문자는 {place}에서 ({when})",
-			"lastVisitorNow": "이전 방문자는 {place}에서 (방금 전)"
+			"aboutWebsite": "접근성, 개인정보 및 분석 정보 보기"
 		},
 		"links": {
 			"openEvent": "이벤트 페이지 열기",
@@ -171,7 +165,15 @@
 		"kirby": "워프스타를 탄 커비",
 		"switch2": "Joy-Con이 분리되는 Nintendo Switch 2",
 		"otome": "선택지가 세 개인 오토메 게임 화면",
-		"mathis": "책 뒤에 숨은 마티스 클로드"
+		"mathis": "책 뒤에 숨은 마티스 클로드",
+		"racer": "땅 가까이를 나는 작은 레이서",
+		"parasol": "작은 섬 위를 떠다니는 양산",
+		"haws": "탕후루",
+		"dimsum": "뚜껑이 열린 딤섬 찜기",
+		"gongfu": "작은 찻잔 셋에 돌아가며 따르는 찻주전자",
+		"taiyaki": "헤엄치는 붕어빵",
+		"bibimbap": "뜨거운 돌솥비빔밥",
+		"zongzi": "끈에 매달린 고기 쭝쯔"
 	},
 	"full": {
 		"title": "CV",
@@ -217,9 +219,9 @@
 		"redo": "다시 실행",
 		"clear": "모두 지우기",
 		"eraser": "지우개",
-		"ready": "스티커",
-		"takeOff": "떼기",
+		"pickUp": "옮기기",
 		"move": "회전과 크기 조절. 방향키로 이동할 수 있습니다",
+		"takeOff": "떼기",
 		"pens": {
 			"thin": "가는 펜",
 			"medium": "중간 펜",
@@ -234,7 +236,10 @@
 			"cyan": "청록",
 			"blue": "파랑",
 			"purple": "보라",
-			"pink": "분홍"
+			"pink": "분홍",
+			"own": "색 만들기",
+			"shade": "밝기와 진하기",
+			"hue": "색조"
 		},
 		"stamps": {
 			"hello": "손 흔드는 사람",
@@ -254,5 +259,18 @@
 			"heart": "하트",
 			"star": "별"
 		}
+	},
+	"visits": {
+		"last": "{when}의 마지막 방문자",
+		"justNow": "방금",
+		"online": "{count, plural, =1 {지금은 혼자 보고 있습니다} other {지금 #명이 보고 있습니다}}",
+		"countries": "{since}부터 {count}개 국가와 지역에서"
+	},
+	"colophon": {
+		"words": "글",
+		"author": "정커유",
+		"type": "글꼴",
+		"faces": "Spectral",
+		"updated": "업데이트"
 	}
 }

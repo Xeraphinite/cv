@@ -10,6 +10,8 @@ const FRESH_FOR = 3_600_000;
 export interface Visits {
 	visits: number;
 	countries: number;
+	/** Their codes, such as "JP". */
+	places: string[];
 	/** The first counted day. Cloudflare forgets days older than its limit. */
 	since: string;
 }
@@ -85,11 +87,14 @@ async function count(now: number): Promise<Visits> {
 		.flat()
 		.filter((group) => group.sum.visits > 0);
 
+	const places = new Set(
+		groups.map((group) => group.dimensions.countryName).filter(Boolean),
+	);
+
 	return {
 		visits: groups.reduce((total, group) => total + group.sum.visits, 0),
-		countries: new Set(
-			groups.map((group) => group.dimensions.countryName).filter(Boolean),
-		).size,
+		countries: places.size,
+		places: [...places],
 		since: new Date(since).toISOString().slice(0, 10),
 	};
 }

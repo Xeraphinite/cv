@@ -27,10 +27,11 @@
 - Render project tech stacks with `SkillItemBadge`.
 
 ## Dot Models
-- `lib/dot-model` draws small solids in ink dots with a software renderer. It needs no WebGL and no 3D library. `render.ts` turns a frame into dots, `figures.ts` holds the paper scenes, `toys.ts`, `games.ts`, `gitadora.ts` and `logos.ts` hold the Trivia scenes, `marks.ts` turns traced logos into solids, and `mount.ts` handles input.
+- `lib/dot-model` draws small solids in ink dots with a software renderer. It needs no WebGL and no 3D library. `render.ts` turns a frame into dots, `figures.ts` holds the paper scenes, `toys.ts`, `games.ts`, `gitadora.ts`, `logos.ts`, `table.ts` and `flights.ts` hold the Trivia scenes, `marks.ts` turns traced logos into solids, and `mount.ts` handles input.
 - Show a scene through `components/ui/dot-model.tsx`. Register a new scene in `lib/dot-model/index.ts` and in the table of `dot-model.tsx`, which loads the scenes only when one is near, and name it under `models` in every message file.
 - Check a new scene in both themes. In the dark, black is the page: the renderer gives black parts a light rim, and a scene made of a logo sets `logo: true` so that its faces turn white.
 - `mount.ts` measures each model and fits it to the same size in its stage, centered, with equal space above and below. A scene sets no size of its own.
+- The first print of a model comes out of the paper dot by dot, like the change from one model to the next.
 - Keep a model still at rest. Hover, focus or a tap plays its scene. Dragging or the arrow keys turn it, and it swings back when released. With reduced motion nothing plays, and the model stays where it was left.
 - Let vertical swipes scroll the page. Take the ink from the text colour so that light and dark themes both work.
 - Keep every scene in the same style: a few plain solids, one light, a one-dot outline and no small text. For game characters and logos, see [Trivia](#trivia).
@@ -38,9 +39,12 @@
 ## Texts With Models
 - On phones the text runs around the model, and the models change places so that the column has a rhythm: right, left, wide above the text, low in the text, large, or three in a row. `PLACES` and `ROWS` in `model-texts.tsx` deal them out, and `globals.css` holds the places. No two neighbours stand alike. A name tapped in a row takes the place in the middle, and two names at once take the outer places. The papers alternate right and left.
 - Skills and Trivia share `components/sections/model-texts.tsx`. A text stands under one general model, which belongs to no name in it: an arcade cabinet, a small television, a joystick (`general.ts`). Each name in it has a small sign, and pointing at it, focusing it or tapping it puts its own model on the stage. Leaving the name brings the general model back.
-- Write a name in Trivia as `<Toy show="scene">name</Toy>`. Two scenes with a space between them stand side by side. The sign comes from `signs` in `scripts/build-icons.mjs` by the name of the first scene. `show="mark:粤"` uses a character as both sign and model.
+- Write a name in Trivia as `<Toy show="scene">name</Toy>`. Two scenes with a space between them stand side by side. The sign comes from `signs` in `scripts/build-icons.mjs` by the name of the first scene. `sign="粤"` puts a character before the name in place of that sign.
+- The six languages of the owner are six things on a table (`table.ts`), because letters alone looked alike: candied haws, dim sum, gongfu tea, a taiyaki, bibimbap and zongzi. Beside the dish somebody asks in that language whether you have eaten (`GREETINGS` in `model-texts.tsx`), in the hand of the message wall. Phones have no room for the words.
+- The two Kirby games are told apart by things that this site drew itself: a small racer for the one with races, and a parasol over a small land for the one with a world to walk in (`flights.ts`). Do not draw the character in more poses.
+- The texts have the size of the About text, 18px.
 - Write a skill as `<Skill name="Docker" />`. It keeps its link and note. A tool that is not in the skill list needs a `url`, and a `note` for its card. The card opens below the name, because the model stands above it.
-- The model of a skill is its logo as a solid, traced from `lib/skill-icons.generated.json`. Run `node scripts/build-marks.mjs` after adding a `Skill`, a `mark:` or a new logo.
+- The model of a skill is its logo as a solid, traced from `lib/skill-icons.generated.json`. Run `node scripts/build-marks.mjs` after adding a `Skill`, a `sign` or a new logo, and restart `pnpm dev` after a change in `scripts/build-icons.mjs`: the running server keeps the old script and writes the old signs again.
 - Do not put title marks (《》, 『』) around a name with a sign. Leave a space before the sign when the character before it is Chinese or Japanese.
 
 ## Trivia
@@ -79,9 +83,14 @@
 - Awards date rendering should mirror Education date formatting.
 - In Awards rows, keep the shared item heading and use `text-base` for the institution.
 
+## Authors
+- `authors` in `data/cv.toml` holds the full names, as they are printed on the paper, with `*` after a corresponding author. The other two languages have no list of their own, so the home page, the cards, the CV page, the PDF and `llms.txt` all say the same.
+- Only a phone leaves names out, and only when there are more than four: the first two, the owner and the last one stay, with … between them (`publications-section.tsx`). Do not shorten given names to initials. Patents and software still have initials, because the full names of two people in them are not known.
+
 ## CV Page
 - `/cv` (`app/(cv)/[locale]/[page]/page.tsx`, `full-cv.tsx`) is called CV in every language. `/full`, its address until December 2026, redirects to it. It lists every record as plain text: education, publications, experience, awards, patents, copyrights and skills. Nothing is folded there, and it says all that the PDF says. The PDF is in its left column (`pdf-link.tsx`), and not on the home page.
 - The 🥺 end mark closes what the owner says (`pleading-mark.tsx`): on the home page it stands before the message wall. Beside the sidebar it stands at the right edge like a signature, 30px high, after 完, おわり or fin. The words are 1-bit pictures of ChillHuoKai (OFL) as tall as the face (`public/images/end-*.png`), so no font is loaded for them. It shows ink dots at rest and its colours on hover. In one column it is a ball that turns under the finger (`lib/dot-model/plea.ts`). Wide screens load no code for it. It leads nowhere: the owner found no use for a way back to the top. The component also writes the end in letters for Safari's Reader.
+- Below the end mark stands a colophon as in a magazine (`colophon.tsx`): who wrote the words, the typefaces of this language, and how long ago the page was updated. It is right-aligned with the end mark beside the sidebar, and in the middle in one column.
 - Emoji in the texts print in one ink. Add new ones to `lib/emoji.ts` from Fluent Emoji High Contrast.
 
 ## Hero, Shell, TOC
@@ -134,11 +143,16 @@
 ## Message Wall
 - The home page ends with a wall (`components/board`) where visitors stick a note that they type or a sticker that they draw. Typing comes first, because most people have a mouse and a keyboard. Nothing is public before the owner has seen it.
 - `message-wall.tsx` asks `/api/board` only when the wall is near, and shows nothing when the board is not open. `/zh?board=try` shows it without a database: nothing is saved or sent.
-- The drawing has a small sheet in the page and a full screen one (`studio.tsx`) with colours, three pens, an eraser, undo, redo and ready-made stickers. The ready-made ones are pictures only, never texts. Draw new ones as strokes in `lib/board/stamps.ts`, so that they are written stroke by stroke like the rest, and name them under `board.stamps` in every message file.
+- What you see is what you get: a note or a sticker stays exactly where it was written, at the same size and with the same lines, and only the paper around it changes (`OwnPiece` in `piece.tsx`, `CutSticker` in `sticker.tsx`). An empty note then comes after it, and the others move aside in a view transition (`rearrange()` in `wall.tsx`).
+- The note that is written on has no frame when it has the focus. Its shadow gets a little deeper, and the caret says the rest.
+- Notes, stickers and ink are a little rough, as uncoated paper and a felt-tip pen are: `scripts/note-grain.py` makes `note-grain.webp` for the paper and `note-ink.webp`, which takes specks out of the ink.
+- A drawing keeps one colour as a number (the nine colours of the box) or as `#rrggbb` (the picker, `picker.tsx`). `lib/board/colors.ts` holds the box for the day and for the night. At night the paper of a sticker is dark. `inkOn()` changes a colour of the picker only as far as it needs to be seen on that paper.
+- While somebody draws, the finished sticker stands small in the upper right corner of the sheet (`StickerPreview`). It fades when the pen comes near it.
+- The drawing has a small sheet in the page and a full screen one (`studio.tsx`) with colours, a colour picker, three pens, an eraser, undo, redo and ready-made stickers, which always lie in the open below the sheet. The ready-made ones are pictures only, never texts. Draw new ones as strokes in `lib/board/stamps.ts`, so that they are written stroke by stroke like the rest, and name them under `board.stamps` in every message file.
 - A drawing is strokes, not a picture: `lib/board/post.ts` holds the format and its limits, and reads whatever arrives strictly. `lib/board/draw.ts` draws it and cuts the white paper around it.
 - Unfinished work is kept in the browser (`use-draft.ts`) until it is sent.
 - `Press` is a button that can be felt. Android shakes through `knock()` in `lib/touch.ts`. An iPhone gives a knock only when a finger moves a real switch, so an unseen one lies on the button. The pen makes the sound of paper only when sounds are on.
-- The sound of the pen is a recording of a pencil (CC0), cut by `scripts/pencil.py` into one even line that `lib/pencil.ts` moves with the hand: a fast hand is louder and brighter, and a hand that rests is silent. Noise from a formula was refused for it. It is text in a module and not a sound file, because a download manager takes over requests for media.
+- The sound of the pen is a recording of a fibre pen (CC0), cut by `scripts/pen-sound.py`. `lib/pen-sound.ts` lays short grains from any place of it over each other: a fast hand is louder, and a hand that rests is silent. Noise from a formula, a pencil, a loop and a changing pitch were refused for it. It is text in a module and not a sound file, because a download manager takes over requests for media.
 - The sheet refuses every touch (`preventDefault` on `touchstart`, `touchmove` and `touchend`) and works with pointer events. Without this an iPad takes the strokes of an Apple Pencil for handwriting and puts the cursor into the nearest field.
 - A note is a sticky note: square with round corners, without a frame, white or one of two light greys. A strip of matt tape (`cv-tape`) over the upper edge holds it, torn at a saw, a little askew and never coloured, so the shadow falls below. Text begins below the tape and never touches it. Stickers hold by themselves and have none. One corner is turned up, and its back has the dots of the models. The paper really ends at the fold: no shadow and no shape stay where the corner was. Few words are written large (`data-size`), and a long note takes two columns. Under a mouse the paper lifts from below. `cv-sticky` with a `StickyPaper` inside draws all of it, also for the empty note.
 - A note is written by hand and signed in print: names and dates are in the serif, for stickers too. Names may hold any character, so the wall loads Noto Serif SC from Google Fonts. Messages to the visitor are in the sans.

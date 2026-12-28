@@ -54,7 +54,7 @@ export function LanguageHint() {
 			<p>{text}</p>
 			<div>
 				<Link
-					prefetch={false}
+					prefetch
 					href={createLocalizedPath(pathname, offered)}
 					hrefLang={offered}
 					data-sound="page"

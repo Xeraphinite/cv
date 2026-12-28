@@ -3,6 +3,7 @@
 import { FillIcon } from "@/components/ui/fill-icon";
 import { Icon } from "@/components/ui/icon";
 import clsx from "clsx";
+import type { PrefetchKind } from "next/dist/client/components/router-reducer/router-reducer-types";
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
@@ -100,8 +101,19 @@ export function PreferencesControl() {
 		});
 	};
 
+	/** The other languages are fetched as soon as somebody may choose one. */
+	const fetchLocales = (isOpen: boolean) => {
+		if (!isOpen) return;
+		for (const locale of locales) {
+			if (locale !== currentLocale)
+				router.prefetch(createLocalizedPath(pathname, locale), {
+					kind: "full" as PrefetchKind,
+				});
+		}
+	};
+
 	return (
-		<Popover>
+		<Popover onOpenChange={fetchLocales}>
 			<Tooltip>
 				<TooltipTrigger asChild>
 					<PopoverTrigger asChild>
@@ -109,7 +121,7 @@ export function PreferencesControl() {
 							type="button"
 							variant="ghost"
 							size="sm"
-							className="cv-press group h-7 shrink-0 gap-1.5 rounded-xl px-2 hover:bg-muted/50"
+							className="cv-press cv-label cv-locale-sans group h-7 shrink-0 gap-1.5 rounded-xl px-2 font-normal text-sm hover:bg-muted/50 [&_svg]:size-full"
 							aria-label={t("tooltips.footer.preferences")}
 						>
 							<FillIcon
@@ -117,7 +129,7 @@ export function PreferencesControl() {
 								fill="mingcute:settings-3-fill"
 								className="h-3.5 w-3.5"
 							/>
-							<span className="cv-locale-sans text-sm">{preferencesLabel}</span>
+							<span>{preferencesLabel}</span>
 						</Button>
 					</PopoverTrigger>
 				</TooltipTrigger>
@@ -136,7 +148,7 @@ export function PreferencesControl() {
 			>
 				<div className="space-y-3">
 					<div className="space-y-1.5">
-						<div className="flex items-center gap-1.5 px-0.5 text-foreground/80 text-sm">
+						<div className="cv-label flex items-center gap-1.5 px-0.5 text-foreground/80 text-sm">
 							<Icon icon="mingcute:translate-2-line" className="h-3.5 w-3.5" />
 							<span>{t("common.language")}</span>
 						</div>
@@ -163,7 +175,7 @@ export function PreferencesControl() {
 					</div>
 
 					<div className="space-y-1.5">
-						<div className="flex items-center gap-1.5 px-0.5 text-foreground/80 text-sm">
+						<div className="cv-label flex items-center gap-1.5 px-0.5 text-foreground/80 text-sm">
 							<Icon icon="mingcute:palette-line" className="h-3.5 w-3.5" />
 							<span>{t("footer.appearance")}</span>
 						</div>
@@ -187,7 +199,7 @@ export function PreferencesControl() {
 					</div>
 
 					<div className="space-y-1.5">
-						<div className="flex items-center gap-1.5 px-0.5 text-foreground/80 text-sm">
+						<div className="cv-label flex items-center gap-1.5 px-0.5 text-foreground/80 text-sm">
 							<Icon icon="mingcute:volume-line" className="h-3.5 w-3.5" />
 							<span>{t("footer.sound")}</span>
 						</div>

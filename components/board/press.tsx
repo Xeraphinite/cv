@@ -1,6 +1,11 @@
 "use client";
 
-import { type ComponentPropsWithoutRef, useRef, useSyncExternalStore } from "react";
+import {
+	type ComponentPropsWithRef,
+	useImperativeHandle,
+	useRef,
+	useSyncExternalStore,
+} from "react";
 import { cn } from "@/lib/utils";
 
 const never = () => () => {};
@@ -21,9 +26,11 @@ function canFeelSwitch() {
  */
 export function Press({
 	className,
+	ref,
 	...props
-}: ComponentPropsWithoutRef<"button">) {
+}: ComponentPropsWithRef<"button">) {
 	const button = useRef<HTMLButtonElement>(null);
+	useImperativeHandle(ref, () => button.current as HTMLButtonElement);
 	const isCovered = useSyncExternalStore(never, canFeelSwitch, () => false);
 
 	return (

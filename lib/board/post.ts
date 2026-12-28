@@ -22,20 +22,23 @@ export const COLORS = [
 	"#ff4fa0",
 ] as const;
 
+/** One of the `COLORS` by its place, or a colour of the visitor's own, "#rrggbb". */
+export type Color = number | string;
+
 /** The widths of the pen, in units of the sheet. */
 export const PENS = [9, 16, 32] as const;
 
 /** A line of the pen. `points` is what `packPoints` makes. */
 export interface Line {
 	pen: number;
-	color: number;
+	color: Color;
 	points: string;
 }
 
 /** One of the ready-made stickers: its centre, its size and its turn in degrees. */
 export interface Stamp {
 	stamp: string;
-	color: number;
+	color: Color;
 	x: number;
 	y: number;
 	size: number;
@@ -120,11 +123,17 @@ function clean(value: unknown, longest: number, breaks = false) {
 	return [...text].length <= longest ? text : undefined;
 }
 
+function readColor(value: unknown): Color | undefined {
+	if (typeof value === "string")
+		return /^#[0-9a-f]{6}$/.test(value) ? value : undefined;
+	return whole(value, 0, COLORS.length - 1) ? (value as number) : undefined;
+}
+
 function readItem(value: unknown): Item | undefined {
 	if (typeof value !== "object" || value === null) return undefined;
 	const item = value as Partial<Line> & Partial<Stamp>;
-	if (!whole(item.color, 0, COLORS.length - 1)) return undefined;
-	const color = item.color as number;
+	const color = readColor(item.color);
+	if (color === undefined) return undefined;
 	if (item.stamp !== undefined) {
 		const { stamp, x, y, size, turn } = item;
 		return typeof stamp === "string" &&

@@ -53,3 +53,7 @@ For questions about privacy, please write to [keyouzheng0915@gmail.com](mailto:k
 ### Dates
 
 Written on February 27, 2026. Updated on December 28, 2026.
+
+## Copyright
+
+© 2026 Xeraphinite. All rights reserved.

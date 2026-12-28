@@ -224,7 +224,7 @@ export function HeroSection({ data, locale }: HeroSectionProps) {
 									align="start"
 								>
 									<Link
-										prefetch={false}
+										prefetch
 										href={createLocalizedPath("/cv", locale as Locale)}
 										className="cv-contact-link group"
 									>

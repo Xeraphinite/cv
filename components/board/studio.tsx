@@ -4,11 +4,11 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/icon";
-import { isStamp, type Item } from "@/lib/board/post";
+import { type Color, isStamp, type Item } from "@/lib/board/post";
 import { knock } from "@/lib/touch";
 import { Press } from "./press";
 import { Sheet, type Tool } from "./sheet";
-import { Colors, Pens, Stamps } from "./tools";
+import { Colors, Pens, recolored, Stamps } from "./tools";
 import type { DraftState } from "./use-draft";
 
 /** The sheet over the whole window, with everything on the table. */
@@ -29,8 +29,8 @@ export default function Studio({
 	state: DraftState;
 	pen: number;
 	onPen: (pen: number) => void;
-	color: number;
-	onColor: (color: number) => void;
+	color: Color;
+	onColor: (color: Color) => void;
 	onFull: () => void;
 	message?: string;
 	/** The name and the button that sends. */
@@ -140,12 +140,9 @@ export default function Studio({
 							onColor={(next) => {
 								onColor(next);
 								knock();
-								if (picked && isStamp(picked))
-									draw(
-										items.map((item, i) =>
-											i === selected ? { ...picked, color: next } : item,
-										),
-									);
+								const other = recolored(items, selected, next);
+								if (other)
+									dispatch({ type: "draw", items: other, step: `color ${selected}` });
 							}}
 						/>
 						<div className="cv-studio-kinds">
@@ -159,29 +156,31 @@ export default function Studio({
 									knock();
 								}}
 							/>
-							<Press
-								className="cv-board-tool cv-board-tool-wide"
-								aria-pressed={tool === "stamps"}
-								data-sound="tick"
-								onClick={() => {
-									setTool("stamps");
-									knock();
-								}}
-							>
-								<Icon icon="mingcute:sticker-line" />
-								{t("ready")}
-							</Press>
+							{/* Takes a ready-made sticker in the hand again. */}
+							{items.some(isStamp) ? (
+								<Press
+									className="cv-board-tool cv-board-tool-wide"
+									aria-pressed={tool === "stamps"}
+									data-sound="tick"
+									onClick={() => {
+										setTool("stamps");
+										setSelected(items.findLastIndex(isStamp));
+										knock();
+									}}
+								>
+									<Icon icon="mingcute:move-line" />
+									{t("pickUp")}
+								</Press>
+							) : null}
 						</div>
-						{tool === "stamps" ? (
-							<Stamps
-								color={color}
-								onStamp={(stamp) => {
-									draw([...items, stamp]);
-									setSelected(items.length);
-									knock(12);
-								}}
-							/>
-						) : null}
+						<Stamps
+							color={color}
+							onStamp={(stamp) => {
+								draw([...items, stamp]);
+								setSelected(items.length);
+								knock(12);
+							}}
+						/>
 						<p className="cv-board-message" role="status">
 							{message}
 						</p>

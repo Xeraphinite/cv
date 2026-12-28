@@ -1,11 +1,19 @@
 import { inkLine, inkShape } from "@/lib/ink";
-import { COLORS, isStamp, type Item, PENS, SHEET, unpackPoints } from "./post";
+import { inkOn, paperOf } from "./colors";
+import {
+	type Color,
+	isStamp,
+	type Item,
+	PENS,
+	SHEET,
+	unpackPoints,
+} from "./post";
 import { stampLines } from "./stamps";
 
 /** One line as it is printed. The sheet is 1 wide here, as in `lib/ink.ts`. */
 export interface Stroke {
 	line: ReturnType<typeof inkLine>;
-	color: string;
+	color: Color;
 	shape: Path2D;
 }
 
@@ -17,14 +25,14 @@ const strokes = new WeakMap<Item, Stroke[]>();
 function strokeOf(
 	points: Parameters<typeof inkLine>[0],
 	size: number,
-	color: string,
+	color: Color,
 ): Stroke {
 	const line = inkLine(points, size);
 	return { line, color, shape: new Path2D(inkShape(line)) };
 }
 
 function makeStrokes(item: Item): Stroke[] {
-	const color = COLORS[item.color];
+	const { color } = item;
 	if (!isStamp(item)) {
 		const points = unpackPoints(item.points).map(
 			([x, y, pressure]) => [x / SHEET, y / SHEET, pressure, 0] as const,
@@ -61,9 +69,13 @@ export function strokesOf(item: Item) {
 	return made;
 }
 
-export function paint(g: CanvasRenderingContext2D, items: readonly Stroke[]) {
+export function paint(
+	g: CanvasRenderingContext2D,
+	items: readonly Stroke[],
+	isDark: boolean,
+) {
 	for (const { shape, color } of items) {
-		g.fillStyle = color;
+		g.fillStyle = inkOn(color, isDark);
 		g.fill(shape);
 	}
 }
@@ -73,14 +85,15 @@ export function paintPart(
 	g: CanvasRenderingContext2D,
 	items: readonly Stroke[],
 	share: number,
+	isDark: boolean,
 ) {
 	const lengths = items.map(({ line }) => line.length + 6);
 	let left = share * lengths.reduce((sum, length) => sum + length, 0);
 	for (const [i, item] of items.entries()) {
 		if (left <= 0) return;
-		if (left >= item.line.length) paint(g, [item]);
+		if (left >= item.line.length) paint(g, [item], isDark);
 		else {
-			g.fillStyle = item.color;
+			g.fillStyle = inkOn(item.color, isDark);
 			g.fill(new Path2D(inkShape(item.line.slice(0, Math.ceil(left)))));
 		}
 		left -= lengths[i];
@@ -98,6 +111,76 @@ export function boundsOf(items: readonly Stroke[]) {
 		}
 	}
 	return { left, top, width: right - left, height: bottom - top };
+}
+
+export type Bounds = ReturnType<typeof boundsOf>;
+
+/** How far the paper goes around a drawing, in CSS pixels. */
+const EDGE = 7;
+/** A small doodle is not blown up to the whole width. */
+const LEAST = 0.5;
+const TALLEST = 1.2;
+
+export interface Print {
+	/** What has to be drawn, and where the sheet lies on the canvas. */
+	strokes: Stroke[];
+	place: () => CanvasRenderingContext2D;
+}
+
+/**
+ * Cuts a drawing out of paper and prints it: the paper on one canvas and the ink
+ * on another. It fills `width`, or stays where it is on a sheet of that width.
+ */
+export function printSticker(
+	[paper, ink]: readonly [HTMLCanvasElement, HTMLCanvasElement],
+	items: readonly Item[],
+	{
+		width,
+		isDark,
+		isInPlace = false,
+		edge = EDGE,
+	}: { width: number; isDark: boolean; isInPlace?: boolean; edge?: number },
+): Print | undefined {
+	const strokes = items.flatMap(strokesOf);
+	const g = ink.getContext("2d");
+	if (!width || !g || !strokes.length) return undefined;
+	const bounds = boundsOf(strokes);
+	const ratio = Math.min(3, window.devicePixelRatio || 1);
+	const room = width - 2 * edge;
+	const scale = isInPlace
+		? width
+		: Math.min(
+				room / Math.max(LEAST, bounds.width),
+				(room * TALLEST) / Math.max(LEAST, bounds.height),
+			);
+	// On the sheet the paper may go beyond the border by its edge.
+	const [left, top] = isInPlace
+		? [-edge / scale, -edge / scale]
+		: [bounds.left - edge / scale, bounds.top - edge / scale];
+	const size = (
+		isInPlace ? [width, width] : [bounds.width * scale, bounds.height * scale]
+	).map((length) => length + 2 * edge);
+	for (const canvas of [paper, ink]) {
+		canvas.width = Math.ceil(size[0] * ratio);
+		canvas.height = Math.ceil(size[1] * ratio);
+		canvas.style.width = `${size[0]}px`;
+		canvas.style.height = `${size[1]}px`;
+	}
+	const k = scale * ratio;
+	cutPaper(
+		paper,
+		strokes,
+		{ left, top, scale: k, edge: (edge - 1) * ratio },
+		paperOf(isDark),
+	);
+	const place = () => {
+		g.setTransform(1, 0, 0, 1, 0, 0);
+		g.clearRect(0, 0, ink.width, ink.height);
+		g.setTransform(k, 0, 0, k, -left * k, -top * k);
+		return g;
+	};
+	paint(place(), strokes, isDark);
+	return { strokes, place };
 }
 
 /**
@@ -125,7 +208,8 @@ export function cutPaper(
 			widest = Math.max(widest, width);
 		}
 		// A single place is a dot.
-		if (line.length === 1) g.lineTo((line[0].x - left) * scale, (line[0].y - top) * scale);
+		if (line.length === 1)
+			g.lineTo((line[0].x - left) * scale, (line[0].y - top) * scale);
 		g.lineWidth = widest * scale + 2 * edge;
 		g.stroke();
 	}
@@ -162,7 +246,12 @@ export function cutPaper(
 			const i = y * width + x;
 			if (outside[i] || alpha(i) > 250) continue;
 			const start = x;
-			while (x < width && !outside[y * width + x] && alpha(y * width + x) <= 250) x++;
+			while (
+				x < width &&
+				!outside[y * width + x] &&
+				alpha(y * width + x) <= 250
+			)
+				x++;
 			g.fillRect(start, y, x - start, 1);
 		}
 	}

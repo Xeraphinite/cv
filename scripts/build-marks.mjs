@@ -181,7 +181,7 @@ async function character(text) {
 	return image.negate({ alpha: false }).png().toBuffer();
 }
 
-// Only what the texts show: `<Skill name="…" />` and `<Toy show="mark:…">`.
+// Only what the texts show: `<Skill name="…" />` and `<Toy sign="…">`.
 const texts = ["cv", "cv.zh", "cv.ja"]
 	.map((name) => readFileSync(`data/${name}.toml`, "utf8"))
 	.join("\n");
@@ -191,7 +191,7 @@ const find = (pattern) => [
 const marks = {};
 for (const name of [
 	...find(/<Skill name="([^"]+)"/g),
-	...find(/<Toy show="mark:([^"]+)"/g),
+	...find(/<Toy show="[^"]+" sign="([^"]+)"/g),
 ]) {
 	marks[name] = await (icons[name]
 		? trace(icons[name])

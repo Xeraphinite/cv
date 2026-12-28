@@ -261,6 +261,81 @@ html.dark {
 	animation-duration: 240ms;
 }
 
+/* The number of visits comes from the server a moment later. */
+.cv-visit-count {
+	transition:
+		color 160ms ease-out,
+		opacity 320ms ease-out;
+}
+
+@starting-style {
+	.cv-visit-count[data-late] {
+		opacity: 0;
+	}
+}
+
+/* The next page can be pressed at once. */
+::view-transition {
+	pointer-events: none;
+}
+
+/*
+ * Another page. The old text goes first, so that no two texts lie over each
+ * other. The left column and the paper stay where they are.
+ */
+::view-transition-old(.page-out),
+::view-transition-old(.page-rail) {
+	animation: cv-page-out 110ms ease-out both;
+}
+
+::view-transition-new(.page-in),
+::view-transition-new(.page-rail) {
+	animation: cv-page-in 280ms cubic-bezier(0.23, 1, 0.32, 1) 80ms both;
+}
+
+::view-transition-group(.page-rail),
+::view-transition-group(.page-foot),
+::view-transition-new(.page-foot) {
+	animation: none;
+}
+
+::view-transition-old(.page-foot) {
+	display: none;
+}
+
+@media (min-width: 1024px) {
+	::view-transition-new(.page-rail) {
+		animation-name: cv-rail-in;
+	}
+}
+
+@keyframes cv-page-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes cv-page-in {
+	from {
+		opacity: 0;
+		translate: 0 0.5rem;
+	}
+}
+
+@keyframes cv-rail-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	@keyframes cv-page-in {
+		from {
+			opacity: 0;
+		}
+	}
+}
+
 /* Inline padding leaves no extra line-break opportunity around a trailing SVG. */
 .cv-inline-icon {
 	--icon-size: 1em;
@@ -1386,6 +1461,22 @@ html[lang|="ja"] .cv-body {
 		box-shadow 160ms ease-out;
 }
 
+/*
+ * A label beside an icon. A browser rounds half of the space between lines down,
+ * which lifts the text. With two whole pixels to share, the text stays in the
+ * middle. Chinese and Japanese characters are still a little high, so the icon
+ * goes with them.
+ */
+html[lang] :is(.cv-label, .cv-contact-link) {
+	--label: calc(round(1.025em, 1px) + round(0.275em, 1px) + 2px);
+	line-height: var(--label);
+}
+
+:is(.cv-label, .cv-contact-link):is(:lang(zh), :lang(ja))
+	> :is(svg, span:has(> svg)) {
+	translate: 0 -0.25px;
+}
+
 .cv-contact-link:is(:hover, :focus-visible) {
 	color: hsl(var(--primary));
 	background: hsl(var(--muted) / 0.5);
@@ -1579,8 +1670,33 @@ html[lang|="ja"] .cv-body {
 	height: 6.25rem;
 }
 
+/* A greeting beside a dish, as if somebody called over the table. */
+.cv-greeting {
+	display: none;
+}
+
 @media (min-width: 640px) {
+	.cv-greeting {
+		position: absolute;
+		top: 0.75rem;
+		right: 0;
+		display: block;
+		width: max-content;
+		max-width: 8rem;
+		color: hsl(var(--foreground) / 0.85);
+		font-family: "Wall Hand", sans-serif;
+		font-size: 1.25rem;
+		line-height: 1.25;
+		transform: rotate(-5deg);
+		transform-origin: 0 100%;
+	}
+
+	.cv-greeting[data-shown] {
+		animation: cv-greeting-in 260ms cubic-bezier(0.23, 1, 0.32, 1);
+	}
+
 	.cv-model-stage {
+		position: relative;
 		float: none;
 		width: auto;
 		margin: 0;
@@ -1738,6 +1854,12 @@ html[lang|="ja"] .cv-body {
 	vertical-align: -0.2em;
 }
 
+/* The texts of the skills and the trivia are as large as the other text. */
+.cv-model-texts {
+	font-size: 1.125rem;
+	line-height: 1.6;
+}
+
 /* The end mark: ink dots at rest, colours on a visit. */
 .cv-pleading {
 	position: relative;
@@ -1787,7 +1909,7 @@ html[lang|="ja"] .cv-body {
 		--spare: 1.5rem;
 		width: 6rem;
 		height: 6rem;
-		margin-block: 3rem -1.5rem;
+		margin-block: 3rem 0;
 		touch-action: pan-y;
 	}
 
@@ -1800,15 +1922,33 @@ html[lang|="ja"] .cv-body {
 	}
 }
 
-@media (max-width: 639px) {
-	.cv-pleading {
-		margin-bottom: -2.25rem;
-	}
+/* The message wall follows, after the usual distance between sections. */
+.cv-end:has(+ section) {
+	margin-bottom: var(--cv-section-gap);
 }
 
-/* The message wall follows, after the usual distance between sections. */
-.cv-pleading:has(+ section) {
-	margin-bottom: var(--cv-section-gap);
+/* A few small lines, as magazines close with. */
+.cv-colophon {
+	display: grid;
+	grid-template-columns: auto auto;
+	column-gap: 0.875rem;
+	row-gap: 0.125rem;
+	width: fit-content;
+	margin: 0.75rem 0 0 auto;
+	color: hsl(var(--foreground) / 0.68);
+	font-size: 0.875rem;
+	line-height: 1.5;
+}
+
+.cv-colophon dd {
+	color: hsl(var(--foreground) / 0.85);
+	font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1023px) {
+	.cv-colophon {
+		margin: 1rem auto 0;
+	}
 }
 
 .cv-pleading img {
@@ -2117,6 +2257,65 @@ html[lang] .cv-note .cv-note-number {
 	width: 1rem;
 	height: 1rem;
 	flex-shrink: 0;
+}
+
+/* Where people came from: the world in ink dots. */
+.cv-visit-card {
+	display: grid;
+	row-gap: 0.625rem;
+	min-height: 13rem;
+	padding: 1.125rem 1rem 0.875rem;
+	color: hsl(var(--muted-foreground));
+	font-size: 0.8125rem;
+	line-height: 1.25rem;
+}
+
+/* One dot is two pixels, so the map keeps to its size. */
+.cv-visit-card > svg {
+	width: 18rem;
+	height: 6.75rem;
+	margin: 0 -1rem 0.25rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-width: 0.8;
+}
+
+.cv-visit-card > svg > :first-child {
+	opacity: 0.38;
+}
+
+.cv-visit-card > svg > :nth-child(2) {
+	color: hsl(var(--foreground));
+	opacity: 0.8;
+}
+
+.cv-visit-card > svg > :last-child {
+	color: hsl(var(--foreground));
+	stroke-width: 1.15;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.cv-visit-card > svg > :last-child {
+		animation: cv-visit-blink 1600ms ease-in-out infinite;
+	}
+}
+
+@keyframes cv-visit-blink {
+	50% {
+		opacity: 0.25;
+	}
+}
+
+.cv-visit-card :is(span, strong) {
+	display: block;
+}
+
+.cv-visit-card strong {
+	color: hsl(var(--foreground));
+	font-size: 0.9375rem;
+	font-weight: 500;
+	line-height: 1.375rem;
 }
 
 .cv-profile-card {
@@ -2919,11 +3118,6 @@ html[lang] .cv-note .cv-note-number {
 .cv-tip-card > .cv-card-link {
 	margin: -0.625rem -0.875rem;
 	padding: 0.625rem 0.875rem;
-}
-
-/* Several facts, one below the other. */
-.cv-tip-lines > span:not([role]) {
-	display: block;
 }
 
 .cv-tip-link {

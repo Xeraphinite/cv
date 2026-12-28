@@ -105,7 +105,7 @@ export function Desk({ home }: { home: string }) {
 	return (
 		<div lang="zh" className="cv-desk">
 			<WallHand />
-			<Link href={home} prefetch={false} className="cv-locale-sans">
+			<Link href={home} prefetch className="cv-locale-sans">
 				返回首页
 			</Link>
 			<h1 className="cv-section-title">留言板的桌子</h1>

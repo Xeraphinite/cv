@@ -4,8 +4,7 @@
 		"contents": "目錄",
 		"language": "語言",
 		"loading": "載入中...",
-		"error": "錯誤",
-		"lastUpdated": "最後更新"
+		"error": "錯誤"
 	},
 	"navigation": {
 		"home": "主頁",
@@ -115,15 +114,10 @@
 			"age": "按出生年月計算"
 		},
 		"footer": {
-			"lastUpdated": "按你本地時間顯示更新",
 			"preferences": "打開語言、外觀同音效偏好設定",
 			"language": "切換語言，而家：{language}",
 			"theme": "切換主題，而家：{theme}",
-			"aboutWebsite": "睇無障礙、私隱同統計說明",
-			"visits": "{since}至今，嚟自 {countries} 個國家同地區",
-			"online": "{count, plural, =1 {而家得你一個人睇緊} other {而家有 # 個人睇緊}}",
-			"lastVisitor": "上一位訪客嚟自{place}，{when}",
-			"lastVisitorNow": "上一位訪客嚟自{place}，啱啱仲喺度"
+			"aboutWebsite": "睇無障礙、私隱同統計說明"
 		},
 		"links": {
 			"openEvent": "打開活動頁面",
@@ -171,7 +165,15 @@
 		"kirby": "坐喺流星上面嘅卡比",
 		"switch2": "Joy-Con 可以拔出嚟嘅 Nintendo Switch 2",
 		"otome": "有三個選項嘅乙女遊戲畫面",
-		"mathis": "匿喺書後面嘅 Mathis Claude"
+		"mathis": "匿喺書後面嘅 Mathis Claude",
+		"racer": "貼住地面飛嘅小賽車",
+		"parasol": "飄喺小島上面嘅太陽傘",
+		"haws": "冰糖葫蘆",
+		"dimsum": "一籠打開咗嘅點心",
+		"gongfu": "茶壺圍住三隻細杯斟茶",
+		"taiyaki": "識游水嘅鯛魚燒",
+		"bibimbap": "熱辣辣嘅石鍋拌飯",
+		"zongzi": "一串掛住嘅肉糉"
 	},
 	"full": {
 		"title": "CV",
@@ -217,9 +219,9 @@
 		"redo": "重做",
 		"clear": "清空",
 		"eraser": "擦膠",
-		"ready": "貼紙",
-		"takeOff": "攞走",
+		"pickUp": "移動",
 		"move": "轉動同縮放，亦可以用方向鍵移動",
+		"takeOff": "攞走",
 		"pens": {
 			"thin": "幼筆",
 			"medium": "中筆",
@@ -234,7 +236,10 @@
 			"cyan": "青",
 			"blue": "藍",
 			"purple": "紫",
-			"pink": "粉紅"
+			"pink": "粉紅",
+			"own": "自己調色",
+			"shade": "深淺同濃淡",
+			"hue": "色相"
 		},
 		"stamps": {
 			"hello": "打招呼嘅人",
@@ -254,5 +259,18 @@
 			"heart": "心心",
 			"star": "星星"
 		}
+	},
+	"visits": {
+		"last": "上一位訪客，{when}，嚟自",
+		"justNow": "啱啱",
+		"online": "{count, plural, =1 {而家得你一個人睇緊} other {而家有 # 個人睇緊}}",
+		"countries": "{since}以嚟，嚟自 {count} 個國家同地區"
+	},
+	"colophon": {
+		"words": "撰文",
+		"author": "鄭恪悠",
+		"type": "字體",
+		"faces": "Spectral",
+		"updated": "更新"
 	}
 }

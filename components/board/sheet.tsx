@@ -14,6 +14,7 @@ import { useSoundPreferences } from "@/components/sound-provider";
 import { Icon } from "@/components/ui/icon";
 import { paint, strokesOf } from "@/lib/board/draw";
 import {
+	type Color,
 	type Item,
 	isStamp,
 	type Line,
@@ -24,8 +25,10 @@ import {
 	SHEET,
 	type Stamp,
 } from "@/lib/board/post";
-import { landPencil, liftPencil, movePencil, readyPencil } from "@/lib/pencil";
+import { landPen, liftPen, movePen, readyPen } from "@/lib/pen-sound";
 import { knock } from "@/lib/touch";
+import { useIsDark } from "@/lib/use-is-dark";
+import { StickerPreview } from "./sticker";
 
 export type Tool = "pen" | "eraser" | "stamps";
 
@@ -73,7 +76,8 @@ interface Grip {
 /**
  * The square sheet that a visitor draws on. The pen follows the pressure of a
  * real pen, or the speed of a finger or a mouse. The eraser takes whole lines,
- * and the ready-made stickers can be moved, sized and turned.
+ * and the ready-made stickers can be moved, sized and turned. A pen moves only the
+ * one in hand, and draws everywhere else.
  */
 export function Sheet({
 	items,
@@ -92,7 +96,7 @@ export function Sheet({
 	onFull: () => void;
 	tool: Tool;
 	pen: number;
-	color: number;
+	color: Color;
 	/** The place in `items` of the sticker in hand. */
 	selected?: number;
 	onSelect?: (index?: number) => void;
@@ -102,10 +106,13 @@ export function Sheet({
 }) {
 	const t = useTranslations("board");
 	const { soundEnabled } = useSoundPreferences();
+	const isDark = useIsDark();
 	const canvas = useRef<HTMLCanvasElement>(null);
-	const kept = useRef<{ canvas?: HTMLCanvasElement; items: Item[] }>({
-		items: [],
-	});
+	const kept = useRef<{
+		canvas?: HTMLCanvasElement;
+		items: Item[];
+		isDark?: boolean;
+	}>({ items: [] });
 	const live = useRef<{
 		id: number;
 		points: Point[];
@@ -125,7 +132,7 @@ export function Sheet({
 	const [isDrawing, setIsDrawing] = useState(false);
 	const shown = passing ?? items;
 	const stamp =
-		tool === "stamps" && selected !== undefined ? shown[selected] : undefined;
+		tool !== "eraser" && selected !== undefined ? shown[selected] : undefined;
 
 	const lineNow = useCallback(
 		(points: Point[]): Line => ({ pen, color, points: packPoints(points) }),
@@ -145,7 +152,11 @@ export function Sheet({
 		if (!paper) return;
 
 		// A finished line is added to the picture of the others.
-		const isSame = target.width === width && last.canvas.width === width;
+		const isSame =
+			target.width === width &&
+			last.canvas.width === width &&
+			last.isDark === isDark;
+		last.isDark = isDark;
 		const isNext =
 			isSame &&
 			shown.length === last.items.length + 1 &&
@@ -158,7 +169,7 @@ export function Sheet({
 			paper.setTransform(width, 0, 0, width, 0, 0);
 			if (!isNext) paper.clearRect(0, 0, 1, 1);
 			for (const item of isNext ? shown.slice(-1) : shown)
-				paint(paper, strokesOf(item));
+				paint(paper, strokesOf(item), isDark);
 			last.items = shown;
 		}
 		g.setTransform(1, 0, 0, 1, 0, 0);
@@ -166,9 +177,9 @@ export function Sheet({
 		g.drawImage(last.canvas, 0, 0);
 		if (live.current) {
 			g.setTransform(width, 0, 0, width, 0, 0);
-			paint(g, strokesOf(lineNow(live.current.points)));
+			paint(g, strokesOf(lineNow(live.current.points)), isDark);
 		}
-	}, [shown, lineNow]);
+	}, [shown, lineNow, isDark]);
 
 	const drawSoon = useCallback(() => {
 		cancelAnimationFrame(frame.current);
@@ -189,12 +200,12 @@ export function Sheet({
 
 	// A press brought the sheet here, so the sound may start.
 	useEffect(() => {
-		if (soundEnabled) readyPencil();
-		return liftPencil;
+		if (soundEnabled) readyPen();
+		return liftPen;
 	}, [soundEnabled]);
 
 	/**
-	 * An iPad reads the strokes of a pencil as handwriting. It keeps them from
+	 * An iPad reads the strokes of an Apple Pencil as handwriting. It keeps them from
 	 * the sheet, and puts the cursor into the nearest field to write there. Only
 	 * a touch that is refused is left alone. The pointer events still come.
 	 */
@@ -240,7 +251,7 @@ export function Sheet({
 		line.pressure += (wanted - line.pressure) * (last ? 0.35 : 1);
 		line.time = event.timeStamp;
 		line.points.push([x, y, line.pressure]);
-		if (soundEnabled) movePencil(speed, line.pressure);
+		if (soundEnabled) movePen(speed, line.pressure);
 	};
 
 	const rub = (event: { clientX: number; clientY: number }) => {
@@ -311,15 +322,17 @@ export function Sheet({
 		if (field instanceof HTMLElement && field.matches("input, textarea"))
 			field.blur();
 		const [x, y] = placeOf(event);
-		if (tool === "stamps") {
+		const inHand =
+			stamp && isStamp(stamp) && holds(stamp, x, y) ? selected : undefined;
+		if (tool === "stamps" || grip.current || inHand !== undefined) {
 			const hand = grip.current;
 			if (hand) {
 				hand.at.set(event.pointerId, [x, y]);
 				regrip(hand);
 			} else {
-				const found = items.findLastIndex(
-					(item) => isStamp(item) && holds(item, x, y),
-				);
+				const found =
+					inHand ??
+					items.findLastIndex((item) => isStamp(item) && holds(item, x, y));
 				onSelect?.(found < 0 ? undefined : found);
 				if (found < 0) return;
 				grip.current = {
@@ -336,6 +349,7 @@ export function Sheet({
 		// The palm rests on the sheet once a pen has been used.
 		if (live.current || (hasPen.current && event.pointerType === "touch"))
 			return;
+		onSelect?.(undefined);
 		event.currentTarget.setPointerCapture(event.pointerId);
 		live.current = {
 			id: event.pointerId,
@@ -347,7 +361,7 @@ export function Sheet({
 		if (tool === "eraser") rub(event);
 		else {
 			if (soundEnabled)
-				landPencil(event.pointerType === "pen" ? event.pressure : 0.4);
+				landPen(event.pointerType === "pen" ? event.pressure : 0.4);
 			addPoint(event.nativeEvent);
 			drawSoon();
 		}
@@ -384,7 +398,7 @@ export function Sheet({
 		if (line?.id !== event.pointerId) return;
 		live.current = undefined;
 		setIsDrawing(false);
-		liftPencil();
+		liftPen();
 		if (tool === "eraser") {
 			settle();
 			return;
@@ -459,8 +473,25 @@ export function Sheet({
 		target.addEventListener("lostpointercapture", end);
 	};
 
+	/** The preview makes room for the pen. */
+	const clear = (event: ReactPointerEvent<HTMLElement>) => {
+		const [x, y] = placeOf(event);
+		event.currentTarget.toggleAttribute(
+			"data-near-preview",
+			x > 0.62 * SHEET && y < 0.4 * SHEET,
+		);
+	};
+
 	return (
-		<div className="cv-board-sheet" data-tool={tool}>
+		<div
+			className="cv-board-sheet"
+			data-tool={tool}
+			onPointerDownCapture={clear}
+			onPointerMoveCapture={clear}
+			onPointerLeave={(event) =>
+				event.currentTarget.removeAttribute("data-near-preview")
+			}
+		>
 			<canvas
 				ref={canvas}
 				role="img"
@@ -472,6 +503,7 @@ export function Sheet({
 				onPointerCancel={up}
 				onContextMenu={(event) => event.preventDefault()}
 			/>
+			<StickerPreview items={shown} />
 			{!items.length && !isDrawing ? (
 				<div className="cv-board-sheet-hint" aria-hidden="true">
 					{children}

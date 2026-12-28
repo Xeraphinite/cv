@@ -2,7 +2,7 @@
 name = "鄭恪悠"
 enName = "Keyou (Key) Zheng"
 furiganaName = "鄭|恪|悠"
-location = "北海道札幌市"
+location = "北海道 札幌"
 affiliation = ["北海道大学", "メディアダイナミクス研究室"]
 age = ""
 bio = """
@@ -123,14 +123,12 @@ tech = [
 
 [[publications]]
 id = "publication-1"
-authors = ["Keyou Zheng", "Xuyang Su", "Jiewu Leng"]
 type = "国際会議論文"
 status = "採択"
 imageAlt = "SPADA がパラメトリック CAD アセンブリを生成する流れ。コンパイル、テスト、修復を検証しながら繰り返す"
 
 [[publications]]
 id = "publication-2"
-authors = ["Keyou Zheng", "Yuanwei Zhong", "Xuyang Su", "Jiewu Leng", "Qiang Liu", "Xin Chen"]
 type = "論文"
 status = "掲載済み"
 indexing = ["JCR Q1"]
@@ -138,7 +136,6 @@ imageAlt = "幾何モデリングのための Human-in-the-loop エージェン�
 
 [[publications]]
 id = "publication-3"
-authors = ["Jiewu Leng", "Keyou Zheng", "Rongjie Li", "Chong Chen", "Baicun Wang", "Qiang Liu", "Xin Chen", "Weiming Shen"]
 type = "論文"
 status = "掲載済み"
 indexing = ["JCR Q1"]
@@ -406,10 +403,10 @@ intro = "研究とコーディング、それに Codex でアイデアを形に�
 text = '''アーケードの音ゲーに夢中です。遊ぶ時間はほとんどないのですが……。BEMANI シリーズでは <Toy show="popn popkun">pop'n music</Toy>、<Toy show="guitar drums">GITADORA</Toy><New />、<Toy show="decks">beatmania IIDX</Toy>、<Toy show="panels">jubeat</Toy>、<Toy show="knobs">SOUND VOLTEX</Toy>。PC では <Toy show="djmax">DJMAX Respect V</Toy>、<Toy show="ez2on">EZ2ON</Toy>、以前は <Toy show="tablet">osu!</Toy>も。スマホでは <Toy show="arcaea">Arcaea</Toy> を遊んでいます。'''
 
 [[trivia.items]]
-text = '''言語も生活の一部です。<Toy show="mark:普">普通話</Toy>、<Toy show="mark:粤">広東語</Toy>、<Toy show="mark:潮">潮州語</Toy>を話して育ち、<Toy show="mark:あ">日本語</Toy>を学び、最近は <Toy show="mark:가">韓国語</Toy>と <Toy show="mark:閩">閩南語</Toy>も始めました。いつか、日常でも研究でも、すべての CJK 言語のあいだを壁なく行き来できるようになりたいです。'''
+text = '''言語も生活の一部です。<Toy show="haws" sign="普">普通話</Toy>、<Toy show="dimsum" sign="粤">広東語</Toy>、<Toy show="gongfu" sign="潮">潮州語</Toy>を話して育ち、<Toy show="taiyaki" sign="あ">日本語</Toy>を学び、最近は <Toy show="bibimbap" sign="가">韓国語</Toy>と <Toy show="zongzi" sign="閩">閩南語</Toy>も始めました。いつか、日常でも研究でも、すべての CJK 言語のあいだを壁なく行き来できるようになりたいです。'''
 
 [[trivia.items]]
 text = '''インドア派のオタクなので、貴重な時間の多くをいろいろな作品に使っています。音楽は K-pop、J-pop、VOCALOID、同人音楽が好きで、いまは <Toy show="record" card="velvet-summer">Red Velvet - Velvet Summer</Toy> と <Toy show="record" card="cute-anxiety">Yves - Cute & Anxiety</Toy> を聴いています。ポッドキャスト、映画、ドラマ、本、ほかのゲームも、CJK 圏のものが中心です。最近では、イ・チャンドン監督の <Toy show="clapper" card="possible-love">もしもの愛</Toy> がとてもよかったです。濱口竜介監督の新作 <Toy show="clapper" card="all-of-a-sudden">急に具合が悪くなる</Toy>も観ました！'''
 
 [[trivia.items]]
-text = '''<Toy show="kirby">カービィのエアライダー</Toy> と <Toy show="kirby">星のカービィ ワールドビヨンド</Toy><New />は、まだ <Toy show="switch2">Nintendo Switch 2</Toy> を持っていないので、おあずけです。かわいい <Toy show="kirby">カービィ</Toy>には、いつも目を奪われます 😇。最近は <Toy show="otome">乙女ゲーム</Toy>も遊んでいて、<Toy show="mathis">マティス・クロード</Toy>に恋をしました……'''
+text = '''<Toy show="racer">カービィのエアライダー</Toy> と <Toy show="parasol">星のカービィ ワールドビヨンド</Toy><New />は、まだ <Toy show="switch2">Nintendo Switch 2</Toy> を持っていないので、おあずけです。かわいい <Toy show="kirby">カービィ</Toy>には、いつも目を奪われます 😇。最近は <Toy show="otome">乙女ゲーム</Toy>も遊んでいて、<Toy show="mathis">マティス・クロード</Toy>に恋をしました……'''

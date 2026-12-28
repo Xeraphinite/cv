@@ -42,14 +42,15 @@ export default async function SecondaryPage({ params }: Props) {
 	const symbols = locale === "zh" ? getSerifStylesheet(locale) : null;
 	return (
 		<>
-			{symbols ? (
-				<link rel="stylesheet" href={symbols} precedence="default" />
-			) : null}
 			{page === "about" ? (
 				<AboutPage locale={locale as Locale} />
 			) : (
 				<FullPage locale={locale as Locale} />
 			)}
+			{/* Not before the page: Next.js scrolls to the first thing in here. */}
+			{symbols ? (
+				<link rel="stylesheet" href={symbols} precedence="default" />
+			) : null}
 		</>
 	);
 }

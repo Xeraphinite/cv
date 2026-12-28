@@ -125,7 +125,8 @@ pdf = "https://openreview.net/forum?id=hnV1ku7cd0"
 image = "/images/publications/spada-highlight.webp"
 model = "assembly"
 image_alt = "SPADA's verifiable compile-test-repair workflow for parametric CAD assembly generation"
-authors = ["Zheng K.", "Su X.", "Leng J.*"]
+# Full names as in the paper, for every language, card and file. "*" is the corresponding author.
+authors = ["Keyou Zheng", "Xuyang Su", "Jiewu Leng*"]
 # Verbatim from https://proceedings.mlr.press/v306/zheng26q.html
 abstract = "Parametric CAD is widely used in mechanical and product engineering, but current generative models still have difficulty producing assemblies that are both editable at the parameter level and consistent with inter-part constraints. Methods that generate meshes or history-free B-rep can represent multi-part shape, but they often lack the program structure and constraint logic needed for reliable downstream edits; in contrast, code-based CAD generation offers direct parametric control, yet most published settings and evaluations focus on single-part solids rather than constrained assemblies. We introduce SPADA (Self-testing Parametric Assembly Design Agent), a test-driven agent that synthesizes assembly code together with deterministic verification tests, and uses these tests as an executable contract for controllable generation. SPADA runs an iterative compile-test-repair loop with multimodal feedback, checking both specification logic and physical feasibility through programmatic constraints. To support evaluation, we release SPADA-Bench-Verified, a human-validated benchmark of real-world code-centric assemblies paired with deterministic tests and engineering-style constraints. Experiments show that SPADA could produces complex assemblies while maintaining geometric fidelity, supporting test-driven agents as a concrete path toward reliable, controllable CAD generation."
 tldr = ""
@@ -141,7 +142,7 @@ pdf = "https://www.sciencedirect.com/science/article/pii/S1568494625012335"
 image = "/images/publications/agentic-smart-design-highlight.webp"
 model = "sketch"
 image_alt = "Human-in-the-loop agentic workflow for geometric modelling"
-authors = ["Zheng K.", "Zhong Y.", "Su X.", "Leng J.*", "Liu Q.", "Chen X"]
+authors = ["Keyou Zheng", "Yuanwei Zhong", "Xuyang Su", "Jiewu Leng*", "Qiang Liu", "Xin Chen"]
 # Verbatim from the published version.
 abstract = "Agentic workflows, powered by Industrial Large Models (ILMs), represent a significant development emphasizing collaboration between humans and intelligent systems. This paper presents a structured perspective on the role of agentic workflows for smart design and manufacturing, grounded in integrating ILMs. We define an agentic workflow as a labeled Activity-on-Vertex (AOV) graph, where each node represents a functionally closed subtask and is executed by an ILM-based agent, a human operator, or an automated system. This formalism supports analyzable, modular, and hybrid execution, offering a foundation for modeling complex, mixed-initiative processes in manufacturing environments. To support real-world deployment, we introduce a set of reusable agentic workflow patterns that describe how ILM agents perceive, plan, and act in coordination with other components. Besides, a proof-of-concept case study illustrates the practical application of the human-in-the-loop framework through the agentic generation of CAD models. The study covers task decomposition, workflow implementation, and benchmarking, providing evidence for the feasibility of agentic workflows. Building upon these findings, this work contributes to advancing the development and application of agentic workflows in smart manufacturing contexts."
 tldr = ""
@@ -158,14 +159,14 @@ image = "/images/publications/aigc-smart-manufacturing-highlight.webp"
 model = "factory"
 image_alt = "Search and review workflow for AIGC research in smart manufacturing"
 authors = [
-  "Leng J.",
-  "Zheng K.",
-  "Li R.",
-  "Chen C.",
-  "Wang B.",
-  "Liu Q.*",
-  "Chen X.",
-  "Shen W",
+  "Jiewu Leng",
+  "Keyou Zheng",
+  "Rongjie Li",
+  "Chong Chen",
+  "Baicun Wang",
+  "Qiang Liu*",
+  "Xin Chen",
+  "Weiming Shen",
 ]
 # Verbatim from the published version.
 abstract = "Generative AI (GenAI), the technology behind Artificial Intelligence Generated Content (AIGC), has emerged as a transformative technology in smart manufacturing. However, its full potential and integration within manufacturing processes remain unexplored. This paper presents a comprehensive framework that aligns a GenAI-centered approach with Product Lifecycle Management (PLM), systematically examining the AIGC landscape and its applications across various manufacturing phases. To ensure accuracy and relevance, a human-in-the-loop pipeline is employed to curate and analyze cutting-edge research. Key contributions of this study include: 1) a holistic perspective on AIGC-empowered smart manufacturing, 2) an in-depth analysis of the current technological landscape, and 3) the identification of critical research challenges and future directions. Additionally, the paper considers Industry 5.0 principles, emphasizing human-centricity, sustainability, and resilience. By fostering discussion and collaboration, this review aims to advance innovation and unlock the full potential of AIGC in smart manufacturing."
@@ -368,7 +369,7 @@ text = '''I am fascinated by arcade rhythm games, although I barely have time to
 
 [[trivia.items]]
 model = "blocks"
-text = '''Languages are another part of my life. I grew up speaking <Toy show="mark:普">Mandarin</Toy>, <Toy show="mark:粤">Cantonese</Toy>, and the <Toy show="mark:潮">Teochew dialect</Toy>, studied <Toy show="mark:あ">Japanese</Toy>, and recently started learning <Toy show="mark:가">Korean</Toy> and <Toy show="mark:闽">Hokkien</Toy>. I hope that one day I can move smoothly between all CJK languages, both in daily life and in research, without barriers.'''
+text = '''Languages are another part of my life. I grew up speaking <Toy show="haws" sign="普">Mandarin</Toy>, <Toy show="dimsum" sign="粤">Cantonese</Toy>, and the <Toy show="gongfu" sign="潮">Teochew dialect</Toy>, studied <Toy show="taiyaki" sign="あ">Japanese</Toy>, and recently started learning <Toy show="bibimbap" sign="가">Korean</Toy> and <Toy show="zongzi" sign="闽">Hokkien</Toy>. I hope that one day I can move smoothly between all CJK languages, both in daily life and in research, without barriers.'''
 
 [[trivia.items]]
 model = "television"
@@ -376,4 +377,4 @@ text = '''As an indoor nerd, I spend lots of my precious time consuming diverse 
 
 [[trivia.items]]
 model = "joystick"
-text = '''I am still waiting to play <Toy show="kirby">Kirby Air Riders</Toy> and <Toy show="kirby">Kirby and the World Beyond</Toy><New />, since I do not have a <Toy show="switch2">Nintendo Switch 2</Toy> yet. The adorable <Toy show="kirby">Kirby</Toy> always gets my attention 😇. Recently, I am playing some <Toy show="otome">otome games</Toy> and fell in love with <Toy show="mathis">Mathis Claude</Toy>...'''
+text = '''I am still waiting to play <Toy show="racer">Kirby Air Riders</Toy> and <Toy show="parasol">Kirby and the World Beyond</Toy><New />, since I do not have a <Toy show="switch2">Nintendo Switch 2</Toy> yet. The adorable <Toy show="kirby">Kirby</Toy> always gets my attention 😇. Recently, I am playing some <Toy show="otome">otome games</Toy> and fell in love with <Toy show="mathis">Mathis Claude</Toy>...'''

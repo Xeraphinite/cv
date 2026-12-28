@@ -3,10 +3,21 @@
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { Icon } from "@/components/ui/icon";
+import { inkOn } from "@/lib/board/colors";
 import { boundsOf, strokesOf } from "@/lib/board/draw";
-import { COLORS, PENS, SHEET, type Stamp } from "@/lib/board/post";
+import {
+	COLORS,
+	type Color,
+	isStamp,
+	type Item,
+	PENS,
+	SHEET,
+	type Stamp,
+} from "@/lib/board/post";
 import { stampNames } from "@/lib/board/stamps";
 import { inkShape } from "@/lib/ink";
+import { useIsDark } from "@/lib/use-is-dark";
+import { ColorPicker } from "./picker";
 import { Press } from "./press";
 import type { Tool } from "./sheet";
 
@@ -23,27 +34,41 @@ const colorNames = [
 ] as const;
 const penNames = ["thin", "medium", "thick"] as const;
 
+/** The items after the sticker in hand has got another colour. */
+export const recolored = (
+	items: Item[],
+	index: number | undefined,
+	color: Color,
+) => {
+	const item = index === undefined ? undefined : items[index];
+	return item && isStamp(item)
+		? items.map((other, i) => (i === index ? { ...item, color } : other))
+		: undefined;
+};
+
 export function Colors({
 	color,
 	onColor,
 }: {
-	color: number;
-	onColor: (color: number) => void;
+	color: Color;
+	onColor: (color: Color) => void;
 }) {
 	const t = useTranslations("board.colors");
+	const isDark = useIsDark();
 	return (
 		<div className="cv-board-colors">
 			{COLORS.map((value, i) => (
 				<Press
 					key={value}
 					className="cv-board-color"
-					style={{ color: value }}
+					style={{ color: inkOn(i, isDark) }}
 					aria-label={t(colorNames[i])}
 					aria-pressed={i === color}
 					data-sound="tick"
 					onClick={() => onColor(i)}
 				/>
 			))}
+			<ColorPicker color={color} onColor={onColor} />
 		</div>
 	);
 }
@@ -127,13 +152,14 @@ export function Stamps({
 	color,
 	onStamp,
 }: {
-	color: number;
+	color: Color;
 	onStamp: (stamp: Stamp) => void;
 }) {
 	const t = useTranslations("board.stamps");
+	const isDark = useIsDark();
 	const near = () => SHEET / 2 + Math.round((Math.random() - 0.5) * 260);
 	return (
-		<div className="cv-board-stamps" style={{ color: COLORS[color] }}>
+		<div className="cv-board-stamps" style={{ color: inkOn(color, isDark) }}>
 			{stampNames.map((name) => (
 				<Press
 					key={name}

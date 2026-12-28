@@ -53,3 +53,7 @@
 ### 日付
 
 作成：2026年2月27日。更新：2026年12月28日。
+
+## 著作権
+
+© 2026 Xeraphinite. All rights reserved.

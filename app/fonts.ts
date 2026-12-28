@@ -1,6 +1,8 @@
+import type { CSSProperties } from "react";
 import localFont from "next/font/local";
 import { IBM_Plex_Sans, IBM_Plex_Sans_JP, Spectral } from "next/font/google";
 import type { Locale } from "@/i18n";
+import { firstSans, firstSong } from "./fonts/first.generated";
 
 export const spectral = Spectral({
 	subsets: ["latin"],
@@ -103,6 +105,31 @@ export function getSerifStylesheet(locale: Locale): string | null {
 		? `https://fonts.googleapis.com/css2?family=${families.join("&family=")}&display=swap`
 		: null;
 }
+
+/** The Han characters of KingHwa OldSong, as in its `unicode-range` above. */
+const HAN =
+	"U+B7,U+2014,U+2018-2019,U+201C-201D,U+2026,U+3000-303F,U+3400-9FFF,U+FF00-FFEF";
+const face = (family: string, weight: number, file: string) =>
+	`@font-face{font-family:"${family}";font-weight:${weight};font-display:swap;src:url(${file})format("woff2");unicode-range:${HAN}}`;
+
+/**
+ * The Chinese faces are large. The characters at the top of the home page come
+ * first, in small files, and every other character follows in the whole faces.
+ */
+export const firstScreen = {
+	song: firstSong,
+	css: [
+		face("First Song", 400, firstSong),
+		...firstSans.flatMap(([weight, file]) => [
+			face("First Sans", weight, file),
+			...(weight > 500 ? [face("First Song", weight, file)] : []),
+		]),
+	].join(""),
+	variables: {
+		"--font-kinghwa-old-song": `"First Song", ${kingHwaOldSong.style.fontFamily}`,
+		"--font-frex-sans-gb": `"First Sans", ${frexSansGb.style.fontFamily}`,
+	} as CSSProperties,
+};
 
 export const fontVariables = [
 	spectral.variable,

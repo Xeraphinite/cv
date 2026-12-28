@@ -4,8 +4,7 @@
 		"contents": "目录",
 		"language": "语言",
 		"loading": "加载中...",
-		"error": "错误",
-		"lastUpdated": "最后更新"
+		"error": "错误"
 	},
 	"navigation": {
 		"home": "首页",
@@ -115,15 +114,10 @@
 			"age": "按出生年月计算"
 		},
 		"footer": {
-			"lastUpdated": "按你的本地时间显示更新",
 			"preferences": "打开语言、外观与音效偏好设置",
 			"language": "切换语言，当前：{language}",
 			"theme": "切换主题，当前：{theme}",
-			"aboutWebsite": "无障碍、隐私和访问统计",
-			"visits": "{since}以来，来自 {countries} 个国家和地区",
-			"online": "{count, plural, =1 {现在只有你一个人在看} other {现在有 # 个人在看}}",
-			"lastVisitor": "上一位访客来自{place}，{when}",
-			"lastVisitorNow": "上一位访客来自{place}，刚刚还在"
+			"aboutWebsite": "无障碍、隐私和访问统计"
 		},
 		"links": {
 			"openEvent": "打开活动页面",
@@ -171,7 +165,15 @@
 		"kirby": "坐在流星上的卡比",
 		"switch2": "Joy-Con 可以拔下的 Nintendo Switch 2",
 		"otome": "有三个选项的乙女游戏画面",
-		"mathis": "躲在书后面的 Mathis Claude"
+		"mathis": "躲在书后面的 Mathis Claude",
+		"racer": "贴着地面飞的小赛车",
+		"parasol": "飘在小岛上空的阳伞",
+		"haws": "冰糖葫芦",
+		"dimsum": "一笼打开的点心",
+		"gongfu": "茶壶绕着三个小杯倒茶",
+		"taiyaki": "会游的鲷鱼烧",
+		"bibimbap": "热腾腾的石锅拌饭",
+		"zongzi": "一串挂着的肉粽"
 	},
 	"full": {
 		"title": "CV",
@@ -217,9 +219,9 @@
 		"redo": "重做",
 		"clear": "清空",
 		"eraser": "橡皮",
-		"ready": "贴纸",
-		"takeOff": "拿掉",
+		"pickUp": "移动",
 		"move": "转动和缩放，也可以用方向键移动",
+		"takeOff": "拿掉",
 		"pens": {
 			"thin": "细笔",
 			"medium": "中笔",
@@ -234,7 +236,10 @@
 			"cyan": "青",
 			"blue": "蓝",
 			"purple": "紫",
-			"pink": "粉"
+			"pink": "粉",
+			"own": "自己调颜色",
+			"shade": "深浅和浓淡",
+			"hue": "色相"
 		},
 		"stamps": {
 			"hello": "打招呼的人",
@@ -254,5 +259,18 @@
 			"heart": "爱心",
 			"star": "星星"
 		}
+	},
+	"visits": {
+		"last": "上一位访客，{when}，来自",
+		"justNow": "刚刚",
+		"online": "{count, plural, =1 {现在只有你一个人在看} other {现在有 # 个人在看}}",
+		"countries": "{since}以来，来自 {count} 个国家和地区"
+	},
+	"colophon": {
+		"words": "撰文",
+		"author": "郑恪悠",
+		"type": "字体",
+		"faces": "京華老宋、Spectral",
+		"updated": "更新"
 	}
 }

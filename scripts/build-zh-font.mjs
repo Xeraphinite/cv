@@ -7,9 +7,12 @@ import {
 	mkdirSync,
 	readdirSync,
 	readFileSync,
+	renameSync,
+	rmSync,
 	writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
+import { parse } from "smol-toml";
 
 const kingHwa = {
 	url: "https://raw.githubusercontent.com/KonghaYao/chinese-free-web-font-storage/branch/packages/jhlst/fonts/%E4%BA%AC%E8%8F%AF%E8%80%81%E5%AE%8B%E4%BD%93v2.002.ttf",
@@ -82,6 +85,44 @@ for (const locale of ["", ".zh", ".ja"]) {
 		if (char >= " " && !/\p{Script=Hangul}/u.test(char)) notes.add(char);
 }
 
+// What stands at the top of the Chinese home page. These characters come in small
+// files of their own, before the whole faces, so the first screen has its
+// letters from the start.
+const top = parse(readFileSync("data/cv.zh.toml", "utf8"));
+const words = JSON.parse(readFileSync("messages/zh.json", "utf8"));
+const every = (value) =>
+	typeof value === "string"
+		? value
+		: value && typeof value === "object"
+			? Object.values(value).map(every).join("")
+			: "";
+const han = (text) =>
+	[...new Set(text)].filter((char) => /\p{Script=Han}/u.test(char));
+const marks = "，。、；：？！（）《》“”…—";
+const firstSong = [
+	...new Set([...marks, ...han(top.hero.bio + every(top.news))]),
+].sort();
+const firstSans = [
+	...new Set([
+		...marks,
+		...han(
+			top.hero.bio +
+				every(top.hero.location) +
+				every([words.sections, words.actions, words.card, words.footer]) +
+				"关于访问次",
+		),
+	]),
+].sort();
+const firstDir = "public/fonts/first";
+const firstModule = "app/fonts/first.generated.ts";
+const firstKey = createHash("sha256")
+	.update(JSON.stringify([firstSong, firstSans]))
+	.digest("hex")
+	.slice(0, 16);
+const firstIsCurrent =
+	existsSync(firstModule) &&
+	readFileSync(firstModule, "utf8").includes(firstKey);
+
 const frexList = "app/fonts/FrexSansGB.txt";
 const weights = ["Regular", "Medium", "SemiBold", "Bold"];
 const frexFiles = weights.map((weight) => `FrexSansGB-${weight}.woff2`);
@@ -119,6 +160,12 @@ if (process.argv.includes("--check")) {
 	if (unwritten.length || checksum(hand) !== hash) {
 		console.error(
 			`${hand} needs ${unwritten.join("") || "a new subset"}. Run pnpm fonts:build.`,
+		);
+		process.exitCode = 1;
+	}
+	if (!firstIsCurrent) {
+		console.error(
+			"The fonts of the first screen are old. Run pnpm fonts:build.",
 		);
 		process.exitCode = 1;
 	}
@@ -181,6 +228,45 @@ const hashes = frexFiles.map((file) => {
 });
 writeFileSync(frexList, [sansText, ...hashes, ""].join("\n"));
 console.log("Wrote all four Frex Sans GB subsets.");
+
+if (!firstIsCurrent) {
+	rmSync(firstDir, { recursive: true, force: true });
+	mkdirSync(firstDir, { recursive: true });
+	const cut = (name, input, chars, ...options) => {
+		const draft = join(firstDir, "draft.woff2");
+		subset(input, draft, chars.join(""), ...options);
+		const file = `${name}-${checksum(draft).slice(0, 8)}.woff2`;
+		renameSync(draft, join(firstDir, file));
+		return `/fonts/first/${file}`;
+	};
+	const song = cut("song", await original(kingHwa), firstSong);
+	const sans = [500, 600, 700].map((weight, index) => [
+		weight,
+		cut(
+			`sans-${weight}`,
+			join("scripts/fonts", frexFiles[index + 1]),
+			firstSans,
+			"--name-IDs=*",
+		),
+	]);
+	writeFileSync(
+		firstModule,
+		[
+			"// Written by scripts/build-zh-font.mjs. Do not edit.",
+			`// ${firstKey}`,
+			`export const firstSong = ${JSON.stringify(song)};`,
+			"export const firstSans: [weight: number, file: string][] = [",
+			...sans.map(
+				([weight, file]) => `\t[${weight}, ${JSON.stringify(file)}],`,
+			),
+			"];",
+			"",
+		].join("\n"),
+	);
+	console.log(
+		`Wrote the first screen: ${firstSong.length} and ${firstSans.length} characters.`,
+	);
+}
 
 // Do not download or recompress OldSong when only the sans coverage changed.
 if (!missing.length && built.size === wanted.size && existsSync(font))

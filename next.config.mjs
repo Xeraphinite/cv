@@ -19,6 +19,10 @@ const nextConfig = {
 			},
 		},
 	},
+	experimental: {
+		// components/layout/turning-page.tsx
+		viewTransition: true,
+	},
 	images: {
 		// Cloudflare Pages has no image optimizer. Serve the prepared files directly.
 		unoptimized: true,

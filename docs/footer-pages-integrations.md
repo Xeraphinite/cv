@@ -1,21 +1,16 @@
 # Footer, Secondary Pages, And Integrations
 
 ## Footer
-- Show `lastUpdated` as locale-aware relative time, not an absolute date.
+- The time of the last update is in the [colophon](sections-and-components.md#cv-page) at the end of the text, as relative time in the language of the page, and not in the footer.
 - Compute `lastUpdated` from the newest mtime of the base CV and the active locale override via `getCVLastUpdated` in `lib/load-cv-data.ts`.
-- Recalculate footer relative time client-side after hydration and keep it refreshing.
-- Do not show a textual prefix before the relative time.
-- Footer body text should stay at `text-sm` unless explicitly requested otherwise. The first two lines are in the sans like everything that can be pressed, and the copyright is in the serif.
-- Footer should include `© yyyy <owner>. All rights reserved.` on a single line.
-- Render the footer in exactly three lines:
-- Line 1: what can be pressed, the preference control and About this website
-- Line 2: facts, the last update time and, when there is a number, the visits
-- Line 3: copyright. Facts close the page, as the last lines of a book do.
-- Each item in the first two lines has a leading mingcute icon.
+- Recalculate the relative time client-side after hydration and keep it refreshing.
+- Footer text stays at `text-sm` in the sans, like everything that can be pressed.
+- The footer has two lines, so that it is not heavier than the page above it: the preference control and About this website, and then the visits. The second line keeps its height while the number is on its way.
+- The copyright is the last section of About this website (`data/statement*.md`), and not in the footer.
+- Each item has a leading mingcute icon.
 - Keep footer bottom spacing compact.
-- Use recency-based text tone for `lastUpdated`.
 - No link to `llms.txt`, RSS or a sitemap: people do not need them. Programs find `llms.txt` [without a link](#about-this-website-and-llmstxt).
-- Footer last-updated text, the visits, `About this website`, and the preference control should expose concise top-positioned tooltips.
+- `About this website` and the preference control have concise tooltips above them. The visits have a card.
 - The preference popover should group language, appearance, and sound choices with visible labels and clear selected states.
 - Keep each preference group's icons and full option labels on one row in all three languages, including on narrow screens.
 - Use the locale from `NextIntlClientProvider` for footer links and the selected language so the initial HTML and client agree.
@@ -34,7 +29,7 @@
 - The contents are short lines, one for each section (`page-contents.tsx`). Beside the text they stand at the right edge of the window, and the names appear on hover, focus or tap. In one column they stand upright at the end of the title that stays at the top, like a running head: what has been read is dark, and the line of the current section is tall. A tap lets the names down below the title. Before the first scroll the word for contents stands beside the lines. Do not put a list of links at the start of the page.
 - Give a long section `items` in `contents`, such as the projects and the parts of a statement. Only a phone lists them.
 - A link to a section ends with its title at the top (`scroll-margin-top` in `globals.css`), so that the title and the lines agree.
-- Each `###` of a statement becomes a row: its title in the label column, its text beside it (`cv-rows`). The last `###` of a section holds the dates and goes to the margin.
+- Each `###` of a statement becomes a row: its title in the label column, its text beside it (`cv-rows`). The last `###` of a section holds the dates and goes to the margin. A section without any, such as the copyright, is one paragraph.
 - The statements speak in the owner's first person, in short plain sentences, and say only what is true of the site today. Change them together with anything that stores, sends or loads something: cookies (none), browser storage, analytics, fonts, maps, profile pictures.
 
 ## Language Of A First Visit
@@ -44,7 +39,8 @@
 ## Analytics And Artifacts
 - Visitors are counted by Cloudflare Web Analytics, which is switched on for the Pages project in the Cloudflare dashboard. The code holds no script for it. It needs no cookie and no storage.
 - The footer shows the visits since 2026-12-27 (`components/layout/visit-count.tsx`). `/api/visits` asks the GraphQL service of Cloudflare once an hour, without bots, and passes on only the number of visits and countries. Cloudflare keeps about half a year, so later the first month moves on.
-- Its tooltip, which a tap opens too, says how many people are here now and which city the last visitor came from. A page that is seen reports to `/api/here` once a minute (`lib/here.ts`). `lib/guests.ts` keeps a hash of the address, the time and the city from Cloudflare in the database of the message wall for a day. It never keeps an address, and nothing at all of a visitor who sends Global Privacy Control or Do Not Track. The privacy statement says so, so change them together.
+- Its card (`visit-card.tsx`), which a tap opens too, is a map of the world in dots, with the countries that people came from in dark ink and the country of the last visitor blinking. Below it stand that city, how many people are here now, and the number of countries. `scripts/world.py` makes the map from Natural Earth, which is in the public domain. `lib/city-names.ts` translates the names of the larger cities.
+- A page that is seen reports to `/api/here` once a minute (`lib/here.ts`). `lib/guests.ts` keeps a hash of the address, the time and the city from Cloudflare in the database of the message wall for a day. It never keeps an address, and nothing at all of a visitor who sends Global Privacy Control or Do Not Track. The privacy statement says so, so change them together.
 - It needs two variables in the Pages project: `CF_ACCOUNT_ID`, and `CF_ANALYTICS_TOKEN` as a secret (an API token with Account, Account Analytics, Read, and nothing else). Without them, or when Cloudflare gives an error, the footer shows no number. Do not show a made-up or an old number instead.
 - The message wall keeps its pieces in a Cloudflare D1 database. The Pages project needs the D1 binding `BOARD`, and `BOARD_KEY` as a secret: the word of the owner for `/zh/desk`, at least 8 characters. `lib/board/store.ts` makes the tables itself. Without both, the wall does not show, and the header `x-board` of `/api/board` says what is missing. The names are typed by hand, so a single database is found under any name, and the key also as `board key`. `pnpm dev` runs a local database with the word `local-desk`.
 - One address can send six pieces an hour, and 300 can wait. The address is stored only as a keyed hash, for about a day. The statement says so: change both together.

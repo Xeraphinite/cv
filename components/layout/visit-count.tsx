@@ -1,62 +1,49 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import dynamic from "next/dynamic";
+import { useTranslations } from "next-intl";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { Icon } from "@/components/ui/icon";
 import {
-	Tooltip,
-	TooltipContent,
-	TooltipTrigger,
-} from "@/components/ui/tooltip";
-import type { Here } from "@/lib/guests";
+	HoverCard,
+	HoverCardContent,
+	HoverCardTrigger,
+} from "@/components/ui/hover-card";
+import { Icon } from "@/components/ui/icon";
 import { hereNow, watchHere } from "@/lib/here";
 import type { Visits } from "@/lib/visits";
 
+const loadCard = () => import("./visit-card");
+// The world is only for those who ask.
+const VisitCard = dynamic(() => loadCard().then((module) => module.VisitCard), {
+	ssr: false,
+	loading: () => <div className="cv-visit-card" />,
+});
+
 // The page holds two footers, and only one of them asks.
 let request: Promise<Visits | null> | undefined;
+// The next page has the number from the start.
+let known: Visits | null = null;
 
 function loadVisits() {
 	request ??= fetch("/api/visits")
 		.then((response) => (response.ok ? response.json() : null))
-		.catch(() => null);
+		.catch(() => null)
+		.then((value: Visits | null) => {
+			known = value;
+			return value;
+		});
 	return request;
 }
 
-/** "日本 Sapporo" and "Sapporo, Japan". */
-function nameOf({ country, city }: NonNullable<Here["last"]>, locale: string) {
-	let name = country;
-	try {
-		name =
-			new Intl.DisplayNames(locale, { type: "region" }).of(country) ?? name;
-	} catch {
-		// Cloudflare has codes of its own, such as T1 for Tor.
-	}
-	if (!city) return name;
-	return /^(zh|ja|yue|ko)/.test(locale)
-		? `${name} ${city}`
-		: `${city}, ${name}`;
-}
-
-/** How long ago, or nothing when it is less than two minutes. */
-function sinceOf(at: number, locale: string) {
-	const minutes = Math.round((Date.now() - at) / 60_000);
-	if (minutes < 2) return;
-	const format = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
-	if (minutes < 60) return format.format(-minutes, "minute");
-	if (minutes < 60 * 24)
-		return format.format(-Math.round(minutes / 60), "hour");
-	return format.format(-Math.round(minutes / 60 / 24), "day");
-}
-
 /**
- * How often people came by. Pointing at it or pressing it tells who is here now
- * and where the last visitor came from. It shows nothing until there is a number.
+ * How often people came by. Its card tells who is here now and where the last
+ * visitor came from. It shows nothing until there is a number, and its line is
+ * kept free for it.
  */
 export function VisitCount() {
-	const t = useTranslations();
-	const locale = useLocale();
-	const [visits, setVisits] = useState<Visits | null>(null);
-	const [isOpen, setIsOpen] = useState(false);
+	const t = useTranslations("footer");
+	const [visits, setVisits] = useState(known);
+	const [isLate] = useState(!known);
 	const here = useSyncExternalStore(watchHere, hereNow, () => undefined);
 
 	useEffect(() => {
@@ -71,48 +58,27 @@ export function VisitCount() {
 
 	if (!visits?.visits) return null;
 
-	const last = here?.last;
-	const when = last && sinceOf(last.at, locale);
-	const place = last && nameOf(last, locale);
-
 	return (
-		<Tooltip open={isOpen} onOpenChange={setIsOpen}>
-			<TooltipTrigger asChild>
+		<HoverCard openDelay={120} closeDelay={120}>
+			<HoverCardTrigger asChild>
 				<button
 					type="button"
-					className="cv-visit-count cv-locale-sans flex items-center gap-1.5 rounded-md"
-					onClick={(event) => {
-						// A finger has no other way to it. Radix would close it again.
-						event.preventDefault();
-						setIsOpen(true);
-					}}
+					data-late={isLate ? "" : undefined}
+					className="cv-visit-count cv-label cv-locale-sans inline-flex h-7 items-center gap-1.5 rounded-md px-2 hover:text-foreground"
+					onPointerEnter={() => void loadCard()}
 				>
 					<Icon icon="mingcute:foot-line" className="h-3.5 w-3.5" />
-					<span>{t("footer.visits", { count: visits.visits })}</span>
+					{t("visits", { count: visits.visits })}
 				</button>
-			</TooltipTrigger>
-			<TooltipContent side="top" className="cv-tip-lines">
-				{here ? (
-					<span>{t("tooltips.footer.online", { count: here.online })}</span>
-				) : null}
-				{place ? (
-					<span>
-						{when
-							? t("tooltips.footer.lastVisitor", { place, when })
-							: t("tooltips.footer.lastVisitorNow", { place })}
-					</span>
-				) : null}
-				<span>
-					{t("tooltips.footer.visits", {
-						since: new Intl.DateTimeFormat(locale, {
-							year: "numeric",
-							month: "long",
-							timeZone: "UTC",
-						}).format(new Date(visits.since)),
-						countries: visits.countries,
-					})}
-				</span>
-			</TooltipContent>
-		</Tooltip>
+			</HoverCardTrigger>
+			<HoverCardContent
+				side="top"
+				sideOffset={8}
+				collisionPadding={16}
+				className="cv-hover-card"
+			>
+				<VisitCard visits={visits} here={here} />
+			</HoverCardContent>
+		</HoverCard>
 	);
 }

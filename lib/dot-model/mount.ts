@@ -71,6 +71,7 @@ export function mountModel(
 	let tap = 0;
 	let previous: Uint32Array | undefined;
 	let changed = 0;
+	let isBlank = true;
 
 	/** Shows every model at the same size, in the middle of the handle. */
 	const fitScene = () => {
@@ -224,6 +225,13 @@ export function mountModel(
 			image = context.createImageData(width, height);
 			pixels = new Uint32Array(image.data.buffer);
 			previous = undefined;
+			if (isBlank && !calm.matches) {
+				// The first print comes out of the paper, dot by dot.
+				previous = pixels.slice();
+				changed = performance.now();
+				wake();
+			}
+			isBlank = false;
 		}
 		fitScene();
 		draw();

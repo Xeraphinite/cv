@@ -1,3 +1,4 @@
+import { TurningPage } from "@/components/layout/turning-page";
 import { CVMarkdown } from "@/components/sections/cv-markdown";
 import { CV } from "@/components/sections/cv";
 import { getCVData, getCVLastUpdated } from "@/lib/load-cv-data";
@@ -18,17 +19,19 @@ export default async function Home({
 	const socialProfiles = getVerifiedSocialProfileData();
 
 	return (
-		<main className="min-h-screen bg-transparent">
-			<div className="flex justify-center p-0">
-				<CVMarkdown data={cvData} locale={locale}>
-					<CV
-						data={cvData}
-						locale={locale}
-						lastUpdated={lastUpdated}
-						socialProfiles={socialProfiles}
-					/>
-				</CVMarkdown>
-			</div>
-		</main>
+		<TurningPage>
+			<main className="min-h-screen bg-transparent">
+				<div className="flex justify-center p-0">
+					<CVMarkdown data={cvData} locale={locale}>
+						<CV
+							data={cvData}
+							locale={locale}
+							lastUpdated={lastUpdated}
+							socialProfiles={socialProfiles}
+						/>
+					</CVMarkdown>
+				</div>
+			</main>
+		</TurningPage>
 	);
 }

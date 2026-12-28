@@ -46,6 +46,15 @@ const PLACES: Record<string, "left" | "wide" | "low" | "large" | "row"> = {
 	television: "left",
 	joystick: "large",
 };
+/** "Have you eaten?", and in Teochew "Come and have tea!" */
+const GREETINGS: Record<string, [lang: string, text: string]> = {
+	haws: ["zh-CN", "吃了吗？"],
+	dimsum: ["yue", "食咗饭未呀？"],
+	gongfu: ["nan", "来食茶！"],
+	taiyaki: ["ja", "ご飯食べた？"],
+	bibimbap: ["ko", "밥 먹었어?"],
+	zongzi: ["nan", "食饱未？"],
+};
 /** The neighbours of a model in a row. A name takes the place in the middle. */
 const ROWS: Record<string, [string, string]> = { arcade: ["popn", "decks"] };
 
@@ -90,11 +99,9 @@ function characterIcon(character: string): IconifyIcon | undefined {
 
 /** Every name in the text carries a small sign, like the skills do. */
 function signOf(scene: string) {
-	return scene.startsWith("mark:")
-		? characterIcon(scene.slice(5))
-		: Object.hasOwn(signs, scene)
-			? (signs as Record<string, IconifyIcon>)[scene]
-			: undefined;
+	return Object.hasOwn(signs, scene)
+		? (signs as Record<string, IconifyIcon>)[scene]
+		: undefined;
 }
 
 /** The first word or character, which stays on one line with the sign. */
@@ -104,22 +111,25 @@ const HEAD =
 /**
  * A name in the text that puts its own model on the stage beside it:
  * `<Toy show="decks">beatmania IIDX</Toy>`. Two scenes stand side by side.
- * An album or a film brings a `card`, and then the name is a link.
+ * An album or a film brings a `card`, and then the name is a link. A language
+ * brings a character as its `sign`. Other signs come from the scene.
  * It is inline text, so that long names wrap and punctuation stays tight.
  */
 function Toy({
 	children,
 	show,
 	card,
+	sign: character,
 }: {
 	children: string;
 	show: string;
 	card?: string;
+	sign?: string;
 }) {
 	const locale = useLocale() as SupportedLocale;
 	const stage = useContext(StageContext);
 	const scenes = show.split(" ");
-	const sign = signOf(scenes[0]);
+	const sign = character ? characterIcon(character) : signOf(scenes[0]);
 	const [, head, rest] = HEAD.exec(children) ?? [null, children, ""];
 
 	const startForTap = () => {
@@ -232,6 +242,21 @@ function Skill({
 
 const COMPONENTS: MDXComponents = { Toy, Skill, New };
 
+/** What people say at the table with the dish on the stage. */
+function Greeting({ scene }: { scene: string }) {
+	const [lang, text] = GREETINGS[scene] ?? [];
+
+	return (
+		<>
+			{/* The hand of the message wall has all these characters. */}
+			<link rel="stylesheet" href="/fonts/hand/hand.css" />
+			<p className="cv-greeting" lang={lang} data-shown={text ? "" : undefined}>
+				{text}
+			</p>
+		</>
+	);
+}
+
 function ModelText({ model, text }: { model: string; text: string }) {
 	const [shown, setShown] = useState(() => model.split(" "));
 	const [playing, setPlaying] = useState(false);
@@ -278,6 +303,7 @@ function ModelText({ model, text }: { model: string; text: string }) {
 						playing={playing && !isStill(scene)}
 					/>
 				))}
+				{model === "blocks" ? <Greeting scene={shown[0]} /> : null}
 			</div>
 			<StageContext.Provider value={stage}>
 				<MarkdownText content={text} mdxComponents={COMPONENTS} />
@@ -301,7 +327,9 @@ export function ModelTexts({
 
 	return (
 		<SkillsContext.Provider value={byName}>
-			<div className={cn("cv-body text-foreground", KEPT_IN_READER)}>
+			<div
+				className={cn("cv-body cv-model-texts text-foreground", KEPT_IN_READER)}
+			>
 				{data.intro ? <MarkdownText content={data.intro} /> : null}
 				<div
 					className={cn(

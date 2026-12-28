@@ -50,6 +50,9 @@ interface PublicationsSectionProps {
 	plain?: boolean;
 }
 
+/** More names than this take a third line on a phone. */
+const MANY_AUTHORS = 4;
+
 function containsMarkdownLink(content: string): boolean {
 	return (
 		/\[[^\]]+\]\((?:https?:\/\/|\/)[^)]+\)/.test(content) ||
@@ -114,16 +117,32 @@ export function PublicationsSection({
 		ownerAliases,
 	});
 
+	/**
+	 * Full names, as in the paper. On a phone a long list keeps the two first, the
+	 * owner and the last, and the card behind the title has them all.
+	 */
 	const formatAuthors = (authors: string[]) => {
+		const isKept = (author: string, index: number) =>
+			plain ||
+			authors.length <= MANY_AUTHORS ||
+			index < 2 ||
+			index === authors.length - 1 ||
+			isOwnerAuthor(author);
+
 		return authors.map((author, index) => {
-			const isOwner = isOwnerAuthor(author);
+			const kept = isKept(author, index);
+			const startsGap = !kept && isKept(authors[index - 1], index - 1);
 
 			return (
 				<Fragment key={author}>
+					{startsGap ? <span className="sm:hidden">… </span> : null}
 					<span
 						className={cn(
 							"whitespace-nowrap",
-							isOwner ? "font-bold text-foreground" : "text-foreground/80",
+							isOwnerAuthor(author)
+								? "font-bold text-foreground"
+								: "text-foreground/80",
+							!kept && "max-sm:hidden",
 						)}
 					>
 						{author}

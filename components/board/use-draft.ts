@@ -10,28 +10,35 @@ interface State {
 	draft: Draft;
 	past: Item[][];
 	future: Item[][];
+	/** Steps with the same name in a row are one, such as mixing a colour. */
+	step?: string;
 }
 
 type Action =
 	| { type: "write"; change: Partial<Pick<Draft, "kind" | "name" | "text">> }
-	| { type: "draw"; items: Item[] }
+	| { type: "draw"; items: Item[]; step?: string }
 	| { type: "undo" | "redo" | "sent" };
 
 const empty: Draft = { kind: "note", name: "", text: "", items: [] };
 
-function reduce({ draft, past, future }: State, action: Action): State {
+function reduce({ draft, past, future, step }: State, action: Action): State {
 	switch (action.type) {
 		case "write":
 			return { draft: { ...draft, ...action.change }, past, future };
 		case "draw":
 			return {
 				draft: { ...draft, items: action.items },
-				past: [...past, draft.items].slice(-MAX_STEPS),
+				past:
+					action.step && action.step === step
+						? past
+						: [...past, draft.items].slice(-MAX_STEPS),
 				future: [],
+				step: action.step,
 			};
 		case "undo":
 		case "redo": {
-			const [from, to] = action.type === "undo" ? [past, future] : [future, past];
+			const [from, to] =
+				action.type === "undo" ? [past, future] : [future, past];
 			const items = from.at(-1);
 			if (!items) return { draft, past, future };
 			const [less, more] = [from.slice(0, -1), [...to, draft.items]];

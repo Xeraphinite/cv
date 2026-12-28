@@ -7,6 +7,7 @@ import { drums } from "./gitadora";
 import { keycap } from "./keycap";
 import { kirby } from "./kirby";
 import { ez2on } from "./ez2on";
+import { parasol, racer } from "./flights";
 import { djmax } from "./logos";
 import { type MarkName, mark, markNames } from "./marks";
 import { mathis, otome } from "./otome";
@@ -14,6 +15,7 @@ import { popkun, popn } from "./popn";
 import type { Scene } from "./scene";
 import { record } from "./things";
 import { blocks, clapper } from "./toys";
+import { bibimbap, dimsum, gongfu, haws, taiyaki, zongzi } from "./table";
 import { gpu, laptop, page, ship } from "./work";
 
 const drawn = {
@@ -48,6 +50,14 @@ const drawn = {
 	record,
 	clapper,
 	kirby,
+	racer,
+	parasol,
+	haws,
+	dimsum,
+	gongfu,
+	taiyaki,
+	bibimbap,
+	zongzi,
 	switch2,
 	otome,
 	mathis,

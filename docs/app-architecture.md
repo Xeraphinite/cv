@@ -12,6 +12,7 @@
 - Keep CV pages under `app/(cv)/[locale]`.
 - Keep the combined About This Website page in `app/(cv)/[locale]/[page]/about-page.tsx`; do not add separate accessibility or privacy routes.
 - `app/globals.css` is the runtime global stylesheet source of truth; do not reintroduce `styles/globals.css`.
+- The whole Chinese faces have about 700 KB and 130 KB for each weight. `pnpm fonts:build` also cuts the characters of the top of the Chinese home page into small files (`public/fonts/first`). They are named before the whole faces, and the serif one is preloaded, so that the first screen does not change its face after a second (`firstScreen` in `app/fonts.ts`).
 - Theme tokens consumed by Tailwind must be defined in `app/globals.css` for both light and dark modes.
 - Load primary fonts with `next/font` in locale root layouts; do not use CSS `@import` for Google Fonts in `app/globals.css`.
 - For SSR-rendered components, do not use render-time nondeterministic values such as `Math.random()` or `Date.now()`.
@@ -22,7 +23,8 @@
 - For Cloudflare Pages builds, route handlers that run at request time, such as `about.md`, must export `runtime = "edge"`. `llms.txt` is static, because it reads the data files. A static route handler below `/[locale]` is refused too, so each language has its own (`app/zh/llms.txt/route.ts`). Add one for a new language.
 - For Cloudflare Pages builds, a prerendered page below `/[locale]` must end in a dynamic segment, or `next-on-pages` refuses the whole build. `/cv`, `/about` and `/desk` are therefore `app/(cv)/[locale]/[page]` with `generateStaticParams` and `dynamicParams = false`. Do not move it to Edge, because MDX is evaluated at render time. `pnpm build` does not catch this: before pushing a new route, run `pnpm dlx @cloudflare/next-on-pages@1` on Linux or WSL.
 - For Cloudflare Pages builds with `next-on-pages`, keep locale routing in root `middleware.ts`.
-- Give links between pages `prefetch={false}`. Cloudflare Pages answers the prefetch with a 404.
+- Give links between pages `prefetch`, and `router.prefetch(href, { kind: "full" })` before a `router.push`. This fetches the whole page (about 17 KB), so the change does not wait for the network. Do not use the automatic prefetch: it asks for parts of a page, and Cloudflare Pages answers those with a 404, because their names contain `$`.
+- Nothing may stand before `<main>` in a page, not even a stylesheet. Next.js scrolls to the first element of a new page, and with a `<link>` there it stayed in the middle of the page.
 
 ## Markdown / TOML Loading
 - `CVMarkdown` evaluates trusted CV text during prerendering, so the MDX compiler never reaches the browser. Register new Markdown fields in `cvTexts` in `components/sections/cv-markdown.tsx`. A page with other texts wraps them in `MarkdownDocuments`. The client resolves the interactive components in their original contexts. The build stops when a text is missing.

@@ -1,126 +1,13 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { type CSSProperties, useCallback, useEffect, useRef } from "react";
-import {
-	boundsOf,
-	cutPaper,
-	paint,
-	paintPart,
-	type Stroke,
-	strokesOf,
-} from "@/lib/board/draw";
+import type { CSSProperties } from "react";
 import type { Post } from "@/lib/board/post";
-
-/** How far the white paper goes around a drawing. */
-const EDGE = 7;
-/** A small doodle is not blown up to the whole width. */
-const LEAST = 0.5;
-const TALLEST = 1.2;
+import { CutSticker, Sticker } from "./sticker";
 
 /** Everybody puts a piece on the wall a little differently. */
 const turnOf = (id: number, most: number) =>
 	(((Math.abs(id) * 37) % 11) / 5 - 1) * most;
-
-/** A drawing cut out of white paper. Pointing at it draws it again. */
-function Sticker({ post, label }: { post: Post; label: string }) {
-	const button = useRef<HTMLButtonElement>(null);
-	const paper = useRef<HTMLCanvasElement>(null);
-	const ink = useRef<HTMLCanvasElement>(null);
-	const frame = useRef(0);
-	const drawing = useRef<{ strokes: Stroke[]; place: () => void }>(undefined);
-
-	useEffect(() => {
-		const holder = button.current?.parentElement;
-		if (!holder) return;
-		const strokes = post.items.flatMap(strokesOf);
-		const bounds = boundsOf(strokes);
-		let width = 0;
-		const observer = new ResizeObserver(() => {
-			if (holder.clientWidth === width) return;
-			width = holder.clientWidth;
-			const surfaces = [paper.current, ink.current];
-			if (!width || !surfaces[0] || !surfaces[1]) return;
-			const ratio = Math.min(3, window.devicePixelRatio || 1);
-			const room = width - 2 * EDGE;
-			const scale = Math.min(
-				room / Math.max(LEAST, bounds.width),
-				(room * TALLEST) / Math.max(LEAST, bounds.height),
-			);
-			const size = [bounds.width, bounds.height].map(
-				(length) => length * scale + 2 * EDGE,
-			);
-			for (const surface of surfaces) {
-				if (!surface) continue;
-				surface.width = Math.ceil(size[0] * ratio);
-				surface.height = Math.ceil(size[1] * ratio);
-				surface.style.width = `${size[0]}px`;
-				surface.style.height = `${size[1]}px`;
-			}
-			const [left, top] = [
-				bounds.left - EDGE / scale,
-				bounds.top - EDGE / scale,
-			];
-			cutPaper(
-				surfaces[0],
-				strokes,
-				{ left, top, scale: scale * ratio, edge: (EDGE - 1) * ratio },
-				getComputedStyle(surfaces[0]).color,
-			);
-			const g = surfaces[1].getContext("2d");
-			if (!g) return;
-			const k = scale * ratio;
-			drawing.current = {
-				strokes,
-				place: () => {
-					g.setTransform(1, 0, 0, 1, 0, 0);
-					g.clearRect(0, 0, g.canvas.width, g.canvas.height);
-					g.setTransform(k, 0, 0, k, -left * k, -top * k);
-				},
-			};
-			drawing.current.place();
-			paint(g, strokes);
-		});
-		observer.observe(holder);
-		return () => {
-			observer.disconnect();
-			cancelAnimationFrame(frame.current);
-		};
-	}, [post]);
-
-	const again = useCallback(() => {
-		const g = ink.current?.getContext("2d");
-		if (!g || !drawing.current) return;
-		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-		cancelAnimationFrame(frame.current);
-		const { strokes, place } = drawing.current;
-		const length = strokes.reduce((sum, { line }) => sum + line.length, 0);
-		const lasts = Math.min(2600, Math.max(700, length * 3));
-		const start = performance.now();
-		const step = (now: number) => {
-			const share = Math.max(0, now - start) / lasts;
-			place();
-			paintPart(g, strokes, Math.min(1, share));
-			if (share < 1) frame.current = requestAnimationFrame(step);
-		};
-		frame.current = requestAnimationFrame(step);
-	}, []);
-
-	return (
-		<button
-			ref={button}
-			type="button"
-			className="cv-sticker"
-			aria-label={label}
-			data-sound="page"
-			onPointerEnter={(event) => event.pointerType === "mouse" && again()}
-			onClick={again}
-		>
-			<canvas ref={paper} />
-			<canvas ref={ink} />
-		</button>
-	);
-}
 
 /** A character of Chinese or Japanese is as wide as two letters. */
 export const lengthOf = (text: string) =>
@@ -176,7 +63,7 @@ export function Piece({ post, status }: { post: Post; status?: string }) {
 					<blockquote>{post.text}</blockquote>
 				</>
 			) : (
-				<Sticker post={post} label={t("stickerBy", { name })} />
+				<Sticker items={post.items} label={t("stickerBy", { name })} />
 			)}
 			<figcaption>
 				<span>{name}</span>
@@ -193,5 +80,40 @@ export function Piece({ post, status }: { post: Post; status?: string }) {
 				)}
 			</figcaption>
 		</figure>
+	);
+}
+
+/**
+ * What a visitor has just put up. It stays where it was made, as large and with
+ * the same lines, and only the tools around it are gone (see `Composer`).
+ */
+export function OwnPiece({ post }: { post: Post }) {
+	const t = useTranslations("board");
+	const name = post.name || t("nameless");
+	const signature = (
+		<figcaption className="cv-own-sign">
+			<span>{name}</span>
+			<span>{t("mine")}</span>
+		</figcaption>
+	);
+
+	return (
+		<>
+			{post.kind === "note" ? (
+				<figure className="cv-own cv-own-up cv-sticky">
+					<StickyPaper />
+					<blockquote className="cv-own-text">{post.text}</blockquote>
+					{signature}
+				</figure>
+			) : (
+				<figure className="cv-own-sticker cv-own-up">
+					<CutSticker items={post.items} label={t("stickerBy", { name })} />
+					{signature}
+				</figure>
+			)}
+			<p className="cv-board-message cv-locale-sans" role="status">
+				{t("got")}
+			</p>
+		</>
 	);
 }

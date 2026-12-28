@@ -9,6 +9,7 @@ import { getCVLastUpdated } from "@/lib/load-cv-data";
 import { CVFooter } from "./cv-footer";
 import { type ContentsEntry, PageContents } from "./page-contents";
 import { ReadingText } from "./reading-text";
+import { StandingFoot, StandingRail, TurningPage } from "./turning-page";
 
 /**
  * The frame of every page besides the home page. It has the same columns, so
@@ -37,44 +38,49 @@ export async function SecondaryPage({
 	const t = await getTranslations({ locale, namespace: "common" });
 
 	return (
-		<main className="min-h-screen bg-transparent">
-			<div className="cv-container cv-container--margin pt-4 sm:pt-0 lg:pt-4 lg:pb-6">
-				{/* Outside the columns, so that it can stay at the top all the way. */}
-				<PageContents label={t("contents")} entries={contents} />
-				<div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-10">
-					<div className="cv-rail pt-4 lg:sticky lg:top-4 lg:bottom-4 lg:flex lg:h-[calc(100vh-2rem)] lg:flex-col">
-						<header className="cv-aside mb-4 lg:mb-0 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
-							<Link
-								prefetch={false}
-								href={createLocalizedPath("/", locale)}
-								className="cv-contact-link group"
-							>
-								<FillIcon
-									line="mingcute:arrow-left-line"
-									fill="mingcute:arrow-left-fill"
-								/>
-								{back}
-							</Link>
-							<h1 className="sr-only">{title}</h1>
-							{figure}
-							{action}
-						</header>
-						<div className="hidden lg:block">
-							<CVFooter
-								compact
-								showPreferences
-								className="block max-w-none"
-								lastUpdated={await getCVLastUpdated(locale)}
-							/>
-						</div>
-					</div>
+		<TurningPage>
+			<main className="min-h-screen bg-transparent">
+				<div className="cv-container cv-container--margin pt-4 sm:pt-0 lg:pt-4 lg:pb-6">
+					{/* Outside the columns, so that it can stay at the top all the way. */}
+					<PageContents label={t("contents")} entries={contents} />
+					<div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-10">
+						<StandingRail>
+							<div className="cv-rail pt-4 lg:sticky lg:top-4 lg:bottom-4 lg:flex lg:h-[calc(100vh-2rem)] lg:flex-col">
+								<header className="cv-aside mb-4 lg:mb-0 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
+									<Link
+										prefetch
+										href={createLocalizedPath("/", locale)}
+										className="cv-contact-link group"
+									>
+										<FillIcon
+											line="mingcute:arrow-left-line"
+											fill="mingcute:arrow-left-fill"
+										/>
+										{back}
+									</Link>
+									<h1 className="sr-only">{title}</h1>
+									{figure}
+									{action}
+								</header>
+								<StandingFoot>
+									<div className="hidden lg:block">
+										<CVFooter
+											compact
+											showPreferences
+											className="block max-w-none"
+										/>
+									</div>
+								</StandingFoot>
+							</div>
+						</StandingRail>
 
-					<ReadingText>
-						{children}
-						<PleadingMark />
-					</ReadingText>
+						<ReadingText>
+							{children}
+							<PleadingMark lastUpdated={await getCVLastUpdated(locale)} />
+						</ReadingText>
+					</div>
 				</div>
-			</div>
-		</main>
+			</main>
+		</TurningPage>
 	);
 }

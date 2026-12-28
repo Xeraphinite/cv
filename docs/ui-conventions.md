@@ -52,7 +52,7 @@
 - Keep non-inline section links unchanged.
 - Use no decorative borders, dividing rules or dot separators anywhere on the website, including the footer and hover cards. Separate metadata with spacing in `.cv-inline-meta`. Preserve visible keyboard focus.
 - The light theme is black ink on white paper, without a warm tint. Dark mode keeps its charcoal paper.
-- Add `cv-press` to buttons and chips for the shared press feedback. Switch themes through `fadeTheme` so the page fades instead of snapping. Do not add scroll entrances or a language-switch animation.
+- Add `cv-press` to buttons and chips for the shared press feedback. Switch themes through `fadeTheme` so the page fades instead of snapping. Do not add scroll entrances.
 - If a serif changes, set `--cv-rule-lift` again so the link rule keeps its distance from the text.
 - Keep the paper metaphor subtle. Use the existing paper surface, soft rounded highlights, and rounded annotations. Avoid cut paper tabs or separately framed badges.
 - When a roomier badge layout is explicitly requested, increase chip-group gap and slightly widen chip padding.
@@ -60,7 +60,10 @@
 - Keep `.cv-card` top and bottom padding removed by default (`pt-0 pb-0`).
 - Keep `.cv-card` content unrounded unless explicitly requested otherwise.
 - In section components, avoid Tailwind `!` modifiers; prefer semantic helper classes in `app/globals.css`.
-- Keep footer metadata and the preference trigger on one row. Consolidate language, appearance, and sound controls in one compact, theme-aware popover with visible labels, grouped pressed states, and the card-standard `rounded-xl` radius.
+- A label beside an icon takes `cv-label` (or `cv-contact-link`). Its line height leaves whole pixels above and below the text, because a browser rounds half a pixel down and lifts the text. Inside a `Button`, which makes every icon 16px, add `[&_svg]:size-full`.
+- From page to page the old text goes in 110ms and the next one rises by half a line in 280ms (`components/layout/turning-page.tsx`, `page-in` and `page-out` in `globals.css`). The paper and the footer of the left column do not move. A change of language is a change of page. The back button of the browser changes at once.
+- Things that arrive late come gently: models dot by dot, the number of visits with a fade, in a place that was kept for them.
+- Consolidate language, appearance, and sound controls in one compact, theme-aware popover with visible labels, grouped pressed states, and the card-standard `rounded-xl` radius.
 
 ## Flags
 - A language that is offered or listed has its flag before it: in the preferences, in Skills and in the note in About. English has the flag of the United States everywhere.

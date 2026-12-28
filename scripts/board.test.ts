@@ -81,6 +81,12 @@ test("the wall takes only what it can show", () => {
 		line,
 		stamp,
 	]);
+	// A colour of one's own.
+	const own = { ...line, color: "#a1b2c3" };
+	assert.deepEqual(sticker(own, { ...stamp, color: "#000000" })?.items, [
+		own,
+		{ ...stamp, color: "#000000" },
+	]);
 	for (const bad of [
 		undefined,
 		"note",
@@ -100,6 +106,11 @@ test("the wall takes only what it can show", () => {
 		{ ...line, points: "_____" },
 		{ ...line, points: [1, 2, 3, 4, 5] },
 		{ ...line, color: 99 },
+		{ ...line, color: "#fff" },
+		{ ...line, color: "#GGGGGG" },
+		{ ...line, color: "red" },
+		{ ...line, color: "#a1b2c3;x" },
+		{ ...line, color: ["#a1b2c3"] },
 		{ ...line, pen: -1 },
 		{ ...stamp, stamp: "../cat" },
 		{ ...stamp, size: 1e9 },

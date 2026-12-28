@@ -28,7 +28,7 @@ const pageCopy: Record<Locale, { title: string; description: string }> = {
 	},
 };
 
-const sectionIds = ["accessibility", "privacy"] as const;
+const sectionIds = ["accessibility", "privacy", "copyrights"] as const;
 
 export function aboutMetadata(locale: Locale): Metadata {
 	const copy = pageCopy[locale] ?? pageCopy.en;
@@ -71,18 +71,22 @@ export async function AboutPage({ locale }: { locale: Locale }) {
 						<SectionTitle icon={sectionIds[index]}>{title}</SectionTitle>
 						<div className={cn("cv-paper cv-body", KEPT_IN_READER)}>
 							<MarkdownText content={intro} />
-							<div className={cn("cv-rows", KEPT_IN_READER)}>
-								{entries.map((entry, part) => (
-									<article
-										key={entry.title}
-										id={`${sectionIds[index]}-${part + 1}`}
-									>
-										<h3 className="cv-locale-sans">{entry.title}</h3>
-										<MarkdownText content={entry.content} />
-									</article>
-								))}
-							</div>
-							<MarkdownText content={details} className="cv-margin-text" />
+							{entries.length ? (
+								<div className={cn("cv-rows", KEPT_IN_READER)}>
+									{entries.map((entry, part) => (
+										<article
+											key={entry.title}
+											id={`${sectionIds[index]}-${part + 1}`}
+										>
+											<h3 className="cv-locale-sans">{entry.title}</h3>
+											<MarkdownText content={entry.content} />
+										</article>
+									))}
+								</div>
+							) : null}
+							{details ? (
+								<MarkdownText content={details} className="cv-margin-text" />
+							) : null}
 						</div>
 					</ReadingSection>
 				))}

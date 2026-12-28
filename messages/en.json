@@ -4,8 +4,7 @@
 		"contents": "Contents",
 		"language": "Language",
 		"loading": "Loading...",
-		"error": "Error",
-		"lastUpdated": "Updated"
+		"error": "Error"
 	},
 	"footer": {
 		"aboutWebsite": "About this website",
@@ -115,15 +114,10 @@
 			"age": "Calculated from birth year and month"
 		},
 		"footer": {
-			"lastUpdated": "Updated relative to your local time",
 			"preferences": "Open language, appearance, and sound preferences",
 			"language": "Change language, current: {language}",
 			"theme": "Change theme, current: {theme}",
-			"aboutWebsite": "Accessibility, privacy and visitor statistics",
-			"visits": "Since {since}, from {countries, plural, one {# country} other {# countries}}",
-			"online": "{count, plural, =1 {You are the only one here now} other {# people are here now}}",
-			"lastVisitor": "The last visitor came from {place}, {when}",
-			"lastVisitorNow": "The last visitor came from {place}, just now"
+			"aboutWebsite": "Accessibility, privacy and visitor statistics"
 		},
 		"links": {
 			"openEvent": "Open event page",
@@ -171,7 +165,15 @@
 		"kirby": "Kirby on a Warp Star",
 		"switch2": "A Nintendo Switch 2 whose Joy-Con pull off",
 		"otome": "An otome game with three answers",
-		"mathis": "Mathis Claude hiding behind a book"
+		"mathis": "Mathis Claude hiding behind a book",
+		"racer": "A small racer that flies close to the ground",
+		"parasol": "A parasol drifting over a small round land",
+		"haws": "Candied haws on sticks",
+		"dimsum": "A steamer of dim sum that opens",
+		"gongfu": "A teapot that goes round over three small cups",
+		"taiyaki": "A taiyaki that swims",
+		"bibimbap": "Bibimbap in a hot stone bowl",
+		"zongzi": "A bunch of zongzi hanging from their strings"
 	},
 	"full": {
 		"title": "CV",
@@ -217,9 +219,9 @@
 		"redo": "Redo",
 		"clear": "Clear",
 		"eraser": "Eraser",
-		"ready": "Stickers",
-		"takeOff": "Take off",
+		"pickUp": "Move",
 		"move": "Turn and resize. Move with the arrow keys",
+		"takeOff": "Take off",
 		"pens": {
 			"thin": "Thin pen",
 			"medium": "Medium pen",
@@ -234,7 +236,10 @@
 			"cyan": "Cyan",
 			"blue": "Blue",
 			"purple": "Purple",
-			"pink": "Pink"
+			"pink": "Pink",
+			"own": "Mix a colour",
+			"shade": "Shade",
+			"hue": "Hue"
 		},
 		"stamps": {
 			"hello": "Someone waving",
@@ -254,5 +259,18 @@
 			"heart": "Heart",
 			"star": "Star"
 		}
+	},
+	"visits": {
+		"last": "The last visitor, {when}, came from",
+		"justNow": "just now",
+		"online": "{count, plural, =1 {You are the only reader right now} other {# people are reading right now}}",
+		"countries": "{count, plural, =1 {From one country} other {From # countries and regions}} since {since}"
+	},
+	"colophon": {
+		"words": "Words",
+		"author": "Keyou Zheng",
+		"type": "Type",
+		"faces": "Spectral, IBM Plex Sans",
+		"updated": "Updated"
 	}
 }

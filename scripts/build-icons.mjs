@@ -112,6 +112,8 @@ function buildSkillIcons() {
 			disc(6.9, 19.7, 4.6, 2.8),
 			disc(17.1, 19.7, 4.6, 2.8),
 		),
+		racer: glyph(mingcute, "rocket-fill"),
+		parasol: glyph(mingcute, "umbrella-2-fill"),
 		switch2: glyph(mingcute, "nintendo-switch-fill"),
 		otome: glyph(mingcute, "heart-fill"),
 		mathis: glyph(mingcute, "book-2-fill"),
