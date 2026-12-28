@@ -13,7 +13,7 @@ import { type MarkName, mark, markNames } from "./marks";
 import { mathis, otome } from "./otome";
 import { popkun, popn } from "./popn";
 import type { Scene } from "./scene";
-import { bibimbap, dimsum, gongfu, rice, sushi, zongzi } from "./table";
+import { bibimbap, dimsum, gongfu, noodles, sushi, zongzi } from "./table";
 import { record } from "./things";
 import { blocks, clapper } from "./toys";
 import { gpu, laptop, page, ship } from "./work";
@@ -52,7 +52,7 @@ const drawn = {
 	kirby,
 	racer,
 	parasol,
-	rice,
+	noodles,
 	dimsum,
 	gongfu,
 	sushi,

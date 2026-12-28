@@ -46,7 +46,7 @@ const ring = (count: number, radius: number, hole: number) =>
 		return circle(Math.cos(angle) * radius, Math.sin(angle) * radius, hole, 12);
 	});
 
-/** SPADA writes CAD assemblies, so the loose parts put themselves together. */
+/** SPADA writes CAD assemblies: one closed part that comes apart to show how. */
 export function assembly(): Scene {
 	const half = 1.2;
 	const bolts = [-0.95, 0.95].flatMap((x) =>
@@ -71,18 +71,19 @@ export function assembly(): Scene {
 	return {
 		center: [0, 1.2, 0],
 		period: 0,
+		widest: 1,
 		frame(progress, clock) {
-			const along = (apart: number, together: number, spin = 0): Matrix =>
+			const along = (together: number, apart: number, spin = 0): Matrix =>
 				compose(
 					upright,
-					compose(place(0, 0, mix(apart, together, progress)), turn("z", spin)),
+					compose(place(0, 0, mix(together, apart, progress)), turn("z", spin)),
 				);
 			const spin = clock * 1.6;
-			const axle = along(-0.15, 0.3, spin);
+			const axle = along(0.3, -0.15, spin);
 			return {
 				parts: [
-					{ mesh: housing, tone: white, matrix: along(-1.75, -0.55) },
-					{ mesh: back, tone: black, matrix: along(-2.2, -1) },
+					{ mesh: housing, tone: white, matrix: along(-0.55, -1.75) },
+					{ mesh: back, tone: black, matrix: along(-1, -2.2) },
 					{ mesh: rod, tone: white, matrix: compose(axle, shaft) },
 					{
 						mesh: collar,
@@ -97,8 +98,8 @@ export function assembly(): Scene {
 						tone: black,
 						matrix: compose(axle, place(0, 0.24, 0.78)),
 					},
-					{ mesh: cover, tone: white, matrix: along(1.2, 0.07) },
-					{ mesh: wheel, tone: grey, matrix: along(2.35, 0.72, spin) },
+					{ mesh: cover, tone: white, matrix: along(0.07, 1.2) },
+					{ mesh: wheel, tone: grey, matrix: along(0.72, 2.35, spin) },
 				],
 			};
 		},

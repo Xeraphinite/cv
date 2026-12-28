@@ -75,7 +75,11 @@ export function mountModel(
 
 	/** Shows every model at the same size, in the middle of the handle. */
 	const fitScene = () => {
-		const box = measure(scene.frame(0, 0), restPitch, scene.center);
+		const box = measure(
+			scene.frame(scene.widest ?? 0, 0),
+			restPitch,
+			scene.center,
+		);
 		middle = box.middle;
 		span =
 			Math.max(

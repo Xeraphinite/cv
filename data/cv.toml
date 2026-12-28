@@ -375,7 +375,7 @@ text = '''I am fascinated by arcade rhythm games, although I barely have time to
 
 [[trivia.items]]
 model = "blocks"
-text = '''Languages are another part of my life. I grew up speaking <Toy show="rice" sign="普">Mandarin</Toy>, <Toy show="dimsum" sign="粤">Cantonese</Toy>, and the <Toy show="gongfu" sign="潮">Teochew dialect</Toy>, studied <Toy show="sushi" sign="あ">Japanese</Toy>, and recently started learning <Toy show="bibimbap" sign="가">Korean</Toy> and <Toy show="zongzi" sign="闽">Hokkien</Toy>. I hope that one day I can move smoothly between all CJK languages, both in daily life and in research, without barriers.'''
+text = '''Languages are another part of my life. I grew up speaking <Toy show="noodles" sign="普">Mandarin</Toy>, <Toy show="dimsum" sign="粤">Cantonese</Toy>, and the <Toy show="gongfu" sign="潮">Teochew dialect</Toy>, studied <Toy show="sushi" sign="あ">Japanese</Toy>, and recently started learning <Toy show="bibimbap" sign="가">Korean</Toy> and <Toy show="zongzi" sign="闽">Hokkien</Toy>. I hope that one day I can move smoothly between all CJK languages, both in daily life and in research, without barriers.'''
 
 [[trivia.items]]
 model = "television"

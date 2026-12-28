@@ -38,7 +38,7 @@ const drawn: Record<Exclude<SceneName, `mark:${string}`>, true> = {
 	kirby: true,
 	racer: true,
 	parasol: true,
-	rice: true,
+	noodles: true,
 	dimsum: true,
 	gongfu: true,
 	sushi: true,

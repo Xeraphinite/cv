@@ -48,7 +48,7 @@ const PLACES: Record<string, "left" | "wide" | "low" | "large" | "row"> = {
 };
 /** "Have you eaten?", and in Teochew "Come and have tea!" */
 const GREETINGS: Record<string, [lang: string, text: string]> = {
-	rice: ["zh-CN", "吃了吗？"],
+	noodles: ["zh-CN", "吃了吗？"],
 	dimsum: ["yue", "食咗饭未呀？"],
 	gongfu: ["nan", "来食茶！"],
 	sushi: ["ja", "ご飯食べた？"],

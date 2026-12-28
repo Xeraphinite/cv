@@ -71,112 +71,175 @@ const steam = (
 /** The way that a flat fan of things has to turn to be seen from the front. */
 const facing = turn("y", 0.55);
 
-/** Mandarin: a full bowl of white rice. The chopsticks take a bite. */
-export function rice(): Scene {
+/** Mandarin: a bowl of noodles, eaten everywhere. Chopsticks pull up a strand. */
+export function noodles(): Scene {
 	const bowl = lathe(
 		[
 			[0, 0],
-			[0.72, 0],
-			[0.74, 0.2],
-			[0.9, 0.24],
-			[1.42, 0.62],
-			[1.74, 1.18],
+			[0.8, 0],
+			[0.82, 0.24],
+			[1.1, 0.32],
+			[1.68, 0.86],
+			[1.94, 1.42],
+			[2.02, 1.78],
+			[1.9, 1.78],
 			[1.8, 1.5],
-			[1.68, 1.5],
-			[1.6, 1.2],
-			[0, 1.2],
+			[0, 1.5],
 		],
 		40,
 	);
-	const band = lathe(
+	const lip = lathe(
 		[
-			[1.7, 1.02],
-			[1.8, 1.28],
-			[1.82, 1.38],
-			[1.7, 1.38],
+			[1.88, 1.62],
+			[2.01, 1.62],
+			[2.06, 1.82],
+			[1.88, 1.82],
 		],
 		40,
 	);
-	const profile: [number, number][] = [
-		[1.62, 1.3],
-		[1.62, 1.62],
-		[1.52, 2],
-		[1.3, 2.36],
-		[0.96, 2.66],
-		[0.5, 2.86],
-		[0, 2.92],
-	];
-	const bump = (a: number) =>
-		1 + 0.03 * Math.sin(a * 5 + 0.6) + 0.022 * Math.cos(a * 11);
-	const heap = lathe(profile, 44, bump);
-	/** A point on the heap, `up` from the rim to the top. */
-	const onHeap = (up: number, a: number): Vec => {
-		const row = Math.min(profile.length - 1.001, up * (profile.length - 1));
-		const [from, to] = [profile[Math.floor(row)], profile[Math.floor(row) + 1]];
-		const r = mix(from[0], to[0], row % 1) * bump(a) + 0.01;
-		return [
-			Math.cos(a) * r,
-			mix(from[1], to[1], row % 1) + 0.01,
-			Math.sin(a) * r,
-		];
-	};
-	// A few grains in pairs, as a pen would hint at them.
-	const grains = Array.from({ length: 46 }, (_, i) => {
-		const up = 0.08 + 0.8 * (((i * 7) % 46) / 46);
-		const a = i * 2.39996;
-		const lean = i * 1.9;
-		const wide = 0.12 / (profile[Math.floor(up * 6)][0] + 0.2);
-		return Array.from({ length: 9 }, (_, j) => {
-			const t = j / 8 - 0.5;
-			return onHeap(
-				up + Math.sin(lean) * t * 0.085,
-				a + Math.cos(lean) * t * wide * 2,
-			);
+	const soup = lathe(
+		[
+			[1.82, 1.6],
+			[0, 1.6],
+		],
+		36,
+	);
+	const nest = lathe(
+		[
+			[1.42, 1.58],
+			[1.3, 1.74],
+			[0.9, 1.86],
+			[0, 1.92],
+		],
+		32,
+		(a) => 1 + 0.05 * Math.sin(a * 3 + 1),
+	);
+	/** Height of the noodles in the bowl. */
+	const lying = (r: number) => 1.93 - 0.17 * (r / 1.3) ** 2.4;
+	// Bundles that sweep over each other, each a few lines side by side.
+	const bundles = [
+		[-1.5, 0.9, 0.5],
+		[1.5, 1.1, 0.5],
+		[0.2, -1.7, 0.6],
+	].map(([cx, cz, near]) =>
+		Array.from({ length: 6 }, (_, i) =>
+			Array.from({ length: 90 }, (_, j): Vec => {
+				const r = near + i * 0.19;
+				const t = (j / 90) * lap;
+				const [x, z] = [cx + Math.cos(t) * r, cz + Math.sin(t) * r];
+				return [x, lying(Math.hypot(x, z)) + 0.02, z];
+			}).filter(([x, , z]) => Math.hypot(x, z) < 1.28),
+		),
+	);
+	const count = 8;
+	const thick = 0.125;
+	const gap = 0.142;
+	/** One noodle that hangs down with a slow wave, 1 unit long. */
+	const steps = 9;
+	const wave = (t: number) => 0.035 * Math.sin(t * 7.5) * t;
+	const side = (half: number) =>
+		Array.from({ length: steps }, (_, i): [number, number] => {
+			const t = i / (steps - 1);
+			return [wave(t) + half, -t];
 		});
-	});
-	const bite = globe(14, 8);
-	const stick = bar(0.045, 0.09, 3.1, 10);
-	const period = 2.8;
+	const hanging = prism(
+		[...side(-thick / 2), ...side(thick / 2).reverse()],
+		0.1,
+	);
+	const over = lathe(
+		Array.from({ length: 5 }, (_, i): [number, number] => {
+			const t = (i / 4 - 0.5) * Math.PI * 0.999;
+			return [0.16 + Math.cos(t) * 0.05, Math.sin(t) * (thick / 2)];
+		}),
+		14,
+	);
+	const egg = lathe(
+		[
+			[0, 0],
+			[0.5, 0],
+			[0.52, 0.1],
+			[0.47, 0.17],
+			[0, 0.17],
+		],
+		26,
+		(a) => 1 + 0.12 * Math.cos(a),
+	);
+	const yolk = bar(0.25, 0.23, 0.05, 20);
+	const leaf = prism(
+		Array.from({ length: 16 }, (_, i): [number, number] => {
+			const t = (i / 16) * lap;
+			return [
+				Math.cos(t) * 0.62,
+				Math.sin(t) * (0.24 + 0.05 * Math.cos(t * 3)),
+			];
+		}),
+		0.08,
+	);
+	const stick = bar(0.05, 0.085, 3.7, 10);
+	const period = 3;
 
 	return {
-		center: [0, 1.6, 0],
+		center: [0, 1.7, 0],
 		period,
 		frame(progress, clock) {
 			const phase = (clock / period) * lap;
-			const lift = (0.5 - 0.5 * Math.cos(phase)) * progress;
-			const tip = [
-				place(0.5 - 0.1 * lift, 2.72 + 0.6 * lift, 0.5),
-				turn("y", -0.35),
-				turn("z", -0.98 + 0.1 * lift),
-			].reduce(compose);
+			const pull = (0.5 - 0.5 * Math.cos(phase)) * progress;
+			const high = 3 + 0.5 * pull;
+			const bundle = compose(facing, place(0.1, high, -0.1));
 			return {
 				parts: [
-					at(bowl, white, place(0, 0, 0)),
-					at(band, black, place(0, 0, 0)),
-					at(heap, -0.12, place(0, 0, 0)),
-					...[-1, 1].map((side) =>
+					at(bowl, black, place(0, 0, 0)),
+					at(lip, white, place(0, 0, 0)),
+					at(soup, grey * 1.5, place(0, 0, 0)),
+					at(nest, -0.3, place(0, 0, 0)),
+					...Array.from({ length: count }, (_, i) => {
+						const x = (i - (count - 1) / 2) * gap;
+						const sway = 0.03 * Math.sin(phase + i * 0.5) * progress;
+						return [
+							at(over, -0.4, bundle, place(x, 0, 0), turn("z", Math.PI / 2)),
+							...[0.17, -0.17].map((z) =>
+								at(
+									hanging,
+									-0.4,
+									bundle,
+									place(x, 0, z),
+									turn("z", sway),
+									stretch(1, high - 1.72 - 0.1 * Math.abs(x), 1),
+								),
+							),
+						];
+					}).flat(),
+					...[-1, 1].map((n) =>
 						at(
 							stick,
 							black,
-							tip,
-							place(0.02, -0.12, side * 0.13),
-							turn("x", side * (0.05 - 0.02 * lift)),
+							bundle,
+							place(-0.85, n * 0.075, n * 0.02),
+							turn("z", -Math.PI / 2 + 0.03 * n),
 						),
 					),
-					...(lift > 0.02
-						? [
-								at(
-									bite,
-									-0.12,
-									tip,
-									place(0, 0.02, 0),
-									stretch(0.3 * lift, 0.2 * lift, 0.26 * lift),
-								),
-							]
-						: []),
+					at(egg, -0.3, facing, place(-1, 1.86, 0.72), turn("x", 0.3)),
+					at(
+						yolk,
+						grey * 1.7,
+						facing,
+						place(-1, 1.86, 0.72),
+						turn("x", 0.3),
+						place(0.03, 0.14, 0),
+					),
+					...[0, 1].map((n) =>
+						at(
+							leaf,
+							black,
+							facing,
+							place(1.12 - n * 0.12, 1.92 + n * 0.07, 0.42 + n * 0.3),
+							turn("y", 0.5 - n * 0.9),
+							turn("x", Math.PI / 2 - 0.2),
+						),
+					),
 				],
-				strokes: grains,
-				puffs: steam(clock, [-0.35, 3.0, 0], 0.12 + 0.45 * progress, 4),
+				strokes: bundles.flat(),
+				puffs: steam(clock, [-0.9, 2.3, -0.3], 0.14 + 0.45 * progress, 4),
 			};
 		},
 	};

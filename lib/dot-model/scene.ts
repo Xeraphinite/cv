@@ -10,6 +10,8 @@ export interface Scene {
 	frame: (progress: number, clock: number) => Frame;
 	/** Seconds after which `clock` may stop with the picture at rest. */
 	period: number;
+	/** The progress at which it needs the most room. Its size is taken there. */
+	widest?: number;
 	/** Restart on every visit and always play to the end. */
 	once?: boolean;
 }
