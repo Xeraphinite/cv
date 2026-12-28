@@ -1,3 +1,4 @@
+import { kirbyArm, kirbyAt } from "./kirby";
 import {
 	bar,
 	box,
@@ -7,24 +8,24 @@ import {
 	type Matrix,
 	type Mesh,
 	type Part,
+	type Puff,
 	place,
 	prism,
-	type Puff,
 	stretch,
 	turn,
 	type Vec,
 } from "./render";
-import { black, grey, mix, type Scene, solid, white } from "./scene";
+import { black, grey, type Scene, solid, white } from "./scene";
 
 /*
- * Two things that stand for games on the way: one races close to the ground, and
- * one drifts over a land that can be walked everywhere. Both are drawn for this
- * site, and neither comes from the games.
+ * Kirby on two of his ways, for two games that would look alike with him alone:
+ * he races close to the ground, and he walks a land under a parasol. The racer,
+ * the parasol and the land are drawn for this site.
  */
 
 const lap = Math.PI * 2;
 
-const globe = (steps: number, rows: number) =>
+const _globe = (steps: number, rows: number) =>
 	lathe(
 		Array.from({ length: rows + 1 }, (_, i): [number, number] => {
 			const a = (i / rows - 0.5) * Math.PI;
@@ -39,7 +40,7 @@ const at = (mesh: Mesh, tone: number, ...steps: Matrix[]): Part => ({
 	matrix: steps.reduceRight((inner, outer) => compose(outer, inner)),
 });
 
-/** A little racer without wheels. It leans into its curves and spits fire. */
+/** Kirby in a little racer without wheels, which leans into its curves. */
 export function racer(): Scene {
 	// Seen from above, the nose at the left.
 	const deck = prism(
@@ -84,7 +85,16 @@ export function racer(): Scene {
 		],
 		0.1,
 	);
-	const glass = globe(20, 9);
+	// The rim of the seat.
+	const seat = lathe(
+		[
+			[0.5, 0],
+			[0.68, 0.02],
+			[0.66, 0.16],
+			[0.5, 0.18],
+		],
+		24,
+	);
 	const engine = lathe(
 		[
 			[0, 0],
@@ -112,7 +122,7 @@ export function racer(): Scene {
 			const body = compose(
 				compose(
 					place(-Math.abs(Math.sin(phase)) * 0.2 * progress, lift, 0),
-					turn("y", 0.42 + Math.sin(phase) * 0.14 * progress),
+					turn("y", 0.98 + Math.sin(phase) * 0.14 * progress),
 				),
 				compose(turn("x", lean - 0.04), turn("z", -0.05 - 0.05 * progress)),
 			);
@@ -158,15 +168,22 @@ export function racer(): Scene {
 							turn("z", -Math.PI / 2),
 						),
 					]),
-					at(
-						glass,
-						black,
-						body,
-						place(-0.42, 0.2, 0),
-						stretch(0.66, 0.4, 0.38),
+					at(seat, black, body, place(-0.3, 0.16, 0)),
+					...kirbyAt(
+						[
+							place(-0.3, 0.86, 0),
+							// He looks ahead, and a little to the reader.
+							turn("y", -Math.PI / 2 + 0.66 - lean * 0.4),
+							turn("x", -0.06),
+							stretch(0.78, 0.78, 0.78),
+						].reduce(compose, body),
+						{
+							left: kirbyArm([-0.92, 0.5 + 0.08 * progress, 0.12], 0.8),
+							right: kirbyArm([0.9, -0.1, 0.42], 0.5),
+						},
 					),
-					at(number, white, body, place(0.72, 0.19, 0), flat),
-					at(one, solid, body, place(0.72, 0.21, 0), flat),
+					at(number, white, body, place(0.92, 0.19, 0), flat),
+					at(one, solid, body, place(0.92, 0.21, 0), flat),
 				],
 				puffs: fire,
 			};
@@ -174,18 +191,18 @@ export function racer(): Scene {
 	};
 }
 
-/** A parasol that drifts over a small round land with a tree, a hut and a path. */
+/** Kirby with a parasol, out for a walk on a small round land. */
 export function parasol(): Scene {
 	const panels = 8;
-	const canopy = (from: number, inner: number): Mesh => {
+	const canopy = (from: number): Mesh => {
 		// One panel, curved from the tip to the edge.
 		const rows = 6;
 		const point = (row: number, side: number): Vec => {
 			const t = row / rows;
 			const a = ((from + side) / panels) * lap;
 			// The edge hangs in arcs between the ribs.
-			const r = Math.sin(t * 1.36) * 1.62 - inner;
-			const y = Math.cos(t * 1.36) * 1.15 - inner;
+			const r = Math.sin(t * 1.36) * 1.45;
+			const y = Math.cos(t * 1.36) * 1.0;
 			return [Math.cos(a) * r, y, Math.sin(a) * r];
 		};
 		const faces: Mesh = [];
@@ -213,95 +230,66 @@ export function parasol(): Scene {
 		}
 		return faces;
 	};
-	const sails = Array.from({ length: panels }, (_, i) => canopy(i, 0));
+	const sails = Array.from({ length: panels }, (_, i) => canopy(i));
 	const pole = bar(0.05, 0.05, 2.3, 8);
 	const tip = bar(0.07, 0.02, 0.3, 8);
-	const hook = prism(circle(0, 0, 0.24, 20), 0.1, [circle(0, 0, 0.14, 20)]);
+	const coast = (a: number) =>
+		1 + 0.05 * Math.sin(a * 3) + 0.03 * Math.cos(a * 7);
 	const land = lathe(
 		[
-			[0, -0.7],
-			[0.5, -0.62],
-			[1.25, -0.25],
-			[1.62, 0.06],
-			[1.55, 0.2],
-			[0.9, 0.36],
-			[0, 0.44],
+			[0, -0.34],
+			[0.9, -0.3],
+			[1.5, -0.12],
+			[1.72, 0.06],
+			[1.66, 0.16],
+			[0, 0.24],
 		],
 		30,
-		(a) => 1 + 0.05 * Math.sin(a * 3) + 0.03 * Math.cos(a * 7),
+		coast,
 	);
 	const grass = lathe(
 		[
-			[1.64, 0.05],
-			[1.57, 0.22],
-			[0.92, 0.38],
-			[0, 0.46],
+			[1.74, 0.05],
+			[1.68, 0.18],
+			[0, 0.26],
 		],
 		30,
-		(a) => 1 + 0.05 * Math.sin(a * 3) + 0.03 * Math.cos(a * 7),
+		coast,
 	);
-	const trunk = bar(0.07, 0.05, 0.4, 8);
-	const crown = globe(12, 7);
-	const hut = box(0.42, 0.34, 0.42);
-	const roof = lathe(
-		[
-			[0.42, 0],
-			[0, 0.36],
-		],
-		4,
-	);
-	const door = box(0.12, 0.2, 0.03);
 	const period = 3.2;
 
 	return {
-		center: [0, 2, 0],
+		center: [0, 1.7, 0],
 		period,
 		frame(progress, clock) {
 			const phase = (clock / period) * lap;
-			const drift = Math.sin(phase) * progress;
-			const sail = compose(
-				place(
-					0.1 + drift * 0.28,
-					2.75 + Math.sin(phase * 2) * 0.14 * progress,
-					0,
-				),
-				compose(
-					turn("z", -0.24 - drift * 0.16),
-					turn(
-						"y",
-						mix(0.2, 0.2 + (clock / period) * lap, progress > 0.02 ? 1 : 0),
-					),
-				),
-			);
+			const sway = Math.sin(phase) * progress;
+			// He hops along, and the parasol follows.
+			const hop = Math.abs(Math.sin(phase * 2)) * 0.2 * progress;
+			const hero = [
+				place(-0.12, 1.46 + hop, 0.1),
+				turn("y", 0.42 + sway * 0.3),
+				turn("z", sway * 0.08),
+			].reduce(compose);
+			const sail = [
+				hero,
+				place(1.02, 0.7, 0.05),
+				turn("z", 0.3 - sway * 0.1),
+				place(0, 0.72, 0),
+			].reduce(compose);
+			const canopyAt = compose(sail, turn("y", (clock / period) * lap));
+			const ground = compose(place(0, 0.3, 0), stretch(0.86, 1, 0.86));
 			return {
 				parts: [
-					...sails.map((mesh, i) => at(mesh, i % 2 ? black : white, sail)),
-					at(tip, black, sail, place(0, 1.12, 0)),
-					at(pole, grey * 1.5, sail, place(0, -1.15, 0)),
-					at(hook, grey * 1.5, sail, place(0.19, -1.17, 0)),
-					at(land, grey * 1.5, place(0, 0.62, 0)),
-					at(grass, white, place(0, 0.62, 0)),
-					at(trunk, black, place(-0.78, 0.9, 0.35)),
-					at(
-						crown,
-						grey * 1.2,
-						place(-0.78, 1.5, 0.35),
-						stretch(0.36, 0.4, 0.36),
-					),
-					at(hut, white, place(0.72, 1.12, 0.45), turn("y", 0.4)),
-					at(
-						roof,
-						black,
-						place(0.72, 1.29, 0.45),
-						turn("y", 0.4 + Math.PI / 4),
-					),
-					at(
-						door,
-						solid,
-						place(0.72, 1.05, 0.45),
-						turn("y", 0.4),
-						place(0, 0, 0.21),
-					),
+					...sails.map((mesh, i) => at(mesh, i % 2 ? black : white, canopyAt)),
+					at(tip, black, sail, place(0, 1.0, 0)),
+					at(pole, grey * 1.5, sail, place(0, -1.3, 0)),
+					...kirbyAt(hero, {
+						left: kirbyArm([-0.94, 0.1 + 0.3 * hop, 0.2], -0.5 - hop),
+						right: kirbyArm([0.94, 0.5, 0.1], -0.85),
+					}),
+					at(land, grey * 1.5, ground),
+					at(grass, white, ground),
 				],
 			};
 		},

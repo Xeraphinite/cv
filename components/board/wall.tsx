@@ -12,7 +12,7 @@ import { flushSync } from "react-dom";
 import type { Draft, Post } from "@/lib/board/post";
 import "./board.css";
 import { Composer } from "./composer";
-import { lengthOf, OwnPiece, Piece } from "./piece";
+import { OwnPiece, Piece } from "./piece";
 import { useDraft } from "./use-draft";
 
 export interface WallPage {
@@ -37,12 +37,13 @@ export function WallHand() {
 /** The wall has rows of one pixel, and a place takes as many as it is high. */
 export function Place({
 	name,
-	isWide = false,
+	own,
 	children,
 }: {
 	/** Its name while the wall is rearranged. */
 	name?: string;
-	isWide?: boolean;
+	/** What this visitor makes, or has just made. */
+	own?: "making" | "made";
 	children: ReactNode;
 }) {
 	const place = useRef<HTMLDivElement>(null);
@@ -72,17 +73,13 @@ export function Place({
 		<div
 			ref={place}
 			className="cv-place"
-			data-wide={isWide || undefined}
+			data-own={own}
 			style={{ "--place": name } as CSSProperties}
 		>
 			<div>{children}</div>
 		</div>
 	);
 }
-
-/** A long note takes two columns. */
-export const isWide = ({ kind, text }: Post) =>
-	kind === "note" && lengthOf(text) > 130;
 
 /** Lets every place glide to where it goes, when something new needs room. */
 function rearrange(change: () => void) {
@@ -139,7 +136,11 @@ export default function Wall({
 			<div className="cv-wall">
 				{places.map((post, i) => (
 					// biome-ignore lint/suspicious/noArrayIndexKey: a piece takes over the place of the empty one.
-					<Place key={`own-${i}`} name={`own-${i}`} isWide>
+					<Place
+						key={`own-${i}`}
+						name={`own-${i}`}
+						own={post ? "made" : "making"}
+					>
 						{post ? (
 							<OwnPiece post={post} />
 						) : (
@@ -148,7 +149,7 @@ export default function Wall({
 					</Place>
 				))}
 				{posts.map((post) => (
-					<Place key={post.id} name={`piece-${post.id}`} isWide={isWide(post)}>
+					<Place key={post.id} name={`piece-${post.id}`}>
 						<Piece post={post} />
 					</Place>
 				))}

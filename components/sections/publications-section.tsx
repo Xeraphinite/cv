@@ -27,6 +27,7 @@ interface Publication {
 	involved?: boolean;
 	journal?: string;
 	publishedIn?: string;
+	venueShort?: string;
 	doi?: string;
 	url?: string;
 	indexing?: string[];
@@ -279,9 +280,23 @@ export function PublicationsSection({
 										return (
 											<p className="cv-inline-meta cv-text text-foreground/80">
 												{venue ? (
-													<span className="cv-publication-venue font-bold text-foreground">
-														{uprightBrackets(venue)}
-													</span>
+													<cite
+														lang="en"
+														className="cv-publication-venue font-bold text-foreground"
+													>
+														{publication.venueShort ? (
+															<>
+																<span className="sm:hidden">
+																	{publication.venueShort}
+																</span>
+																<span className="max-sm:hidden">
+																	{uprightBrackets(venue)}
+																</span>
+															</>
+														) : (
+															uprightBrackets(venue)
+														)}
+													</cite>
 												) : null}{" "}
 												{details.map((detail) => (
 													<Fragment key={detail}>

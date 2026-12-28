@@ -100,11 +100,7 @@ try {
 			.evaluateAll((venues) =>
 				venues.map((venue) => getComputedStyle(venue).fontStyle),
 			);
-		assert.deepEqual(
-			[...new Set(styles)],
-			[locale === "en" ? "italic" : "normal"],
-			locale,
-		);
+		assert.deepEqual([...new Set(styles)], ["italic"], locale);
 		await checkLayout(
 			page,
 			locale,

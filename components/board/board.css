@@ -50,7 +50,7 @@
 	column-gap: 1rem;
 }
 
-.cv-place[data-wide] {
+.cv-place[data-own] {
 	grid-column: span 2;
 }
 
@@ -80,12 +80,24 @@
 
 @media (min-width: 640px) {
 	.cv-wall {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		column-gap: 1.5rem;
 	}
 
 	.cv-place > div {
 		padding-bottom: 1.25rem;
+	}
+
+	/* The tools were in the second column. */
+	.cv-place[data-own="made"] {
+		grid-column: span 1;
+	}
+}
+
+@media (max-width: 639px) {
+	.cv-place[data-own] > div {
+		max-width: 18rem;
+		margin-inline: auto;
 	}
 }
 
@@ -254,12 +266,6 @@
 	--write: 7.9cqi;
 }
 
-/* As high as the square notes beside it. */
-.cv-place[data-wide] .cv-slip {
-	--write: 3.9cqi;
-	aspect-ratio: 2.12;
-}
-
 @media (prefers-reduced-motion: no-preference) {
 	.cv-slip {
 		transition: transform 280ms var(--out);
@@ -375,23 +381,11 @@ button.cv-sticker:active {
 	scale: 0.97;
 }
 
-/* What a visitor makes: twice as wide as other pieces. The text in the field and
-   on the finished note have the same lines, because both lie in one cell. */
-.cv-own {
-	display: flex;
-	flex-direction: column;
-	min-height: 15rem;
-	padding: calc(var(--tape) + 0.875rem) 1.25rem 0.875rem;
-	color: hsl(var(--foreground) / 0.94);
-	transform-origin: 50% 0;
-}
-
+/* What a visitor makes. The text in the field and on the finished note have the
+   same lines, because the field is as high as the text below it. */
 .cv-own-text {
 	display: grid;
 	flex: 1;
-	font-family: var(--hand);
-	font-size: 1.4375rem;
-	line-height: 1.4;
 	overflow-wrap: anywhere;
 	white-space: pre-wrap;
 }
@@ -424,12 +418,11 @@ button.cv-sticker:active {
 	resize: none;
 }
 
-.cv-own .cv-own-sign,
-.cv-own-sticker > .cv-own-sign {
+.cv-own-sign {
 	display: flex;
 	column-gap: 0.625rem;
 	margin-top: 0.75rem;
-	padding-right: 1.5rem;
+	padding-right: 1.25rem;
 	color: hsl(var(--foreground) / 0.68);
 	font-family: var(--print);
 	font-size: 1rem;
@@ -445,10 +438,14 @@ button.cv-sticker:active {
 	outline: none;
 }
 
-.cv-place .cv-own-sticker > .cv-own-sign {
+.cv-own-sticker > .cv-own-sign {
 	justify-content: center;
 	margin-top: 0.5rem;
 	padding: 0;
+	text-align: center;
+}
+
+.cv-own-sticker .cv-board-name {
 	text-align: center;
 }
 
@@ -457,7 +454,7 @@ button.cv-sticker:active {
 	transition: filter 200ms ease-out;
 }
 
-.cv-own:focus-within > .cv-sticky-paper {
+.cv-composer .cv-slip:focus-within > .cv-sticky-paper {
 	filter: drop-shadow(0 1px 1px rgb(var(--shade) / calc(10% * var(--off))))
 		drop-shadow(0 6px 9px rgb(var(--shade) / calc(8% * var(--off))));
 }
@@ -471,36 +468,6 @@ button.cv-sticker:active {
 .cv-sticker.cv-sticker-cut > canvas {
 	position: absolute;
 	inset: -7px auto auto -7px;
-}
-
-/* The finished sticker in the corner of the sheet. It makes room for the pen. */
-.cv-sticker-preview {
-	position: absolute;
-	top: -0.625rem;
-	right: -0.5rem;
-	z-index: 1;
-	display: grid;
-	justify-items: end;
-	width: clamp(4.75rem, 23%, 8.5rem);
-	rotate: 4deg;
-	pointer-events: none;
-	transition: opacity 180ms ease-out;
-}
-
-.cv-sticker-preview[hidden] {
-	display: none;
-}
-
-.cv-sticker-preview > canvas {
-	grid-area: 1 / 1;
-}
-
-.cv-sticker-preview > canvas:last-child {
-	position: static;
-}
-
-[data-near-preview] > .cv-sticker-preview {
-	opacity: 0.12;
 }
 
 /* Below the wall. */
@@ -520,22 +487,63 @@ button.cv-sticker:active {
 	transition: background-color 150ms ease-out;
 }
 
-/* The empty piece. */
+/* The empty piece: the paper, as large as every other piece, and the tools. */
 .cv-composer {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.875rem 1.5rem;
 	font-size: 1rem;
 }
 
-.cv-composer-end {
+.cv-composer-paper {
+	container-type: inline-size;
+}
+
+.cv-composer-tools {
 	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	margin-top: 0.625rem;
+	flex-direction: column;
+	gap: 0.375rem;
+}
+
+@media (min-width: 640px) {
+	.cv-composer {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }
 
 .cv-composer-kinds {
 	display: flex;
 	gap: 0.25rem;
-	margin-left: -0.625rem;
+}
+
+.cv-composer .cv-board-colors {
+	flex: none;
+}
+
+.cv-composer-end {
+	display: flex;
+	align-items: center;
+	margin-top: 0.25rem;
+}
+
+.cv-composer-end > .cv-board-post {
+	margin-left: auto;
+}
+
+.cv-board-emoji,
+.cv-composer .cv-board-stamps {
+	display: grid;
+	grid-template-columns: repeat(8, minmax(0, 1fr));
+	gap: 0.125rem;
+	margin: 0;
+	padding: 0;
+}
+
+.cv-board-emoji > .cv-board-tool > button {
+	min-width: 0;
+	height: 2.25rem;
+	font-size: 1.25rem;
+	line-height: 1;
 }
 
 :is(.cv-own-text > textarea, .cv-board-name)::placeholder {
@@ -543,23 +551,12 @@ button.cv-sticker:active {
 	opacity: 1;
 }
 
-.cv-composer-tools {
-	display: flex;
-	align-items: center;
-	margin: 0.25rem -0.375rem 0;
-}
-
-.cv-composer .cv-board-stamps {
-	display: flex;
-	margin: 0.25rem 0 0;
-	border-radius: 0.625rem;
-	padding: 0;
-}
-
 .cv-composer .cv-board-stamp > button {
-	width: 3.25rem;
-	height: 3.25rem;
-	padding: 0.4375rem;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	border-radius: 0.375rem;
+	padding: 0.25rem;
 }
 
 .cv-board-sign {
@@ -985,14 +982,55 @@ button.cv-sticker:active {
 }
 
 .cv-studio-tools {
-	display: flex;
-	flex-direction: column;
 	width: 100%;
 	max-width: 36rem;
 }
 
+.cv-studio-tools {
+	display: grid;
+	grid-template-columns: 5rem minmax(0, 1fr);
+	column-gap: 0.75rem;
+}
+
+.cv-studio-tools > * {
+	grid-column: 1 / -1;
+}
+
+.cv-studio-tools > :is(.cv-board-colors, .cv-studio-kinds) {
+	grid-column: 2;
+}
+
+/* The finished sticker, beside the colours. Its place is there from the start. */
+.cv-studio-preview {
+	grid-area: 1 / 1 / span 2 !important;
+	display: grid;
+	place-items: center;
+	border-radius: 0.625rem;
+	background: hsl(var(--foreground) / 0.045);
+}
+
+.cv-studio-preview > div {
+	display: grid;
+	place-items: center;
+	width: 4.25rem;
+	rotate: 4deg;
+}
+
+.cv-studio-preview > [hidden] {
+	display: none;
+}
+
+.cv-studio-preview canvas {
+	grid-area: 1 / 1;
+}
+
+.cv-studio-preview .cv-sticker canvas:last-child {
+	position: static;
+}
+
 .cv-studio-kinds {
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: space-between;
 }
 
@@ -1047,7 +1085,26 @@ button.cv-sticker:active {
 
 	.cv-studio-tools {
 		grid-area: tools;
-		gap: 0.375rem;
+		grid-template-columns: 6rem minmax(0, 1fr);
+		gap: 0.375rem 0.75rem;
+	}
+
+	/* All the colours need the whole width here. */
+	.cv-studio-tools > .cv-board-colors {
+		grid-column: 1 / -1;
+	}
+
+	.cv-studio-preview {
+		grid-area: 2 / 1 !important;
+	}
+
+	.cv-studio-preview > div {
+		width: 5rem;
+	}
+
+	.cv-studio-kinds {
+		align-content: center;
+		min-height: 6rem;
 	}
 
 	.cv-board-stamps {
@@ -1058,6 +1115,7 @@ button.cv-sticker:active {
 	}
 
 	.cv-board-stamp > button {
+		width: 100%;
 		height: 4.5rem;
 	}
 }

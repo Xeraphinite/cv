@@ -28,7 +28,6 @@ import {
 import { landPen, liftPen, movePen, readyPen } from "@/lib/pen-sound";
 import { knock } from "@/lib/touch";
 import { useIsDark } from "@/lib/use-is-dark";
-import { StickerPreview } from "./sticker";
 
 export type Tool = "pen" | "eraser" | "stamps";
 
@@ -473,25 +472,8 @@ export function Sheet({
 		target.addEventListener("lostpointercapture", end);
 	};
 
-	/** The preview makes room for the pen. */
-	const clear = (event: ReactPointerEvent<HTMLElement>) => {
-		const [x, y] = placeOf(event);
-		event.currentTarget.toggleAttribute(
-			"data-near-preview",
-			x > 0.62 * SHEET && y < 0.4 * SHEET,
-		);
-	};
-
 	return (
-		<div
-			className="cv-board-sheet"
-			data-tool={tool}
-			onPointerDownCapture={clear}
-			onPointerMoveCapture={clear}
-			onPointerLeave={(event) =>
-				event.currentTarget.removeAttribute("data-near-preview")
-			}
-		>
+		<div className="cv-board-sheet" data-tool={tool}>
 			<canvas
 				ref={canvas}
 				role="img"
@@ -503,7 +485,6 @@ export function Sheet({
 				onPointerCancel={up}
 				onContextMenu={(event) => event.preventDefault()}
 			/>
-			<StickerPreview items={shown} />
 			{!items.length && !isDrawing ? (
 				<div className="cv-board-sheet-hint" aria-hidden="true">
 					{children}

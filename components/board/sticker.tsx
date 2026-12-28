@@ -102,17 +102,18 @@ export function CutSticker({ items, label }: { items: Item[]; label: string }) {
 	);
 }
 
-/** What the sheet will be on the wall, small in its corner. */
+/** What the sheet will be on the wall, small and beside the colours. */
 export function StickerPreview({ items }: { items: Item[] }) {
 	const { holder, paper, ink } = usePrint(items, { edge: 4 });
 	return (
-		<div
-			ref={holder as RefObject<HTMLDivElement>}
-			className="cv-sticker cv-sticker-preview"
-			hidden={!items.length}
-			aria-hidden="true"
-		>
-			<Surfaces paper={paper} ink={ink} />
+		<div className="cv-studio-preview" aria-hidden="true">
+			<div
+				ref={holder as RefObject<HTMLDivElement>}
+				className="cv-sticker"
+				hidden={!items.length}
+			>
+				<Surfaces paper={paper} ink={ink} />
+			</div>
 		</div>
 	);
 }

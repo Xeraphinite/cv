@@ -56,7 +56,17 @@ export function VisitCount() {
 		};
 	}, []);
 
-	if (!visits?.visits) return null;
+	// The number comes later, so its place is kept free.
+	if (!visits?.visits)
+		return (
+			<span
+				className="cv-label invisible inline-flex h-7 items-center gap-1.5 px-2"
+				aria-hidden="true"
+			>
+				<span className="size-3.5" />
+				{t("visits", { count: 100 })}
+			</span>
+		);
 
 	return (
 		<HoverCard openDelay={120} closeDelay={120}>

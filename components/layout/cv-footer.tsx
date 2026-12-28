@@ -44,7 +44,7 @@ export function CVFooter({
 						compact ? "pt-0 pb-2" : "pt-7 pb-5 sm:pt-6 sm:pb-3",
 					)}
 				>
-					<div className="flex flex-wrap items-center justify-center gap-x-2 whitespace-nowrap">
+					<div className="flex items-center justify-center gap-x-1 whitespace-nowrap">
 						{showPreferences ? <PreferencesControl /> : null}
 						<NotedLink
 							href={aboutWebsiteHref}
@@ -64,9 +64,6 @@ export function CVFooter({
 								{t("footer.aboutWebsite")}
 							</Link>
 						</NotedLink>
-					</div>
-					{/* The number comes later, so its line is kept free. */}
-					<div className="mt-1 flex h-7 items-center justify-center whitespace-nowrap">
 						<VisitCount />
 					</div>
 				</div>

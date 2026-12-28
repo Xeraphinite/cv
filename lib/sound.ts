@@ -1,10 +1,35 @@
 import { play, type SoundName } from "cuelume";
 
 /**
- * Plays a cue for something the visitor did not press, such as a name under the
- * pointer. Browsers stay silent until the first press on a page, and a cue asked
- * for before it would be played late, so it is left out.
+ * How far each cue is turned up. As they come, the loudest is 30 dB louder than
+ * the quietest, so these bring them all to about -46 dB: K-weighted, over their
+ * loudest tenth of a second. The pen, and the name that is spoken, are set for
+ * the same ear (see `pen-sound.ts` and `public/audio/README.txt`).
  */
-export function playSoftly(name: SoundName, volume = 0.4) {
-	if (navigator.userActivation?.hasBeenActive) play(name, { volume });
+const LEVELS: Partial<Record<SoundName, number>> = {
+	press: 0.52,
+	toggle: 0.49,
+	tick: 0.42,
+	release: 0.35,
+	page: 0.22,
+	error: 0.2,
+	ready: 0.1,
+	sparkle: 0.09,
+	droplet: 0.07,
+	success: 0.07,
+};
+const OTHER = 0.1;
+
+/** Plays a cue as loud as all the others. */
+export const playCue = (name: SoundName) =>
+	play(name, { volume: LEVELS[name] ?? OTHER });
+
+/**
+ * Plays a cue for something the visitor did not press, such as a name under the
+ * pointer, at half the loudness. Browsers stay silent until the first press on a
+ * page, and a cue asked for before it would be played late, so it is left out.
+ */
+export function playSoftly(name: SoundName) {
+	if (navigator.userActivation?.hasBeenActive)
+		play(name, { volume: 0.5 * (LEVELS[name] ?? OTHER) });
 }

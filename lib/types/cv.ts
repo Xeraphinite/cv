@@ -111,6 +111,8 @@ export interface PublicationItem {
 	metadata?: string[];
 	impactFactor?: number;
 	publishedIn: string;
+	/** As others cite it: "ICML 2026". For narrow windows. */
+	venueShort?: string;
 	abstract?: string;
 	tldr?: string;
 	doi?: string;

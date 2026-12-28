@@ -81,8 +81,8 @@
 		"writing": "写作"
 	},
 	"footer": {
-		"aboutWebsite": "关于本网站",
-		"preferences": "偏好设置",
+		"aboutWebsite": "关于",
+		"preferences": "设置",
 		"appearance": "外观",
 		"sound": "音效",
 		"theme": "主题",
@@ -166,12 +166,12 @@
 		"switch2": "Joy-Con 可以拔下的 Nintendo Switch 2",
 		"otome": "有三个选项的乙女游戏画面",
 		"mathis": "躲在书后面的 Mathis Claude",
-		"racer": "贴着地面飞的小赛车",
-		"parasol": "飘在小岛上空的阳伞",
-		"haws": "冰糖葫芦",
+		"racer": "坐着小赛车的卡比",
+		"parasol": "撑着阳伞散步的卡比",
+		"rice": "一大碗白米饭",
 		"dimsum": "一笼打开的点心",
 		"gongfu": "茶壶绕着三个小杯倒茶",
-		"taiyaki": "会游的鲷鱼烧",
+		"sushi": "木台上的三贯寿司",
 		"bibimbap": "热腾腾的石锅拌饭",
 		"zongzi": "一串挂着的肉粽"
 	},
@@ -258,7 +258,8 @@
 			"flower": "花",
 			"heart": "爱心",
 			"star": "星星"
-		}
+		},
+		"emoji": "表情"
 	},
 	"visits": {
 		"last": "上一位访客，{when}，来自",
@@ -267,10 +268,6 @@
 		"countries": "{since}以来，来自 {count} 个国家和地区"
 	},
 	"colophon": {
-		"words": "撰文",
-		"author": "郑恪悠",
-		"type": "字体",
-		"faces": "京華老宋、Spectral",
-		"updated": "更新"
+		"updated": "上次更新在<time>{when}</time>"
 	}
 }

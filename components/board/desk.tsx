@@ -5,7 +5,7 @@ import { type FormEvent, useCallback, useEffect, useState } from "react";
 import type { Post } from "@/lib/board/post";
 import "./board.css";
 import { Piece } from "./piece";
-import { isWide, Place, WallHand, type WallPage } from "./wall";
+import { Place, WallHand, type WallPage } from "./wall";
 
 const STORAGE_KEY = "minimal-cv-desk-key-v1";
 
@@ -76,7 +76,7 @@ export function Desk({ home }: { home: string }) {
 			{page.posts.length ? (
 				<div className="cv-wall">
 					{page.posts.map((post) => (
-						<Place key={post.id} isWide={isWide(post)}>
+						<Place key={post.id}>
 							<Piece post={post} />
 							<div className="cv-desk-tools cv-locale-sans">
 								{tools.map(([label, to]) => (

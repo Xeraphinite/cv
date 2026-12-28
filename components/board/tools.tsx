@@ -123,6 +123,31 @@ export function Pens({
 	);
 }
 
+/** Each is one character for the check in `lib/board/post.ts`. */
+const EMOJI = [..."👋😊😂🥹😭😍🤔😮😎🥳😴🫠🙏👍👏🫶💖✨🎉🔥🌸🍀🍵🎧"];
+
+/** A row of pictures for the text of a note. */
+export function Emoji({ onEmoji }: { onEmoji: (emoji: string) => void }) {
+	const t = useTranslations("board");
+	return (
+		<div className="cv-board-emoji" role="group" aria-label={t("emoji")}>
+			{EMOJI.map((emoji) => (
+				<Press
+					key={emoji}
+					className="cv-board-tool"
+					data-sound="tick"
+					// The field keeps the cursor, and a phone keeps its keyboard.
+					onPointerDown={(event) => event.preventDefault()}
+					onMouseDown={(event) => event.preventDefault()}
+					onClick={() => onEmoji(emoji)}
+				>
+					{emoji}
+				</Press>
+			))}
+		</div>
+	);
+}
+
 /** One of the ready-made stickers as a small picture. */
 function StampPicture({ name }: { name: string }) {
 	const { box, shape } = useMemo(() => {

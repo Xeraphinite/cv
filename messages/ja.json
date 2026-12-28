@@ -81,8 +81,8 @@
 		"writing": "文章"
 	},
 	"footer": {
-		"aboutWebsite": "このサイトについて",
-		"preferences": "環境設定",
+		"aboutWebsite": "このサイト",
+		"preferences": "設定",
 		"appearance": "外観",
 		"sound": "効果音",
 		"theme": "テーマ",
@@ -166,12 +166,12 @@
 		"switch2": "Joy-Con が外れる Nintendo Switch 2",
 		"otome": "三つの選択肢がある乙女ゲームの画面",
 		"mathis": "本に隠れるマティス・クロード",
-		"racer": "地面すれすれを飛ぶ小さなレーサー",
-		"parasol": "小さな島の上をただようパラソル",
-		"haws": "サンザシ飴",
+		"racer": "小さなレースカーに乗ったカービィ",
+		"parasol": "パラソルをさして散歩するカービィ",
+		"rice": "山盛りの白ご飯",
 		"dimsum": "ふたの開いた点心のせいろ",
 		"gongfu": "三つの小さな茶杯に回し注ぐ急須",
-		"taiyaki": "泳ぐたい焼き",
+		"sushi": "寿司下駄にのった三貫の寿司",
 		"bibimbap": "熱々の石焼ビビンバ",
 		"zongzi": "ひもに吊るした肉ちまき"
 	},
@@ -258,7 +258,8 @@
 			"flower": "花",
 			"heart": "ハート",
 			"star": "星"
-		}
+		},
+		"emoji": "絵文字"
 	},
 	"visits": {
 		"last": "{when}に来た方は",
@@ -267,10 +268,6 @@
 		"countries": "{since}から、{count} の国と地域"
 	},
 	"colophon": {
-		"words": "文",
-		"author": "鄭恪悠",
-		"type": "書体",
-		"faces": "Zen Old Mincho、Spectral",
-		"updated": "更新"
+		"updated": "最終更新は<time>{when}</time>"
 	}
 }

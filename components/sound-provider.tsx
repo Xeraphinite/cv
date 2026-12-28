@@ -1,9 +1,7 @@
 "use client";
 
 import {
-	play,
 	setEnabled as setCuelumeEnabled,
-	setVolume,
 	sounds,
 	type SoundName,
 } from "cuelume";
@@ -16,7 +14,7 @@ import {
 	useMemo,
 	useState,
 } from "react";
-import { playSoftly } from "@/lib/sound";
+import { playCue, playSoftly } from "@/lib/sound";
 
 const STORAGE_KEY = "minimal-cv-preferences-v1";
 const INTERACTIVE_SELECTOR =
@@ -78,8 +76,6 @@ export function InteractionSoundProvider({
 	const [soundEnabled, setSoundEnabledState] = useState(true);
 
 	useEffect(() => {
-		setVolume(0.22);
-
 		try {
 			const saved = window.localStorage.getItem(STORAGE_KEY);
 			const preferences = saved
@@ -97,19 +93,19 @@ export function InteractionSoundProvider({
 		const handlePointerDown = (event: PointerEvent) => {
 			if (event.button !== 0) return;
 			const target = getInteractiveTarget(event);
-			if (target) play(getCue(target));
+			if (target) playCue(getCue(target));
 		};
 
 		const handleKeyboardActivation = (event: MouseEvent) => {
 			if (event.detail !== 0) return;
 			const target = getInteractiveTarget(event);
-			if (target) play(getCue(target));
+			if (target) playCue(getCue(target));
 		};
 
 		// A model is picked up with a press and let go with another sound.
 		const handlePointerUp = (event: PointerEvent) => {
 			if (getInteractiveTarget(event)?.matches('[role="slider"]'))
-				play("release");
+				playCue("release");
 		};
 
 		let hovered: Element | null = null;
@@ -152,7 +148,7 @@ export function InteractionSoundProvider({
 			// Sound still works for this visit when storage is unavailable.
 		}
 
-		if (enabled) play("ready", { volume: 0.55 });
+		if (enabled) playCue("ready");
 	}, []);
 
 	const value = useMemo(

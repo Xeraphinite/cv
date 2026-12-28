@@ -39,6 +39,7 @@
 - Publication entries support `model`, `image` / `image_alt` and comma-separated `metadata`. `model` names a scene in `lib/dot-model` and is drawn beside the paper at every width. Without it, `image` is a rounded thumbnail from the `sm` breakpoint and a document icon below. Keep `image` in either case, because the link preview uses it when a paper has no abstract. Keep locale-specific `imageAlt` text in localized overrides.
 - `[toolbox]` (Skills on the home page) and `[trivia]` hold `[[….items]]` with `model` and `text`, and `[trivia]` has an `intro`. Translated items follow the base order and leave `model` out. Neither goes into the PDF. See [Texts with models](sections-and-components.md#texts-with-models).
 - Publication metadata keeps quartile and impact factor values structured while preserving other labels such as conference rank, presentation type, and acceptance rate.
+- `cv.zh.toml` replaces the ranks of `cv.toml` with those known in China. Impact factors come from the newest JCR, so check them every summer. The Chinese zones ended with the edition of 2025.
 - Skills `items` support string form or object form with `text`/`name`, optional `icon`, `url`, `code`, and `description`.
 - Main Skills category order is `Languages` -> `Programming Languages` -> `DevOps` -> `AI Engineering` -> `Web Dev & Design` -> `Backend Development`; `Misc` comes last. This list is on the CV page and in the PDF.
 - News data lives under `[news.*]` with `title`, `outlet`, `date`, `summary`, and `url`, mapped to `CVData.news`.

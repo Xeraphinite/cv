@@ -88,7 +88,7 @@ function PaperLink({
 				openDelay={250}
 				closeDelay={120}
 				onTap={() => {
-					playSoftly("page", 0.3);
+					playSoftly("page");
 					setSheet("open");
 				}}
 			>

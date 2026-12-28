@@ -48,37 +48,17 @@ const PLACES: Record<string, "left" | "wide" | "low" | "large" | "row"> = {
 };
 /** "Have you eaten?", and in Teochew "Come and have tea!" */
 const GREETINGS: Record<string, [lang: string, text: string]> = {
-	haws: ["zh-CN", "吃了吗？"],
+	rice: ["zh-CN", "吃了吗？"],
 	dimsum: ["yue", "食咗饭未呀？"],
 	gongfu: ["nan", "来食茶！"],
-	taiyaki: ["ja", "ご飯食べた？"],
+	sushi: ["ja", "ご飯食べた？"],
 	bibimbap: ["ko", "밥 먹었어?"],
 	zongzi: ["nan", "食饱未？"],
 };
-/** The neighbours of a model in a row. A name takes the place in the middle. */
-const ROWS: Record<string, [string, string]> = { arcade: ["popn", "decks"] };
+/** On a phone some models stand in a row, and a name plays its own one there. */
+const ROWS: Record<string, string[]> = { arcade: ["popn", "arcade", "decks"] };
 
-/**
- * The same on a computer, where the page is wide enough for a layout as in a
- * magazine: a lead with its picture on the left, three columns, a row over the
- * whole page, a picture on the right, and one below its text.
- */
-const DESK_PLACES: Record<string, "lead" | "third" | "row" | "side" | "under"> =
-	{
-		laptop: "lead",
-		gpu: "third",
-		ship: "third",
-		page: "third",
-		arcade: "row",
-		blocks: "side",
-		joystick: "under",
-	};
-/** All machines that the text names stand here, and each answers in its place. */
-const DESK_ROWS: Record<string, string[]> = {
-	arcade: ["popn", "guitar", "drums", "arcade", "decks", "panels", "knobs"],
-};
-
-/** Who stands where in a row while `shown` is on the stage. */
+/** Who stands where in a row while `shown` is on the stage. Nobody comes twice. */
 function placesIn(row: string[], shown: string[]) {
 	const places = [...row];
 	const own = row.indexOf(shown[0]);
@@ -294,9 +274,7 @@ function ModelText({ model, text }: { model: string; text: string }) {
 	const [playing, setPlaying] = useState(false);
 	const timeout = useRef<number | undefined>(undefined);
 	const isPhone = useIsPhone();
-	const row = ROWS[model];
-	const deskRow = DESK_ROWS[model];
-	const isRow = (isPhone ? row : deskRow) !== undefined;
+	const row = isPhone ? ROWS[model] : undefined;
 	useEffect(() => () => window.clearTimeout(timeout.current), []);
 
 	const stage = useMemo<Stage>(
@@ -317,19 +295,12 @@ function ModelText({ model, text }: { model: string; text: string }) {
 		[model],
 	);
 
-	// Two names at once take the outer places of a row.
-	const [left, right] = row ?? [];
-	const places = !isRow
-		? shown
-		: !isPhone
-			? placesIn(deskRow, shown)
-			: shown.length > 1
-				? [shown[0], model, shown[1]]
-				: [left, shown[0], right];
-	const isStill = (scene: string) => isRow && !shown.includes(scene);
+	const places = row ? placesIn(row, shown) : shown;
+	const isStill = (scene: string) =>
+		row !== undefined && !shown.includes(scene);
 
 	return (
-		<article data-place={PLACES[model]} data-desk={DESK_PLACES[model]}>
+		<article data-place={PLACES[model]}>
 			<div className="cv-model-stage">
 				{places.filter(isSceneName).map((scene, index) => (
 					<DotModel
@@ -369,7 +340,7 @@ export function ModelTexts({
 				{data.intro ? <MarkdownText content={data.intro} /> : null}
 				<div
 					className={cn(
-						"cv-model-grid mt-2 grid grid-cols-1 gap-y-6",
+						"cv-model-grid grid grid-cols-1 gap-y-6 [&:not(:first-child)]:mt-4",
 						KEPT_IN_READER,
 					)}
 				>

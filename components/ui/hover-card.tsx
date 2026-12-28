@@ -80,7 +80,7 @@ function HoverCard({
 	const open = openFromOutside ?? ownOpen;
 	const setOpen = (next: boolean) => {
 		// A card is a sheet of paper put down beside the word.
-		if (next && !open) playSoftly("page", 0.3);
+		if (next && !open) playSoftly("page");
 		setOwnOpen(next);
 		onOpenChange?.(next);
 	};

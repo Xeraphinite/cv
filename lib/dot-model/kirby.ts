@@ -63,6 +63,53 @@ const star = lathe(
 	starShape,
 );
 
+const lump = (at: Vec, size: Vec, lean: number, out = 0): Matrix =>
+	compose(
+		place(...at),
+		compose(turn("z", lean), compose(turn("x", out), stretch(...size))),
+	);
+
+/** Kirby himself, one unit wide on each side, with his arms where they are put. */
+export function kirbyAt(
+	hero: Matrix,
+	{
+		left = lump([-0.9, 0.52, 0.1], [0.27, 0.42, 0.28], 0.75),
+		right = lump([0.95, -0.22, 0.28], [0.26, 0.4, 0.28], 0.6),
+	}: { left?: Matrix; right?: Matrix } = {},
+): Part[] {
+	const add = (mesh: Part["mesh"], tone: number, matrix: Matrix): Part => ({
+		mesh,
+		tone,
+		matrix: compose(hero, matrix),
+	});
+	return [
+		add(body, white, place(0, 0, 0)),
+		add(limb, white, left),
+		add(limb, white, right),
+		add(
+			limb,
+			grey * 1.9,
+			lump([-0.55, -0.74, 0.74], [0.34, 0.5, 0.3], 0.45, 0.5),
+		),
+		add(
+			limb,
+			grey * 1.9,
+			lump([0.66, -0.66, 0.66], [0.34, 0.5, 0.3], -0.6, 0.5),
+		),
+		...[-1, 1].flatMap((side) => [
+			add(eye, solid, spot(side * 0.2, 0.2)),
+			add(shine, white, spot(side * 0.2, 0.33, 0.03)),
+			add(cheek, grey * 1.6, spot(side * 0.52, -0.09)),
+		]),
+		add(mouth, solid, spot(0, -0.09)),
+		add(tongue, grey, spot(0, -0.2, 0.03)),
+	];
+}
+
+/** An arm of Kirby: where it is, and how far it is raised. */
+export const kirbyArm = (at: Vec, lean: number) =>
+	lump(at, [0.27, 0.42, 0.28], lean);
+
 /** Kirby rides a Warp Star. On a visit it swoops and he waves. */
 export function kirby(): Scene {
 	const beat = 2.6;
@@ -90,16 +137,6 @@ export function kirby(): Scene {
 					compose(turn("z", swing * 0.07), turn("x", -0.2)),
 				),
 			);
-			const add = (mesh: Part["mesh"], tone: number, matrix: Matrix): Part => ({
-				mesh,
-				tone,
-				matrix: compose(hero, matrix),
-			});
-			const lump = (at: Vec, size: Vec, lean: number, out = 0): Matrix =>
-				compose(
-					place(...at),
-					compose(turn("z", lean), compose(turn("x", out), stretch(...size))),
-				);
 			return {
 				parts: [
 					{
@@ -108,31 +145,10 @@ export function kirby(): Scene {
 						// One point towards the reader.
 						matrix: compose(ride, turn("y", -Math.PI / 2)),
 					},
-					add(body, white, place(0, 0, 0)),
 					// One arm waves, the other holds on.
-					add(
-						limb,
-						white,
-						lump([-0.9, 0.52, 0.1], [0.27, 0.42, 0.28], 0.75 + wave * 0.3),
-					),
-					add(limb, white, lump([0.95, -0.22, 0.28], [0.26, 0.4, 0.28], 0.6)),
-					add(
-						limb,
-						grey * 1.9,
-						lump([-0.55, -0.74, 0.74], [0.34, 0.5, 0.3], 0.45, 0.5),
-					),
-					add(
-						limb,
-						grey * 1.9,
-						lump([0.66, -0.66, 0.66], [0.34, 0.5, 0.3], -0.6, 0.5),
-					),
-					...[-1, 1].flatMap((side) => [
-						add(eye, solid, spot(side * 0.2, 0.2)),
-						add(shine, white, spot(side * 0.2, 0.33, 0.03)),
-						add(cheek, grey * 1.6, spot(side * 0.52, -0.09)),
-					]),
-					add(mouth, solid, spot(0, -0.09)),
-					add(tongue, grey, spot(0, -0.2, 0.03)),
+					...kirbyAt(hero, {
+						left: kirbyArm([-0.9, 0.52, 0.1], 0.75 + wave * 0.3),
+					}),
 				],
 			};
 		},

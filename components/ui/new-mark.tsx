@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
 
 const LETTERS = [
 	"#..# ### #...# #",
@@ -11,7 +10,6 @@ const LETTERS = [
 	"#..# ### .#.#. #",
 ];
 const [WIDTH, HEIGHT] = [22, 9];
-const SHINE_MS = 3600;
 
 /** A burst with the word cut out, one square per dot. Its spikes take turns. */
 function burst(turn: 0 | 1) {
@@ -35,47 +33,28 @@ const bursts = [burst(0), burst(1)];
 
 /**
  * `<New />` after a name in a text: the mark of a new song in an arcade. It is
- * ink at rest and takes the colours of the cabinet for a moment when seen.
+ * grey, and takes the colours of the cabinet while it is pointed at.
  */
 export function New() {
 	const t = useTranslations("common");
-	const mark = useRef<HTMLSpanElement>(null);
-	const [shining, setShining] = useState(false);
-
-	// It shines when it comes into view, and again when it is touched.
-	useEffect(() => {
-		if (!mark.current) return;
-		const observer = new IntersectionObserver(
-			([entry]) => entry.isIntersecting && setShining(true),
-			{ threshold: 1, rootMargin: "0px 0px -15% 0px" },
-		);
-		observer.observe(mark.current);
-		return () => observer.disconnect();
-	}, []);
-	useEffect(() => {
-		if (!shining) return;
-		const timeout = window.setTimeout(() => setShining(false), SHINE_MS);
-		return () => window.clearTimeout(timeout);
-	}, [shining]);
 
 	return (
-		<span
-			ref={mark}
-			className="cv-new"
-			data-shining={shining || undefined}
-			onPointerEnter={() => setShining(true)}
-		>
-			<svg
-				viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-				shapeRendering="crispEdges"
-				fill="currentColor"
-				aria-hidden="true"
-			>
-				{bursts.map((path) => (
-					<path key={path} d={path} />
-				))}
-			</svg>
-			<span className="sr-only">{t("new")}</span>
-		</span>
+		<>
+			{/* It stays on the line of the name before it. */}
+			{"\u2060"}
+			<span className="cv-new">
+				<svg
+					viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+					shapeRendering="crispEdges"
+					fill="currentColor"
+					aria-hidden="true"
+				>
+					{bursts.map((path) => (
+						<path key={path} d={path} />
+					))}
+				</svg>
+				<span className="sr-only">{t("new")}</span>
+			</span>
+		</>
 	);
 }

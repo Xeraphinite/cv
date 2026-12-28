@@ -5,12 +5,12 @@
 - Compute `lastUpdated` from the newest mtime of the base CV and the active locale override via `getCVLastUpdated` in `lib/load-cv-data.ts`.
 - Recalculate the relative time client-side after hydration and keep it refreshing.
 - Footer text stays at `text-sm` in the sans, like everything that can be pressed.
-- The footer has two lines, so that it is not heavier than the page above it: the preference control and About this website, and then the visits. The second line keeps its height while the number is on its way.
+- The footer is one line: the preferences, About and the visits. Its labels are one short word each (设置, 关于). The place of the visits is kept free while the number is on its way.
 - The copyright is the last section of About this website (`data/statement*.md`), and not in the footer.
 - Each item has a leading mingcute icon.
 - Keep footer bottom spacing compact.
 - No link to `llms.txt`, RSS or a sitemap: people do not need them. Programs find `llms.txt` [without a link](#about-this-website-and-llmstxt).
-- `About this website` and the preference control have concise tooltips above them. The visits have a card.
+- About and the preferences have concise tooltips above them, which say the whole of it. The visits have a card.
 - The preference popover should group language, appearance, and sound choices with visible labels and clear selected states.
 - Keep each preference group's icons and full option labels on one row in all three languages, including on narrow screens.
 - Use the locale from `NextIntlClientProvider` for footer links and the selected language so the initial HTML and client agree.

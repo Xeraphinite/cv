@@ -7,8 +7,8 @@
 		"error": "Error"
 	},
 	"footer": {
-		"aboutWebsite": "About this website",
-		"preferences": "Preferences",
+		"aboutWebsite": "About",
+		"preferences": "Settings",
 		"appearance": "Appearance",
 		"sound": "Sound",
 		"theme": "Theme",
@@ -166,12 +166,12 @@
 		"switch2": "A Nintendo Switch 2 whose Joy-Con pull off",
 		"otome": "An otome game with three answers",
 		"mathis": "Mathis Claude hiding behind a book",
-		"racer": "A small racer that flies close to the ground",
-		"parasol": "A parasol drifting over a small round land",
-		"haws": "Candied haws on sticks",
+		"racer": "Kirby in a small racer",
+		"parasol": "Kirby on a walk with a parasol",
+		"rice": "A full bowl of white rice",
 		"dimsum": "A steamer of dim sum that opens",
 		"gongfu": "A teapot that goes round over three small cups",
-		"taiyaki": "A taiyaki that swims",
+		"sushi": "Three pieces of sushi on a board",
 		"bibimbap": "Bibimbap in a hot stone bowl",
 		"zongzi": "A bunch of zongzi hanging from their strings"
 	},
@@ -258,7 +258,8 @@
 			"flower": "Flower",
 			"heart": "Heart",
 			"star": "Star"
-		}
+		},
+		"emoji": "Emoji"
 	},
 	"visits": {
 		"last": "The last visitor, {when}, came from",
@@ -267,10 +268,6 @@
 		"countries": "{count, plural, =1 {From one country} other {From # countries and regions}} since {since}"
 	},
 	"colophon": {
-		"words": "Words",
-		"author": "Keyou Zheng",
-		"type": "Type",
-		"faces": "Spectral, IBM Plex Sans",
-		"updated": "Updated"
+		"updated": "Last updated <time>{when}</time>"
 	}
 }

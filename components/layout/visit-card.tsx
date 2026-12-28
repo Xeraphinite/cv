@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo } from "react";
+import { agoOf } from "@/lib/ago";
 import { placeName } from "@/lib/city-names";
 import type { Here } from "@/lib/guests";
 import type { Visits } from "@/lib/visits";
@@ -24,12 +25,7 @@ const dotsOf = (countries: Iterable<string>) =>
 /** How long ago, or nothing when it is less than two minutes. */
 function sinceOf(at: number, locale: string) {
 	const minutes = Math.round((Date.now() - at) / 60_000);
-	if (minutes < 2) return;
-	const format = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
-	if (minutes < 60) return format.format(-minutes, "minute");
-	if (minutes < 60 * 24)
-		return format.format(-Math.round(minutes / 60), "hour");
-	return format.format(-Math.round(minutes / 60 / 24), "day");
+	return minutes < 2 ? undefined : agoOf(minutes, locale).trim();
 }
 
 /**

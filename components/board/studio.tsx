@@ -8,6 +8,7 @@ import { type Color, isStamp, type Item } from "@/lib/board/post";
 import { knock } from "@/lib/touch";
 import { Press } from "./press";
 import { Sheet, type Tool } from "./sheet";
+import { StickerPreview } from "./sticker";
 import { Colors, Pens, recolored, Stamps } from "./tools";
 import type { DraftState } from "./use-draft";
 
@@ -135,6 +136,7 @@ export default function Studio({
 						{t("drawHere")}
 					</Sheet>
 					<div className="cv-studio-tools">
+						<StickerPreview items={items} />
 						<Colors
 							color={picked?.color ?? color}
 							onColor={(next) => {
@@ -142,7 +144,11 @@ export default function Studio({
 								knock();
 								const other = recolored(items, selected, next);
 								if (other)
-									dispatch({ type: "draw", items: other, step: `color ${selected}` });
+									dispatch({
+										type: "draw",
+										items: other,
+										step: `color ${selected}`,
+									});
 							}}
 						/>
 						<div className="cv-studio-kinds">
@@ -191,4 +197,3 @@ export default function Studio({
 		</Dialog.Root>
 	);
 }
-

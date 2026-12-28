@@ -129,6 +129,7 @@ type TomlCVData = {
 			type?: string;
 			title?: string;
 			venue?: string;
+			venue_short?: string;
 			published?: string;
 			metadata?: string;
 			DOI?: string;
@@ -530,6 +531,7 @@ function mapTomlToCVData(source: TomlCVData): CVData {
 				metadata: parsePublicationMetadata(metadata),
 				impactFactor,
 				publishedIn: cleanText(item.venue ?? ""),
+				venueShort: cleanText(item.venue_short ?? ""),
 				abstract: cleanText(item.abstract ?? ""),
 				tldr: cleanText(item.tldr ?? ""),
 				doi: cleanText(item.DOI ?? ""),

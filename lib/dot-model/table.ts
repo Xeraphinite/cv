@@ -7,9 +7,9 @@ import {
 	type Matrix,
 	type Mesh,
 	type Part,
+	type Puff,
 	place,
 	prism,
-	type Puff,
 	stretch,
 	turn,
 	type Vec,
@@ -40,7 +40,7 @@ const globe = (steps: number, rows: number) =>
 		}),
 		steps,
 	);
-const lump = globe(16, 9);
+const _lump = globe(16, 9);
 
 const at = (mesh: Mesh, tone: number, ...steps: Matrix[]): Part => ({
 	mesh,
@@ -71,87 +71,112 @@ const steam = (
 /** The way that a flat fan of things has to turn to be seen from the front. */
 const facing = turn("y", 0.55);
 
-/** Mandarin: candied haws, stuck into a bundle of straw as in the streets of Beijing. */
-export function haws(): Scene {
-	const stick = bar(0.05, 0.05, 1, 8);
-	const shine = globe(10, 6);
-	const bundle = lathe(
+/** Mandarin: a full bowl of white rice. The chopsticks take a bite. */
+export function rice(): Scene {
+	const bowl = lathe(
 		[
 			[0, 0],
-			[0.78, 0],
-			[0.66, 0.34],
-			[0.8, 0.7],
-			[0.95, 0.86],
-			[0, 0.92],
+			[0.72, 0],
+			[0.74, 0.2],
+			[0.9, 0.24],
+			[1.42, 0.62],
+			[1.74, 1.18],
+			[1.8, 1.5],
+			[1.68, 1.5],
+			[1.6, 1.2],
+			[0, 1.2],
 		],
-		24,
-		(a) => 0.95 + 0.05 * Math.cos(a * 12),
+		40,
 	);
-	const cord = lathe(
+	const band = lathe(
 		[
-			[0.6, 0.26],
-			[0.74, 0.3],
-			[0.74, 0.42],
-			[0.6, 0.46],
+			[1.7, 1.02],
+			[1.8, 1.28],
+			[1.82, 1.38],
+			[1.7, 1.38],
 		],
-		24,
+		40,
 	);
-	const skewers = [
-		{ lean: 0.62, from: 1.35, count: 4, size: 0.43 },
-		{ lean: -0.6, from: 1.35, count: 4, size: 0.43 },
-		{ lean: 0.01, from: 1.42, count: 5, size: 0.46 },
+	const profile: [number, number][] = [
+		[1.62, 1.3],
+		[1.62, 1.62],
+		[1.52, 2],
+		[1.3, 2.36],
+		[0.96, 2.66],
+		[0.5, 2.86],
+		[0, 2.92],
 	];
-	const period = 2.4;
+	const bump = (a: number) =>
+		1 + 0.03 * Math.sin(a * 5 + 0.6) + 0.022 * Math.cos(a * 11);
+	const heap = lathe(profile, 44, bump);
+	/** A point on the heap, `up` from the rim to the top. */
+	const onHeap = (up: number, a: number): Vec => {
+		const row = Math.min(profile.length - 1.001, up * (profile.length - 1));
+		const [from, to] = [profile[Math.floor(row)], profile[Math.floor(row) + 1]];
+		const r = mix(from[0], to[0], row % 1) * bump(a) + 0.01;
+		return [
+			Math.cos(a) * r,
+			mix(from[1], to[1], row % 1) + 0.01,
+			Math.sin(a) * r,
+		];
+	};
+	// A few grains in pairs, as a pen would hint at them.
+	const grains = Array.from({ length: 46 }, (_, i) => {
+		const up = 0.08 + 0.8 * (((i * 7) % 46) / 46);
+		const a = i * 2.39996;
+		const lean = i * 1.9;
+		const wide = 0.12 / (profile[Math.floor(up * 6)][0] + 0.2);
+		return Array.from({ length: 9 }, (_, j) => {
+			const t = j / 8 - 0.5;
+			return onHeap(
+				up + Math.sin(lean) * t * 0.085,
+				a + Math.cos(lean) * t * wide * 2,
+			);
+		});
+	});
+	const bite = globe(14, 8);
+	const stick = bar(0.045, 0.09, 3.1, 10);
+	const period = 2.8;
 
 	return {
-		center: [0, 2, 0],
+		center: [0, 1.6, 0],
 		period,
 		frame(progress, clock) {
 			const phase = (clock / period) * lap;
+			const lift = (0.5 - 0.5 * Math.cos(phase)) * progress;
+			const tip = [
+				place(0.5 - 0.1 * lift, 2.72 + 0.6 * lift, 0.5),
+				turn("y", -0.35),
+				turn("z", -0.98 + 0.1 * lift),
+			].reduce(compose);
 			return {
 				parts: [
-					at(bundle, grey * 0.4, place(0, 0, 0)),
-					at(cord, black, place(0, 0, 0)),
-					...skewers.flatMap(({ lean, from, count, size }, i) => {
-						const sway = Math.sin(phase + i * 1.4) * 0.06 * progress;
-						const base = compose(
-							facing,
-							compose(
-								place(0, 0.2, i === 2 ? 0.1 : -0.1),
-								turn("z", lean + sway),
-							),
-						);
-						const last = from + (count - 1) * size * 1.62;
-						return [
-							at(stick, grey * 1.4, base, stretch(1, last + size * 1.7, 1)),
-							...Array.from({ length: count }, (_, j) => {
-								const middle = compose(
-									base,
-									place(0, from + j * size * 1.62, 0),
-								);
-								const glint = Math.sin(phase * 2 + j) * 0.4 * progress;
-								return [
-									at(
-										lump,
-										black * 0.8,
-										middle,
-										stretch(size, size * 0.92, size),
-									),
-									// The light on the sugar moves when they sway.
-									at(
-										shine,
-										-3,
-										middle,
-										turn("y", -0.5 + glint),
-										turn("x", -0.55),
-										place(0, 0, size * 0.96),
-										stretch(size * 0.34, size * 0.2, 0.06),
-									),
-								];
-							}).flat(),
-						];
-					}),
+					at(bowl, white, place(0, 0, 0)),
+					at(band, black, place(0, 0, 0)),
+					at(heap, -0.12, place(0, 0, 0)),
+					...[-1, 1].map((side) =>
+						at(
+							stick,
+							black,
+							tip,
+							place(0.02, -0.12, side * 0.13),
+							turn("x", side * (0.05 - 0.02 * lift)),
+						),
+					),
+					...(lift > 0.02
+						? [
+								at(
+									bite,
+									-0.12,
+									tip,
+									place(0, 0.02, 0),
+									stretch(0.3 * lift, 0.2 * lift, 0.26 * lift),
+								),
+							]
+						: []),
 				],
+				strokes: grains,
+				puffs: steam(clock, [-0.35, 3.0, 0], 0.12 + 0.45 * progress, 4),
 			};
 		},
 	};
@@ -426,7 +451,7 @@ export function gongfu(): Scene {
 }
 
 /** Points through which a closed line goes smoothly. */
-function closed(points: [number, number][], steps = 6): [number, number][] {
+function _closed(points: [number, number][], steps = 6): [number, number][] {
 	return points.flatMap((b, i) => {
 		const a = points[(i - 1 + points.length) % points.length];
 		const c = points[(i + 1) % points.length];
@@ -450,106 +475,108 @@ function closed(points: [number, number][], steps = 6): [number, number][] {
 	});
 }
 
-/** Japanese: a taiyaki, hot from the iron, that swims. */
-export function taiyaki(): Scene {
-	const outline = closed([
-		[-1.95, 0.05],
-		[-1.7, 0.62],
-		[-1.05, 0.98],
-		[-0.2, 1.02],
-		[0.6, 0.72],
-		[1.05, 0.38],
-		[1.55, 0.82],
-		[2.02, 0.92],
-		[1.86, 0.3],
-		[1.72, -0.05],
-		[1.92, -0.42],
-		[1.98, -0.92],
-		[1.5, -0.78],
-		[1.02, -0.36],
-		[0.55, -0.72],
-		[-0.25, -0.98],
-		[-1.1, -0.92],
-		[-1.72, -0.55],
-	]);
-	const grown = (by: number) =>
-		outline.map(([x, y]): [number, number] => [x * by, y * by]);
-	const seam = prism(grown(1.06), 0.14);
-	const half = prism(outline, 0.62);
-	const cheek = prism(grown(0.9), 0.78);
-	const line = (from: [number, number], to: [number, number], wide = 0.07) => {
-		const [dx, dy] = [to[0] - from[0], to[1] - from[1]];
-		const length = Math.hypot(dx, dy);
-		const [nx, ny] = [(-dy / length) * wide, (dx / length) * wide];
-		return prism(
-			[
-				[from[0] - nx, from[1] - ny],
-				[to[0] - nx, to[1] - ny],
-				[to[0] + nx, to[1] + ny],
-				[from[0] + nx, from[1] + ny],
-			],
-			0.05,
+/** Japanese: three pieces of sushi on a wooden board. They hop in turn. */
+export function sushi(): Scene {
+	const board = prism(roundedRectangle(2.15, 0.98, 0.1), 0.2);
+	const foot = box(0.34, 0.34, 1.7);
+	const rounded = lathe(
+		// A lump of rice: a ball that is flat above and below.
+		Array.from({ length: 11 }, (_, i): [number, number] => {
+			const a = (i / 10 - 0.5) * Math.PI;
+			const [c, d] = [Math.cos(a), Math.sin(a)];
+			return [Math.abs(c) ** 0.55, Math.sign(d) * Math.abs(d) ** 0.7];
+		}),
+		28,
+		(a) => (Math.abs(Math.cos(a)) ** 4 + Math.abs(Math.sin(a)) ** 4) ** -0.25,
+	);
+	/** The slice that hangs over the rice, or a strip of it from `a` to `b`. */
+	const slice = (a: number, b: number, by: number, deep: number, skew = 0) => {
+		const height = (x: number) => 0.36 - 0.42 * Math.abs(x / 1.02) ** 3.2;
+		const steps = 12;
+		const xs = Array.from(
+			{ length: steps + 1 },
+			(_, i) => a + ((b - a) * i) / steps,
 		);
+		const top = xs.map((x): [number, number] => [x + skew, height(x) + by]);
+		const under = xs.map((x): [number, number] => [x, height(x) - 0.2 - by]);
+		return prism([...under, ...top.reverse()], deep);
 	};
-	const arc = (x: number, y: number, r: number, a: number, b: number) =>
-		Array.from({ length: 6 }, (_, i) => {
-			const [p, q] = [a + ((b - a) * i) / 6, a + ((b - a) * (i + 1)) / 6];
-			return line(
-				[x + Math.cos(p) * r, y + Math.sin(p) * r],
-				[x + Math.cos(q) * r, y + Math.sin(q) * r],
-				0.032,
-			);
-		});
-	const scales = [
-		[-0.55, 0.42],
-		[-0.55, 0],
-		[-0.55, -0.42],
-		[-0.1, 0.62],
-		[-0.1, 0.21],
-		[-0.1, -0.21],
-		[-0.1, -0.6],
-		[0.34, 0.4],
-		[0.34, 0],
-		[0.34, -0.4],
-	].flatMap(([x, y]) => arc(x, y, 0.23, -Math.PI / 2, Math.PI / 2));
-	const gill = arc(-1.42, 0, 0.66, -0.95, 0.95);
-	const rays = [
-		line([1.35, 0.42], [1.78, 0.7], 0.03),
-		line([1.34, 0.08], [1.7, 0.12], 0.03),
-		line([1.32, -0.3], [1.72, -0.66], 0.03),
-	];
-	const smile = arc(-1.78, -0.2, 0.26, -1.1, 0.5);
-	const eye = prism(circle(-1.36, 0.36, 0.15, 18), 0.06, [
-		circle(-1.36, 0.36, 0.075, 14),
-	]);
-	const pupil = prism(circle(-1.36, 0.36, 0.07, 14), 0.06);
-	const period = 1.8;
+	const fish = slice(-1.02, 1.02, 0, 0.92);
+	const stripes = [-0.72, -0.36, 0, 0.36, 0.7].map((x) =>
+		slice(x - 0.045, x + 0.045, 0.025, 0.95, 0.1),
+	);
+	const omelette = slice(-0.98, 0.98, 0.1, 0.94);
+	const belt = prism(roundedRectangle(0.15, 0.4, 0.05), 1.02);
+	const wrap = lathe(
+		[
+			[0, -0.44],
+			[0.62, -0.44],
+			[0.66, -0.4],
+			[0.66, 0.4],
+			[0.6, 0.44],
+			[0, 0.44],
+		],
+		32,
+	);
+	const filling = lathe(
+		[
+			[0.52, 0],
+			[0.52, 0.03],
+			[0, 0.04],
+		],
+		28,
+	);
+	const core = lathe(
+		[
+			[0.24, 0],
+			[0.24, 0.03],
+			[0, 0.04],
+		],
+		20,
+	);
+	const period = 2.1;
+	const flat = turn("x", -Math.PI / 2);
 
 	return {
-		center: [0, 1.2, 0],
+		center: [0, 0.75, 0],
 		period,
 		frame(progress, clock) {
-			const phase = (clock / period) * lap;
-			const swim = Math.sin(phase * 2) * progress;
-			const base = compose(
-				place(0, 1.2 + Math.abs(Math.sin(phase)) * 0.24 * progress, 0),
-				compose(turn("y", 0.46 + swim * 0.24), turn("z", -0.1 + swim * 0.07)),
-			);
-			const front = (mesh: Mesh, tone: number, z = 0.4): Part[] =>
-				[1, -1].map((side) => at(mesh, tone, base, place(0, 0, z * side)));
+			const base = turn("y", 0.5);
+			/** Where a piece is, and how high it hops when its turn comes. */
+			const seat = (
+				x: number,
+				z: number,
+				y: number,
+				i: number,
+				yaw: number,
+			) => {
+				const t = (clock / period) * 3 - i;
+				const hop = t > 0 && t < 1 ? Math.sin(t * Math.PI) : 0;
+				return [
+					base,
+					place(x, 0.52 + y + 0.55 * hop * progress, z),
+					turn("y", yaw + hop * 0.25 * progress),
+				].reduce(compose);
+			};
+			const first = seat(-1.32, 0, 0.3, 0, 1.15);
+			const second = seat(0.02, 0, 0.3, 1, 1.15);
+			const third = seat(1.4, 0.02, 0.44, 2, 0);
+			const lumpOf = stretch(0.84, 0.3, 0.42);
 			return {
 				parts: [
-					at(seam, grey * 1.7, base),
-					at(half, grey * 1.05, base),
-					at(cheek, grey * 0.8, base),
-					...[...scales, ...gill, ...smile].flatMap((mesh) =>
-						front(mesh, solid),
-					),
-					...rays.flatMap((mesh) => front(mesh, solid, 0.32)),
-					...front(eye, solid, 0.41),
-					...front(pupil, white, 0.41),
+					at(board, grey * 1.2, base, place(0, 0.42, 0), flat),
+					at(foot, grey * 1.6, base, place(-1.45, 0.17, 0)),
+					at(foot, grey * 1.6, base, place(1.45, 0.17, 0)),
+					at(rounded, -0.1, first, lumpOf),
+					at(fish, grey * 1.7, first, place(0, 0.2, 0)),
+					...stripes.map((mesh) => at(mesh, -0.3, first, place(0, 0.2, 0))),
+					at(rounded, -0.1, second, lumpOf),
+					at(omelette, -0.05, second, place(0, 0.2, 0)),
+					at(belt, solid * 0.4, second, place(0, 0.1, 0)),
+					at(wrap, black, third),
+					at(filling, -0.2, third, place(0, 0.44, 0)),
+					at(core, black * 0.8, third, place(0, 0.47, 0)),
 				],
-				puffs: steam(clock, [-0.4, 2.2, 0], 0.1 + 0.45 * progress, 4),
 			};
 		},
 	};

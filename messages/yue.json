@@ -81,8 +81,8 @@
 		"writing": "寫作"
 	},
 	"footer": {
-		"aboutWebsite": "關於本網站",
-		"preferences": "偏好設定",
+		"aboutWebsite": "關於",
+		"preferences": "設定",
 		"appearance": "外觀",
 		"sound": "音效",
 		"theme": "主題",
@@ -166,12 +166,12 @@
 		"switch2": "Joy-Con 可以拔出嚟嘅 Nintendo Switch 2",
 		"otome": "有三個選項嘅乙女遊戲畫面",
 		"mathis": "匿喺書後面嘅 Mathis Claude",
-		"racer": "貼住地面飛嘅小賽車",
-		"parasol": "飄喺小島上面嘅太陽傘",
-		"haws": "冰糖葫蘆",
+		"racer": "坐住細細架賽車嘅卡比",
+		"parasol": "擔住遮散步嘅卡比",
+		"rice": "一大碗白飯",
 		"dimsum": "一籠打開咗嘅點心",
 		"gongfu": "茶壺圍住三隻細杯斟茶",
-		"taiyaki": "識游水嘅鯛魚燒",
+		"sushi": "木台上嘅三件壽司",
 		"bibimbap": "熱辣辣嘅石鍋拌飯",
 		"zongzi": "一串掛住嘅肉糉"
 	},
@@ -258,7 +258,8 @@
 			"flower": "花",
 			"heart": "心心",
 			"star": "星星"
-		}
+		},
+		"emoji": "表情"
 	},
 	"visits": {
 		"last": "上一位訪客，{when}，嚟自",
@@ -267,10 +268,6 @@
 		"countries": "{since}以嚟，嚟自 {count} 個國家同地區"
 	},
 	"colophon": {
-		"words": "撰文",
-		"author": "鄭恪悠",
-		"type": "字體",
-		"faces": "Spectral",
-		"updated": "更新"
+		"updated": "上次更新係<time>{when}</time>"
 	}
 }

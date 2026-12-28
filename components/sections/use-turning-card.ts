@@ -116,7 +116,7 @@ export function useTurningCard() {
 
 	const restOn = (half: number) => {
 		const current = state.current;
-		if (half !== current.half) playSoftly("page", 0.3);
+		if (half !== current.half) playSoftly("page");
 		current.half = half;
 		current.goal = { x: 0, y: half * 180 };
 		setSide(half % 2 ? "back" : "front");

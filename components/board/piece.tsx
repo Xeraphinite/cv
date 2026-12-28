@@ -10,18 +10,18 @@ const turnOf = (id: number, most: number) =>
 	(((Math.abs(id) * 37) % 11) / 5 - 1) * most;
 
 /** A character of Chinese or Japanese is as wide as two letters. */
-export const lengthOf = (text: string) =>
+const lengthOf = (text: string) =>
 	[...text].reduce(
 		(sum, char) => sum + (char > "\u2e80" ? 2 : char === "\n" ? 16 : 1),
 		0,
 	);
 
 /** Few words are written large, as on real notes. */
-function sizeOf(text: string) {
+export function sizeOf(text: string) {
 	const length = lengthOf(text);
-	if (length <= 16) return "large";
-	if (length <= 44) return "medium";
-	return length <= 84 ? "small" : undefined;
+	if (length <= 24) return "large";
+	if (length <= 64) return "medium";
+	return length <= 120 ? "small" : undefined;
 }
 
 /** The paper of a note, whose shadow follows the turned corner, and its tape. */
@@ -85,7 +85,7 @@ export function Piece({ post, status }: { post: Post; status?: string }) {
 
 /**
  * What a visitor has just put up. It stays where it was made, as large and with
- * the same lines, and only the tools around it are gone (see `Composer`).
+ * the same lines, and only the tools beside it are gone (see `Composer`).
  */
 export function OwnPiece({ post }: { post: Post }) {
 	const t = useTranslations("board");
@@ -100,9 +100,12 @@ export function OwnPiece({ post }: { post: Post }) {
 	return (
 		<>
 			{post.kind === "note" ? (
-				<figure className="cv-own cv-own-up cv-sticky">
+				<figure
+					className="cv-slip cv-own-up cv-sticky"
+					data-size={sizeOf(post.text)}
+				>
 					<StickyPaper />
-					<blockquote className="cv-own-text">{post.text}</blockquote>
+					<blockquote>{post.text}</blockquote>
 					{signature}
 				</figure>
 			) : (

@@ -2,7 +2,8 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { type FormEvent, useId, useState } from "react";
+import { type FormEvent, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Icon } from "@/components/ui/icon";
 import {
 	type Color,
@@ -15,10 +16,10 @@ import {
 } from "@/lib/board/post";
 import { playSoftly } from "@/lib/sound";
 import { knock } from "@/lib/touch";
-import { StickyPaper } from "./piece";
+import { sizeOf, StickyPaper } from "./piece";
 import { Press } from "./press";
 import { Sheet } from "./sheet";
-import { Colors, recolored, Stamps } from "./tools";
+import { Colors, Emoji, recolored, Stamps } from "./tools";
 import type { DraftState } from "./use-draft";
 
 const loadStudio = () => import("./studio");
@@ -53,9 +54,9 @@ const CLOSING_MS = 200;
 
 /**
  * The empty piece on the wall. A visitor types a note on it, or draws a sticker,
- * here or on a sheet as large as the window. What it is made of looks as it will
- * when it hangs: the note or the sheet on top with the name on it, and the tools
- * below. So the piece can stay in its place, and the tools go (see `OwnPiece`).
+ * here or on a sheet as large as the window. The paper is as large as what hangs
+ * on the wall, with the name on it, and the tools are beside it or below. So the
+ * piece can stay in its place, and the tools go (see `OwnPiece`).
  */
 export function Composer({
 	state,
@@ -80,12 +81,26 @@ export function Composer({
 	const [isSending, setIsSending] = useState(false);
 	const [trouble, setTrouble] = useState<Trouble>();
 	const [website, setWebsite] = useState("");
+	const field = useRef<HTMLTextAreaElement>(null);
 	const isNote = draft.kind === "note";
 	const ready = readDraft(draft);
 
 	const write = (change: Partial<Draft>) => {
 		setTrouble(undefined);
 		dispatch({ type: "write", change });
+	};
+	/** Puts an emoji where the cursor is, or was. */
+	const insert = (emoji: string) => {
+		const target = field.current;
+		if (!target || [...draft.text].length >= MAX_TEXT) return;
+		const at = target.selectionStart + emoji.length;
+		const text =
+			draft.text.slice(0, target.selectionStart) +
+			emoji +
+			draft.text.slice(target.selectionEnd);
+		flushSync(() => write({ text }));
+		target.setSelectionRange(at, at);
+		knock();
 	};
 	const draw = (items: Item[]) => {
 		setTrouble(undefined);
@@ -142,25 +157,26 @@ export function Composer({
 
 	return (
 		<form className="cv-composer cv-locale-sans" onSubmit={submit}>
-			{isNote ? (
-				<div className="cv-own cv-sticky">
-					<StickyPaper />
-					{/* The same text lies unseen below and makes the field as high as it. */}
-					<div className="cv-own-text" data-text={draft.text}>
-						<textarea
-							lang={locale}
-							aria-label={t("note")}
-							aria-describedby={hint}
-							placeholder={t("writeHere")}
-							maxLength={MAX_TEXT}
-							value={draft.text}
-							onChange={(event) => write({ text: event.target.value })}
-						/>
+			<div className="cv-composer-paper">
+				{isNote ? (
+					<div className="cv-slip cv-sticky" data-size={sizeOf(draft.text)}>
+						<StickyPaper />
+						{/* The same text lies unseen below and makes the field as high as it. */}
+						<div className="cv-own-text" data-text={draft.text}>
+							<textarea
+								ref={field}
+								lang={locale}
+								aria-label={t("note")}
+								aria-describedby={hint}
+								placeholder={t("writeHere")}
+								maxLength={MAX_TEXT}
+								value={draft.text}
+								onChange={(event) => write({ text: event.target.value })}
+							/>
+						</div>
+						<div className="cv-own-sign">{nameField}</div>
 					</div>
-					<div className="cv-own-sign">{nameField}</div>
-				</div>
-			) : (
-				<>
+				) : (
 					<div className="cv-own-sticker">
 						<Sheet
 							items={draft.items}
@@ -177,67 +193,9 @@ export function Composer({
 						</Sheet>
 						<div className="cv-own-sign">{nameField}</div>
 					</div>
-					<div className="cv-composer-tools">
-						<Colors
-							color={color}
-							onColor={(next) => {
-								setColor(next);
-								knock();
-								const other = recolored(draft.items, selected, next);
-								if (other)
-									dispatch({
-										type: "draw",
-										items: other,
-										step: `color ${selected}`,
-									});
-							}}
-						/>
-						<Press
-							className="cv-board-tool"
-							aria-label={t("undo")}
-							disabled={!canUndo}
-							onClick={() => {
-								setSelected(undefined);
-								dispatch({ type: "undo" });
-								knock();
-							}}
-						>
-							<Icon icon="mingcute:back-2-line" />
-						</Press>
-						<Press
-							className="cv-board-tool"
-							aria-label={t("larger")}
-							aria-haspopup="dialog"
-							onPointerEnter={() => void loadStudio()}
-							onClick={() => {
-								setSelected(undefined);
-								setWasOpen(true);
-								setIsOpen(true);
-							}}
-						>
-							<Icon icon="mingcute:fullscreen-line" />
-						</Press>
-					</div>
-					<Stamps
-						color={color}
-						onStamp={(stamp) => {
-							draw([...draft.items, stamp]);
-							setSelected(draft.items.length);
-							knock(12);
-						}}
-					/>
-				</>
-			)}
-			<input
-				className="cv-board-trap"
-				name="website"
-				tabIndex={-1}
-				aria-hidden="true"
-				autoComplete="off"
-				value={website}
-				onChange={(event) => setWebsite(event.target.value)}
-			/>
-			<div className="cv-composer-end">
+				)}
+			</div>
+			<div className="cv-composer-tools">
 				<div className="cv-composer-kinds">
 					{(["note", "sticker"] satisfies Kind[]).map((kind) => (
 						<Press
@@ -261,11 +219,79 @@ export function Composer({
 						</Press>
 					))}
 				</div>
-				{postButton}
+				{isNote ? (
+					<Emoji onEmoji={insert} />
+				) : (
+					<>
+						<Colors
+							color={color}
+							onColor={(next) => {
+								setColor(next);
+								knock();
+								const other = recolored(draft.items, selected, next);
+								if (other)
+									dispatch({
+										type: "draw",
+										items: other,
+										step: `color ${selected}`,
+									});
+							}}
+						/>
+						<Stamps
+							color={color}
+							onStamp={(stamp) => {
+								draw([...draft.items, stamp]);
+								setSelected(draft.items.length);
+								knock(12);
+							}}
+						/>
+					</>
+				)}
+				<div className="cv-composer-end">
+					{isNote ? null : (
+						<>
+							<Press
+								className="cv-board-tool"
+								aria-label={t("undo")}
+								disabled={!canUndo}
+								onClick={() => {
+									setSelected(undefined);
+									dispatch({ type: "undo" });
+									knock();
+								}}
+							>
+								<Icon icon="mingcute:back-2-line" />
+							</Press>
+							<Press
+								className="cv-board-tool"
+								aria-label={t("larger")}
+								aria-haspopup="dialog"
+								onPointerEnter={() => void loadStudio()}
+								onClick={() => {
+									setSelected(undefined);
+									setWasOpen(true);
+									setIsOpen(true);
+								}}
+							>
+								<Icon icon="mingcute:fullscreen-line" />
+							</Press>
+						</>
+					)}
+					{postButton}
+				</div>
+				<p id={hint} className="cv-board-message" role="status">
+					{message}
+				</p>
 			</div>
-			<p id={hint} className="cv-board-message" role="status">
-				{message}
-			</p>
+			<input
+				className="cv-board-trap"
+				name="website"
+				tabIndex={-1}
+				aria-hidden="true"
+				autoComplete="off"
+				value={website}
+				onChange={(event) => setWebsite(event.target.value)}
+			/>
 			{wasOpen ? (
 				<Studio
 					open={isOpen}

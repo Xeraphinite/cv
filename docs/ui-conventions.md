@@ -23,7 +23,7 @@
 - Personal names written in Chinese characters should render in a locale-appropriate serif stack; on the English hero, the secondary Chinese name under the English name should use Chinese serif styling instead of English sans.
 - Do not use one language's serif as a fallback for another. Characters differ between Chinese and Japanese.
 - Use `Maple Mono` for code-like text.
-- Keep section titles at `text-2xl` in every language. Below 1024px a title stays at the top while its section is read, and the next one pushes it away. Its ground is the paper of the page, `--cv-ground`.
+- Keep section titles at `text-2xl` in every language. A title stays at the top while its section is read, on phones and on computers, and the next one pushes it away. Its ground is the paper of the page, `--cv-ground`.
 - Set running text with `cv-text`: 18px on phones and 16px from `sm` upward (`--cv-text` in `app/globals.css`). Keep `text-sm` as the minimum size.
 - In rendered Markdown, keep clear paragraph-to-paragraph spacing.
 - Keep prose and inline Markdown links in normal text flow. For trailing icons, wrap the SVG in an ordinary inline `span.cv-inline-icon`. Inline padding reserves its width, and absolute positioning keeps it out of line breaking. Inside the span, a word joiner with `white-space: nowrap` holds the icon to the last word. Either of them alone lets the icon go to the next line by itself in Chromium.
@@ -73,6 +73,7 @@
 - Use quiet, synthesized interaction cues with no audio-file downloads.
 - Stay silent until the visitor's first press; never autoplay sound on page load. `playSoftly` in `lib/sound.ts` checks this for every cue that nobody pressed for.
 - The cues are those of `cuelume` and are chosen in one place, `components/sound-provider.tsx`. A press knocks, a page of the site turns like paper, a place on the same page ticks, a download drops, a switch clicks, and a model is picked up and let go. `data-sound` on an element asks for another cue.
+- All sounds are equally loud, measured and not guessed: about -46 dB, K-weighted, over the loudest tenth of a second. `lib/sound.ts` holds the level of each cue, `lib/pen-sound.ts` that of the pen, and the recording of the spoken name was turned down itself. Play a cue only with `playCue` or `playSoftly`, and measure a new one before it is added.
 - Hovering is quieter than pressing. Names that change something on the page (skills, games, the contents) carry `data-hover-sound="tick"`, and a card that opens is a sheet of paper. Tooltips and plain links make no sound under the pointer. The party at the end of the signed photo twinkles (`sparkle`).
 - Keep a clearly labeled sound on/off choice in the preference popover and persist that choice locally.
 
@@ -80,6 +81,7 @@
 - Keep section spacing compact by default and use margin-based vertical rhythm.
 - Use bottom spacing (`mb-*`) for section content rhythm; avoid `mt-*` for equivalent spacing.
 - Apply per-section spacing through the shared `.cv-sections-stack` helper in `app/globals.css`, backed by `--cv-section-gap*` tokens.
+- The white that is seen counts, and not the boxes: about 57px between two sections on a computer and 38px on a phone, and less than that between the parts of a section.
 - In-section item lists should use the shared `.cv-items-stack` helper (`--cv-item-gap*` tokens) for unified mobile-first spacing.
 - Within a section component, keep one spacing strategy consistently instead of mixing equivalent patterns.
 - On mobile (`< sm`), favor readable spacing and full-width content usage over dense packing.

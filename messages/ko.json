@@ -81,8 +81,8 @@
 		"writing": "글"
 	},
 	"footer": {
-		"aboutWebsite": "이 웹사이트 소개",
-		"preferences": "환경 설정",
+		"aboutWebsite": "정보",
+		"preferences": "설정",
 		"appearance": "화면",
 		"sound": "효과음",
 		"theme": "테마",
@@ -166,12 +166,12 @@
 		"switch2": "Joy-Con이 분리되는 Nintendo Switch 2",
 		"otome": "선택지가 세 개인 오토메 게임 화면",
 		"mathis": "책 뒤에 숨은 마티스 클로드",
-		"racer": "땅 가까이를 나는 작은 레이서",
-		"parasol": "작은 섬 위를 떠다니는 양산",
-		"haws": "탕후루",
+		"racer": "작은 경주용 차에 탄 커비",
+		"parasol": "양산을 쓰고 산책하는 커비",
+		"rice": "가득 담은 흰쌀밥",
 		"dimsum": "뚜껑이 열린 딤섬 찜기",
 		"gongfu": "작은 찻잔 셋에 돌아가며 따르는 찻주전자",
-		"taiyaki": "헤엄치는 붕어빵",
+		"sushi": "나무 접시 위의 초밥 세 점",
 		"bibimbap": "뜨거운 돌솥비빔밥",
 		"zongzi": "끈에 매달린 고기 쭝쯔"
 	},
@@ -258,7 +258,8 @@
 			"flower": "꽃",
 			"heart": "하트",
 			"star": "별"
-		}
+		},
+		"emoji": "이모지"
 	},
 	"visits": {
 		"last": "{when}의 마지막 방문자",
@@ -267,10 +268,6 @@
 		"countries": "{since}부터 {count}개 국가와 지역에서"
 	},
 	"colophon": {
-		"words": "글",
-		"author": "정커유",
-		"type": "글꼴",
-		"faces": "Spectral",
-		"updated": "업데이트"
+		"updated": "마지막 업데이트 <time>{when}</time>"
 	}
 }

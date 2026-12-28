@@ -1,6 +1,8 @@
 /** Loudness of a line under a slow and under a fast hand. */
 const QUIET = 0.04;
 const LOUD = 0.3;
+/** Brings the pen down to the other sounds of the site (see `sound.ts`). */
+const LEVEL = 0.2;
 /** Sheets per second of a hand that is fast. */
 const FAST = 2.5;
 /** Seconds of one grain, and from one to the next. They overlap by half. */
@@ -40,9 +42,8 @@ function unpack(context: AudioContext, text: string, rate: number) {
  * A swell and an end. Two noises that overlap by half are as loud as one if their
  * powers add up to one. With another shape the line would flutter.
  */
-const SWELL = Float32Array.from(
-	{ length: 33 },
-	(_, i) => Math.sin((i / 32) * Math.PI),
+const SWELL = Float32Array.from({ length: 33 }, (_, i) =>
+	Math.sin((i / 32) * Math.PI),
 );
 
 /**
@@ -59,7 +60,9 @@ export function readyPen() {
 		soft.type = "highshelf";
 		soft.frequency.value = 5200;
 		soft.gain.value = -7;
-		soft.connect(context.destination);
+		const level = context.createGain();
+		level.gain.value = LEVEL;
+		soft.connect(level).connect(context.destination);
 		voice = {
 			context,
 			lines: unpack(context, LINES, RATE),
@@ -84,7 +87,7 @@ export function landPen(force: number) {
 	// No two of them are the same.
 	source.playbackRate.value = 0.85 + 0.2 * Math.random();
 	const gain = context.createGain();
-	gain.gain.value = 0.05 + 0.08 * force;
+	gain.gain.value = 0.08 + 0.12 * force;
 	source.connect(gain).connect(out);
 	source.start();
 }

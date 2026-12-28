@@ -1024,35 +1024,33 @@ html[lang|="ja"] .cv-section-title {
 	content: none;
 }
 
-/* In one column the title stays at the top while its section is read, and the
-   next title pushes it away. Its ground is the paper, soft at the lower edge. */
-@media (max-width: 1023px) {
-	html {
-		scroll-padding-top: 4rem;
-	}
+/* The title stays at the top while its section is read, and the next title pushes
+   it away. Its ground is the paper, soft at the lower edge. */
+html {
+	scroll-padding-top: 4rem;
+}
 
-	/* A link to a section ends with its title at the top. */
-	.cv-sections-stack > section {
-		scroll-margin-top: -4rem;
-	}
+/* A link to a section ends with its title at the top. */
+.cv-sections-stack > section {
+	scroll-margin-top: -4rem;
+}
 
-	.cv-sections-stack > section > .cv-section-title {
-		position: sticky;
-		top: 0;
-		z-index: 30;
-		margin-block: -0.625rem 0.375rem;
-		padding-block: 0.625rem;
-	}
+.cv-sections-stack > section > .cv-section-title {
+	position: sticky;
+	top: 0;
+	z-index: 30;
+	margin-block: -0.625rem 0.375rem;
+	padding-block: 0.625rem;
+}
 
-	.cv-sections-stack > section > .cv-section-title::before {
-		position: absolute;
-		inset: 0 -1.25rem -0.75rem;
-		z-index: -1;
-		background: var(--cv-ground);
-		mask-image: linear-gradient(#000 calc(100% - 1.25rem), transparent);
-		pointer-events: none;
-		content: "";
-	}
+.cv-sections-stack > section > .cv-section-title::before {
+	position: absolute;
+	inset: 0 -1.25rem -0.75rem;
+	z-index: -1;
+	background: var(--cv-ground);
+	mask-image: linear-gradient(#000 calc(100% - 1.25rem), transparent);
+	pointer-events: none;
+	content: "";
 }
 
 /* A title's sign: Phosphor Duotone, with one part that moves on hover or tap. */
@@ -1584,7 +1582,8 @@ html[lang] :is(.cv-label, .cv-contact-link) {
 	margin-top: 0.25rem;
 }
 
-.cv-publication-venue:lang(en) {
+/* A journal or a conference is a title, in every language of the page. */
+.cv-publication-venue {
 	font-style: italic;
 }
 
@@ -1652,8 +1651,7 @@ html[lang] :is(.cv-label, .cv-contact-link) {
 	pointer-events: none;
 }
 
-/* One or two models: beside the text on a phone, above it elsewhere. Names in
-   the text put others here. */
+/* One or two models beside the text. Names in the text put others here. */
 .cv-model-stage {
 	display: flex;
 	float: right;
@@ -1678,17 +1676,26 @@ html[lang] :is(.cv-label, .cv-contact-link) {
 @media (min-width: 640px) {
 	.cv-greeting {
 		position: absolute;
-		top: 0.75rem;
-		right: 0;
+		top: -0.875rem;
+		left: 0.375rem;
+		z-index: 1;
 		display: block;
 		width: max-content;
 		max-width: 8rem;
 		color: hsl(var(--foreground) / 0.85);
 		font-family: "Wall Hand", sans-serif;
-		font-size: 1.25rem;
+		font-size: 1.1875rem;
 		line-height: 1.25;
 		transform: rotate(-5deg);
 		transform-origin: 0 100%;
+		/* Paper around the letters, where steam or chopsticks come close. */
+		paint-order: stroke fill;
+		-webkit-text-stroke: 5px hsl(var(--cv-page));
+	}
+
+	/* The dish makes room for it. */
+	.cv-model-stage:has(> .cv-greeting[data-shown]) .cv-model {
+		translate: 0 0.5rem;
 	}
 
 	.cv-greeting[data-shown] {
@@ -1700,112 +1707,49 @@ html[lang] :is(.cv-label, .cv-contact-link) {
 		float: none;
 		width: auto;
 		margin: 0;
-		/* The spare part of a picture must not widen the page. */
-		overflow-x: clip;
 	}
 
 	.cv-model-stage .cv-model {
 		--spare: 2rem;
-		flex: 0 1 12rem;
-		height: 8.75rem;
+		height: var(--model-high);
+	}
+
+	/* Two of them stand a little closer than their pictures are wide. */
+	.cv-model-stage .cv-model:not(:only-of-type) {
+		margin-inline: -0.375rem;
 	}
 }
 
-/* On a computer two sections of short texts must not be one table of eight equal
-   cells. `DESK_PLACES` in model-texts.tsx says who gets which place. */
+/* On a computer each text stands beside its model, one below the other, so that
+   there is one way to read. The sides change in turn, from the text first. All
+   rows are equally high, and a text on the right begins where the titles of the
+   papers begin. */
 @media (min-width: 640px) {
 	.cv-model-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 2.25rem 2rem;
+		--model-wide: 7rem;
+		--model-high: 5.875rem;
+		row-gap: 1rem;
+		/* The spare part of a picture must not widen the page. */
+		overflow-x: clip;
 	}
 
-	.cv-model-grid
-		> :is(
-			[data-desk="lead"],
-			[data-desk="row"],
-			[data-desk="side"],
-			[data-desk="third"]:last-child
-		) {
-		grid-column: 1 / -1;
-	}
-
-	:is([data-desk="lead"], [data-desk="side"], [data-desk="third"]:last-child) {
+	.cv-model-grid > article {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr) var(--model-wide);
 		align-items: center;
-		gap: 2rem;
+		column-gap: 1rem;
 	}
 
-	[data-desk="lead"] {
-		grid-template-columns: 5fr 7fr;
-	}
-
-	:is([data-desk="lead"], [data-desk="under"]) .cv-model {
-		flex-basis: 17rem;
-		height: 12rem;
-	}
-
-	:is([data-desk="side"], [data-desk="third"]:last-child) {
-		grid-template-columns: 7fr 5fr;
-	}
-
-	:is([data-desk="side"], [data-desk="third"]:last-child, [data-desk="under"])
-		> .cv-model-stage {
+	.cv-model-grid > article > .cv-model-stage {
 		order: 1;
 	}
 
-	[data-desk="side"] .cv-model {
-		height: 10.5rem;
+	.cv-model-grid > article:nth-child(even) {
+		grid-template-columns: var(--model-wide) minmax(0, 1fr);
 	}
 
-	[data-desk="row"] > .cv-model-stage {
-		margin-bottom: 0.5rem;
-	}
-
-	[data-desk="row"] .cv-model {
-		--spare: 1.25rem;
-		flex: 1 1 0;
-		height: 8rem;
-	}
-
-	[data-desk="under"] {
-		display: flex;
-		flex-direction: column;
-	}
-
-	[data-desk="under"] > .cv-model-stage {
-		flex: 1;
-		align-items: center;
-		margin-top: 1rem;
-	}
-}
-
-/* A greeting has no room beside a dish here, so it stands above it. */
-@media (min-width: 640px) and (max-width: 1199px) {
-	[data-desk="side"] > .cv-model-stage {
-		padding-top: 1.5rem;
-	}
-
-	[data-desk="side"] .cv-greeting {
-		top: 0;
-	}
-}
-
-/* The columns are as wide as their texts are long. */
-@media (min-width: 1200px) {
-	.cv-model-grid:has(> [data-desk="third"]) {
-		grid-template-columns: minmax(0, 10fr) minmax(0, 9fr) minmax(0, 12fr);
-	}
-
-	.cv-model-grid > [data-desk="third"][data-desk] {
-		display: block;
-		grid-column: auto;
-	}
-}
-
-/* The row goes on into the margin. */
-@media (min-width: 87.5rem) {
-	[data-desk="row"] > .cv-model-stage {
-		margin-right: calc(-1 * (var(--cv-margin-width) + var(--cv-margin-gap)));
+	.cv-model-grid > article:nth-child(even) > .cv-model-stage {
+		order: 0;
 	}
 }
 
@@ -1900,22 +1844,28 @@ html[lang] :is(.cv-label, .cv-contact-link) {
 	display: block;
 	width: 44px;
 	height: 18px;
+	color: hsl(var(--foreground) / 0.5);
 }
 
 .cv-new path:last-child {
 	visibility: hidden;
 }
 
+/* The colours of the cabinet, for as long as somebody points at it. */
+.cv-new:hover svg {
+	color: #0a93c9;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-	.cv-new[data-shining] svg {
-		animation: cv-new-colours 1200ms steps(1) 3;
+	.cv-new:hover svg {
+		animation: cv-new-colours 1200ms steps(1) infinite;
 	}
 
-	.cv-new[data-shining] path {
-		animation: cv-new-spikes 600ms steps(1) 6;
+	.cv-new:hover path {
+		animation: cv-new-spikes 600ms steps(1) infinite;
 	}
 
-	.cv-new[data-shining] path:last-child {
+	.cv-new:hover path:last-child {
 		animation-delay: -300ms;
 	}
 }
@@ -2008,7 +1958,7 @@ html[lang] :is(.cv-label, .cv-contact-link) {
 		--spare: 1.5rem;
 		width: 6rem;
 		height: 6rem;
-		margin-block: 3rem 0;
+		margin-block: 1.5rem 0;
 		touch-action: pan-y;
 	}
 
@@ -2026,27 +1976,25 @@ html[lang] :is(.cv-label, .cv-contact-link) {
 	margin-bottom: var(--cv-section-gap);
 }
 
-/* A few small lines, as magazines close with. */
-.cv-colophon {
-	display: grid;
-	grid-template-columns: auto auto;
-	column-gap: 0.875rem;
-	row-gap: 0.125rem;
-	width: fit-content;
-	margin: 0.75rem 0 0 auto;
-	color: hsl(var(--foreground) / 0.68);
-	font-size: 0.875rem;
-	line-height: 1.5;
+@media (min-width: 1024px) {
+	.cv-end:has(+ section) {
+		margin-bottom: 4.25rem;
+	}
 }
 
-.cv-colophon dd {
-	color: hsl(var(--foreground) / 0.85);
-	font-variant-numeric: tabular-nums;
+/* When this was last updated, right below the end mark and in line with it. */
+.cv-colophon {
+	margin-top: 0.625rem;
+	color: hsl(var(--foreground) / 0.75);
+	font-size: 0.875rem;
+	line-height: 1.5;
+	text-align: right;
 }
 
 @media (max-width: 1023px) {
 	.cv-colophon {
-		margin: 1rem auto 0;
+		margin-top: 0.75rem;
+		text-align: center;
 	}
 }
 
