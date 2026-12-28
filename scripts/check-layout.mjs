@@ -101,6 +101,20 @@ try {
 				venues.map((venue) => getComputedStyle(venue).fontStyle),
 			);
 		assert.deepEqual([...new Set(styles)], ["italic"], locale);
+		// Beside the text a note has a ground of its own, and no word may leave it.
+		const usual = page.viewportSize();
+		await page.setViewportSize({ width: 1440, height: 900 });
+		const notes = await page
+			.locator(".cv-note")
+			.evaluateAll((elements) =>
+				elements.map((element) => element.scrollWidth - element.clientWidth),
+			);
+		assert.ok(notes.length, `${locale}: the notes are missing`);
+		assert.ok(
+			notes.every((excess) => excess <= 0),
+			`${locale}: a note is wider than its ground (${notes})`,
+		);
+		await page.setViewportSize(usual);
 		await checkLayout(
 			page,
 			locale,
@@ -111,12 +125,7 @@ try {
 			new URL(locale === "en" ? "/cv" : `/${locale}/cv`, origin).href,
 			{ waitUntil: "load", timeout: 90000 },
 		);
-		await checkLayout(
-			page,
-			`${locale} CV`,
-			".cv-subtitle",
-			".cv-skill-item",
-		);
+		await checkLayout(page, `${locale} CV`, ".cv-subtitle", ".cv-skill-item");
 	}
 
 	await page.goto(new URL("/zh", origin).href, { waitUntil: "load" });

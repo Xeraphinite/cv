@@ -63,7 +63,7 @@
 - A label beside an icon takes `cv-label` (or `cv-contact-link`). Its line height leaves whole pixels above and below the text, because a browser rounds half a pixel down and lifts the text. Inside a `Button`, which makes every icon 16px, add `[&_svg]:size-full`.
 - From page to page the old text goes in 110ms and the next one rises by half a line in 280ms (`components/layout/turning-page.tsx`, `page-in` and `page-out` in `globals.css`). The paper and the footer of the left column do not move. A change of language is a change of page. The back button of the browser changes at once.
 - Things that arrive late come gently: models dot by dot, the number of visits with a fade, in a place that was kept for them.
-- Consolidate language, appearance, and sound controls in one compact, theme-aware popover with visible labels, grouped pressed states, and the card-standard `rounded-xl` radius.
+- Consolidate language, appearance, and volume in one compact, theme-aware popover with visible labels, grouped pressed states, and the card-standard `rounded-xl` radius.
 
 ## Flags
 - A language that is offered or listed has its flag before it: in the preferences, in Skills and in the note in About. English has the flag of the United States everywhere.
@@ -75,7 +75,8 @@
 - The cues are those of `cuelume` and are chosen in one place, `components/sound-provider.tsx`. A press knocks, a page of the site turns like paper, a place on the same page ticks, a download drops, a switch clicks, and a model is picked up and let go. `data-sound` on an element asks for another cue.
 - All sounds are equally loud, measured and not guessed: about -46 dB, K-weighted, over the loudest tenth of a second. `lib/sound.ts` holds the level of each cue, `lib/pen-sound.ts` that of the pen, and the recordings of the names were set to their level themselves: a voice is at -31 dB. Play a cue only with `playCue` or `playSoftly`, and measure a new one before it is added.
 - Hovering is quieter than pressing. Names that change something on the page (skills, games, the contents) carry `data-hover-sound="tick"`, and a card that opens is a sheet of paper. Tooltips and plain links make no sound under the pointer. The party at the end of the signed photo twinkles (`sparkle`).
-- Keep a clearly labeled sound on/off choice in the preference popover and persist that choice locally.
+- One slider in the preferences sets how loud everything is: cues, voices and the pen (`volume-slider.tsx`). `lib/volume.ts` keeps the value in the browser. 70% is the level at which the sounds were measured, and nothing is played at 0. Every new source of sound multiplies its level by `gainNow()` and follows `watchVolume()`. The bar follows the finger without delay, glides after a jump, and gives way a little when it is pulled over its end. The loudspeaker before the label makes the site silent and brings the sound back.
+- Voices play through `speak()` in `lib/speech.ts`, never through an `<audio>` element. One voice speaks at a time.
 
 ## Spacing and Layout Rhythm
 - Keep section spacing compact by default and use margin-based vertical rhythm.

@@ -8,7 +8,7 @@ Everything you can click can be reached with Tab and opened with Enter. The arro
 
 ### Motion and sound
 
-If your system is set to reduce motion, the animations go away. Sound can be turned off in the preferences, and the site stays silent until you click something.
+If your system is set to reduce motion, the animations go away. The volume is in the settings, down to silence, and the site makes no sound until you click something.
 
 ### Plain text
 
@@ -36,7 +36,7 @@ Point at the number of visits in the footer to see how many people have the site
 
 ### Your settings
 
-Your choice of theme and sound is kept in your browser only. On your first visit, the page looks at the language and time zone of your browser to decide whether to offer another language. All of this happens on your device and is sent to nobody.
+Your choice of theme and volume is kept in your browser only. On your first visit, the page looks at the language and time zone of your browser to decide whether to offer another language. All of this happens on your device and is sent to nobody.
 
 ### Guestbook
 
@@ -60,4 +60,4 @@ Written on February 27, 2026. Updated on December 28, 2026.
 
 ---
 
-My names are said by Zundamon, a character of the [Tohoku Zunko & Zundamon Project](https://zunko.jp/): the Japanese is VOICEVOX:ずんだもん, the other languages are Voiceger:Zundamon, and I drew the small figure after the official pictures. The map is from [OpenStreetMap](https://www.openstreetmap.org/copyright) and [CARTO](https://carto.com/attribution/), and the flags are from [Twemoji](https://github.com/jdecked/twemoji) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The PDFs use MiSans for Chinese and Japanese. The typefaces, icons and software are in [one list with their licenses](/licenses.txt).
+My names and the greetings beside the languages are said by Zundamon, a character of the [Tohoku Zunko & Zundamon Project](https://zunko.jp/): the Japanese is VOICEVOX:ずんだもん, the other languages are Voiceger:Zundamon, and I drew the small figure after the official pictures. The map is from [OpenStreetMap](https://www.openstreetmap.org/copyright) and [CARTO](https://carto.com/attribution/), and the flags are from [Twemoji](https://github.com/jdecked/twemoji) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The PDFs use MiSans for Chinese and Japanese. The typefaces, icons and software are in [one list with their licenses](/licenses.txt).

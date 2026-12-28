@@ -79,6 +79,7 @@ type TomlModelTexts = {
 };
 
 type TomlCVData = {
+	making?: TomlModelTexts;
 	trivia?: TomlModelTexts;
 	toolbox?: TomlModelTexts;
 	sectionConfig?: {
@@ -394,7 +395,7 @@ function mergeCVData(base: CVData, override: DeepPartial<CVData>): CVData {
 		merged.projects = mergedProjects;
 	}
 
-	for (const key of ["trivia", "toolbox"] as const) {
+	for (const key of ["making", "trivia", "toolbox"] as const) {
 		const texts = base[key];
 		if (texts) {
 			merged[key] = {
@@ -648,6 +649,7 @@ function mapTomlToCVData(source: TomlCVData): CVData {
 			}),
 		},
 		talks: [],
+		making: mapModelTexts(source.making),
 		trivia: mapModelTexts(source.trivia),
 		toolbox: mapModelTexts(source.toolbox),
 	};

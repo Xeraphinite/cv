@@ -7,6 +7,7 @@ import { decks, guitar, knobs, panels, tablet } from "./games";
 import { arcade, joystick, television } from "./general";
 import { drums } from "./gitadora";
 import { keycap } from "./keycap";
+import { kick } from "./kick";
 import { kirby } from "./kirby";
 import { djmax } from "./logos";
 import { type MarkName, mark, markNames } from "./marks";
@@ -25,6 +26,8 @@ const drawn = {
 	assembly,
 	sketch,
 	factory,
+	// The project
+	kick,
 	// Skills
 	laptop,
 	gpu,

@@ -14,6 +14,7 @@ const drawn: Record<Exclude<SceneName, `mark:${string}`>, true> = {
 	assembly: true,
 	sketch: true,
 	factory: true,
+	kick: true,
 	laptop: true,
 	gpu: true,
 	ship: true,

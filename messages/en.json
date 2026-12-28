@@ -10,16 +10,13 @@
 		"aboutWebsite": "About",
 		"preferences": "Settings",
 		"appearance": "Appearance",
-		"sound": "Sound",
+		"volume": "Volume",
+		"muted": "Muted",
 		"theme": "Theme",
 		"themeOptions": {
 			"light": "Light",
 			"dark": "Dark",
 			"system": "System"
-		},
-		"soundOptions": {
-			"on": "On",
-			"off": "Off"
 		},
 		"visits": "{count, plural, one {# visit} other {# visits}}"
 	},
@@ -35,6 +32,7 @@
 		"awards": "Awards & Honors",
 		"patents": "Patents",
 		"copyrights": "Copyrights",
+		"project": "Project",
 		"publications": "Publications",
 		"news": "News",
 		"misc": "Misc",
@@ -114,7 +112,7 @@
 			"age": "Calculated from birth year and month"
 		},
 		"footer": {
-			"preferences": "Open language, appearance, and sound preferences",
+			"preferences": "Open language, appearance and volume settings",
 			"language": "Change language, current: {language}",
 			"theme": "Change theme, current: {theme}",
 			"aboutWebsite": "Accessibility, privacy and visitor statistics"
@@ -140,6 +138,7 @@
 		"assembly": "A gearbox that puts itself together",
 		"sketch": "A pencil draws a circle, which rises into a part",
 		"factory": "A small factory that ships boxes",
+		"kick": "A slider whose key turns from 漢 to 한",
 		"clapper": "A clapperboard",
 		"laptop": "A laptop typing code",
 		"gpu": "A graphics card with spinning fans",

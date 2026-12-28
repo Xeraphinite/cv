@@ -1,4 +1,5 @@
 import { play, type SoundName } from "cuelume";
+import { gainNow } from "./volume";
 
 /**
  * How far each cue is turned up. As they come, the loudest is 30 dB louder than
@@ -20,9 +21,9 @@ const LEVELS: Partial<Record<SoundName, number>> = {
 };
 const OTHER = 0.1;
 
-/** Plays a cue as loud as all the others. */
-export const playCue = (name: SoundName) =>
-	play(name, { volume: LEVELS[name] ?? OTHER });
+/** Plays a cue as loud as all the others, and as loud as the visitor wants. */
+export const playCue = (name: SoundName, share = 1) =>
+	play(name, { volume: share * gainNow() * (LEVELS[name] ?? OTHER) });
 
 /**
  * Plays a cue for something the visitor did not press, such as a name under the
@@ -30,6 +31,5 @@ export const playCue = (name: SoundName) =>
  * page, and a cue asked for before it would be played late, so it is left out.
  */
 export function playSoftly(name: SoundName) {
-	if (navigator.userActivation?.hasBeenActive)
-		play(name, { volume: 0.5 * (LEVELS[name] ?? OTHER) });
+	if (navigator.userActivation?.hasBeenActive) playCue(name, 0.5);
 }

@@ -9,31 +9,12 @@ import {
 	useState,
 } from "react";
 import { LEFT_OUT_OF_READER } from "@/lib/reader";
+import { prepareSpeech, speak } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 
 const TAP_DURATION_MS = 2600;
-/** Between two readings of one name, in milliseconds. */
-const PAUSE_MS = 180;
-
-const recordings = new Map<string, Promise<string>>();
-/** Ends the last name and puts its reading away, so that only one speaks. */
-let hush: (() => void) | undefined;
-
-/**
- * Fetches a recording once. It is a data URL in a text file: download managers
- * take over requests for sound files, and the name would stay silent.
- */
-function load(address: string) {
-	let recording = recordings.get(address);
-	if (!recording) {
-		recording = fetch(address).then((response) =>
-			response.ok ? response.text() : Promise.reject(response.status),
-		);
-		recording.catch(() => recordings.delete(address));
-		recordings.set(address, recording);
-	}
-	return recording;
-}
+/** Puts the reading of the last name away. */
+let close: (() => void) | undefined;
 
 /**
  * Zundamon says a name. `audio` holds the addresses of the recordings, with a
@@ -56,55 +37,20 @@ export function useVoice(audio: string) {
 		[],
 	);
 
-	const prepare = () => {
-		for (const address of addresses) load(address).catch(() => {});
-	};
+	const prepare = () => prepareSpeech(addresses);
 
-	const speak = async () => {
-		hush?.();
+	const say = () => {
+		close?.();
+		close = () => {
+			window.clearTimeout(timeout.current);
+			setIsTapped(false);
+		};
 		setIsTapped(true);
 		timeout.current = window.setTimeout(
 			() => setIsTapped(false),
 			TAP_DURATION_MS,
 		);
-
-		// One player for all parts: Safari lets only the pressed one go on.
-		const player = new Audio();
-		let isOver = false;
-		const end = () => {
-			if (isOver) return;
-			isOver = true;
-			player.pause();
-			setPart(undefined);
-		};
-		hush = () => {
-			end();
-			window.clearTimeout(timeout.current);
-			setIsTapped(false);
-		};
-		stop.current = end;
-
-		try {
-			const sources = await Promise.all(addresses.map(load));
-			for (const [index, source] of sources.entries()) {
-				if (index) {
-					await new Promise((resolve) => setTimeout(resolve, PAUSE_MS));
-				}
-				if (isOver) return;
-				player.src = source;
-				setPart(index);
-				const ended = new Promise((resolve, reject) => {
-					player.onended = resolve;
-					player.onpause = resolve;
-					player.onerror = reject;
-				});
-				await player.play();
-				await ended;
-			}
-		} catch {
-			// Without the recording, the reading is still there to be read.
-		}
-		end();
+		stop.current = speak(addresses, setPart);
 	};
 
 	return {
@@ -117,11 +63,11 @@ export function useVoice(audio: string) {
 			"data-sound-ignore": true,
 			onPointerEnter: prepare,
 			onFocus: prepare,
-			onClick: speak,
+			onClick: say,
 			onKeyDown: (event: KeyboardEvent) => {
 				if (event.key !== "Enter" && event.key !== " ") return;
 				event.preventDefault();
-				speak();
+				say();
 			},
 		},
 	};
@@ -184,33 +130,61 @@ export function Zundamon() {
 	);
 }
 
-/** A name in the sidebar that says itself. The reading stands to its right. */
+/**
+ * A name in the sidebar that says itself. What is read stands above it, with
+ * Zundamon before it. When the reading is a part of the name, she stands before
+ * that. `origin` is the reading that the first one comes from: it stands on top
+ * while the second recording of `audio` plays.
+ */
 export function VoicedName({
 	audio,
 	children,
 	label,
-	readings,
+	reading,
+	origin,
 	className,
 }: {
 	audio: string;
 	children: ReactNode;
 	label: string;
-	/** One for each recording. The first also shows while the name is pointed at. */
-	readings: string[];
+	reading?: string;
+	origin?: string;
 	className?: string;
 }) {
 	const { part, voice } = useVoice(audio);
 
 	return (
-		<span {...voice} className={cn("cv-voiced", className)} aria-label={label}>
+		<span
+			{...voice}
+			className={cn("cv-voiced", className)}
+			data-origin={(origin && part === 1) || undefined}
+			aria-label={label}
+		>
 			{children}
-			<span
-				className={cn(LEFT_OUT_OF_READER, "cv-voiced-side")}
-				aria-hidden="true"
-			>
-				<Zundamon />
-				{readings[part ?? 0]}
-			</span>
+			{reading ? <ReadingAbove>{reading}</ReadingAbove> : <Zundamon />}
+			{origin && <ReadingAbove isOrigin>{origin}</ReadingAbove>}
+		</span>
+	);
+}
+
+function ReadingAbove({
+	children,
+	isOrigin,
+}: {
+	children: string;
+	isOrigin?: boolean;
+}) {
+	return (
+		<span
+			className={cn(
+				LEFT_OUT_OF_READER,
+				"cv-voiced-above",
+				isOrigin && "cv-voiced-origin",
+			)}
+			aria-hidden="true"
+		>
+			<Zundamon />
+			{children}
 		</span>
 	);
 }

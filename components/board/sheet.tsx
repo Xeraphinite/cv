@@ -10,7 +10,7 @@ import {
 	useState,
 } from "react";
 import { useTranslations } from "next-intl";
-import { useSoundPreferences } from "@/components/sound-provider";
+import { useVolume } from "@/lib/volume";
 import { Icon } from "@/components/ui/icon";
 import { paint, strokesOf } from "@/lib/board/draw";
 import {
@@ -104,7 +104,7 @@ export function Sheet({
 	children?: ReactNode;
 }) {
 	const t = useTranslations("board");
-	const { soundEnabled } = useSoundPreferences();
+	const soundEnabled = useVolume() > 0;
 	const isDark = useIsDark();
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const kept = useRef<{

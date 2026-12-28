@@ -8,7 +8,7 @@
 
 ### 动画和声音
 
-在系统里打开“减弱动态效果”，网站的动画就会收起来。音效可以在偏好设置里关掉，在你点击之前网站不会出声。
+在系统里打开“减弱动态效果”，网站的动画就会收起来。音量可以在设置里调，拉到最左边就是静音；在你点击之前网站不会出声。
 
 ### 文字版
 
@@ -36,7 +36,7 @@
 
 ### 你的设置
 
-外观和音效的选择只存在你的浏览器里。第一次来的时候，网页会看一下浏览器的语言和时区，决定要不要提示你换一种语言。这些都在你的设备上完成，不会发给任何人。
+外观和音量的选择只存在你的浏览器里。第一次来的时候，网页会看一下浏览器的语言和时区，决定要不要提示你换一种语言。这些都在你的设备上完成，不会发给任何人。
 
 ### 留言板
 
@@ -60,4 +60,4 @@
 
 ---
 
-念我名字的是俊达萌（ずんだもん），来自[东北俊子与俊达萌企划](https://zunko.jp/)：日语是 VOICEVOX:ずんだもん，其他语言是 Voiceger:Zundamon，小图标照着官方立绘重新画成。地图来自 [OpenStreetMap](https://www.openstreetmap.org/copyright) 和 [CARTO](https://carto.com/attribution/)，国旗来自 [Twemoji](https://github.com/jdecked/twemoji)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），PDF 里的中文和日文用的是 MiSans。用到的字体、图标和软件，连同许可原文，都在[这份清单](/licenses.txt)里。
+念我名字、用各种语言打招呼的是俊达萌（ずんだもん），来自[东北俊子与俊达萌企划](https://zunko.jp/)：日语是 VOICEVOX:ずんだもん，其他语言是 Voiceger:Zundamon，小图标照着官方立绘重新画成。地图来自 [OpenStreetMap](https://www.openstreetmap.org/copyright) 和 [CARTO](https://carto.com/attribution/)，国旗来自 [Twemoji](https://github.com/jdecked/twemoji)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），PDF 里的中文和日文用的是 MiSans。用到的字体、图标和软件，连同许可原文，都在[这份清单](/licenses.txt)里。

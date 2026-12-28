@@ -18,6 +18,7 @@
 		"awards": "奖项荣誉",
 		"patents": "专利",
 		"copyrights": "软件著作权",
+		"project": "项目",
 		"publications": "学术成果",
 		"news": "新闻",
 		"misc": "杂项",
@@ -84,16 +85,13 @@
 		"aboutWebsite": "关于",
 		"preferences": "设置",
 		"appearance": "外观",
-		"sound": "音效",
+		"volume": "音量",
+		"muted": "静音",
 		"theme": "主题",
 		"themeOptions": {
 			"light": "浅色",
 			"dark": "深色",
 			"system": "系统"
-		},
-		"soundOptions": {
-			"on": "开",
-			"off": "关"
 		},
 		"visits": "{count, number} 次访问"
 	},
@@ -114,7 +112,7 @@
 			"age": "按出生年月计算"
 		},
 		"footer": {
-			"preferences": "打开语言、外观与音效偏好设置",
+			"preferences": "打开语言、外观和音量设置",
 			"language": "切换语言，当前：{language}",
 			"theme": "切换主题，当前：{theme}",
 			"aboutWebsite": "无障碍、隐私和访问统计"
@@ -140,6 +138,7 @@
 		"assembly": "会自己装配的齿轮箱",
 		"sketch": "铅笔画出一个圆，圆长成零件",
 		"factory": "一座不停出货的小工厂",
+		"kick": "一根滑条，滑块会从「漢」翻成「한」",
 		"clapper": "场记板",
 		"laptop": "正在敲代码的笔记本电脑",
 		"gpu": "风扇转动的显卡",

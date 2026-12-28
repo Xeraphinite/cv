@@ -348,6 +348,13 @@ status = "Authorized"
 country = "China"
 holders = ["Zheng K.", "Zhong Y.", "Leng J."]
 
+# What you are making now, above the publications on the home page.
+[making]
+
+[[making.items]]
+model = "kick"
+text = '''I am building <Toy show="kick" sign="한">Kick</Toy> (킥), a Korean learning app that puts your priors to work. If you know Mandarin, Cantonese, or Japanese, you can already guess many Korean words: “student” is *hok6 saang1* in Cantonese and *haksaeng* (학생) in Korean. New words appear in Chinese characters with the Hangul above, and the better you know them, the fewer characters are left.'''
+
 [toolbox]
 
 [[toolbox.items]]

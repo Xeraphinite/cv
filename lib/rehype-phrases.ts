@@ -127,6 +127,16 @@ function closeUp(parent: Node) {
 			else children.push({ type: "text", value: JOINER }, hold([node]));
 			continue;
 		}
+		// A flag stays with its language. A joiner alone does not hold a picture.
+		const last = children.at(-1);
+		if (last && nameOf(last) === "Flag" && nameOf(node) === "wbr") continue;
+		if (last && nameOf(last) === "Flag" && node.type === "text") {
+			const [, first, others] = /^([^ ]*)([^]*)$/u.exec(node.value ?? "") ?? [];
+			children.pop();
+			children.push(hold([last, { type: "text", value: first }]));
+			if (others) children.push({ type: "text", value: others });
+			continue;
+		}
 		const [, marks, rest] =
 			(node.type === "text" && MARKS.exec(node.value ?? "")) || [];
 		const group = marks ? groupAt(children.at(-1)) : undefined;

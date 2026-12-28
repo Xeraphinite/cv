@@ -1,39 +1,14 @@
 "use client";
 
-import {
-	setEnabled as setCuelumeEnabled,
-	sounds,
-	type SoundName,
-} from "cuelume";
-import {
-	createContext,
-	type ReactNode,
-	useCallback,
-	useContext,
-	useEffect,
-	useMemo,
-	useState,
-} from "react";
+import { sounds, type SoundName } from "cuelume";
+import { type ReactNode, useEffect } from "react";
 import { playCue, playSoftly } from "@/lib/sound";
 
-const STORAGE_KEY = "minimal-cv-preferences-v1";
 const INTERACTIVE_SELECTOR =
 	'a[href], button, input, select, textarea, [role="button"], [role="link"], [role="menuitem"], [role="radio"], [role="slider"], [role="switch"], [role="tab"]';
 /** Sweeping over a row of names should sound like a few ticks, not a rattle. */
 const HOVER_PAUSE_MS = 120;
 const soundNames = new Set<string>(sounds);
-
-interface StoredPreferences {
-	soundEnabled?: boolean;
-}
-
-interface SoundPreferencesContextValue {
-	soundEnabled: boolean;
-	setSoundEnabled: (enabled: boolean) => void;
-}
-
-const SoundPreferencesContext =
-	createContext<SoundPreferencesContextValue | null>(null);
 
 function getInteractiveTarget(event: Event) {
 	if (!(event.target instanceof Element)) return null;
@@ -68,27 +43,12 @@ function getCue(target: HTMLElement): SoundName {
 	return "press";
 }
 
+/** Gives every press its sound. How loud it is stands in `lib/volume.ts`. */
 export function InteractionSoundProvider({
 	children,
 }: {
 	children: ReactNode;
 }) {
-	const [soundEnabled, setSoundEnabledState] = useState(true);
-
-	useEffect(() => {
-		try {
-			const saved = window.localStorage.getItem(STORAGE_KEY);
-			const preferences = saved
-				? (JSON.parse(saved) as StoredPreferences)
-				: null;
-			const enabled = preferences?.soundEnabled ?? true;
-			setSoundEnabledState(enabled);
-			setCuelumeEnabled(enabled);
-		} catch {
-			setCuelumeEnabled(true);
-		}
-	}, []);
-
 	useEffect(() => {
 		const handlePointerDown = (event: PointerEvent) => {
 			if (event.button !== 0) return;
@@ -135,40 +95,5 @@ export function InteractionSoundProvider({
 		};
 	}, []);
 
-	const setSoundEnabled = useCallback((enabled: boolean) => {
-		setSoundEnabledState(enabled);
-		setCuelumeEnabled(enabled);
-
-		try {
-			window.localStorage.setItem(
-				STORAGE_KEY,
-				JSON.stringify({ soundEnabled: enabled } satisfies StoredPreferences),
-			);
-		} catch {
-			// Sound still works for this visit when storage is unavailable.
-		}
-
-		if (enabled) playCue("ready");
-	}, []);
-
-	const value = useMemo(
-		() => ({ soundEnabled, setSoundEnabled }),
-		[soundEnabled, setSoundEnabled],
-	);
-
-	return (
-		<SoundPreferencesContext.Provider value={value}>
-			{children}
-		</SoundPreferencesContext.Provider>
-	);
-}
-
-export function useSoundPreferences() {
-	const context = useContext(SoundPreferencesContext);
-	if (!context) {
-		throw new Error(
-			"useSoundPreferences must be used within InteractionSoundProvider",
-		);
-	}
-	return context;
+	return children;
 }

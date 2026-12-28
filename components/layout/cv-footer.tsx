@@ -44,7 +44,7 @@ export function CVFooter({
 						compact ? "pt-0 pb-2" : "pt-7 pb-5 sm:pt-6 sm:pb-3",
 					)}
 				>
-					<div className="flex items-center justify-center gap-x-1 whitespace-nowrap">
+					<div className="cv-footer-row">
 						{showPreferences ? <PreferencesControl /> : null}
 						<NotedLink
 							href={aboutWebsiteHref}

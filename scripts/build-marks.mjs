@@ -156,23 +156,45 @@ async function traceImage(source) {
 	);
 }
 
+/** Hangul as strokes: left, top, width and height. ㅇ in ㅎ is a ring. */
+const HANGUL = {
+	가: { strokes: ["0 2 38 9", "29 2 9 52", "54 -8 9 78", "63 26 16 9"] },
+	한: {
+		strokes: [
+			"15 -9 17 8.5",
+			"2 3.5 43 8.5",
+			"54 -9 9 54",
+			"63 12 15 9",
+			"13 47 9 24",
+			"13 62.5 54 8.5",
+		],
+		ring: "23.5 28.5 12.5 4.2",
+	},
+};
+
 /** A character of Frex Sans GB (OFL), or strokes for a script it lacks. */
 async function character(text) {
-	if (text === "가") {
-		const strokes = ["0 2 38 9", "29 2 9 52", "54 -8 9 78", "63 26 16 9"];
+	if (HANGUL[text]) {
+		const { strokes, ring } = HANGUL[text];
 		const rects = strokes.map((stroke) => {
 			const [x, y, width, height] = stroke.split(" ");
 			return `<rect x="${x}" y="${y}" width="${width}" height="${height}"/>`;
 		});
+		const [x, y, outer, inner] = (ring ?? "0 0 0 0").split(" ").map(Number);
+		const circle = ring
+			? `<circle cx="${x}" cy="${y}" r="${(outer + inner) / 2}" fill="none" stroke="#000" stroke-width="${outer - inner}"/>`
+			: "";
 		return Buffer.from(
-			`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 -9 80 80">${rects.join("")}</svg>`,
+			`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 -9 80 80">${rects.join("")}${circle}</svg>`,
 		);
 	}
+	// So many strokes run together when they are bold.
+	const weight = text === "漢" ? "Regular" : "Bold";
 	const image = sharp({
 		text: {
 			text,
-			font: "Frex Sans GB Bold",
-			fontfile: "scripts/fonts/FrexSansGB-Bold.woff2",
+			font: `Frex Sans GB ${weight}`,
+			fontfile: `scripts/fonts/FrexSansGB-${weight}.woff2`,
 			width: SIZE,
 			height: SIZE,
 		},
@@ -181,7 +203,8 @@ async function character(text) {
 	return image.negate({ alpha: false }).png().toBuffer();
 }
 
-// Only what the texts show: `<Skill name="…" />` and `<Toy sign="…">`.
+// Only what the texts show: `<Skill name="…" />` and `<Toy sign="…">`, and the
+// key of the Kick model (`kick.ts`).
 const texts = ["cv", "cv.zh", "cv.ja"]
 	.map((name) => readFileSync(`data/${name}.toml`, "utf8"))
 	.join("\n");
@@ -192,6 +215,7 @@ const marks = {};
 for (const name of [
 	...find(/<Skill name="([^"]+)"/g),
 	...find(/<Toy show="[^"]+" sign="([^"]+)"/g),
+	"漢",
 ]) {
 	marks[name] = await (icons[name]
 		? trace(icons[name])

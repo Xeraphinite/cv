@@ -34,7 +34,7 @@ const llmsLabels: Record<Locale, LlmsLabels> = {
 		files: "Files",
 		home: [
 			"Home page",
-			"A short introduction with news, papers, skills and trivia.",
+			"A short introduction with news, the current project, papers, skills and trivia.",
 		],
 		cv: [
 			"CV",
@@ -226,6 +226,7 @@ export async function buildLlmsText(inputLocale?: string) {
 					`- ${compact(item.date)}: ${plain(item.summary || item.title)}`,
 			),
 		),
+		...section(name("project"), texts(data.making)),
 		...section(
 			labels.education,
 			education.flatMap((item) =>

@@ -243,6 +243,8 @@ export interface CVData {
 	copyrights?: CopyrightItem[];
 	skills: Skills;
 	talks?: TalkItem[];
+	/** What the owner is making now. `projects` are the ones in the CV. */
+	making?: ModelTexts;
 	trivia?: ModelTexts;
 	toolbox?: ModelTexts;
 }

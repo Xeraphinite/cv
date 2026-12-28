@@ -11,6 +11,7 @@ import { ownerOf, publicationsOf, skillsOf } from "./cv-content";
 import { HeroSection } from "./hero-section";
 import { NewsSection } from "./news-section";
 import { PleadingMark } from "./pleading-mark";
+import { ProjectSection } from "./project-section";
 import { ProjectsSection } from "./projects-section";
 import { PublicationsSection } from "./publications-section";
 import { SkillsSection } from "./skills-section";
@@ -39,7 +40,7 @@ export function CV({ data, locale, lastUpdated, socialProfiles }: CVProps) {
 								<div className="cv-rail pt-4 lg:sticky lg:top-4 lg:bottom-4 lg:flex lg:h-[calc(100vh-2rem)] lg:flex-col">
 									<section
 										id="hero"
-										className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto"
+										className="lg:-ml-8 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pl-8"
 									>
 										<HeroSection data={data.hero} locale={locale} />
 									</section>
@@ -68,6 +69,12 @@ export function CV({ data, locale, lastUpdated, socialProfiles }: CVProps) {
 										<NewsSection data={data.news} />
 									</ReadingSection>
 								)}
+
+								{data.making?.items.length ? (
+									<ReadingSection id="project">
+										<ProjectSection data={data.making} />
+									</ReadingSection>
+								) : null}
 
 								{publicationsData.length > 0 && (
 									<ReadingSection id="publications">

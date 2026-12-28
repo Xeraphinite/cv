@@ -1,3 +1,5 @@
+import { gainNow, watchVolume } from "./volume";
+
 /** Loudness of a line under a slow and under a fast hand. */
 const QUIET = 0.04;
 const LOUD = 0.3;
@@ -61,7 +63,11 @@ export function readyPen() {
 		soft.frequency.value = 5200;
 		soft.gain.value = -7;
 		const level = context.createGain();
-		level.gain.value = LEVEL;
+		const follow = () => {
+			level.gain.value = LEVEL * gainNow();
+		};
+		follow();
+		watchVolume(follow);
 		soft.connect(level).connect(context.destination);
 		voice = {
 			context,

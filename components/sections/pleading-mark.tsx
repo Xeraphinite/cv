@@ -8,8 +8,8 @@ import { KEPT_IN_READER, LEFT_OUT_OF_READER } from "@/lib/reader";
 import { cn } from "@/lib/utils";
 import { Colophon } from "./colophon";
 
-/** 完, おわり and fin. in ChillHuoKai (OFL), printed in dots like the face. */
-const wordWidths: Record<string, number> = { zh: 28, ja: 76, en: 45 };
+/** 完 and おわり in ChillHuoKai, fin. in Spectral Italic (both OFL), in dots like the face. */
+const wordWidths: Record<string, number> = { zh: 28, ja: 76, en: 49 };
 /** The same end in letters, for screen readers and Safari's Reader. */
 const words: Record<string, string> = { zh: "完", ja: "おわり", en: "fin." };
 

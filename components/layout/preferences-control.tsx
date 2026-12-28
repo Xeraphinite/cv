@@ -8,7 +8,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useEffect, useState, useTransition } from "react";
-import { useSoundPreferences } from "@/components/sound-provider";
 import { Button } from "@/components/ui/button";
 import {
 	Popover,
@@ -23,6 +22,7 @@ import {
 import { type Locale, localeFlags, localeLabels, locales } from "@/i18n";
 import { createLocalizedPath } from "@/lib/i18n-utils";
 import { fadeTheme } from "@/lib/fade-theme";
+import { VolumeSlider } from "./volume-slider";
 
 const themeOptions = [
 	{
@@ -83,7 +83,6 @@ export function PreferencesControl() {
 	const router = useRouter();
 	const currentLocale = useLocale();
 	const { theme, setTheme } = useTheme();
-	const { soundEnabled, setSoundEnabled } = useSoundPreferences();
 	const [mounted, setMounted] = useState(false);
 	const [isPending, startTransition] = useTransition();
 
@@ -198,35 +197,7 @@ export function PreferencesControl() {
 						</div>
 					</div>
 
-					<div className="space-y-1.5">
-						<div className="cv-label flex items-center gap-1.5 px-0.5 text-foreground/80 text-sm">
-							<Icon icon="mingcute:volume-line" className="h-3.5 w-3.5" />
-							<span>{t("footer.sound")}</span>
-						</div>
-						<div
-							aria-label={t("footer.sound")}
-							className="flex gap-1 rounded-xl bg-muted/70 p-1"
-							role="group"
-						>
-							<PreferenceOption
-								active={soundEnabled}
-								onClick={() => setSoundEnabled(true)}
-							>
-								<Icon icon="mingcute:volume-line" className="h-3.5 w-3.5" />
-								<span>{t("footer.soundOptions.on")}</span>
-							</PreferenceOption>
-							<PreferenceOption
-								active={!soundEnabled}
-								onClick={() => setSoundEnabled(false)}
-							>
-								<Icon
-									icon="mingcute:volume-mute-line"
-									className="h-3.5 w-3.5"
-								/>
-								<span>{t("footer.soundOptions.off")}</span>
-							</PreferenceOption>
-						</div>
-					</div>
+					<VolumeSlider />
 				</div>
 			</PopoverContent>
 		</Popover>

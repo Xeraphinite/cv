@@ -384,6 +384,11 @@ url = "https://en.wikipedia.org/wiki/Rhythm_game"
 icon = "mingcute:medal-line"
 description = "一个讲究节奏精准度和玩法机制的爱好。"
 
+[making]
+
+[[making.items]]
+text = '''我正在做一个韩语学习软件，叫 <Toy show="kick" sign="한">Kick</Toy>（킥），思路是用好你已有的 prior。会普通话、粤语或日语的人，本来就能猜出不少韩语词：比如「学生」，粤语念 hok6 saang1，韩语念 haksaeng（학생）。生词先写成汉字，上面标着韩文，越熟汉字越少。'''
+
 [toolbox]
 
 [[toolbox.items]]

@@ -45,7 +45,7 @@ function cvTexts(data: CVData, full: boolean) {
 					(item) => item.summary || item.title || item.outlet,
 				),
 				...(data.projects ?? []).map(({ description }) => description),
-				...[data.toolbox, data.trivia].flatMap((group) =>
+				...[data.making, data.toolbox, data.trivia].flatMap((group) =>
 					group ? [group.intro, ...group.items.map(({ text }) => text)] : [],
 				),
 			];

@@ -49,11 +49,12 @@ const ENGLISH_NAME = {
 	audio: "/audio/name-en.txt",
 	reading: "/kəˈjoʊ kiː dʒʌŋ/",
 };
-const HANZI_NAME = { audio: "/audio/name-zh.txt", readings: ["Zhèng Kè yōu"] };
+const HANZI_NAME = { audio: "/audio/name-zh.txt" };
+const HANZI_READING = "Zhèng|Kè|yōu";
 /** The Japanese reading comes from the Cantonese one, which follows it. */
 const KANJI_NAME = {
 	audio: "/audio/name-ja.txt /audio/name-yue.txt",
-	readings: ["チェン コッ ヤオ", "Zeng⁶ Kok³ Jau⁴"],
+	origin: "Zeng⁶ Kok³ Jau⁴",
 };
 
 interface HeroSectionProps {
@@ -102,7 +103,7 @@ export function HeroSection({ data, locale }: HeroSectionProps) {
 
 	return (
 		<header className="mb-6 sm:mb-8">
-			<div className="cv-card">
+			<div>
 				<div className="grid grid-cols-1 gap-6">
 					<HoverCard
 						open={portraitCardOpen}
@@ -154,7 +155,7 @@ export function HeroSection({ data, locale }: HeroSectionProps) {
 
 					<div className="min-w-0 [&>*:not(:last-child)]:mb-4">
 						<div>
-							<h1 className="mb-2">
+							<h1 className="mb-3.5">
 								<VoicedName
 									{...(locale === "ja" ? KANJI_NAME : HANZI_NAME)}
 									label={signatureText}
@@ -163,17 +164,14 @@ export function HeroSection({ data, locale }: HeroSectionProps) {
 									<AnimatedHanziSignature
 										key={resolvedTheme}
 										text={signatureText}
-										reading={locale === "ja" ? data.furigana : undefined}
+										reading={locale === "ja" ? data.furigana : HANZI_READING}
+										readsOnHover={locale !== "ja"}
 									/>
 								</VoicedName>
 							</h1>
 
 							<h2 className="cv-hero-english-name text-muted-foreground/85">
-								<VoicedName
-									audio={ENGLISH_NAME.audio}
-									readings={[ENGLISH_NAME.reading]}
-									label={englishName}
-								>
+								<VoicedName {...ENGLISH_NAME} label={englishName}>
 									<LauraTitle text={englishName} />
 								</VoicedName>
 							</h2>

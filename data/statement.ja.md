@@ -8,7 +8,7 @@
 
 ### 動きと音
 
-システムで「視差効果を減らす」などを選んでいると、アニメーションは出ません。効果音は環境設定で切れます。何かを押すまで音は鳴りません。
+システムで「視差効果を減らす」などを選んでいると、アニメーションは出ません。音量は「設定」で調整でき、消すこともできます。何かを押すまで音は鳴りません。
 
 ### テキスト版
 
@@ -36,7 +36,7 @@
 
 ### 設定の保存
 
-外観と効果音の設定は、お使いのブラウザの中だけに保存されます。初めての訪問では、ブラウザの言語とタイムゾーンを見て、別の言語をご案内するかどうかを決めます。どちらも端末の中で済み、どこにも送信しません。
+外観と音量の設定は、お使いのブラウザの中だけに保存されます。初めての訪問では、ブラウザの言語とタイムゾーンを見て、別の言語をご案内するかどうかを決めます。どちらも端末の中で済み、どこにも送信しません。
 
 ### 寄せ書き
 
@@ -60,4 +60,4 @@
 
 ---
 
-名前を読み上げているのは、[東北ずん子・ずんだもんプロジェクト](https://zunko.jp/)のずんだもんです。日本語は VOICEVOX:ずんだもん、ほかの言語は Voiceger:Zundamon の声で、小さなアイコンは公式イラストをもとに描き起こしました。地図は [OpenStreetMap](https://www.openstreetmap.org/copyright) と [CARTO](https://carto.com/attribution/)、国旗は [Twemoji](https://github.com/jdecked/twemoji)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）のものです。PDF の漢字とかなには MiSans を使っています。書体、アイコン、ソフトウェアとそのライセンスは[一覧](/licenses.txt)にまとめました。
+名前と、言語のところのあいさつを読み上げているのは、[東北ずん子・ずんだもんプロジェクト](https://zunko.jp/)のずんだもんです。日本語は VOICEVOX:ずんだもん、ほかの言語は Voiceger:Zundamon の声で、小さなアイコンは公式イラストをもとに描き起こしました。地図は [OpenStreetMap](https://www.openstreetmap.org/copyright) と [CARTO](https://carto.com/attribution/)、国旗は [Twemoji](https://github.com/jdecked/twemoji)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）のものです。PDF の漢字とかなには MiSans を使っています。書体、アイコン、ソフトウェアとそのライセンスは[一覧](/licenses.txt)にまとめました。

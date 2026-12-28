@@ -18,6 +18,7 @@
 		"awards": "獎項榮譽",
 		"patents": "專利",
 		"copyrights": "軟件著作權",
+		"project": "項目",
 		"publications": "學術發表",
 		"news": "新聞動態",
 		"misc": "雜項",
@@ -84,16 +85,13 @@
 		"aboutWebsite": "關於",
 		"preferences": "設定",
 		"appearance": "外觀",
-		"sound": "音效",
+		"volume": "音量",
+		"muted": "靜音",
 		"theme": "主題",
 		"themeOptions": {
 			"light": "淺色",
 			"dark": "深色",
 			"system": "系統"
-		},
-		"soundOptions": {
-			"on": "開",
-			"off": "關"
 		},
 		"visits": "{count, number} 次訪問"
 	},
@@ -114,7 +112,7 @@
 			"age": "按出生年月計算"
 		},
 		"footer": {
-			"preferences": "打開語言、外觀同音效偏好設定",
+			"preferences": "打開語言、外觀同音量設定",
 			"language": "切換語言，而家：{language}",
 			"theme": "切換主題，而家：{theme}",
 			"aboutWebsite": "睇無障礙、私隱同統計說明"
@@ -140,6 +138,7 @@
 		"assembly": "會自己砌好嘅齒輪箱",
 		"sketch": "鉛筆畫個圓，圓生成零件",
 		"factory": "一間不停出貨嘅小工廠",
+		"kick": "一條滑桿，掣會由「漢」反去「한」",
 		"clapper": "場記板",
 		"laptop": "打緊程式碼嘅手提電腦",
 		"gpu": "風扇轉緊嘅顯示卡",

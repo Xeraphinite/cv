@@ -150,6 +150,9 @@ export function phraseEnds(
 		}
 	}
 
+	// What a colon announces may start a line, also when it is a Latin word.
+	for (const { index } of text.matchAll(/：/gu)) ends.add(index + 1);
+
 	// A break comes after a space, never before it.
 	for (const end of [...ends]) {
 		if (text[end] !== " ") continue;

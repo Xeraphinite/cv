@@ -18,6 +18,7 @@
 		"awards": "수상 및 영예",
 		"patents": "특허",
 		"copyrights": "소프트웨어 저작권",
+		"project": "프로젝트",
 		"publications": "논문 발표",
 		"news": "뉴스",
 		"misc": "기타",
@@ -84,16 +85,13 @@
 		"aboutWebsite": "정보",
 		"preferences": "설정",
 		"appearance": "화면",
-		"sound": "효과음",
+		"volume": "음량",
+		"muted": "음소거",
 		"theme": "테마",
 		"themeOptions": {
 			"light": "라이트",
 			"dark": "다크",
 			"system": "시스템"
-		},
-		"soundOptions": {
-			"on": "켜기",
-			"off": "끄기"
 		},
 		"visits": "방문 {count, number}회"
 	},
@@ -114,7 +112,7 @@
 			"age": "출생 연월 기준 계산"
 		},
 		"footer": {
-			"preferences": "언어, 화면 및 효과음 설정 열기",
+			"preferences": "언어, 화면 및 음량 설정 열기",
 			"language": "언어 변경 현재: {language}",
 			"theme": "테마 변경 현재: {theme}",
 			"aboutWebsite": "접근성, 개인정보 및 분석 정보 보기"
@@ -140,6 +138,7 @@
 		"assembly": "스스로 조립되는 기어박스",
 		"sketch": "연필이 그린 원이 부품으로 솟아오르는 모형",
 		"factory": "상자를 내보내는 작은 공장",
+		"kick": "손잡이가 漢에서 한으로 뒤집히는 슬라이더",
 		"clapper": "클래퍼보드",
 		"laptop": "코드를 입력하는 노트북",
 		"gpu": "팬이 도는 그래픽 카드",

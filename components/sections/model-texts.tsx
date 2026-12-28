@@ -24,10 +24,12 @@ import type { SupportedLocale } from "@/lib/config/app-config";
 import { mediaCards } from "@/lib/media-cards";
 import { markNames, readMark } from "@/lib/dot-model/marks";
 import { KEPT_IN_READER } from "@/lib/reader";
+import { prepareSpeech, speak } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import signs from "@/lib/skill-icons.generated.json";
 import type { ModelTexts as ModelTextsData } from "@/lib/types/cv";
 import { SkillItemBadge, type SkillItemBadgeData } from "./skill-item-badge";
+import { Zundamon } from "./voice";
 
 const TAP_DURATION_MS = 2600;
 /** Long enough to move on to the next name without a detour. */
@@ -46,14 +48,20 @@ const PLACES: Record<string, "left" | "wide" | "low" | "large" | "row"> = {
 	television: "left",
 	joystick: "large",
 };
+interface GreetingText {
+	lang: string;
+	text: string;
+	/** Zundamon says it. Her voice has no Teochew and no Hokkien. */
+	audio?: string;
+}
 /** "Have you eaten?", and in Teochew "Come and have tea!" */
-const GREETINGS: Record<string, [lang: string, text: string]> = {
-	noodles: ["zh-CN", "吃了吗？"],
-	dimsum: ["yue", "食咗饭未呀？"],
-	gongfu: ["nan", "来食茶！"],
-	sushi: ["ja", "ご飯食べた？"],
-	bibimbap: ["ko", "밥 먹었어?"],
-	zongzi: ["nan", "食饱未？"],
+const GREETINGS: Record<string, GreetingText> = {
+	noodles: { lang: "zh-CN", text: "吃了吗？", audio: "/audio/eaten-zh.txt" },
+	dimsum: { lang: "yue", text: "食咗饭未呀？", audio: "/audio/eaten-yue.txt" },
+	gongfu: { lang: "nan", text: "来食茶！" },
+	sushi: { lang: "ja", text: "ご飯食べた？", audio: "/audio/eaten-ja.txt" },
+	bibimbap: { lang: "ko", text: "밥 먹었어?", audio: "/audio/eaten-ko.txt" },
+	zongzi: { lang: "nan", text: "食饱未？" },
 };
 /** On a phone some models stand in a row, and a name plays its own one there. */
 const ROWS: Record<string, string[]> = { arcade: ["popn", "arcade", "decks"] };
@@ -88,6 +96,8 @@ interface Stage {
 	show: (scenes?: string[]) => void;
 	/** Goes back to the scene that stands for the whole text. */
 	rest: (delay?: number) => void;
+	/** Says what stands beside the scene, if there is a recording of it. */
+	say: (scene: string) => void;
 }
 
 const StageContext = createContext<Stage | null>(null);
@@ -144,21 +154,29 @@ function Toy({
 	const sign = character ? characterIcon(character) : signOf(scenes[0]);
 	const [, head, rest] = HEAD.exec(children) ?? [null, children, ""];
 
+	const audio = GREETINGS[scenes[0]]?.audio;
+	const prepare = () => audio && prepareSpeech([audio]);
+
 	const startForTap = () => {
 		stage?.show(scenes);
+		stage?.say(scenes[0]);
 		stage?.rest(TAP_DURATION_MS);
 	};
 
 	const shared = {
 		className: "cv-toy cv-word cv-locale-sans font-medium",
 		"data-hover-sound": "tick",
+		// The voice is the answer to the press.
+		"data-sound-ignore": audio ? true : undefined,
 		onPointerEnter: (event: PointerEvent) => {
+			prepare();
 			if (event.pointerType === "mouse") stage?.show(scenes);
 		},
 		onPointerLeave: (event: PointerEvent) => {
 			if (event.pointerType === "mouse") stage?.rest();
 		},
 		onFocus: (event: FocusEvent) => {
+			prepare();
 			if (event.currentTarget.matches(":focus-visible")) stage?.show(scenes);
 		},
 		onBlur: () => stage?.rest(),
@@ -255,14 +273,20 @@ function Skill({
 const COMPONENTS: MDXComponents = { Toy, Skill, New };
 
 /** What people say at the table with the dish on the stage. */
-function Greeting({ scene }: { scene: string }) {
-	const [lang, text] = GREETINGS[scene] ?? [];
+function Greeting({ scene, speaks }: { scene: string; speaks: boolean }) {
+	const { lang, text, audio } = GREETINGS[scene] ?? {};
 
 	return (
 		<>
 			{/* The hand of the message wall has all these characters. */}
 			<link rel="stylesheet" href="/fonts/hand/hand.css" />
-			<p className="cv-greeting" lang={lang} data-shown={text ? "" : undefined}>
+			<p
+				className="cv-greeting"
+				lang={lang}
+				data-shown={text ? "" : undefined}
+				data-playing={speaks || undefined}
+			>
+				{audio ? <Zundamon /> : null}
 				{text}
 			</p>
 		</>
@@ -272,10 +296,18 @@ function Greeting({ scene }: { scene: string }) {
 function ModelText({ model, text }: { model: string; text: string }) {
 	const [shown, setShown] = useState(() => model.split(" "));
 	const [playing, setPlaying] = useState(false);
+	const [speaks, setSpeaks] = useState(false);
+	const hush = useRef<(() => void) | undefined>(undefined);
 	const timeout = useRef<number | undefined>(undefined);
 	const isPhone = useIsPhone();
 	const row = isPhone ? ROWS[model] : undefined;
-	useEffect(() => () => window.clearTimeout(timeout.current), []);
+	useEffect(
+		() => () => {
+			window.clearTimeout(timeout.current);
+			hush.current?.();
+		},
+		[],
+	);
 
 	const stage = useMemo<Stage>(
 		() => ({
@@ -290,6 +322,11 @@ function ModelText({ model, text }: { model: string; text: string }) {
 					setPlaying(false);
 					setShown(model.split(" "));
 				}, delay);
+			},
+			say(scene) {
+				const audio = GREETINGS[scene]?.audio;
+				if (!audio) return;
+				hush.current = speak([audio], (part) => setSpeaks(part !== undefined));
 			},
 		}),
 		[model],
@@ -310,7 +347,9 @@ function ModelText({ model, text }: { model: string; text: string }) {
 						playing={playing && !isStill(scene)}
 					/>
 				))}
-				{model === "blocks" ? <Greeting scene={shown[0]} /> : null}
+				{model === "blocks" ? (
+					<Greeting scene={shown[0]} speaks={speaks} />
+				) : null}
 			</div>
 			<StageContext.Provider value={stage}>
 				<MarkdownText content={text} mdxComponents={COMPONENTS} />
