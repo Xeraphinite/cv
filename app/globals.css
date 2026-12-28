@@ -419,6 +419,11 @@ html:is(:lang(zh), :lang(ja)) .markdown-text-root {
 	display: inline-block;
 }
 
+/* A Korean or Chinese word in an English text is not taken apart. */
+html:lang(en) .markdown-text-root {
+	word-break: keep-all;
+}
+
 html:is(:lang(zh), :lang(ja), :lang(ko)) .cv-container,
 html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	line-break: strict;
