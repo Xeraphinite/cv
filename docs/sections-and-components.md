@@ -138,9 +138,12 @@
 - A drawing is strokes, not a picture: `lib/board/post.ts` holds the format and its limits, and reads whatever arrives strictly. `lib/board/draw.ts` draws it and cuts the white paper around it.
 - Unfinished work is kept in the browser (`use-draft.ts`) until it is sent.
 - `Press` is a button that can be felt. Android shakes through `knock()` in `lib/touch.ts`. An iPhone gives a knock only when a finger moves a real switch, so an unseen one lies on the button. The pen makes the sound of paper only when sounds are on.
-- Visitors write any character. The hand of the wall is therefore cut into slices (`scripts/build-wall-font.py` to `public/fonts/hand`), and the browser loads only those that it shows. Check a new face for simplified, traditional and Cantonese characters, kana and punctuation, and fill what it lacks with the face that looks closest.
+- A note is a sticky note: square, without a frame, white or one of two light greys. The glue along the top is a slightly darker band and holds it flat, so the shadow falls below it. One corner is turned up, and its back has the dots of the models. Few words are written large (`data-size`), and a long note takes two columns. Under a mouse the paper lifts from below. `cv-sticky` with a `cv-sticky-paper` inside draws all of it, also for the empty note.
+- A note is written by hand and signed in print: names and dates are in the serif, for stickers too. Names may hold any character, so the wall loads Noto Serif SC from Google Fonts. Messages to the visitor are in the sans.
+- The hand of the wall has to feel written in a hurry: joined strokes, a climb to the right, characters of different sizes. Round, tidy hands were refused for it. It is 851手書き雑フォント, set in motion by `scripts/build-wall-font.py`, with English and Hangul from 학교안심 더하기펜 (`public/fonts/hand/LICENSES.txt`).
+- Visitors write any character. The hand is therefore cut into slices in `public/fonts/hand`, and the browser loads only those that it shows. Check a new face for simplified, traditional and Cantonese characters, kana, accents and punctuation, and fill what it lacks with the face that looks closest.
 - The owner decides at `/zh/desk` (`desk.tsx`): let a piece up, take it down, or delete it. The page is in Chinese only, is not indexed, and no page links to it.
-- Class names here start with `cv-board`, `cv-wall`, `cv-slip` or `cv-sticker`. `cv-note`, `cv-press` and `cv-sheet` belong to other parts of the site.
+- Class names here start with `cv-board`, `cv-wall`, `cv-slip`, `cv-sticky` or `cv-sticker`. `cv-note`, `cv-press` and `cv-sheet` belong to other parts of the site.
 
 ## Safari's Reader
 - Every page has one `ReadingText` (`components/layout/reading-text.tsx`): an `article` marked as a schema.org Article, with the class `instapaper_body`. Safari offers the Reader for the first and takes the second as its text. The left column is outside it.

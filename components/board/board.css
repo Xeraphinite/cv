@@ -1,20 +1,29 @@
-/* The message wall. Notes are the slips of the margin, and stickers are white
-   paper by day and by night. */
+/* The message wall. Notes are sticky notes of white and grey paper, and stickers
+   are white paper by day and by night. */
 .cv-wall,
 .cv-studio {
 	--hand:
-		"BR Wakaisho Wall", var(--font-ibm-plex-sans), var(--font-frex-sans-gb),
+		"Wall Hand", var(--font-ibm-plex-sans), var(--font-frex-sans-gb),
 		var(--font-ibm-plex-sans-jp), sans-serif;
+	--print: var(--font-spectral), "Noto Serif SC", serif;
 	--sheet: #fff;
 	--slip: hsl(var(--background));
 	--out: cubic-bezier(0.23, 1, 0.32, 1);
 	--lift: 0 1px 2px rgb(0 0 0 / 7%), 0 6px 20px rgb(0 0 0 / 8%);
+	/* What stands off the wall is darker below it. */
+	--shade: 0 0 0;
+	--off: 1;
+}
+
+:is(.cv-wall, .cv-studio):lang(ja) {
+	--print: var(--font-spectral), "Zen Old Mincho", "Noto Serif SC", serif;
 }
 
 .dark :is(.cv-wall, .cv-studio) {
 	--sheet: #e8e5de;
 	--slip: color-mix(in srgb, hsl(var(--background)), hsl(var(--foreground)) 9%);
 	--lift: 0 6px 20px rgb(0 0 0 / 30%);
+	--off: 2.2;
 }
 
 .cv-wall-lead {
@@ -37,6 +46,7 @@
 }
 
 .cv-place > div {
+	container-type: inline-size;
 	padding-bottom: 1.375rem;
 }
 
@@ -64,16 +74,148 @@
 	}
 }
 
-/* A note. */
+/* A sticky note, without its text. The glue along the top holds it flat to the
+   wall, and the rest stands off a little, so the shadow falls below it. One
+   corner is turned up, and its back has the dots of the models. */
+.cv-sticky {
+	--fold: 1.625rem;
+	--paper: var(--slip);
+	position: relative;
+	isolation: isolate;
+}
+
+.cv-sticky[data-paper="1"] {
+	--paper: color-mix(in srgb, var(--slip), hsl(var(--foreground)) 3.5%);
+}
+
+.cv-sticky[data-paper="2"] {
+	--paper: color-mix(in srgb, var(--slip), hsl(var(--foreground)) 7.5%);
+}
+
+.cv-sticky-paper {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background:
+		linear-gradient(
+			rgb(var(--shade) / 6%),
+			rgb(var(--shade) / 4.5%) 1.625rem,
+			transparent 2.125rem,
+			transparent 62%,
+			rgb(var(--shade) / 3.5%)
+		),
+		var(--paper);
+	clip-path: polygon(
+		0 0,
+		100% 0,
+		100% calc(100% - var(--fold)),
+		calc(100% - var(--fold)) 100%,
+		0 100%
+	);
+}
+
+/* The shadow of the corner on the paper, close to its two edges. */
+.cv-sticky-paper::after {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	width: var(--fold);
+	height: var(--fold);
+	border-radius: 0.125rem 0 0;
+	box-shadow: -0.0625rem -0.0625rem 0.3125rem rgb(var(--shade) / 24%);
+	content: "";
+}
+
+.cv-sticky::before {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	background: linear-gradient(
+		315deg,
+		rgb(var(--shade) / calc(13% * var(--off))),
+		transparent calc(var(--fold) * 0.9)
+	);
+	box-shadow:
+		0 1px 1px rgb(var(--shade) / calc(8% * var(--off))),
+		0 0.25rem 0.375rem -0.125rem rgb(var(--shade) / calc(9% * var(--off))),
+		0 1.125rem 1rem -0.75rem rgb(var(--shade) / calc(26% * var(--off)));
+	content: "";
+}
+
+.cv-sticky::after {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	width: var(--fold);
+	height: var(--fold);
+	background:
+		radial-gradient(
+				circle,
+				hsl(var(--foreground) / 0.62) 0.75px,
+				transparent 1.05px
+			)
+			0 0 / 3.5px 3.5px,
+		color-mix(in srgb, var(--paper), hsl(var(--foreground)) 4%);
+	clip-path: polygon(0 0, 100% 0, 0 100%);
+	pointer-events: none;
+	content: "";
+}
+
+/* A note. It is square, and grows when there is more to say. */
 .cv-slip {
-	border-radius: 0.375rem;
-	padding: 0.8125rem 0.9375rem 0.6875rem;
-	background: var(--slip);
-	color: hsl(var(--foreground) / 0.88);
-	box-shadow: var(--lift);
+	--write: 6.9cqi;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	aspect-ratio: 1;
+	padding: 1.25rem 1rem 0.75rem;
+	color: hsl(var(--foreground) / 0.9);
 	font-family: var(--hand);
-	font-size: 1.0625rem;
-	line-height: 1.5;
+	font-size: max(1.125rem, var(--write));
+	line-height: 1.38;
+	transform-origin: 50% 0;
+}
+
+.cv-slip[data-size="large"] {
+	--write: 12.5cqi;
+}
+
+.cv-slip[data-size="medium"] {
+	--write: 9.4cqi;
+}
+
+.cv-slip[data-size="small"] {
+	--write: 7.9cqi;
+}
+
+/* As high as the square notes beside it. */
+.cv-place[data-wide] .cv-slip {
+	--write: 3.9cqi;
+	aspect-ratio: 2.12;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.cv-slip {
+		transition: transform 280ms var(--out);
+	}
+
+	/* It lands with the glue first, and then the paper comes down. */
+	.cv-place[data-new] .cv-slip {
+		animation: cv-slip-settle 760ms var(--out);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		/* A breath under the paper. The glue holds. */
+		.cv-slip:hover {
+			transform: perspective(34rem) rotateX(9deg);
+		}
+	}
+}
+
+@keyframes cv-slip-settle {
+	from {
+		transform: perspective(34rem) rotateX(38deg);
+	}
 }
 
 .cv-slip blockquote {
@@ -82,14 +224,15 @@
 	text-wrap: pretty;
 }
 
+/* The name is signed in print, and leaves the turned corner free. */
 .cv-place figcaption {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: space-between;
-	column-gap: 0.75rem;
-	margin-top: 0.375rem;
-	color: hsl(var(--foreground) / 0.66);
-	font-family: var(--hand);
+	column-gap: 0.625rem;
+	margin-top: 0.75rem;
+	padding-right: 1.25rem;
+	color: hsl(var(--foreground) / 0.68);
+	font-family: var(--print);
 	font-size: 0.875rem;
 	line-height: 1.4;
 	overflow-wrap: anywhere;
@@ -104,6 +247,7 @@
 .cv-sticker-piece figcaption {
 	justify-content: center;
 	margin-top: 0.1875rem;
+	padding: 0;
 	text-align: center;
 }
 
@@ -163,23 +307,17 @@
 	margin: 0 0 0.5rem -0.625rem;
 }
 
-.cv-board-paper {
-	border-radius: 0.375rem;
-	background: var(--slip);
-	box-shadow: var(--lift);
-}
 
 .cv-board-paper textarea {
 	display: block;
 	width: 100%;
-	height: 11.5rem;
-	border-radius: inherit;
-	padding: 0.9375rem 1.0625rem;
+	height: 13.5rem;
+	padding: 1.375rem 1.25rem 1.75rem;
 	background: none;
 	color: hsl(var(--foreground) / 0.9);
 	font-family: var(--hand);
-	font-size: 1.1875rem;
-	line-height: 1.5;
+	font-size: 1.4375rem;
+	line-height: 1.4;
 	resize: none;
 }
 
@@ -209,7 +347,7 @@
 	padding: 0.5rem 0.625rem;
 	background: hsl(var(--foreground) / 0.055);
 	color: hsl(var(--foreground));
-	font-family: var(--hand);
+	font-family: var(--print);
 	font-size: 1rem;
 	line-height: 1.4;
 }
@@ -247,8 +385,7 @@
 }
 
 .cv-board-message {
-	font-family: var(--hand);
-	font-size: 1rem;
+	font-size: 0.9375rem;
 	line-height: 1.45;
 }
 
@@ -434,7 +571,7 @@
 	padding: 1.5rem;
 	color: rgb(0 0 0 / 62%);
 	font-family: var(--hand);
-	font-size: 1.1875rem;
+	font-size: 1.4375rem;
 	text-align: center;
 	pointer-events: none;
 }

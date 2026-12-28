@@ -5,16 +5,25 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { Draft, Post } from "@/lib/board/post";
 import "./board.css";
 import { Composer } from "./composer";
-import { Piece } from "./piece";
+import { lengthOf, Piece } from "./piece";
 
 export interface WallPage {
 	posts: Post[];
 	more: boolean;
 }
 
+/** Names are signed in print. They may hold any character, so Google cuts it. */
+const PRINT =
+	"https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400&display=swap";
+
 /** The hand that can write whatever a visitor writes, in small slices. */
 export function WallHand() {
-	return <link rel="stylesheet" href="/fonts/hand/hand.css" />;
+	return (
+		<>
+			<link rel="stylesheet" href="/fonts/hand/hand.css" />
+			<link rel="stylesheet" href={PRINT} />
+		</>
+	);
 }
 
 /** The wall has rows of one pixel, and a place takes as many as it is high. */
@@ -64,11 +73,7 @@ export function Place({
 
 /** A long note takes two columns. */
 export const isWide = ({ kind, text }: Post) =>
-	kind === "note" &&
-	[...text].reduce(
-		(sum, char) => sum + (char > "\u2e80" ? 2 : char === "\n" ? 16 : 1),
-		0,
-	) > 130;
+	kind === "note" && lengthOf(text) > 130;
 
 export default function Wall({
 	first,

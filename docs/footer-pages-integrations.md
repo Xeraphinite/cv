@@ -38,7 +38,7 @@
 - The statements speak in the owner's first person, in short plain sentences, and say only what is true of the site today. Change them together with anything that stores, sends or loads something: cookies (none), browser storage, analytics, fonts, maps, profile pictures.
 
 ## Language Of A First Visit
-- `components/layout/language-hint.tsx` lays one slip of paper on the page when the browser asks for another language of the site (`lib/preferred-locale.ts`). The time zone decides only if the browser asks for none of them.
+- `components/layout/language-hint.tsx` lays one slip of paper at the top of the page (at the bottom a hand covers it on a phone) when the browser asks for another language of the site (`lib/preferred-locale.ts`). The time zone decides only if the browser asks for none of them.
 - It is written in the language it offers (`lib/language-hint.json`), leads to the same page, is shown once, and sends nothing. Nobody is redirected.
 
 ## Analytics And Artifacts

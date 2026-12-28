@@ -122,7 +122,25 @@ function Sticker({ post, label }: { post: Post; label: string }) {
 	);
 }
 
-/** A slip of paper with a few words, or a sticker. */
+/** A character of Chinese or Japanese is as wide as two letters. */
+export const lengthOf = (text: string) =>
+	[...text].reduce(
+		(sum, char) => sum + (char > "\u2e80" ? 2 : char === "\n" ? 16 : 1),
+		0,
+	);
+
+/** Few words are written large, as on real notes. */
+function sizeOf(text: string) {
+	const length = lengthOf(text);
+	if (length <= 16) return "large";
+	if (length <= 44) return "medium";
+	return length <= 84 ? "small" : undefined;
+}
+
+/** The papers of the notes, from white to a light grey. */
+const PAPERS = 3;
+
+/** A sticky note with a few words, or a sticker. */
 export function Piece({ post, status }: { post: Post; status?: string }) {
 	const t = useTranslations("board");
 	const locale = useLocale();
@@ -133,11 +151,16 @@ export function Piece({ post, status }: { post: Post; status?: string }) {
 
 	return (
 		<figure
-			className={isNote ? "cv-slip" : "cv-sticker-piece"}
+			className={isNote ? "cv-slip cv-sticky" : "cv-sticker-piece"}
+			data-paper={isNote ? Math.abs(post.id * 5) % PAPERS : undefined}
+			data-size={isNote ? sizeOf(post.text) : undefined}
 			style={{ rotate: `${turnOf(post.id, isNote ? 1.5 : 4)}deg` }}
 		>
 			{isNote ? (
-				<blockquote>{post.text}</blockquote>
+				<>
+					<span className="cv-sticky-paper" aria-hidden="true" />
+					<blockquote>{post.text}</blockquote>
+				</>
 			) : (
 				<Sticker post={post} label={t("stickerBy", { name })} />
 			)}

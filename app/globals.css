@@ -1886,12 +1886,14 @@ html[lang|="ja"] .cv-body {
 /* The margin is written by hand. Hangul and the number stay in the sans. */
 :is(.cv-note, .cv-paper-facts, .cv-margin-text) {
 	--cv-hand:
-		var(--font-wakaisho), var(--font-ibm-plex-sans), var(--font-frex-sans-gb),
+		var(--font-margin-hand), var(--font-ibm-plex-sans), var(--font-frex-sans-gb),
 		var(--font-ibm-plex-sans-jp), sans-serif;
 }
 
 html[lang] .cv-note.cv-note {
 	font-family: var(--cv-hand);
+	/* A bracket at the start of a line stands at the edge. */
+	text-spacing-trim: trim-start;
 }
 
 html[lang] .cv-note .cv-note-number {
@@ -2858,12 +2860,13 @@ html[lang] .cv-note .cv-note-number {
 
 /* On a first visit in another language: the same slip, laid on the page. */
 .cv-language-hint {
-	--tip-from: 0 0.75rem;
+	/* At the top, where no hand covers it on a phone. */
+	--tip-from: 0 -0.75rem;
 	--tip-turn: -1.2deg;
 	position: fixed;
 	z-index: 60;
 	right: max(1rem, env(safe-area-inset-right));
-	bottom: max(1rem, env(safe-area-inset-bottom));
+	top: max(1rem, env(safe-area-inset-top));
 	max-width: calc(100vw - 2rem);
 	border-radius: 0.875rem;
 	padding: 0.75rem 0.875rem 0.625rem;

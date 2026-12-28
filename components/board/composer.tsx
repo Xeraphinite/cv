@@ -166,7 +166,8 @@ export function Composer({
 				))}
 			</div>
 			{isNote ? (
-				<div className="cv-board-paper">
+				<div className="cv-board-paper cv-sticky">
+					<span className="cv-sticky-paper" aria-hidden="true" />
 					<textarea
 						lang={locale}
 						aria-label={t("note")}

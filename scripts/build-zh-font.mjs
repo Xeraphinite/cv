@@ -16,13 +16,13 @@ const kingHwa = {
 	sha256: "35d92af5ac4e9485e8e7749098e67211da5885d2697d95aea979fe4acd19ee2a",
 	file: "node_modules/.cache/kinghwa/KingHwaOldSong.ttf",
 };
-const wakaisho = {
-	url: "https://github.com/BridgeRiver/BRWakaishotai/releases/download/v1.0/BRWakaisho-Medium.ttf",
-	sha256: "41307dfd62ea7b68f6c63d846134ba6926ccfb4b00034e4b3d9cac8e99ea431b",
-	file: "node_modules/.cache/wakaisho/BRWakaisho-Medium.ttf",
+const yozai = {
+	url: "https://github.com/lxgw/yozai-font/releases/download/v0.868/Yozai-Medium.ttf",
+	sha256: "05f50f252b45197d0d6148a4abc3e37c7cd4cfdf03c955b57c25d53d924f835f",
+	file: "node_modules/.cache/yozai/Yozai-Medium.ttf",
 };
-const hand = "app/fonts/BRWakaisho.woff2";
-const handList = "app/fonts/BRWakaisho.txt";
+const hand = "app/fonts/MarginHand.woff2";
+const handList = "app/fonts/MarginHand.txt";
 const font = "app/fonts/KingHwaOldSong.woff2";
 const list = "app/fonts/KingHwaOldSong.txt";
 
@@ -123,30 +123,31 @@ if (process.argv.includes("--check")) {
 		process.exitCode = 1;
 	}
 	if (!process.exitCode)
-		console.log("Frex Sans GB and BR Wakaisho subsets are current.");
+		console.log("Frex Sans GB and the hand of the margin are current.");
 	process.exit(process.exitCode ?? 0);
 }
 
-function subset(input, output, characters, ...options) {
-	const command = process.env.PYFTSUBSET || "uvx";
-	const args = process.env.PYFTSUBSET
-		? []
-		: ["--from", "fonttools[woff]==4.60.1", "pyftsubset"];
+/** Runs a program of FontTools: the one on this computer, or uvx fetches it. */
+function run(program, args) {
+	const local = process.env[program.toUpperCase()];
 	const { status, error } = spawnSync(
-		command,
-		[
-			...args,
-			input,
-			`--text=${characters}`,
-			"--flavor=woff2",
-			"--layout-features=*",
-			...options,
-			`--output-file=${output}`,
-		],
+		local || "uvx",
+		local ? args : ["--from", "fonttools[woff]==4.60.1", program, ...args],
 		{ stdio: "inherit" },
 	);
 	if (error) throw error;
 	if (status !== 0) process.exit(status ?? 1);
+}
+
+function subset(input, output, characters, ...options) {
+	run("pyftsubset", [
+		input,
+		`--text=${characters}`,
+		"--flavor=woff2",
+		"--layout-features=*",
+		...options,
+		`--output-file=${output}`,
+	]);
 }
 
 async function original({ url, sha256, file }) {
@@ -163,7 +164,12 @@ async function original({ url, sha256, file }) {
 }
 
 const handText = [...notes].sort().join("");
-subset(await original(wakaisho), hand, handText, "--name-IDs=*");
+run("python", [
+	"scripts/cut-margin-hand.py",
+	await original(yozai),
+	hand,
+	handText,
+]);
 writeFileSync(handList, [handText, checksum(hand), ""].join("\n"));
 console.log(`Wrote ${hand} with ${notes.size} characters.`);
 

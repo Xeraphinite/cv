@@ -80,14 +80,14 @@ export const kingHwaOldSong = localFont({
 	variable: "--font-kinghwa-old-song",
 });
 
-// The hand of the margin in all three languages. The file holds only the
-// characters of the notes, so nothing else may use it.
-export const wakaisho = localFont({
-	src: "./fonts/BRWakaisho.woff2",
+// The hand of the margin in all three languages, cut from Yozai Medium. The file
+// holds only the characters of the notes, so nothing else may use it.
+export const marginHand = localFont({
+	src: "./fonts/MarginHand.woff2",
 	adjustFontFallback: false,
 	display: "swap",
 	preload: false,
-	variable: "--font-wakaisho",
+	variable: "--font-margin-hand",
 });
 
 // Google serves these in slices, so a page only downloads what it shows.
@@ -110,5 +110,5 @@ export const fontVariables = [
 	ibmPlexSansJp.variable,
 	frexSansGb.variable,
 	kingHwaOldSong.variable,
-	wakaisho.variable,
+	marginHand.variable,
 ].join(" ");
