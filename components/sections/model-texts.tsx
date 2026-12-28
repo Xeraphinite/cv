@@ -13,6 +13,7 @@ import {
 	useMemo,
 	useRef,
 	useState,
+	useSyncExternalStore,
 } from "react";
 import { DotModel, isSceneName } from "@/components/ui/dot-model";
 import { Icon, type IconifyIcon } from "@/components/ui/icon";
@@ -31,6 +32,35 @@ import { SkillItemBadge, type SkillItemBadgeData } from "./skill-item-badge";
 const TAP_DURATION_MS = 2600;
 /** Long enough to move on to the next name without a detour. */
 const REST_DELAY_MS = 450;
+
+/**
+ * Where a model stands on a phone, so that a long column of texts has a rhythm.
+ * Without a place it stands on the right. The places are in globals.css.
+ */
+const PLACES: Record<string, "left" | "wide" | "low" | "large" | "row"> = {
+	laptop: "left",
+	gpu: "wide",
+	page: "left",
+	arcade: "row",
+	blocks: "low",
+	television: "left",
+	joystick: "large",
+};
+/** The neighbours of a model in a row. A name takes the place in the middle. */
+const ROWS: Record<string, [string, string]> = { arcade: ["popn", "decks"] };
+
+const PHONE = "(max-width: 639px)";
+const watchPhone = (notify: () => void) => {
+	const query = window.matchMedia(PHONE);
+	query.addEventListener("change", notify);
+	return () => query.removeEventListener("change", notify);
+};
+const useIsPhone = () =>
+	useSyncExternalStore(
+		watchPhone,
+		() => window.matchMedia(PHONE).matches,
+		() => false,
+	);
 
 interface Stage {
 	/** Puts the scenes of a name on the stage, or plays what is there. */
@@ -206,6 +236,8 @@ function ModelText({ model, text }: { model: string; text: string }) {
 	const [shown, setShown] = useState(() => model.split(" "));
 	const [playing, setPlaying] = useState(false);
 	const timeout = useRef<number | undefined>(undefined);
+	const row = ROWS[model];
+	const isRow = useIsPhone() && row !== undefined;
 	useEffect(() => () => window.clearTimeout(timeout.current), []);
 
 	const stage = useMemo<Stage>(
@@ -226,15 +258,24 @@ function ModelText({ model, text }: { model: string; text: string }) {
 		[model],
 	);
 
+	// Two names at once take the outer places of a row.
+	const [left, right] = row ?? [];
+	const places = !isRow
+		? shown
+		: shown.length > 1
+			? [shown[0], model, shown[1]]
+			: [left, shown[0], right];
+	const isStill = (scene: string) => isRow && !shown.includes(scene);
+
 	return (
-		<article>
+		<article data-place={PLACES[model]}>
 			<div className="cv-model-stage">
-				{shown.filter(isSceneName).map((scene, index) => (
+				{places.filter(isSceneName).map((scene, index) => (
 					<DotModel
 						// biome-ignore lint/suspicious/noArrayIndexKey: the place on the stage stays while its scene dissolves.
 						key={index}
 						scene={scene}
-						playing={playing}
+						playing={playing && !isStill(scene)}
 					/>
 				))}
 			</div>

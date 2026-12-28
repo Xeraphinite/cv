@@ -23,7 +23,7 @@
 - Personal names written in Chinese characters should render in a locale-appropriate serif stack; on the English hero, the secondary Chinese name under the English name should use Chinese serif styling instead of English sans.
 - Do not use one language's serif as a fallback for another. Characters differ between Chinese and Japanese.
 - Use `Maple Mono` for code-like text.
-- Keep section titles at `text-2xl` in every language.
+- Keep section titles at `text-2xl` in every language. Below 1024px a title stays at the top while its section is read, and the next one pushes it away. Its ground is `--cv-page`, the colour of the paper texture, so change both together.
 - Set running text with `cv-text`: 18px on phones and 16px from `sm` upward (`--cv-text` in `app/globals.css`). Keep `text-sm` as the minimum size.
 - In rendered Markdown, keep clear paragraph-to-paragraph spacing.
 - Keep prose and inline Markdown links in normal text flow. For trailing icons, wrap the SVG in an ordinary inline `span.cv-inline-icon`. Inline padding reserves its width, and absolute positioning keeps it out of line breaking. Inside the span, a word joiner with `white-space: nowrap` holds the icon to the last word. Either of them alone lets the icon go to the next line by itself in Chromium.
@@ -40,6 +40,7 @@
 - What can be pressed is set in the sans of the language, and what is only read is set in the serif. This includes the whole left column: the place, the contacts, the CV, the PDF and the way back.
 - `body` sets `text-wrap: pretty`, so every paragraph avoids a lonely last word. Short centred titles use `balance`. Do not justify English text: without reliable hyphenation it opens wide gaps between words.
 - What opens on hover opens with a tap on a touch screen. A tap on a trigger with a hover card opens the card and never follows the link. A tap on the card follows it, so give `HoverCardContent` the `link`. A keyboard or screen reader press still follows the link directly. Every link that leaves the page behaves so. One without a preview gets a `TapCard` (`components/ui/tap-card.tsx`), which a mouse never opens: `LinkPreview` adds it to links in texts, and `NotedLink` to a page of this site that has a tooltip. The contents, the languages and the way back to the home page lead on at once. Decide by `pointerType`, not by `(hover: none)`, because some phones claim to hover.
+- After a tap the card stands above the name, so that it leaves the next names free. A tap near the edge of a card, where another name shows, is for that name, and a card takes no taps for 350ms after it opens (`nameBeside` in `components/ui/hover-card.tsx`). Without this, the card of one name lies on the next name and leads away from the page.
 - A text that is longer than a card opens in a sheet from below on a touch screen (`components/ui/paper-sheet.tsx`, for the abstracts). The sheet scrolls by itself, fades at the end and says so while there is more to read. Do not put a scrolling text into a hover card on a phone.
 - Hover card and tooltip panels should use theme-aware popover surfaces.
 - Tooltip copy should add context beyond visible labels; avoid repeating button/link text.

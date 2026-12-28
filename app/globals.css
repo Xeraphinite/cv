@@ -6,6 +6,7 @@
 
 @layer base {
 	:root {
+		--cv-page: 0 0% 96.7%;
 		--background: 0 0% 99%;
 		--foreground: 0 0% 11%;
 		--card: 0 0% 95%;
@@ -61,6 +62,8 @@
 	}
 
 	.dark {
+		/* What the paper texture amounts to, for a ground that covers text. */
+		--cv-page: 30 6% 12.9%;
 		--background: 0 0% 10%;
 		--foreground: 0 0% 82%;
 		--card: 0 0% 10%;
@@ -918,6 +921,32 @@ html[lang|="ja"] .cv-section-title {
 	content: none;
 }
 
+/* In one column the title stays at the top while its section is read, and the
+   next title pushes it away. Its ground is the paper, soft at the lower edge. */
+@media (max-width: 1023px) {
+	html {
+		scroll-padding-top: 4rem;
+	}
+
+	.cv-sections-stack > section > .cv-section-title {
+		position: sticky;
+		top: 0;
+		z-index: 30;
+		margin-block: -0.625rem 0.375rem;
+		padding-block: 0.625rem;
+	}
+
+	.cv-sections-stack > section > .cv-section-title::before {
+		position: absolute;
+		inset: 0 -1.25rem -0.75rem;
+		z-index: -1;
+		background: hsl(var(--cv-page));
+		mask-image: linear-gradient(#000 calc(100% - 1.25rem), transparent);
+		pointer-events: none;
+		content: "";
+	}
+}
+
 /* A title's sign: Phosphor Duotone, with one part that moves on hover or tap. */
 .cv-title-icon {
 	display: inline-block;
@@ -1435,6 +1464,14 @@ html[lang|="ja"] .cv-body {
 	margin: -0.25rem -0.25rem 0 0.75rem;
 }
 
+/* On a phone the pictures of a list stand on the right and the left in turn. */
+@media (max-width: 639px) {
+	.cv-paper:nth-child(even) .cv-model--paper {
+		float: left;
+		margin: -0.25rem 0.75rem 0 -0.25rem;
+	}
+}
+
 @media (min-width: 640px) {
 	.cv-model--paper {
 		float: none;
@@ -1495,6 +1532,48 @@ html[lang|="ja"] .cv-body {
 		--spare: 2rem;
 		flex: 0 1 12rem;
 		height: 8.75rem;
+	}
+}
+
+/* On a phone the models change places, so that the column is not one long
+   strip of pictures on the right. `PLACES` in model-texts.tsx deals them out. */
+@media (max-width: 639px) {
+	[data-place="left"] > .cv-model-stage {
+		float: left;
+		margin: -0.25rem 0.5rem 0 -0.25rem;
+	}
+
+	:is([data-place="wide"], [data-place="row"]) > .cv-model-stage {
+		float: none;
+		width: auto;
+		margin: 0 0 0.5rem;
+	}
+
+	[data-place="wide"] .cv-model {
+		height: 11.5rem;
+	}
+
+	[data-place="row"] .cv-model {
+		height: 7.5rem;
+	}
+
+	[data-place="large"] > .cv-model-stage {
+		width: 9.5rem;
+	}
+
+	[data-place="large"] .cv-model {
+		height: 8.25rem;
+	}
+
+	/* The text begins above the model and closes around it. */
+	[data-place="low"]::before {
+		float: right;
+		height: 2lh;
+		content: "";
+	}
+
+	[data-place="low"] > .cv-model-stage {
+		clear: right;
 	}
 }
 
@@ -1957,6 +2036,11 @@ html[lang] .cv-note .cv-note-number {
 		0 4px 8px rgb(0 0 0 / 4%),
 		0 8px 30px rgb(0 0 0 / 12%);
 	user-select: none;
+}
+
+/* A card on its way out takes no taps. */
+:is(.cv-tip, .cv-hover-card)[data-state="closed"] {
+	pointer-events: none;
 }
 
 /* An abstract needs a longer line. */
@@ -2504,8 +2588,8 @@ html[lang] .cv-note .cv-note-number {
 	);
 	color: hsl(var(--foreground) / 0.8);
 	font-family:
-		var(--font-wakaisho), var(--font-wakaisho-tips),
-		var(--font-ibm-plex-sans), sans-serif;
+		var(--font-wakaisho), var(--font-wakaisho-tips), var(--font-ibm-plex-sans),
+		sans-serif;
 	font-size: 0.9375rem;
 	line-height: 1.25rem;
 	opacity: 0;
@@ -2836,6 +2920,12 @@ html[lang] .cv-note .cv-note-number {
 	padding: 0.625rem 0.875rem;
 }
 
+/* The edge of the card leads on as well. */
+.cv-tip-card > .cv-card-link {
+	margin: -0.625rem -0.875rem;
+	padding: 0.625rem 0.875rem;
+}
+
 .cv-tip-link {
 	display: flex;
 	align-items: center;
@@ -2847,6 +2937,8 @@ html[lang] .cv-note .cv-note-number {
 
 /* An album or a film, shared like a song: the cover on a blur of its colours. */
 .cv-hover-card.cv-media-card {
+	/* Without room for the cover on one side, the card goes to the other. */
+	max-height: none;
 	background: #1c1b1a;
 	color: #fff;
 }
@@ -2875,10 +2967,11 @@ html[lang] .cv-note .cv-note-number {
 	width: auto;
 	max-width: 100%;
 	height: auto;
-	max-height: min(
-		15.5rem,
+	max-height: clamp(
+		12rem,
 		var(--radix-hover-card-content-available-height) -
-		8rem
+		8rem,
+		15.5rem
 	);
 	margin-bottom: 0.875rem;
 	border-radius: 0.5rem;

@@ -36,7 +36,7 @@
 - Keep every scene in the same style: a few plain solids, one light, a one-dot outline and no small text. For game characters and logos, see [Trivia](#trivia).
 
 ## Texts With Models
-- On phones the model floats at the right and the text runs around it.
+- On phones the text runs around the model, and the models change places so that the column has a rhythm: right, left, wide above the text, low in the text, large, or three in a row. `PLACES` and `ROWS` in `model-texts.tsx` deal them out, and `globals.css` holds the places. No two neighbours stand alike. A name tapped in a row takes the place in the middle, and two names at once take the outer places. The papers alternate right and left.
 - Skills and Trivia share `components/sections/model-texts.tsx`. A text stands under one general model, which belongs to no name in it: an arcade cabinet, a small television, a joystick (`general.ts`). Each name in it has a small sign, and pointing at it, focusing it or tapping it puts its own model on the stage. Leaving the name brings the general model back.
 - Write a name in Trivia as `<Toy show="scene">name</Toy>`. Two scenes with a space between them stand side by side. The sign comes from `signs` in `scripts/build-icons.mjs` by the name of the first scene. `show="mark:粤"` uses a character as both sign and model.
 - Write a skill as `<Skill name="Docker" />`. It keeps its link and note. A tool that is not in the skill list needs a `url`, and a `note` for its card. The card opens below the name, because the model stands above it.
@@ -81,7 +81,7 @@
 
 ## CV Page
 - `/cv` (`app/(cv)/[locale]/[page]/page.tsx`, `full-cv.tsx`) is called CV in every language. `/full`, its address until December 2026, redirects to it. It lists every record as plain text: education, publications, experience, awards, patents, copyrights and skills. Nothing is folded there, and it says all that the PDF says. The PDF is in its left column (`pdf-link.tsx`), and not on the home page.
-- The 🥺 end mark closes the right column (`pleading-mark.tsx`). Beside the sidebar it stands at the right edge like a signature, 30px high, after 完, おわり or fin. The words are 1-bit pictures of ChillHuoKai (OFL) as tall as the face (`public/images/end-*.png`), so no font is loaded for them. It shows ink dots at rest and its colours on hover, with a note below that says "back to top", and pressing it goes there. In one column it is a ball (`lib/dot-model/plea.ts`), halfway between the last text and the footer. Pressed, it rolls off first and the page follows. Wide screens load no code for it.
+- The 🥺 end mark closes the right column (`pleading-mark.tsx`). Beside the sidebar it stands at the right edge like a signature, 30px high, after 完, おわり or fin. The words are 1-bit pictures of ChillHuoKai (OFL) as tall as the face (`public/images/end-*.png`), so no font is loaded for them. It shows ink dots at rest and its colours on hover, with a note below that says "back to top", and pressing it goes there. In one column it is a ball (`lib/dot-model/plea.ts`), halfway between the last text and the footer. Pressed, it rolls off first and the page follows. Wide screens load no code for it. It is a button, which Safari's Reader leaves out, so the component also writes the end in letters for the Reader.
 - Emoji in the texts print in one ink. Add new ones to `lib/emoji.ts` from Fluent Emoji High Contrast.
 
 ## Hero, Shell, TOC

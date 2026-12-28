@@ -18,6 +18,47 @@ interface CardState {
 const CardContext = React.createContext<CardState | null>(null);
 
 /**
+ * What pressed the page last. A phone sends the click of a near miss to the
+ * closest link, but not the press, so a link cannot learn this by itself.
+ */
+const press = { count: 0, byTouch: false };
+if (typeof window !== "undefined") {
+	window.addEventListener(
+		"pointerdown",
+		(event) => {
+			press.count++;
+			press.byTouch = event.pointerType === "touch";
+		},
+		{ capture: true, passive: true },
+	);
+}
+
+/** How far a finger may land inside a card and still mean the name beside it. */
+const REACH = 16;
+/** A tap this soon after a card appears was meant for the text below it. */
+const SETTLE_MS = 350;
+const NAMES = 'a, button, [role="button"]';
+
+/** The name that a tap on a card was meant for, if it was not the card. */
+function nameBeside(card: Element, x: number, y: number, isNew: boolean) {
+	const { top, bottom, left, right } = card.getBoundingClientRect();
+	const outside = [
+		[y - top, x, top - 1],
+		[bottom - y, x, bottom + 1],
+		[x - left, left - 1, y],
+		[right - x, right + 1, y],
+	].flatMap(([depth, px, py]) =>
+		depth < REACH ? [document.elementFromPoint(px, py)] : [],
+	);
+	const below = isNew ? document.elementsFromPoint(x, y) : [];
+	return [...outside, ...below]
+		.map((element) => element?.closest<HTMLElement>(NAMES))
+		.find(
+			(name) => name && !card.contains(name) && name.dataset.state !== "open",
+		);
+}
+
+/**
  * A card that opens on hover, on keyboard focus and with a tap. A finger cannot
  * hover, so its first tap on a link opens the card, and the card then leads on.
  */
@@ -62,7 +103,7 @@ const HoverCardTrigger = React.forwardRef<
 	React.ComponentPropsWithoutRef<typeof HoverCardPrimitive.Trigger>
 >((props, ref) => {
 	const card = React.useContext(CardContext);
-	const press = React.useRef({ byTouch: false, wasOpen: false });
+	const pressed = React.useRef({ count: 0, wasOpen: false });
 
 	return (
 		<HoverCardPrimitive.Trigger
@@ -74,27 +115,31 @@ const HoverCardTrigger = React.forwardRef<
 			}}
 			onPointerDown={(event) => {
 				props.onPointerDown?.(event);
-				const byTouch = event.pointerType === "touch";
-				press.current = { byTouch, wasOpen: Boolean(card?.open) };
-				card?.setByTouch(byTouch);
+				pressed.current = {
+					count: press.count,
+					wasOpen: Boolean(card?.open),
+				};
+				card?.setByTouch(event.pointerType === "touch");
 			}}
 			onFocus={(event) => {
 				props.onFocus?.(event);
 				// A tap also focuses the link. Only the click that follows may open the
 				// card, and a tooltip on the same link stays closed.
-				if (
-					press.current.byTouch &&
-					!event.currentTarget.matches(":focus-visible")
-				)
+				if (press.byTouch && !event.currentTarget.matches(":focus-visible"))
 					event.preventDefault();
 			}}
 			onClick={(event) => {
 				props.onClick?.(event);
 				// Keyboards and screen readers click without a pointer and follow the link.
-				if (!press.current.byTouch || event.detail === 0) return;
+				if (!press.byTouch || event.detail === 0) return;
 				event.preventDefault();
-				if (card?.onTap) card.onTap();
-				else card?.setOpen(!press.current.wasOpen);
+				if (card?.onTap) {
+					card.onTap();
+					return;
+				}
+				const { count, wasOpen } = pressed.current;
+				card?.setByTouch(true);
+				card?.setOpen(count === press.count ? !wasOpen : !card.open);
 			}}
 		/>
 	);
@@ -115,10 +160,40 @@ const HoverCardContent = React.forwardRef<
 	}
 >(
 	(
-		{ align = "center", children, className, link, sideOffset = 4, ...props },
+		{
+			align = "center",
+			children,
+			className,
+			link,
+			side,
+			sideOffset = 4,
+			...props
+		},
 		ref,
 	) => {
 		const card = React.useContext(CardContext);
+		const openedAt = React.useRef(0);
+		const isOpen = card?.open;
+		React.useEffect(() => {
+			if (isOpen) openedAt.current = performance.now();
+		}, [isOpen]);
+		// Above the name, the card leaves the next names free for the finger.
+		const place = link && card?.byTouch && side === "bottom" ? "top" : side;
+
+		const passOn = (event: React.MouseEvent) => {
+			if (!link || !card?.byTouch || event.detail === 0) return;
+			const isNew = performance.now() - openedAt.current < SETTLE_MS;
+			const { clientX, clientY, currentTarget } = event;
+			const name = nameBeside(currentTarget, clientX, clientY, isNew);
+			if (!name && !isNew) return;
+			event.preventDefault();
+			event.stopPropagation();
+			if (!name) return;
+			card.setOpen(false);
+			name.dispatchEvent(
+				new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 }),
+			);
+		};
 		// A page of this site opens without loading everything again.
 		const Anchor = link?.href.startsWith("/") && !link.download ? Link : "a";
 
@@ -127,12 +202,14 @@ const HoverCardContent = React.forwardRef<
 				<HoverCardPrimitive.Content
 					ref={ref}
 					align={align}
+					side={place}
 					sideOffset={sideOffset}
 					className={cn(
 						"data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-[70] w-64 origin-[--radix-hover-card-content-transform-origin] rounded-2xl bg-popover p-4 text-popover-foreground shadow-md outline-none data-[state=closed]:animate-out data-[state=open]:animate-in",
 						className,
 					)}
 					{...props}
+					onClickCapture={passOn}
 				>
 					{link && card?.byTouch ? (
 						<Anchor
