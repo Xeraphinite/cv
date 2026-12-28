@@ -88,18 +88,18 @@ export function EducationSection({ data, config }: EducationSectionProps) {
 						>
 							<div
 								className={cn(
-									"grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1.5 md:gap-y-1",
+									"cv-entry grid items-start gap-x-4 gap-y-1.5 sm:grid-cols-[minmax(0,1fr)_auto] md:gap-y-1",
 									KEPT_IN_READER,
 								)}
 							>
-								<p className="cv-meta cv-meta-strong cv-locale-sans order-2 justify-self-end text-right text-foreground/80 leading-tight">
-									<span className="block whitespace-nowrap">
+								<p className="cv-meta cv-meta-strong cv-locale-sans order-2 text-foreground/80 leading-tight sm:justify-self-end sm:text-right">
+									<span className="whitespace-nowrap sm:block">
 										{renderYearMonthWithSup(education.startDate)}
 										<span className="mx-1">-</span>
 										{renderYearMonthWithSup(endDateParts.main)}
 									</span>
 									{endDateParts.expected ? (
-										<span className="cv-date-note block whitespace-nowrap">
+										<span className="cv-date-note whitespace-nowrap sm:block">
 											{endDateParts.expected}
 										</span>
 									) : null}

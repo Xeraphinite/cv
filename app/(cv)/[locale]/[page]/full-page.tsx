@@ -48,7 +48,17 @@ export async function FullPage({ locale }: { locale: Locale }) {
 			action={
 				<PdfLink name={hero.name} locale={locale} lastUpdated={lastUpdated} />
 			}
-			contents={fullSectionsOf(data).map((id) => ({ id, title: tSection(id) }))}
+			contents={fullSectionsOf(data).map((id) => ({
+				id,
+				title: tSection(id),
+				items:
+					id === "experience"
+						? data.experience.map(({ position }, index) => ({
+								id: `${id}-${index + 1}`,
+								title: position,
+							}))
+						: undefined,
+			}))}
 			back={t("back")}
 		>
 			<CVMarkdown data={data} locale={locale} full>

@@ -165,6 +165,15 @@ export type SectionIcon = keyof typeof icons;
 /** Longer than any of the motions, so that leaving never cuts one off. */
 const PLAY_MS = 900;
 
+/** The sign of a section, for its title and for the contents. */
+export function TitleIcon({ icon }: { icon: SectionIcon }) {
+	return (
+		<svg className="cv-title-icon" viewBox="0 0 256 256" aria-hidden="true">
+			{icons[icon]}
+		</svg>
+	);
+}
+
 /** A section heading. Its icon moves once on hover or tap. */
 export function SectionTitle({
 	icon,
@@ -191,9 +200,7 @@ export function SectionTitle({
 			onPointerEnter={(event) => event.pointerType === "mouse" && play()}
 			onPointerDown={(event) => event.pointerType !== "mouse" && play()}
 		>
-			<svg className="cv-title-icon" viewBox="0 0 256 256" aria-hidden="true">
-				{icons[icon]}
-			</svg>
+			<TitleIcon icon={icon} />
 			{children}
 		</h2>
 	);

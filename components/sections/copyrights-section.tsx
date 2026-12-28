@@ -95,8 +95,8 @@ export function CopyrightsSection({
 						key={`${copyright.title}-${copyright.year}-${index}`}
 						className="cv-paper cv-body text-foreground leading-relaxed"
 					>
-						<header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5">
-							<span className="cv-meta cv-meta-strong cv-locale-sans order-2 justify-self-end whitespace-nowrap text-right text-foreground/80 leading-tight">
+						<header className="flow-root items-start gap-x-3 gap-y-1.5 sm:grid sm:grid-cols-[minmax(0,1fr)_auto]">
+							<span className="cv-meta cv-meta-strong cv-locale-sans order-2 float-right ml-4 whitespace-nowrap text-right text-foreground/80 leading-tight sm:float-none sm:ml-0 sm:justify-self-end">
 								{renderYearMonthWithSup(copyright.year)}
 							</span>
 							<hgroup className="order-1 min-w-0 [&>*:not(:last-child)]:mb-0.5">

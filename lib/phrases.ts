@@ -30,7 +30,8 @@ const PUNCTUATION = /[\p{P}\p{S}\s]/gu;
 
 /** One character that belongs to the word before it, or to the one after it. */
 const LEANS_BACK = new Set("的了地得着过们吗呢吧啊里上中内外后前时者等区式");
-const COUNTERS = "年月日号本篇个名点位次届章节页人歳回件つ";
+const COUNTERS =
+	"年月日号本篇个名点位次届章节页人歳回件つ万倍秒分张条项份种台组层步";
 
 type Language = "zh" | "zh-hant" | "ja";
 
@@ -211,7 +212,7 @@ export function tieSpaces(text: string, locale: string, isEnd = false) {
 	let tied = text
 		// A number stays with what it counts or names.
 		.replace(new RegExp(`(\\d) (?=[${COUNTERS}])`, "gu"), `$1${NBSP}`)
-		.replace(/([前后约近共第超上位]) (?=\d)/gu, `$1${NBSP}`)
+		.replace(/([前后约近共第超上位率占仅快]) (?=\d)/gu, `$1${NBSP}`)
 		.replace(/(\p{Lu}\S*) (?=\d+(?:[^\d\p{L}]|$))/gu, `$1${NBSP}`)
 		.replace(/\b(Dr|Prof|Fig|No|Vol|pp|vs)\. /g, `$1.${NBSP}`);
 	if (!languageOf(locale)) {

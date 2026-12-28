@@ -31,7 +31,9 @@
 - Expose the same combined source as Markdown at `/about.md` and its localized routes.
 - The CV (`/cv`) and About This Website (`/about`) share `components/layout/secondary-page.tsx`. It has the columns of the home page: a sticky sidebar, then the text, then the margin. The sidebar holds the way back at the top, a figure, at most one action and the footer. It shows no title, no description and no languages: the title is for screen readers, and the language is changed in the preferences. Build any further page on it.
 - The figure of the CV is the handwritten name. The figure of About is the keycap of the site icon (`lib/dot-model/keycap.ts`).
-- The contents are short lines at the right edge of the window, one for each section, and the names appear on hover, focus or tap (`page-contents.tsx`). In one column they are a line of links under the figure.
+- The contents are short lines, one for each section (`page-contents.tsx`). Beside the text they stand at the right edge of the window, and the names appear on hover, focus or tap. In one column they stand upright at the end of the title that stays at the top, like a running head: what has been read is dark, and the line of the current section is tall. A tap lets the names down below the title. Before the first scroll the word for contents stands beside the lines. Do not put a list of links at the start of the page.
+- Give a long section `items` in `contents`, such as the projects and the parts of a statement. Only a phone lists them.
+- A link to a section ends with its title at the top (`scroll-margin-top` in `globals.css`), so that the title and the lines agree.
 - Each `###` of a statement becomes a row: its title in the label column, its text beside it (`cv-rows`). The last `###` of a section holds the dates and goes to the margin.
 - The statements speak in the owner's first person, in short plain sentences, and say only what is true of the site today. Change them together with anything that stores, sends or loads something: cookies (none), browser storage, analytics, fonts, maps, profile pictures.
 

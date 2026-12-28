@@ -62,8 +62,8 @@ export function AwardsSection({ data }: AwardsSectionProps) {
 						key={`${award.name}-${award.institute}-${index}`}
 						className="cv-card transition-all duration-300"
 					>
-						<header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1.5 md:gap-y-1">
-							<p className="cv-meta cv-meta-strong cv-locale-sans order-2 justify-self-end text-right text-foreground/80 leading-tight">
+						<header className="flow-root items-start gap-x-4 gap-y-1.5 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] md:gap-y-1">
+							<p className="cv-meta cv-meta-strong cv-locale-sans order-2 float-right ml-4 text-right text-foreground/80 leading-tight sm:float-none sm:ml-0 sm:justify-self-end">
 								{renderAwardDate(award.date)}
 							</p>
 							<hgroup className="order-1 min-w-0 [&>*:not(:last-child)]:mb-1.5 md:[&>*:not(:last-child)]:mb-1">

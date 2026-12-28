@@ -119,7 +119,7 @@
 - For the hero location hover map, keep the card within the sidebar footprint and show the map as the sole preview. Mark the lab building with one centered pin whose tip sits on the building, labeled with `content.lab` from `messages/*`. Do not repeat the city or region. Keep the marker high-contrast, keep wheel zoom enabled, and hide attribution text.
 - Build TOC items from rendered `main section[id]` headings instead of hardcoding them.
 - TOC trigger should show text and chevron only.
-- Do not render a sticky/mobile TOC header in locale layouts.
+- Do not render a sticky/mobile TOC header on the home page. The long pages have their [contents](footer-pages-integrations.md) at the end of the title.
 - Keep mobile locale/theme controls in `CVFooter`; do not maintain parallel `CVControls` or TOC-header control UIs.
 
 ## Safari's Reader

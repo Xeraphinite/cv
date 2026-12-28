@@ -928,6 +928,11 @@ html[lang|="ja"] .cv-section-title {
 		scroll-padding-top: 4rem;
 	}
 
+	/* A link to a section ends with its title at the top. */
+	.cv-sections-stack > section {
+		scroll-margin-top: -4rem;
+	}
+
 	.cv-sections-stack > section > .cv-section-title {
 		position: sticky;
 		top: 0;
@@ -1345,6 +1350,10 @@ html[lang|="ja"] .cv-body {
 }
 
 /* The empty half of a full-width bracket hangs over the edge. */
+.cv-date-note:lang(en) {
+	margin-inline-start: 0.375rem;
+}
+
 .cv-date-note:is(:lang(zh), :lang(ja)) {
 	margin-inline-end: -0.5em;
 }
@@ -1355,13 +1364,6 @@ html[lang|="ja"] .cv-body {
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 1.25rem;
-}
-
-/* In one column the contents run on like a line of text. */
-.cv-aside-list {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.375rem 1.25rem;
 }
 
 @media (min-width: 1024px) {
@@ -1416,6 +1418,13 @@ html[lang|="ja"] .cv-body {
 
 #experience .cv-rows {
 	row-gap: 0.5rem;
+}
+
+/* Four lines and more to a school on a phone, so they need the air too. */
+@media (max-width: 639px) {
+	#education .cv-items-stack {
+		row-gap: 1.75rem;
+	}
 }
 
 .cv-paper > .cv-rows {
@@ -3037,11 +3046,111 @@ html[lang] .cv-note .cv-note-number {
 }
 
 /* The contents of a long page, as short lines at the edge of the window. */
-.cv-toc {
-	display: none;
+@media (max-width: 1023px) {
+	/* First on the line of the way back, then at the end of the title that stays
+	   at the top. It takes no room of its own. */
+	.cv-toc {
+		position: sticky;
+		top: 0;
+		z-index: 31;
+		display: flow-root;
+		height: 3.125rem;
+		margin-block: 0.125rem -3.25rem;
+		pointer-events: none;
+	}
+
+	.cv-toc ~ .grid .cv-section-title {
+		padding-inline-end: 2.75rem;
+	}
+
+	.cv-toc > .cv-toc-lines {
+		display: none;
+	}
+}
+
+/* The longest titles still fit on one line beside the lines. */
+@media (max-width: 359px) {
+	.cv-toc ~ .grid .cv-section-title {
+		font-size: 1.375rem;
+	}
+}
+
+.cv-toc-mark {
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+	height: 100%;
+	min-width: 2.75rem;
+	justify-content: flex-end;
+	margin-inline-start: auto;
+	/* It is always in sight, so focus must not scroll the page for it. */
+	scroll-margin-top: -4rem;
+	border-radius: 0.5rem;
+	color: hsl(var(--foreground));
+	font-size: 1rem;
+	font-weight: 500;
+	pointer-events: auto;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.cv-toc-mark:focus-visible {
+	outline: 2px solid hsl(var(--ring));
+}
+
+/* At the start of the page the word says what the lines are for. */
+.cv-toc-word {
+	transition:
+		opacity 160ms ease-out,
+		translate 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.cv-toc[data-reading] .cv-toc-word {
+	opacity: 0;
+	translate: 0.5rem 0;
+}
+
+/* The lines of the wide window, upright. Opened, they lie down like a list. */
+.cv-toc-ticks {
+	display: flex;
+	align-items: flex-end;
+	gap: 3px;
+	height: 1rem;
+	transition: rotate 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.cv-toc-ticks > span {
+	width: 2px;
+	height: 100%;
+	border-radius: 1px;
+	background: hsl(var(--foreground) / 0.3);
+	scale: 1 0.55;
+	transform-origin: bottom;
+	transition:
+		scale 220ms cubic-bezier(0.23, 1, 0.32, 1),
+		background-color 220ms ease-out;
+}
+
+.cv-toc-ticks > [data-read] {
+	background: hsl(var(--foreground) / 0.85);
+}
+
+.cv-toc-ticks > [data-current] {
+	background: hsl(var(--foreground));
+	scale: 1;
+}
+
+.cv-toc[data-open] .cv-toc-ticks {
+	rotate: 90deg;
 }
 
 @media (min-width: 1024px) {
+	.cv-toc-mark,
+	.cv-toc-items,
+	.cv-toc-names .cv-title-icon {
+		display: none;
+	}
+
 	.cv-toc {
 		position: fixed;
 		top: 50%;
@@ -3147,7 +3256,70 @@ html[lang] .cv-note .cv-note-number {
 	scale: 1;
 }
 
+@media (max-width: 1023px) {
+	.cv-toc-names.cv-toc-names {
+		top: 100%;
+		right: 0;
+		align-content: start;
+		width: min(100%, 24rem);
+		max-width: none;
+		max-height: calc(100svh - 7rem);
+		overscroll-behavior: contain;
+		border-radius: 1rem;
+		font-size: 1.0625rem;
+		visibility: hidden;
+		transform-origin: calc(100% - 1.5rem) top;
+		translate: 0 -0.5rem;
+		transition:
+			opacity 140ms ease-out,
+			translate 240ms cubic-bezier(0.23, 1, 0.32, 1),
+			scale 240ms cubic-bezier(0.23, 1, 0.32, 1),
+			visibility 0s 140ms;
+	}
+
+	.cv-toc[data-open] .cv-toc-names {
+		visibility: visible;
+		translate: 0;
+		transition-delay: 0s;
+	}
+
+	.cv-toc-names a {
+		display: flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+
+	.cv-toc-names .cv-title-icon {
+		flex: none;
+		margin-right: 0.625rem;
+	}
+
+	/* The parts of a section start where its name starts. */
+	.cv-toc-items a {
+		min-height: 2.25rem;
+		padding-inline-start: calc(0.75rem + 1.1em + 0.625rem);
+		color: hsl(var(--foreground) / 0.7);
+		font-size: 0.9375rem;
+		line-height: 1.35;
+		text-wrap: balance;
+		word-break: auto-phrase;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
+	.cv-toc-word,
+	.cv-toc-ticks,
+	.cv-toc-ticks > span {
+		transition: none;
+	}
+
+	.cv-toc-names.cv-toc-names {
+		translate: 0;
+		scale: 1;
+	}
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
 	.cv-toc-names {
 		translate: 0 -50%;
 		scale: 1;

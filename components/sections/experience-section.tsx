@@ -54,19 +54,20 @@ export function ExperienceSection({ data }: ExperienceSectionProps) {
 				{data.map((experience, index) => (
 					<article
 						key={`${experience.company}-${experience.position}-${index}`}
+						id={`experience-${index + 1}`}
 						className="cv-card transition-all duration-300"
 					>
 						<div
 							className={cn(
-								"grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-2",
+								"cv-entry grid items-start gap-x-4 gap-y-2 sm:grid-cols-[minmax(0,1fr)_auto]",
 								KEPT_IN_READER,
 							)}
 						>
-							<p className="cv-meta cv-meta-strong cv-locale-sans order-2 col-start-2 row-start-1 justify-self-end whitespace-nowrap text-right text-foreground/80 leading-tight">
+							<p className="cv-meta cv-meta-strong cv-locale-sans order-2 whitespace-nowrap text-foreground/80 leading-tight sm:col-start-2 sm:row-start-1 sm:justify-self-end sm:text-right">
 								{renderYearMonthWithSup(experience.startDate)} -{" "}
 								{renderYearMonthWithSup(experience.endDate || "Present")}
 							</p>
-							<hgroup className="order-1 col-start-1 row-start-1 min-w-0">
+							<hgroup className="order-1 min-w-0 sm:col-start-1 sm:row-start-1">
 								<h3 className="cv-locale-sans cv-subtitle mb-1">
 									{experience.position}
 								</h3>
@@ -83,7 +84,7 @@ export function ExperienceSection({ data }: ExperienceSectionProps) {
 							{experience.summary ? (
 								<MarkdownText
 									content={experience.summary}
-									className="cv-text col-span-2 font-semibold text-foreground [&_a]:font-semibold [&_p]:font-semibold"
+									className="cv-text order-3 font-semibold text-foreground sm:col-span-2 [&_a]:font-semibold [&_p]:font-semibold"
 								/>
 							) : null}
 							{experience.highlights?.length ? (

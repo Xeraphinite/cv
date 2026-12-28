@@ -48,9 +48,13 @@ export async function AboutPage({ locale }: { locale: Locale }) {
 			locale={locale}
 			figure={<DotModel scene="keycap" />}
 			title={(pageCopy[locale] ?? pageCopy.en).title}
-			contents={sections.map(({ title }, index) => ({
+			contents={sections.map(({ title, entries }, index) => ({
 				id: sectionIds[index],
 				title,
+				items: entries.map((entry, part) => ({
+					id: `${sectionIds[index]}-${part + 1}`,
+					title: entry.title,
+				})),
 			}))}
 			back={t("back")}
 		>
@@ -68,8 +72,11 @@ export async function AboutPage({ locale }: { locale: Locale }) {
 						<div className={cn("cv-paper cv-body", KEPT_IN_READER)}>
 							<MarkdownText content={intro} />
 							<div className={cn("cv-rows", KEPT_IN_READER)}>
-								{entries.map((entry) => (
-									<article key={entry.title}>
+								{entries.map((entry, part) => (
+									<article
+										key={entry.title}
+										id={`${sectionIds[index]}-${part + 1}`}
+									>
 										<h3 className="cv-locale-sans">{entry.title}</h3>
 										<MarkdownText content={entry.content} />
 									</article>

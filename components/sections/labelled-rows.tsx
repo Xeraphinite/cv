@@ -11,7 +11,7 @@ export function LabelledRows({
 	const colon = /^(zh|ja|yue)/.test(useLocale()) ? "：" : ": ";
 
 	return (
-		<ul className="cv-rows order-last col-span-2">
+		<ul className="cv-rows order-last sm:col-span-2">
 			{rows.map(({ label, text }) => (
 				<li key={text}>
 					{label ? (
