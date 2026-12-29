@@ -22,17 +22,20 @@ student-ja.txt      学生 gakusei                VOICEVOX:ずんだもん
 student-ko.txt      학생 haksaeng               Voiceger:Zundamon
 
 VOICEVOX speaks Japanese only. Voiceger is the official model of the same voice
-for the other languages. Both ran on the owner's computer, and no name was sent
+for the other languages. Both ran on the owner's computers, and no name was sent
 to a service. The readings were given as phonemes and not as text, and the tones
-of the Mandarin and the Cantonese were then set with Praat.
+of the Mandarin name were then set with Praat.
 
 No model of the voice speaks Teochew or Hokkien. VOICEVOX says those two in
 kana, and the pitch and the length of each mora were set to the tones as they
 change in a sentence: lai7 ziah4 dê5 (low, low and short, high) and
 tsia̍h pá buē (low and short, high falling, low).
 
-A name alone is too short for Voiceger, and its last syllable breaks up. The
-Cantonese one was therefore cut from a whole sentence (鄭恪悠，你好！).
+A name alone is too short for Voiceger: its last syllable breaks up, or goes up
+where it has to fall. The Cantonese one was therefore cut from a whole sentence
+(鄭恪悠，食咗飯未呀？). It is the best of 160 takes in the voice of the word for
+student, and nothing in it was set with Praat, which had made it sound like
+somebody else.
 
 Each file is an MP3 as a data URL, because download managers take over requests
 for .mp3. To use another recording:
