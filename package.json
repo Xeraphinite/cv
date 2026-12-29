@@ -13,7 +13,7 @@
 		"dev": "node scripts/dev.mjs",
 		"icons:build": "node scripts/build-icons.mjs",
 		"licenses:build": "node scripts/build-licenses.mjs",
-		"build": "pnpm icons:build && pnpm licenses:build && pnpm cv:pdf && next build --webpack",
+		"build": "pnpm icons:build && pnpm licenses:build && pnpm cv:pdf && (next build --webpack || next build --webpack)",
 		"start": "next start",
 		"prepare": "husky",
 		"lint": "pnpm biome lint --only=nursery/useSortedClasses --only=source/noDuplicateClasses app components lib data messages scripts i18n.ts middleware.ts next.config.mjs tailwind.config.ts postcss.config.mjs",

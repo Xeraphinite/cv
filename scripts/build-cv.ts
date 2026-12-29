@@ -35,12 +35,22 @@ function prepareRenderer() {
 		execFileSync("git", args, { cwd: temp, stdio: "inherit" });
 	try {
 		git("-c", "core.symlinks=false", "init", "--quiet");
-		git(
-			"fetch",
-			"--depth=1",
-			"https://github.com/Xeraphinite/xyndrome-cv.git",
-			revision,
-		);
+		const fetchRevision = (tries: number) => {
+			try {
+				git(
+					"fetch",
+					"--depth=1",
+					"https://github.com/Xeraphinite/xyndrome-cv.git",
+					revision,
+				);
+			} catch (error) {
+				if (tries <= 1) throw error;
+				console.warn("GitHub did not answer. Trying again in 5 seconds.");
+				Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000);
+				fetchRevision(tries - 1);
+			}
+		};
+		fetchRevision(3);
 		const paths = ["xyndrome", "fonts/misans", "config/config.toml", "LICENSE"];
 		git("checkout", revision, "--", ...paths);
 		for (const path of paths) {
