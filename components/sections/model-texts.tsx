@@ -23,13 +23,12 @@ import { New } from "@/components/ui/new-mark";
 import type { SupportedLocale } from "@/lib/config/app-config";
 import { mediaCards } from "@/lib/media-cards";
 import { markNames, readMark } from "@/lib/dot-model/marks";
-import { KEPT_IN_READER, LEFT_OUT_OF_READER } from "@/lib/reader";
-import { prepareSpeech, speak } from "@/lib/speech";
+import { KEPT_IN_READER } from "@/lib/reader";
 import { cn } from "@/lib/utils";
 import signs from "@/lib/skill-icons.generated.json";
 import type { ModelTexts as ModelTextsData } from "@/lib/types/cv";
 import { SkillItemBadge, type SkillItemBadgeData } from "./skill-item-badge";
-import { useVoice, Zundamon } from "./voice";
+import { ReadingTip, useVoice, Zundamon } from "./voice";
 
 const TAP_DURATION_MS = 2600;
 /** Long enough to move on to the next name without a detour. */
@@ -108,8 +107,8 @@ interface Stage {
 	face: (lang: string) => void;
 	/** Goes back to the scene that stands for the whole text. */
 	rest: (delay?: number) => void;
-	/** Says what stands beside the scene, if there is a recording of it. */
-	say: (scene: string) => void;
+	/** Zundamon begins or ends what she says beside the scene. */
+	speaks: (scene: string, isSpeaking: boolean) => void;
 }
 
 const StageContext = createContext<Stage | null>(null);
@@ -166,12 +165,17 @@ function Toy({
 	const sign = character ? characterIcon(character) : signOf(scenes[0]);
 	const [, head, rest] = HEAD.exec(children) ?? [null, children, ""];
 
-	const audio = GREETINGS[scenes[0]]?.audio;
-	const prepare = () => audio && prepareSpeech([audio]);
+	const isPhone = useIsPhone();
+	const greeting = GREETINGS[scenes[0]];
+	const { isSpeaking, part, voice } = useVoice(greeting?.audio ?? "");
+	const isPlaying = part !== undefined;
+	useEffect(() => {
+		if (greeting) stage?.speaks(scenes[0], isPlaying);
+	}, [greeting, isPlaying, scenes[0], stage]);
 
 	const startForTap = () => {
 		stage?.show(scenes);
-		stage?.say(scenes[0]);
+		if (greeting) voice.onClick();
 		stage?.rest(TAP_DURATION_MS);
 	};
 
@@ -179,16 +183,16 @@ function Toy({
 		className: "cv-toy cv-word cv-locale-sans font-medium",
 		"data-hover-sound": "tick",
 		// The voice is the answer to the press.
-		"data-sound-ignore": audio ? true : undefined,
+		"data-sound-ignore": greeting ? true : undefined,
 		onPointerEnter: (event: PointerEvent) => {
-			prepare();
+			if (greeting) voice.onPointerEnter();
 			if (event.pointerType === "mouse") stage?.show(scenes);
 		},
 		onPointerLeave: (event: PointerEvent) => {
 			if (event.pointerType === "mouse") stage?.rest();
 		},
 		onFocus: (event: FocusEvent) => {
-			prepare();
+			if (greeting) voice.onFocus();
 			if (event.currentTarget.matches(":focus-visible")) stage?.show(scenes);
 		},
 		onBlur: () => stage?.rest(),
@@ -231,7 +235,7 @@ function Toy({
 		);
 	}
 
-	return (
+	const name = (
 		<span
 			role="button"
 			tabIndex={0}
@@ -244,6 +248,20 @@ function Toy({
 		>
 			{content}
 		</span>
+	);
+	if (!greeting) return name;
+
+	// On a computer the greeting stands beside the dish, and a phone has no room.
+	return (
+		<ReadingTip
+			lang={greeting.lang}
+			points={isPhone}
+			reading={greeting.text}
+			speaks={isPlaying}
+			stays={isPhone && isSpeaking}
+		>
+			{name}
+		</ReadingTip>
 	);
 }
 
@@ -300,36 +318,39 @@ function Say({
 	word: string;
 }) {
 	const stage = useContext(StageContext);
-	const { voice } = useVoice(audio);
+	const { isSpeaking, part, voice } = useVoice(audio);
 
 	return (
-		<span
-			{...voice}
-			className="cv-spoken-name cv-said cv-word cv-locale-sans font-medium"
-			onPointerEnter={(event) => {
-				voice.onPointerEnter();
-				if (event.pointerType === "mouse") stage?.face(lang);
-			}}
-			onPointerLeave={(event) => {
-				if (event.pointerType === "mouse") stage?.rest();
-			}}
-			onFocus={(event) => {
-				voice.onFocus();
-				if (event.currentTarget.matches(":focus-visible")) stage?.face(lang);
-			}}
-			onBlur={() => stage?.rest()}
-			onClick={() => {
-				voice.onClick();
-				stage?.face(lang);
-				stage?.rest(TAP_DURATION_MS);
-			}}
+		<ReadingTip
+			lang={lang}
+			reading={word}
+			speaks={part !== undefined}
+			stays={isSpeaking}
 		>
-			{children}
-			<span className={cn(LEFT_OUT_OF_READER, "cv-spoken-reading")} lang={lang}>
-				<Zundamon />
-				{word}
+			<span
+				{...voice}
+				className="cv-spoken-name cv-word cv-locale-sans font-medium"
+				onPointerEnter={(event) => {
+					voice.onPointerEnter();
+					if (event.pointerType === "mouse") stage?.face(lang);
+				}}
+				onPointerLeave={(event) => {
+					if (event.pointerType === "mouse") stage?.rest();
+				}}
+				onFocus={(event) => {
+					voice.onFocus();
+					if (event.currentTarget.matches(":focus-visible")) stage?.face(lang);
+				}}
+				onBlur={() => stage?.rest()}
+				onClick={() => {
+					voice.onClick();
+					stage?.face(lang);
+					stage?.rest(TAP_DURATION_MS);
+				}}
+			>
+				{children}
 			</span>
-		</span>
+		</ReadingTip>
 	);
 }
 
@@ -360,18 +381,11 @@ function ModelText({ model, text }: { model: string; text: string }) {
 	const [shown, setShown] = useState(() => model.split(" "));
 	const [playing, setPlaying] = useState(false);
 	const [side, setSide] = useState<number>();
-	const [speaks, setSpeaks] = useState(false);
-	const hush = useRef<(() => void) | undefined>(undefined);
+	const [speaking, setSpeaking] = useState<string>();
 	const timeout = useRef<number | undefined>(undefined);
 	const isPhone = useIsPhone();
 	const row = isPhone ? ROWS[model] : undefined;
-	useEffect(
-		() => () => {
-			window.clearTimeout(timeout.current);
-			hush.current?.();
-		},
-		[],
-	);
+	useEffect(() => () => window.clearTimeout(timeout.current), []);
 
 	const stage = useMemo<Stage>(
 		() => ({
@@ -394,10 +408,10 @@ function ModelText({ model, text }: { model: string; text: string }) {
 					setShown(model.split(" "));
 				}, delay);
 			},
-			say(scene) {
-				const audio = GREETINGS[scene]?.audio;
-				if (!audio) return;
-				hush.current = speak([audio], (part) => setSpeaks(part !== undefined));
+			speaks(scene, isSpeaking) {
+				setSpeaking((now) =>
+					isSpeaking ? scene : now === scene ? undefined : now,
+				);
 			},
 		}),
 		[model],
@@ -420,7 +434,7 @@ function ModelText({ model, text }: { model: string; text: string }) {
 					/>
 				))}
 				{model === "blocks" ? (
-					<Greeting scene={shown[0]} speaks={speaks} />
+					<Greeting scene={shown[0]} speaks={speaking === shown[0]} />
 				) : null}
 			</div>
 			<StageContext.Provider value={stage}>

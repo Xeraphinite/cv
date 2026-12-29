@@ -586,30 +586,9 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	stroke-width: 26;
 }
 
-/* The reading that the written one comes from stands over it while it sounds. */
-.cv-hand-origin {
-	position: absolute;
-	bottom: calc(100% - 0.0625rem);
-	left: 50%;
-	z-index: 32;
-	color: hsl(var(--foreground) / 0.8);
-	font-family: "Segoe UI", "Helvetica Neue", "Noto Sans", sans-serif;
-	font-size: 0.75rem;
-	line-height: 1.1;
-	opacity: 0;
-	pointer-events: none;
-	translate: -50% 0;
-	user-select: none;
-	-webkit-user-select: none;
-	white-space: nowrap;
-}
-
-.cv-hand-name[data-origin] .cv-hand-origin {
-	opacity: 1;
-}
-
 /* Zundamon says the names. She stands before the reading, like the sign before
-   any other word, and her mouth moves while the name sounds. */
+   any other word, and her mouth moves while the name sounds. A typed reading is
+   an ordinary tooltip (.cv-tip). */
 .cv-zundamon.cv-zundamon {
 	display: inline-block;
 	width: 1.25rem;
@@ -644,7 +623,7 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	}
 }
 
-/* She has moved up to the other reading. */
+/* She has moved up to the tooltip with the other reading. */
 .cv-hand-name[data-origin][data-origin] > .cv-zundamon.cv-zundamon {
 	opacity: 0;
 	transition: none;
@@ -678,7 +657,7 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	}
 }
 
-/* The names in the sidebar. What is read stands above them. */
+/* The names in the sidebar. */
 .cv-voiced {
 	position: relative;
 	display: block;
@@ -693,23 +672,6 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 .cv-voiced:focus-visible {
 	outline: 2px solid hsl(var(--ring));
 	outline-offset: 3px;
-}
-
-.cv-voiced-above {
-	position: absolute;
-	z-index: 32;
-	bottom: calc(100% + 0.0625rem);
-	left: -0.125rem;
-	color: hsl(var(--foreground) / 0.8);
-	font-family: "Segoe UI", "Helvetica Neue", "Noto Sans", sans-serif;
-	font-size: 0.8125rem;
-	font-weight: 400;
-	letter-spacing: 0;
-	line-height: 1.2;
-	pointer-events: none;
-	user-select: none;
-	-webkit-user-select: none;
-	white-space: nowrap;
 }
 
 /* The written reading is part of the drawing, so she stands before it. */
@@ -730,41 +692,33 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 
 .cv-voiced
 	:is(
-		.cv-voiced-above,
 		.cv-zundamon.cv-zundamon,
 		.cv-hanzi-signature-reading[data-on-hover="true"]
 	) {
 	opacity: 0;
 }
 
-.cv-voiced-above > .cv-zundamon.cv-zundamon {
-	opacity: 1;
-}
-
 .cv-voiced:is(:focus-visible, [data-active], [data-playing])
-	> :is(.cv-voiced-above:not(.cv-voiced-origin), .cv-zundamon.cv-zundamon),
+	> .cv-zundamon.cv-zundamon,
 .cv-voiced:is(:focus-visible, [data-active], [data-playing])
-	.cv-hanzi-signature-reading[data-on-hover="true"],
-.cv-voiced[data-origin] > .cv-voiced-origin {
+	.cv-hanzi-signature-reading[data-on-hover="true"] {
 	opacity: 1;
 }
 
 @media (hover: hover) {
-	.cv-voiced:hover
-		> :is(.cv-voiced-above:not(.cv-voiced-origin), .cv-zundamon.cv-zundamon),
+	.cv-voiced:hover > .cv-zundamon.cv-zundamon,
 	.cv-voiced:hover .cv-hanzi-signature-reading[data-on-hover="true"] {
 		opacity: 1;
 	}
 }
 
-/* She has moved up to the other reading. */
+/* She has moved up to the tooltip with the other reading. */
 .cv-voiced[data-origin][data-origin] > .cv-zundamon.cv-zundamon {
 	opacity: 0;
 	transition: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.cv-voiced-above:not(.cv-voiced-origin),
 	.cv-voiced > .cv-zundamon.cv-zundamon,
 	.cv-hanzi-signature-reading[data-on-hover="true"] {
 		transition: opacity 160ms ease-out;
@@ -792,8 +746,7 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	stroke-linecap: round;
 }
 
-/* A name with a loudspeaker. It shows its reading when pointed at and says itself
-   when pressed. It looks like the other words that do something (.cv-word). */
+/* A name that says itself when pressed. It looks like the other words that do something (.cv-word). */
 .cv-spoken-name {
 	position: relative;
 	display: inline-block;
@@ -847,84 +800,6 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 
 	60% {
 		opacity: 1;
-	}
-}
-
-/* The line above may reach below them. A piece of paper keeps them readable. */
-.cv-spoken-reading,
-.cv-hand-origin {
-	padding: 0.0625rem 0.25rem;
-	border-radius: 0.25rem;
-	/* The mean colour of the paper with its grain, so that no edge shows. */
-	background: #f9f9f9;
-}
-
-.dark :is(.cv-spoken-reading, .cv-hand-origin) {
-	background: #22201f;
-}
-
-/* Out of the flow, so that the line keeps its place when it appears. */
-.cv-spoken-reading {
-	position: absolute;
-	z-index: 32;
-	bottom: calc(100% - 0.12em);
-	left: 50%;
-	opacity: 0;
-	color: hsl(var(--foreground) / 0.8);
-	/* One face for every phonetic letter; Spectral has no ə or ɑ. */
-	font-family:
-		"Segoe UI", "Helvetica Neue", "Noto Sans", var(--font-ibm-plex-sans-jp),
-		sans-serif;
-	font-size: 0.7em;
-	line-height: 1.1;
-	pointer-events: none;
-	translate: -50% 0;
-	white-space: nowrap;
-}
-
-.cv-spoken-name:is(:focus-visible, [data-active], [data-playing])
-	.cv-spoken-reading {
-	opacity: 1;
-}
-
-/* A word in its own script, in the letters of that language. */
-.cv-said > .cv-spoken-reading {
-	/* As high as the line above, so that no half letters look out. */
-	padding-top: 0.45em;
-	font-size: 0.85em;
-	font-weight: 500;
-	line-height: 1.2;
-}
-
-.cv-said > .cv-spoken-reading:lang(zh),
-.cv-said > .cv-spoken-reading:lang(yue) {
-	@apply font-zh-sans;
-}
-
-.cv-said > .cv-spoken-reading:lang(ja) {
-	@apply font-ja-sans;
-}
-
-.cv-said > .cv-spoken-reading:lang(ko) {
-	@apply font-ko-sans;
-}
-
-@media (hover: hover) {
-	.cv-spoken-name:hover .cv-spoken-reading {
-		opacity: 1;
-	}
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.cv-spoken-reading {
-		transition:
-			opacity 160ms ease-out,
-			translate 160ms cubic-bezier(0.23, 1, 0.32, 1);
-	}
-
-	.cv-spoken-name:not(:hover, :focus-visible, [data-active], [data-playing])
-		.cv-spoken-reading {
-		translate: -50% 0.2em;
 	}
 }
 
@@ -3521,6 +3396,23 @@ html[lang] .cv-note .cv-note-number {
 	/* Lines end after a phrase, so a wide slip would stand half empty. */
 	max-width: min(20rem, 100vw - 2rem);
 	word-break: auto-phrase;
+}
+
+/* What Zundamon says, in the letters of its own language. */
+.cv-tip-reading {
+	white-space: nowrap;
+}
+
+.cv-tip-reading:is(:lang(zh), :lang(yue), :lang(nan)) {
+	@apply font-zh-sans;
+}
+
+.cv-tip-reading:lang(ja) {
+	@apply font-ja-sans;
+}
+
+.cv-tip-reading:lang(ko) {
+	@apply font-ko-sans;
 }
 
 .dark .cv-tip[data-side] {

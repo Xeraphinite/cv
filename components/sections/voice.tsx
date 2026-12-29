@@ -8,7 +8,12 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { LEFT_OUT_OF_READER } from "@/lib/reader";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipProvider,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { prepareSpeech, speak } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 
@@ -54,6 +59,8 @@ export function useVoice(audio: string) {
 	};
 
 	return {
+		/** She speaks, or somebody has just pressed the name. */
+		isSpeaking: isTapped || part !== undefined,
 		part,
 		voice: {
 			role: "button",
@@ -131,10 +138,71 @@ export function Zundamon() {
 }
 
 /**
- * A name in the sidebar that says itself. What is read stands above it, with
- * Zundamon before it. When the reading is a part of the name, she stands before
- * that. `origin` is the reading that the first one comes from: it stands on top
- * while the second recording of `audio` plays.
+ * What Zundamon says, in the tooltip that everything on the site has, with her
+ * sign before the words. It opens like the others, and `stays` while she speaks.
+ * With `points={false}` it opens for nothing else.
+ */
+export function ReadingTip({
+	children,
+	lang,
+	points = true,
+	reading,
+	side = "top",
+	speaks,
+	stays,
+}: {
+	children: ReactNode;
+	lang?: string;
+	points?: boolean;
+	reading: string;
+	side?: "top" | "right";
+	speaks: boolean;
+	stays: boolean;
+}) {
+	const [isPointedAt, setIsPointedAt] = useState(false);
+	// A press puts other tooltips away. This one is the answer to it.
+	const isPressed = useRef(false);
+
+	return (
+		<TooltipProvider delayDuration={120}>
+			<Tooltip
+				open={stays || (points && isPointedAt)}
+				onOpenChange={(next) => {
+					if (next || !isPressed.current) setIsPointedAt(next);
+				}}
+			>
+				<TooltipTrigger
+					asChild
+					onPointerDown={() => {
+						isPressed.current = true;
+					}}
+					onPointerLeave={() => {
+						isPressed.current = false;
+					}}
+				>
+					{children}
+				</TooltipTrigger>
+				<TooltipContent
+					side={side}
+					sideOffset={6}
+					collisionPadding={14}
+					aria-label={reading}
+					data-playing={speaks || undefined}
+				>
+					<Zundamon />
+					<span className="cv-tip-reading" lang={lang}>
+						{reading}
+					</span>
+				</TooltipContent>
+			</Tooltip>
+		</TooltipProvider>
+	);
+}
+
+/**
+ * A name in the sidebar that says itself. When its reading is a part of the
+ * drawing, Zundamon stands before that. `origin` is the reading that the first
+ * one comes from: it shows while the second recording of `audio` plays.
  */
 export function VoicedName({
 	audio,
@@ -151,40 +219,27 @@ export function VoicedName({
 	origin?: string;
 	className?: string;
 }) {
-	const { part, voice } = useVoice(audio);
+	const { isSpeaking, part, voice } = useVoice(audio);
+	const isOrigin = origin !== undefined && part === 1;
 
 	return (
-		<span
-			{...voice}
-			className={cn("cv-voiced", className)}
-			data-origin={(origin && part === 1) || undefined}
-			aria-label={label}
+		<ReadingTip
+			points={reading !== undefined}
+			reading={reading ?? origin ?? ""}
+			// Above the English name the signature is too close.
+			side={reading ? "right" : "top"}
+			speaks={part !== undefined}
+			stays={reading ? isSpeaking : isOrigin}
 		>
-			{children}
-			{reading ? <ReadingAbove>{reading}</ReadingAbove> : <Zundamon />}
-			{origin && <ReadingAbove isOrigin>{origin}</ReadingAbove>}
-		</span>
-	);
-}
-
-function ReadingAbove({
-	children,
-	isOrigin,
-}: {
-	children: string;
-	isOrigin?: boolean;
-}) {
-	return (
-		<span
-			className={cn(
-				LEFT_OUT_OF_READER,
-				"cv-voiced-above",
-				isOrigin && "cv-voiced-origin",
-			)}
-			aria-hidden="true"
-		>
-			<Zundamon />
-			{children}
-		</span>
+			<span
+				{...voice}
+				className={cn("cv-voiced", className)}
+				data-origin={isOrigin || undefined}
+				aria-label={label}
+			>
+				{children}
+				{reading ? null : <Zundamon />}
+			</span>
+		</ReadingTip>
 	);
 }
