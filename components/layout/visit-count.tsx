@@ -75,7 +75,7 @@ export function VisitCount() {
 		);
 
 	return (
-		<HoverCard openDelay={120} closeDelay={120}>
+		<HoverCard>
 			<HoverCardTrigger asChild>
 				<button
 					type="button"

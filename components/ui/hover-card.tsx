@@ -5,6 +5,7 @@ import Link from "next/link";
 import * as React from "react";
 import { playSoftly } from "@/lib/sound";
 import { cn } from "@/lib/utils";
+import { type Turns, useTurns } from "./use-turns";
 
 interface CardState {
 	open: boolean;
@@ -13,6 +14,7 @@ interface CardState {
 	byTouch: boolean;
 	setByTouch: (byTouch: boolean) => void;
 	onTap?: () => void;
+	turns: Turns;
 }
 
 const CardContext = React.createContext<CardState | null>(null);
@@ -68,6 +70,8 @@ function HoverCard({
 	onOpenChange,
 	touchOnly = false,
 	onTap,
+	openDelay = 140,
+	closeDelay = 120,
 	...props
 }: React.ComponentPropsWithoutRef<typeof HoverCardPrimitive.Root> & {
 	/** Never opens on hover or focus, for links that need no preview there. */
@@ -84,11 +88,16 @@ function HoverCard({
 		setOwnOpen(next);
 		onOpenChange?.(next);
 	};
+	const turns = useTurns(open, setOpen, !touchOnly);
 
 	return (
-		<CardContext.Provider value={{ open, setOpen, byTouch, setByTouch, onTap }}>
+		<CardContext.Provider
+			value={{ open, setOpen, byTouch, setByTouch, onTap, turns }}
+		>
 			<HoverCardPrimitive.Root
 				open={open}
+				openDelay={openDelay}
+				closeDelay={closeDelay}
 				onOpenChange={(next) => {
 					if (!next || !touchOnly) setOpen(next);
 				}}
@@ -112,6 +121,11 @@ const HoverCardTrigger = React.forwardRef<
 			onPointerEnter={(event) => {
 				props.onPointerEnter?.(event);
 				card?.setByTouch(event.pointerType === "touch");
+				card?.turns.onPointerEnter(event);
+			}}
+			onPointerLeave={(event) => {
+				props.onPointerLeave?.(event);
+				card?.turns.onPointerLeave();
 			}}
 			onPointerDown={(event) => {
 				props.onPointerDown?.(event);
@@ -120,6 +134,7 @@ const HoverCardTrigger = React.forwardRef<
 					wasOpen: Boolean(card?.open),
 				};
 				card?.setByTouch(event.pointerType === "touch");
+				card?.turns.onPointerDown();
 			}}
 			onFocus={(event) => {
 				props.onFocus?.(event);
@@ -209,6 +224,7 @@ const HoverCardContent = React.forwardRef<
 						className,
 					)}
 					{...props}
+					data-turn={card?.turns.turn || undefined}
 					onClickCapture={passOn}
 				>
 					{link && card?.byTouch ? (

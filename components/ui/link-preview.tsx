@@ -22,17 +22,13 @@ import {
 	getEmailFromMailtoHref,
 	toObfuscatedMailtoHref,
 } from "@/lib/email-obfuscation";
+import previews from "@/lib/site-previews.json";
 import { playSoftly } from "@/lib/sound";
 import type { PublicationItem } from "@/lib/types/cv";
 import { PaperText, venueOf } from "./paper-text";
 
-// Snapshots of real pages. Retake them when the site changes.
-const sitePreviews = new Map([
-	[
-		"https://www-lmd.ist.hokudai.ac.jp/",
-		{ title: "content.lab", image: "/images/previews/lmd.webp" },
-	],
-]);
+// Pictures of the real pages, by scripts/build-previews.mjs.
+const sitePreviews = new Map(previews.map((site) => [site.url, site]));
 
 const PublicationsContext = createContext<Map<string, PublicationItem>>(
 	new Map(),
@@ -48,7 +44,10 @@ export function LinkPreviewProvider({
 	const byUrl = useMemo(
 		() =>
 			new Map(
-				publications.flatMap((item) => (item.url ? [[item.url, item]] : [])),
+				publications.flatMap((item) => [
+					...(item.url ? [[item.url, item] as const] : []),
+					...(item.doi ? [[`https://doi.org/${item.doi}`, item] as const] : []),
+				]),
 			),
 		[publications],
 	);
@@ -85,8 +84,7 @@ function PaperLink({
 	return (
 		<>
 			<HoverCard
-				openDelay={250}
-				closeDelay={120}
+				openDelay={200}
 				onTap={() => {
 					playSoftly("page");
 					setSheet("open");
@@ -117,8 +115,8 @@ function PaperLink({
 }
 
 /**
- * Wraps a link and previews its destination when a real preview exists.
- * Without one, a tap still says where the link leads before it goes there.
+ * Wraps a link in a card for where it leads: the paper, or a picture of the site
+ * with its name. A site without a picture still shows its name.
  */
 export function LinkPreview({
 	href,
@@ -132,7 +130,7 @@ export function LinkPreview({
 }) {
 	const t = useTranslations();
 	const paper = useContext(PublicationsContext).get(href ?? "");
-	const snapshot = sitePreviews.get(href ?? "");
+	const site = sitePreviews.get(href ?? "");
 
 	if (paper && href) {
 		return (
@@ -142,58 +140,54 @@ export function LinkPreview({
 		);
 	}
 
-	if (!snapshot) {
-		const email = getEmailFromMailtoHref(href ?? "");
-		if (email) {
-			return (
-				<TapCard
-					link={{ href: toObfuscatedMailtoHref(email) }}
-					card={<CardCaption title={t("tooltips.hero.email")} detail={email} />}
-				>
-					{children}
-				</TapCard>
-			);
-		}
-		if (!href || !/^https?:/.test(href)) return children;
-		const host = new URL(href).hostname.replace(/^www\./, "");
+	const email = getEmailFromMailtoHref(href ?? "");
+	if (email) {
 		return (
 			<TapCard
-				link={{ href, external: true }}
-				card={
-					<CardCaption
-						title={title || host}
-						detail={title ? host : undefined}
-					/>
-				}
+				link={{ href: toObfuscatedMailtoHref(email) }}
+				card={<CardCaption title={t("tooltips.hero.email")} detail={email} />}
 			>
 				{children}
 			</TapCard>
 		);
 	}
+	if (!href || !/^https?:/.test(href)) return children;
+
+	const host = new URL(href).hostname.replace(/^www\./, "");
+	// The title of the lab is a message. The others keep the name they have.
+	const picture = site && `/images/previews/${site.name}.webp`;
+	const name =
+		site?.title === "content.lab" ? t("content.lab") : site?.title || title;
 
 	return (
-		<HoverCard openDelay={250} closeDelay={120}>
-			<HoverCardTrigger asChild>{children}</HoverCardTrigger>
+		<HoverCard openDelay={200}>
+			<HoverCardTrigger
+				asChild
+				onPointerEnter={() => {
+					if (picture) new window.Image().src = picture;
+				}}
+			>
+				{children}
+			</HoverCardTrigger>
 			<HoverCardContent
 				side="bottom"
 				align="start"
 				sideOffset={8}
 				collisionPadding={16}
 				className="cv-hover-card"
-				link={href ? { href, external: true } : undefined}
+				link={{ href, external: true }}
 			>
-				<Image
-					className="cv-hover-card-picture"
-					src={snapshot.image}
-					alt=""
-					width={640}
-					height={360}
-					sizes="288px"
-				/>
-				<CardCaption
-					title={t(snapshot.title)}
-					detail={new URL(href ?? "").hostname}
-				/>
+				{picture ? (
+					<Image
+						className="cv-hover-card-picture"
+						src={picture}
+						alt=""
+						width={640}
+						height={360}
+						unoptimized
+					/>
+				) : null}
+				<CardCaption title={name || host} detail={name ? host : undefined} />
 			</HoverCardContent>
 		</HoverCard>
 	);

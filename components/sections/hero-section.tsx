@@ -108,8 +108,6 @@ export function HeroSection({ data, locale }: HeroSectionProps) {
 					<HoverCard
 						open={portraitCardOpen}
 						onOpenChange={setPortraitCardOpen}
-						openDelay={140}
-						closeDelay={120}
 					>
 						<HoverCardTrigger asChild>
 							<button

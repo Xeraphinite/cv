@@ -4,7 +4,7 @@ import { CardCaption } from "@/components/ui/card-caption";
 import { Icon } from "@/components/ui/icon";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
 	HoverCard,
 	HoverCardContent,
@@ -31,21 +31,46 @@ const HeroLocationMap = dynamic(
 	{ ssr: false },
 );
 
+/** Asks for the picture of the map while the card is still about to open. */
+function fetchPicture() {
+	const isDark = document.documentElement.classList.contains("dark");
+	new Image().src = `/images/previews/map-${isDark ? "dark" : "light"}.webp`;
+}
+
+/** Someone who only passes by on the way to another card gets the picture. */
+const LIVE_AFTER_MS = 600;
+
+function hasWebGl() {
+	const canvas = document.createElement("canvas");
+	const context = canvas.getContext("webgl2") || canvas.getContext("webgl");
+	context?.getExtension("WEBGL_lose_context")?.loseContext();
+	return Boolean(context);
+}
+
+/**
+ * A picture of the map, and after a moment the map itself on top of it. The map
+ * keeps the page busy for half a second, so it may not start on the way past.
+ */
+function MapPicture({ label }: { label: string }) {
+	const [isLive, setIsLive] = useState(false);
+
+	useEffect(() => {
+		const timeout = window.setTimeout(
+			() => setIsLive(hasWebGl()),
+			LIVE_AFTER_MS,
+		);
+		return () => window.clearTimeout(timeout);
+	}, []);
+
+	return (
+		<div className="cv-hover-card-picture hero-location-still">
+			{isLive ? <HeroLocationMap label={label} /> : null}
+		</div>
+	);
+}
+
 export function HeroLocation({ location }: HeroLocationProps) {
 	const t = useTranslations();
-	const [canRenderMap, setCanRenderMap] = useState<boolean>();
-	const [hoverOpen, setHoverOpen] = useState(false);
-
-	// Asking for WebGL is slow, so ask when the card first opens.
-	function changeOpen(open: boolean) {
-		setHoverOpen(open);
-		if (!open || canRenderMap !== undefined) return;
-		const canvas = document.createElement("canvas");
-		const webglContext =
-			canvas.getContext("webgl2") || canvas.getContext("webgl");
-		setCanRenderMap(Boolean(webglContext));
-		webglContext?.getExtension("WEBGL_lose_context")?.loseContext();
-	}
 
 	const isMapped = MAPPED_LOCATIONS.has(location.trim().toLowerCase());
 	const Trigger = isMapped ? "button" : "span";
@@ -53,6 +78,7 @@ export function HeroLocation({ location }: HeroLocationProps) {
 		<Trigger
 			type={isMapped ? "button" : undefined}
 			className="cv-contact-link group text-start"
+			onPointerEnter={isMapped ? fetchPicture : undefined}
 		>
 			<span className="relative h-4 w-4 shrink-0">
 				<Icon
@@ -71,12 +97,7 @@ export function HeroLocation({ location }: HeroLocationProps) {
 	if (!isMapped) return trigger;
 
 	return (
-		<HoverCard
-			openDelay={120}
-			closeDelay={120}
-			open={hoverOpen}
-			onOpenChange={changeOpen}
-		>
+		<HoverCard>
 			<HoverCardTrigger asChild>{trigger}</HoverCardTrigger>
 			<HoverCardContent
 				align="start"
@@ -85,11 +106,7 @@ export function HeroLocation({ location }: HeroLocationProps) {
 				collisionPadding={16}
 				className="cv-hover-card"
 			>
-				{canRenderMap && hoverOpen ? (
-					<div className="cv-hover-card-picture">
-						<HeroLocationMap label={t("content.lab")} />
-					</div>
-				) : null}
+				<MapPicture label={t("content.lab")} />
 				<CardCaption
 					title={t("content.lab")}
 					detail={t("content.labAddress")}

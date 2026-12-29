@@ -12,6 +12,7 @@ import { kirby } from "./kirby";
 import { lamp } from "./lamp";
 import { djmax } from "./logos";
 import { type MarkName, mark, markNames } from "./marks";
+import { microscope } from "./microscope";
 import { mathis, otome } from "./otome";
 import { popkun, popn } from "./popn";
 import type { Scene } from "./scene";
@@ -24,6 +25,8 @@ const drawn = {
 	// The site itself
 	keycap,
 	lamp,
+	// About
+	microscope,
 	// Papers
 	assembly,
 	sketch,

@@ -7,7 +7,7 @@ age = ""
 bio = """
 你好！我是<HandName text="郑恪悠" reading="Zhèng|Kè|yōu" other="Zeng⁶ Kok³ Jau⁴" audio="/audio/name-zh.txt|/audio/name-yue.txt" />，也叫 <SpokenName reading="セラフィナイト" audio="/audio/xeraphinite.txt">Xeraphinite</SpokenName>！
 
-我现在是<BioMark effect="research">科研新手</BioMark>、<BioMark effect="drift">CJK 语言<wbr />漂流者</BioMark><SideNote n="1"><Flag of="china" />中文（zh-CN，母语）、<Flag of="hongKong" />粤语（zh-yue，母语）、<Flag of="unitedStates" />English（en-US）、<Flag of="japan" />日本語（ja-JP，日常会话）、<Flag of="southKorea" />한국어（ko-KR，基础）、<Flag of="china" />潮汕话（基础）。</SideNote>，兼<BioMark effect="craft">初级设计<wbr />工程师</BioMark>。不做研究、不折腾代码<SideNote n="2">喜欢用的编程语言：TypeScript/JavaScript、Python、Rust（maybe not）。</SideNote>的时候，我是个<BioMark effect="beat">音游狂人</BioMark>。目前在北海道大学 Laboratory of Media Dynamics 做研究生（research student）。
+我现在是<BioMark effect="research">科研新手</BioMark>、<BioMark effect="drift">CJK 语言<wbr />漂流者</BioMark><SideNote n="1"><Flag of="china" />中文（zh-CN，母语）、<Flag of="hongKong" />粤语（zh-yue，母语）、<Flag of="unitedStates" />English（en-US）、<Flag of="japan" />日本語（ja-JP，日常会话）、<Flag of="southKorea" />한국어（ko-KR，基础）、<Flag of="china" />潮汕话（基础）。</SideNote>，兼<BioMark effect="craft">初级设计<wbr />工程师</BioMark>。不做研究、不折腾代码<SideNote n="2">喜欢用的编程语言：TypeScript/JavaScript、Python、Rust（maybe not）。</SideNote>的时候，我是个<BioMark effect="beat">音游狂人</BioMark>。目前在北海道大学 [Laboratory of Media Dynamics](https://www-lmd.ist.hokudai.ac.jp/) 做研究生（research student）。
 
 我感兴趣的方向是智能体系统、高效学习和人机交互。你可以在 [GitHub](https://github.com/Xeraphinite)、[Google Scholar](https://scholar.google.com/citations?user=agkWz8MAAAAJ) 和 [Bluesky](https://bsky.app/profile/lonelylight.bsky.social) 上找到我，也欢迎给我发 [邮件](mailto:keyouzheng0915@gmail.com)！
 """
@@ -147,8 +147,7 @@ imageAlt = "智能制造领域 AIGC 研究的检索与综述流程"
 title = "广东工业大学硕士毕业"
 outlet = "广东工业大学"
 date = "2026.6"
-summary = "硕士毕业了！接下来去北海道大学读博，札幌见！"
-url = "https://www-lmd.ist.hokudai.ac.jp/"
+summary = "硕士毕业了！接下来去[北海道大学](https://www-lmd.ist.hokudai.ac.jp/)读博，札幌见！"
 
 [[news]]
 title = "SPADA 被 ICML 2026 录用"

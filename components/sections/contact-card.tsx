@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import {
 	createContext,
@@ -17,7 +18,6 @@ import {
 } from "@/components/ui/hover-card";
 import { Icon, type IconifyIcon } from "@/components/ui/icon";
 import { LinkPreview } from "@/components/ui/link-preview";
-import { PaperTextureImage } from "@/components/ui/paper-texture-image";
 import {
 	decodeEmailFromClient,
 	encodeEmailForClient,
@@ -257,14 +257,18 @@ function ProfileCard({
 	);
 }
 
+/** A plain picture: the shader of the paper takes longer to start than a card may. */
 function ProfileAvatar({ src, fallback }: { src?: string; fallback: string }) {
+	const [hasFailed, setHasFailed] = useState(false);
+	const own = hasFailed ? undefined : src;
 	return (
-		<PaperTextureImage
-			src={src || fallback}
+		<Image
+			src={own || fallback}
 			alt=""
-			sizes="40px"
-			unoptimized={Boolean(src)}
-			fallbackSrc={fallback}
+			width={40}
+			height={40}
+			unoptimized={Boolean(own)}
+			onError={() => setHasFailed(true)}
 			className="cv-profile-card-avatar"
 		/>
 	);
@@ -405,12 +409,7 @@ function EmailCard({ contact }: { contact: Contact }) {
 				</div>
 				<div className="cv-email-envelope-stamps" aria-hidden="true">
 					<div className="cv-email-envelope-stamp cv-email-envelope-stamp-portrait">
-						<PaperTextureImage
-							src={contact.avatar}
-							alt=""
-							sizes="32px"
-							className="h-8 w-8"
-						/>
+						<Image src={contact.avatar} alt="" width={32} height={32} />
 						<span>CV MAIL</span>
 					</div>
 					<div className="cv-email-envelope-stamp cv-email-envelope-stamp-mark">
@@ -465,7 +464,7 @@ export function ContactHoverCard({
 	const { href, external } = contact;
 
 	return (
-		<HoverCard openDelay={140} closeDelay={100}>
+		<HoverCard>
 			<HoverCardTrigger asChild>{children}</HoverCardTrigger>
 			<HoverCardContent
 				side={side}

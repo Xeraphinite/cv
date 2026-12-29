@@ -1,8 +1,10 @@
 "use client";
 
 import { useMarkdownDocuments } from "./markdown-provider";
-import { Icon, type IconifyIcon } from "@/components/ui/icon";
+import { HeldSign } from "@/components/ui/held-sign";
+import { Icon } from "@/components/ui/icon";
 import { LinkPreview } from "@/components/ui/link-preview";
+import { LinkSign } from "@/components/ui/link-sign";
 import { MDXProvider, useMDXComponents } from "@mdx-js/react";
 import { useLocale } from "next-intl";
 import type { MDXComponents } from "mdx/types.js";
@@ -24,9 +26,6 @@ import { inkEmoji } from "@/lib/emoji";
 import { KEPT_IN_READER } from "@/lib/reader";
 import { cn, getFontClass } from "@/lib/utils";
 
-/** Icons by host name, with `mailto` for email links. */
-type LinkSigns = Record<string, string | IconifyIcon>;
-
 /** Wraps a link and shows a card for where it leads. */
 type LinkCard = ComponentType<{
 	href?: string;
@@ -38,16 +37,10 @@ interface MarkdownTextProps {
 	content?: string;
 	className?: string;
 	inline?: boolean;
-	showLinkIcon?: boolean;
-	/** Links that carry a sign and look like the names in Skills. */
-	linkSigns?: LinkSigns;
 	linkCard?: LinkCard;
 	mdxComponents?: MDXComponents;
 }
 
-const LINK_CLASS_NAME = "inline-url-link";
-const SIGNED_LINK_CLASS_NAME =
-	"cv-word cv-locale-sans whitespace-nowrap font-medium no-underline hover:no-underline";
 const EMPTY_MDX_COMPONENTS: MDXComponents = {};
 
 function ObfuscatedInlineEmail({ email }: { email: string }) {
@@ -61,23 +54,15 @@ function ObfuscatedInlineEmail({ email }: { email: string }) {
 	return <>{decoded || "\u00a0"}</>;
 }
 
-function hostOf(href: string) {
-	return URL.canParse(href) ? new URL(href).hostname : "";
-}
-
 function MarkdownAnchor({
 	children,
 	className,
 	href,
 	linkCard: Card,
-	linkSigns,
-	showLinkIcon,
 	title,
 	...props
 }: AnchorHTMLAttributes<HTMLAnchorElement> & {
 	linkCard: LinkCard;
-	linkSigns?: LinkSigns;
-	showLinkIcon: boolean;
 }) {
 	const resolvedHref = href ?? "";
 	const mailtoEmail = getEmailFromMailtoHref(resolvedHref);
@@ -93,34 +78,23 @@ function MarkdownAnchor({
 			children
 		);
 
-	const sign = linkSigns?.[mailtoEmail ? "mailto" : hostOf(resolvedHref)];
-
 	return (
 		<Card href={resolvedHref} title={childrenText}>
 			<a
 				{...props}
 				href={effectiveHref}
 				className={cn(
-					sign ? SIGNED_LINK_CLASS_NAME : LINK_CLASS_NAME,
+					"cv-word cv-locale-sans font-medium no-underline hover:no-underline",
 					className,
 				)}
+				data-hover-sound="tick"
 				target={isExternal ? "_blank" : props.target}
 				rel={isExternal ? "noopener noreferrer" : props.rel}
 				title={title}
 			>
-				{sign ? <Icon icon={sign} aria-hidden="true" /> : null}
-				<span className={sign ? undefined : "inline-url-link-text"}>
+				<HeldSign sign={<LinkSign href={resolvedHref} />}>
 					{linkContent}
-				</span>
-				{/* The arrow leads away from the site. */}
-				{showLinkIcon && !sign && !resolvedHref.startsWith("/") ? (
-					<span
-						className="cv-inline-icon inline-url-link-icon"
-						aria-hidden="true"
-					>
-						<Icon icon="mingcute:arrow-right-up-fill" />
-					</span>
-				) : null}
+				</HeldSign>
 			</a>
 		</Card>
 	);
@@ -140,8 +114,6 @@ function InkEmoji({ children }: { children: string }) {
 
 function createMarkdownComponents(
 	inline: boolean,
-	showLinkIcon: boolean,
-	linkSigns: LinkSigns | undefined,
 	linkCard: LinkCard,
 	serifFontClass: string,
 	mdxComponents: MDXComponents,
@@ -165,14 +137,7 @@ function createMarkdownComponents(
 	return {
 		...mdxComponents,
 		InkEmoji,
-		a: (props) => (
-			<MarkdownAnchor
-				{...props}
-				showLinkIcon={showLinkIcon}
-				linkSigns={linkSigns}
-				linkCard={linkCard}
-			/>
-		),
+		a: (props) => <MarkdownAnchor {...props} linkCard={linkCard} />,
 		p: Paragraph,
 		ul: ({ className, ...props }) => (
 			<ul
@@ -209,8 +174,6 @@ export function MarkdownText({
 	className,
 	inline = false,
 	mdxComponents = EMPTY_MDX_COMPONENTS,
-	showLinkIcon = true,
-	linkSigns,
 	linkCard = LinkPreview,
 }: MarkdownTextProps) {
 	const locale = useLocale();
@@ -221,20 +184,11 @@ export function MarkdownText({
 			() =>
 				createMarkdownComponents(
 					inline,
-					showLinkIcon,
-					linkSigns,
 					linkCard,
 					serifFontClass,
 					mdxComponents,
 				),
-			[
-				inline,
-				linkCard,
-				linkSigns,
-				mdxComponents,
-				serifFontClass,
-				showLinkIcon,
-			],
+			[inline, linkCard, mdxComponents, serifFontClass],
 		),
 	);
 	if (!content?.trim()) {

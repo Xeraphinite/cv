@@ -3,7 +3,6 @@
 import { useTranslations } from "next-intl";
 import { ItemsStack } from "@/components/layout/reading-text";
 import { SectionTitle } from "@/components/ui/section-title";
-import { LinkPreview } from "@/components/ui/link-preview";
 import { MarkdownText } from "@/components/ui/markdown-text";
 import { YearMonth } from "@/components/ui/year-month";
 
@@ -17,13 +16,6 @@ interface NewsItem {
 
 interface NewsSectionProps {
 	data: NewsItem[];
-}
-
-function containsMarkdownLink(content: string): boolean {
-	return (
-		/\[[^\]]+\]\((?:https?:\/\/|\/)[^)]+\)/.test(content) ||
-		/<a\s/i.test(content)
-	);
 }
 
 export function NewsSection({ data }: NewsSectionProps) {
@@ -66,33 +58,11 @@ export function NewsSection({ data }: NewsSectionProps) {
 					>
 						{/* On a phone the date follows the last word, as in the papers. */}
 						<p className="items-start gap-x-3 sm:grid sm:grid-cols-[minmax(0,1fr)_auto]">
-							{item.url &&
-							!containsMarkdownLink(
-								item.summary || item.title || item.outlet,
-							) ? (
-								<LinkPreview href={item.url}>
-									<a
-										href={item.url}
-										target="_blank"
-										rel="noopener noreferrer"
-										className="no-underline hover:no-underline"
-									>
-										<MarkdownText
-											content={item.summary || item.title || item.outlet}
-											className="text-foreground/90 text-lg"
-											inline
-											showLinkIcon={false}
-										/>
-									</a>
-								</LinkPreview>
-							) : (
-								<MarkdownText
-									content={item.summary || item.title || item.outlet}
-									className="text-foreground/90 text-lg"
-									inline
-									showLinkIcon={false}
-								/>
-							)}
+							<MarkdownText
+								content={item.summary || item.title || item.outlet}
+								className="text-foreground/90 text-lg"
+								inline
+							/>
 							{/* Tied to the last word, so that it never stands alone. */}
 							<span className="cv-locale-sans whitespace-nowrap font-bold text-foreground/80 text-sm max-sm:tabular-nums sm:text-base">
 								{"\u00a0"}

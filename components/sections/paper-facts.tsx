@@ -1,5 +1,6 @@
 import { useLocale } from "next-intl";
 import { LinkPreview } from "@/components/ui/link-preview";
+import { LinkSign } from "@/components/ui/link-sign";
 import { Silent } from "@/components/layout/reading-text";
 import { formatToYearDotMonth } from "@/lib/date-format";
 import { cn } from "@/lib/utils";
@@ -34,9 +35,10 @@ export function PaperFacts({
 									href={`https://doi.org/${doi}`}
 									target="_blank"
 									rel="noopener noreferrer"
-									className="inline-url-link"
+									className="cv-word whitespace-nowrap no-underline hover:no-underline"
 								>
-									<span className="inline-url-link-text">DOI</span>
+									<LinkSign href={`https://doi.org/${doi}`} />
+									DOI
 								</a>
 							</LinkPreview>
 						),

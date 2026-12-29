@@ -109,9 +109,62 @@
 		--cv-item-gap: 0.75rem;
 		--cv-item-gap-sm: 0.75rem;
 	}
-	/* OpenStreetMap and CARTO ask to be named where the map can be seen. The styles
-	   of the map arrive later, so these name one class twice. */
-	.hero-location-map .maplibregl-ctrl-attrib.maplibregl-ctrl-attrib {
+	/* The rules of MapLibre that this map needs. Its own stylesheet would arrive
+	   with the first card, and every new stylesheet lays out the whole page again.
+	   Tailwind drops a class of theirs that does not follow one of ours. */
+	.hero-location-map .maplibregl-map {
+		overflow: hidden;
+		-webkit-tap-highlight-color: transparent;
+	}
+	.hero-location-map .maplibregl-canvas,
+	.hero-location-map .maplibregl-marker {
+		position: absolute;
+		top: 0;
+		left: 0;
+	}
+	.hero-location-map .maplibregl-marker {
+		will-change: transform;
+	}
+	.hero-location-map .maplibregl-canvas-container.maplibregl-interactive {
+		cursor: grab;
+		user-select: none;
+	}
+	.hero-location-map
+		.maplibregl-canvas-container.maplibregl-interactive:active {
+		cursor: grabbing;
+	}
+	.hero-location-map .maplibregl-canvas-container,
+	.hero-location-map .maplibregl-canvas-container .maplibregl-canvas {
+		touch-action: none;
+	}
+	.hero-location-map .maplibregl-ctrl-bottom-right {
+		position: absolute;
+		z-index: 2;
+		right: 0;
+		bottom: 0;
+		pointer-events: none;
+	}
+	.hero-location-map .maplibregl-ctrl {
+		pointer-events: auto;
+	}
+	.hero-location-map .maplibregl-ctrl-attrib-button {
+		display: none;
+	}
+	/* The picture comes first, and the map takes its place without a jump. */
+	.hero-location-still.cv-hover-card-picture {
+		background: url("/images/previews/map-light.webp") center / cover;
+	}
+	.dark .hero-location-still.cv-hover-card-picture {
+		background-image: url("/images/previews/map-dark.webp");
+	}
+	.hero-location-map {
+		transition: opacity 200ms ease-out;
+	}
+	.hero-location-map:not(:has([data-loaded])) {
+		opacity: 0;
+	}
+	/* OpenStreetMap and CARTO ask to be named where the map can be seen. */
+	.hero-location-map .maplibregl-ctrl-attrib {
 		border-start-start-radius: 0.375rem;
 		padding: 0 0.375rem;
 		background: hsl(var(--popover) / 0.75);
@@ -120,7 +173,7 @@
 		font-size: 0.5625rem;
 		line-height: 1rem;
 	}
-	.hero-location-map .maplibregl-ctrl-attrib.maplibregl-ctrl-attrib a {
+	.hero-location-map .maplibregl-ctrl-attrib a {
 		color: inherit;
 	}
 	.hero-location-map .maplibregl-popup-content {
@@ -218,47 +271,7 @@ html.dark {
 	}
 }
 
-.inline-url-link {
-	text-decoration: none;
-}
-
-/* The dashed rule is drawn, so ink can run over it from left to right. */
-.inline-url-link-text {
-	/* Distance from the bottom of the font box, which differs per typeface. */
-	--cv-rule-lift: 0.26em;
-	background-image:
-		linear-gradient(currentColor, currentColor),
-		repeating-linear-gradient(
-			90deg,
-			hsl(var(--muted-foreground) / 0.6) 0 3px,
-			transparent 3px 6px
-		);
-	background-position: 0 calc(100% - var(--cv-rule-lift));
-	background-repeat: no-repeat, repeat-x;
-	background-size:
-		0 1px,
-		100% 1px;
-}
-
-.cv-locale-sans .inline-url-link-text {
-	--cv-rule-lift: 0.09em;
-}
-
-.inline-url-link:focus-visible .inline-url-link-text {
-	background-size: 100% 1px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-	.inline-url-link:hover .inline-url-link-text {
-		background-size: 100% 1px;
-	}
-}
-
 @media (prefers-reduced-motion: no-preference) {
-	.inline-url-link-text {
-		transition: background-size 220ms cubic-bezier(0.23, 1, 0.32, 1);
-	}
-
 	.cv-press {
 		transition:
 			color 150ms ease-out,
@@ -612,20 +625,10 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 }
 
 .cv-bio-mark {
-	display: inline;
 	touch-action: manipulation;
 }
 
-/* Each body face sits at its own height in its line, so centre the icon again. */
-.cv-bio-mark-icon:lang(zh) {
-	translate: 0 -0.078em;
-}
-
-.cv-bio-mark-icon:lang(ja) {
-	translate: 0 -0.042em;
-}
-
-.cv-bio-mark-text:lang(zh) {
+.cv-bio-mark:lang(zh) {
 	word-break: keep-all;
 }
 
@@ -633,8 +636,8 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 .cv-bio-mark-icon {
 	overflow: visible;
 	fill: none;
-	stroke: hsl(var(--foreground) / 0.85);
-	stroke-width: 1.9;
+	stroke: currentColor;
+	stroke-width: 2.1;
 	stroke-linecap: round;
 	stroke-linejoin: round;
 }
@@ -642,21 +645,17 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 .cv-bio-mark-icon [class] {
 	transform-box: fill-box;
 	transform-origin: center;
-	transition: transform 300ms cubic-bezier(0.77, 0, 0.175, 1);
+	transition: transform 320ms cubic-bezier(0.34, 1.5, 0.64, 1);
 }
 
 .cv-bio-mark-icon circle {
-	fill: hsl(var(--foreground) / 0.85);
+	fill: currentColor;
 	stroke: none;
 }
 
-.cv-bio-mark-icon .cv-mark-tassel {
-	transform-origin: 50% 0;
-}
-
-.cv-bio-mark:is(:hover, [data-active]) {
+.cv-bio-mark:is(:hover, :focus-visible, [data-state="open"]) {
 	& .cv-mark-tube {
-		transform: translate(1.3px, 2.2px);
+		transform: translate(1.7px, 2.9px);
 	}
 
 	& .cv-mark-latin {
@@ -668,27 +667,23 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	}
 
 	& .cv-mark-paint {
-		transform: scale(1.7);
+		transform: scale(1.9);
 	}
 
 	& .cv-mark-paint:nth-of-type(2) {
-		transition-delay: 70ms;
+		transition-delay: 80ms;
 	}
 
 	& .cv-mark-paint:nth-of-type(3) {
-		transition-delay: 140ms;
+		transition-delay: 160ms;
 	}
 
 	& .cv-mark-button {
-		transform: scale(0.45);
+		transform: scale(1.7);
 	}
 
 	& .cv-mark-button:nth-of-type(2) {
-		transition-delay: 90ms;
-	}
-
-	& .cv-mark-tassel {
-		transform: rotate(-28deg);
+		transition-delay: 110ms;
 	}
 }
 
@@ -2353,6 +2348,8 @@ html[lang] :is(.cv-label, .cv-contact-link) {
 
 /* A name inside a sentence: its small sign, then the word. */
 .cv-word {
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
 	border-radius: 0.25rem;
 	color: hsl(var(--foreground));
 	font-size: 0.95em;
@@ -2366,6 +2363,11 @@ html[lang] :is(.cv-label, .cv-contact-link) {
 	margin-inline-end: 0.28em;
 	/* Centres the ink on Latin capitals and on Chinese and Japanese characters. */
 	vertical-align: -0.118em;
+}
+
+/* Chinese and Japanese put no space before a name. */
+:is(.cv-bio-mark, .markdown-text-root a.cv-word):is(:lang(zh), :lang(ja)) {
+	margin-inline-start: 0.14em;
 }
 
 .cv-word:focus-visible {
@@ -2786,6 +2788,12 @@ html[lang] .cv-note .cv-note-number {
 	pointer-events: none;
 }
 
+/* What a word in About means, as a model. */
+.cv-hover-card.cv-mark-card {
+	width: auto;
+	padding: 0.25rem;
+}
+
 /* An abstract needs a longer line. */
 .cv-hover-card.cv-hover-card-wide {
 	width: 36rem;
@@ -2971,6 +2979,7 @@ html[lang] .cv-note .cv-note-number {
 	height: 2.5rem;
 	flex-shrink: 0;
 	border-radius: 999px;
+	object-fit: cover;
 }
 
 .cv-profile-card > p {
@@ -3659,6 +3668,22 @@ html[lang] .cv-note .cv-note-number {
 
 :is(.cv-tip, .cv-hover-card)[data-side][data-state="closed"] {
 	animation: cv-tip-out 140ms ease-out forwards;
+}
+
+/* From one name to the next, the paper changes hands without a new entrance. */
+:is(.cv-tip, .cv-hover-card)[data-side][data-turn~="in"][data-state$="open"] {
+	animation: cv-tip-turn 120ms ease-out;
+}
+
+/* Ends at once. Without an end, Radix would keep the card in the page. */
+:is(.cv-tip, .cv-hover-card)[data-side][data-turn~="out"][data-state="closed"] {
+	animation-duration: 1ms;
+}
+
+@keyframes cv-tip-turn {
+	from {
+		opacity: 0.4;
+	}
 }
 
 @keyframes cv-tip-in {

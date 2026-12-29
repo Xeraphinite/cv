@@ -1,0 +1,42 @@
+[
+	{
+		"name": "lmd",
+		"url": "https://www-lmd.ist.hokudai.ac.jp/",
+		"title": "content.lab"
+	},
+	{
+		"name": "wcag",
+		"url": "https://www.w3.org/TR/WCAG22/",
+		"title": "Web Content Accessibility Guidelines (WCAG) 2.2"
+	},
+	{
+		"name": "web-analytics",
+		"url": "https://www.cloudflare.com/web-analytics/",
+		"title": "Cloudflare Web Analytics"
+	},
+	{
+		"name": "zunko",
+		"url": "https://zunko.jp/",
+		"title": "東北ずん子・ずんだもんプロジェクト"
+	},
+	{
+		"name": "twemoji",
+		"url": "https://github.com/jdecked/twemoji",
+		"title": "Twemoji"
+	},
+	{
+		"name": "cc-by",
+		"url": "https://creativecommons.org/licenses/by/4.0/",
+		"title": "CC BY 4.0"
+	},
+	{
+		"name": "carto",
+		"url": "https://carto.com/attribution/",
+		"title": "CARTO"
+	},
+	{
+		"name": "openstreetmap",
+		"url": "https://www.openstreetmap.org/copyright",
+		"title": "OpenStreetMap"
+	}
+]

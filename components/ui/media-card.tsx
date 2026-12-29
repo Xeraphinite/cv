@@ -36,8 +36,6 @@ export function MediaCard({
 
 	return (
 		<HoverCard
-			openDelay={140}
-			closeDelay={100}
 			onOpenChange={(open) => {
 				// Beside the name, the card leaves the model above the text in view.
 				if (open) setSide(window.innerWidth < 640 ? "bottom" : "right");

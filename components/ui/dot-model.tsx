@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 const drawn: Record<Exclude<SceneName, `mark:${string}`>, true> = {
 	keycap: true,
 	lamp: true,
+	microscope: true,
 	assembly: true,
 	sketch: true,
 	factory: true,

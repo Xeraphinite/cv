@@ -28,7 +28,7 @@ export function PdfLink({
 	};
 
 	return (
-		<HoverCard openDelay={140} closeDelay={100}>
+		<HoverCard>
 			<HoverCardTrigger asChild>
 				<a {...link} className="cv-contact-link group">
 					<FillIcon line="mingcute:pdf-line" fill="mingcute:pdf-fill" />

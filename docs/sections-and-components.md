@@ -10,25 +10,25 @@
 
 ## About, News, Publications, Projects
 - Use `text-base` for About content and News row description content.
-- Keep About-section micro-interactions inline, decorative, data-driven through `BioMark`, and safe for reduced-motion preferences.
+- What the owner is, such as "novice researcher", is set with `<BioMark effect="research">…</BioMark>`. It looks like the other words with a sign. The loose part of the sign moves on hover, and a card shows the same thing as a [dot model](#dot-models): a microscope, blocks in three scripts, a pen in a window, a IIDX controller. The card has no words.
 - Use `cv-locale-sans cv-subtitle` for item headings in Education, Experience, Skills, Awards, Patents and Copyrights.
 - News rows should show only `date` plus description text and sort newest first.
-- For News items with custom link labels, put links directly in `summary` Markdown and leave `url` empty.
-- Do not append trailing external-link icons for URL links inside News rows.
+- A link in News stands in the `summary`, as Markdown on the name that it leads to. The site does not show a `url` of a News item.
+- The laboratory has a sign of its own after its official mark (`labIcon` in `components/ui/link-sign.tsx`). Links to it carry the sign, also where the text says Hokkaido University.
 - Publications should use a concise year-first layout with compact metadata, without heavy card styling.
 - Set paper type, ranking, impact factor and DOI in `.cv-paper-facts`, in the locale sans. They sit in the page margin from 87.5rem (1400px) and fall back to one comma-separated line under the paper. Do not use a monospace font or chips for them.
 - Each language names the ranks that its readers know: CCF and the SCI zone in Chinese, CORE and the JCR quartile in English and Japanese. Write the zone as `SCI 1 区 Top`, without the name of the academy that makes it. The names of journals and conferences are in italics in every language. Below 640px `venue_short` stands in for them, as others cite them (`ICML 2026`, `Appl. Soft Comput.`).
 - Side notes in About use `<SideNote n="1">…</SideNote>` straight after the phrase. They share that margin, and open under their line on narrower screens. Restate facts that are already in the CV. Typst drops them.
 - Links to a listed paper open `LinkPreview`, set like the paper's first page with title, authors and abstract. It matches on the publication URL, so News links need no extra data. Store the published abstract verbatim in `abstract` in `data/cv.toml`. Keep `tldr` for the PDF. Without an abstract the card shows the paper's figure. Never write a substitute abstract.
 - A listed paper shows a dot model beside its text when `model` names a scene. See [Dot models](#dot-models).
-- Other links show a snapshot only when a real one is registered in `components/ui/link-preview.tsx`.
+- Other links show a picture of the site. See [Links](ui-conventions.md#links-chips-and-cards).
 - Publication owner-name highlighting should match `profile.aliases` plus normalized full-name and initial-based variants.
 - Render project names in sans and descriptions in serif.
 - Render project status as a compact badge.
 - Render project tech stacks with `SkillItemBadge`.
 
 ## Dot Models
-- `lib/dot-model` draws small solids in ink dots with a software renderer. It needs no WebGL and no 3D library. `render.ts` turns a frame into dots, `figures.ts` holds the paper scenes, `toys.ts`, `games.ts`, `gitadora.ts`, `logos.ts`, `table.ts` and `flights.ts` hold the Trivia scenes, `marks.ts` turns traced logos into solids, and `mount.ts` handles input.
+- `lib/dot-model` draws small solids in ink dots with a software renderer. It needs no WebGL and no 3D library. `render.ts` turns a frame into dots, `figures.ts` holds the paper scenes, `toys.ts`, `games.ts`, `gitadora.ts`, `logos.ts`, `table.ts` and `flights.ts` hold the Trivia scenes, `microscope.ts` the one of About, `marks.ts` turns traced logos into solids, and `mount.ts` handles input.
 - Show a scene through `components/ui/dot-model.tsx`. Register a new scene in `lib/dot-model/index.ts` and in the table of `dot-model.tsx`, which loads the scenes only when one is near, and name it under `models` in every message file. A model is measured at rest. When it needs more room while it moves, set `widest` to that progress, as the ICML model does: it is closed at rest and comes apart on hover, at the owner's request.
 - Check a new scene in both themes. In the dark, black is the page: the renderer gives black parts a light rim, lines beside the model are drawn in light ink, and a scene made of a logo sets `logo: true` so that its faces turn white.
 - `mount.ts` measures each model and fits it to the same size in its stage, centered, with equal space above and below. A scene sets no size of its own. The same size means the same to the eye, not the same box: `sight()` in `render.ts` weighs the outline, the solid part and the bright part, so a thin model grows and a full, bright one shrinks. A model that comes apart is measured while it is whole. Use `sight()` wherever models stand side by side.
@@ -116,7 +116,7 @@
 - While she speaks, the language stands in brackets behind the reading: `[zh-CN]`, `[zh-yue]` (`SpokenLanguage`). It comes from the end of the name of the recording (`languageOf` in `lib/speech.ts`).
 - In `audio`, a space puts recordings after each other, and `|` separates what the next press says. The Chinese name says Mandarin first and Cantonese on the second press. The Japanese one says both at once.
 - The sign of Zundamon It is one ink with the details cut out, about as large as the other signs, and follows the proportions of the official figure, so that people recognize it: long pea pods with three beans, one pointed lock, thin strands at the sides. A coloured head and a simplified one with round ears were refused.
-- Profile links in the About text look like the names in Skills: a small sign and the locale sans. `LINK_SIGNS` in `bio-section.tsx` maps each host to its icon.
+- 鄭 in the Cantonese name is zeng6: a long open vowel, low and level, and as loud as the next syllable (shyyp.net/w/鄭). Cut the name out of a sentence, and let a recognizer write down the cut before it goes on the site.
 - `section#about` should use the locale `navigation.about` label.
 - On `lg`, keep the first-column sticky panel near full viewport height with minimal outer margin and no extra gap between hero content and footer.
 - Hero card content stays vertically stacked: avatar, name, bio, contacts.

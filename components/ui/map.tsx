@@ -2,7 +2,6 @@
 
 import type * as GeoJSON from "geojson";
 import MapLibreGL, { type PopupOptions, type MarkerOptions } from "maplibre-gl";
-import "maplibre-gl/dist/maplibre-gl.css";
 import {
 	createContext,
 	forwardRef,
@@ -152,16 +151,6 @@ type MapProps = {
 } & Omit<MapLibreGL.MapOptions, "container" | "style">;
 
 type MapRef = MapLibreGL.Map;
-
-const DefaultLoader = () => (
-	<div className="absolute inset-0 flex items-center justify-center">
-		<div className="flex gap-1">
-			<span className="size-1.5 animate-pulse rounded-full bg-muted-foreground/60" />
-			<span className="size-1.5 animate-pulse rounded-full bg-muted-foreground/60 [animation-delay:150ms]" />
-			<span className="size-1.5 animate-pulse rounded-full bg-muted-foreground/60 [animation-delay:300ms]" />
-		</div>
-	</div>
-);
 
 const Map = forwardRef<MapRef, MapProps>(function Map(
 	{
@@ -322,8 +311,8 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
 			<div
 				ref={containerRef}
 				className={cn("relative h-full w-full", className)}
+				data-loaded={isLoaded || undefined}
 			>
-				{!isLoaded && <DefaultLoader />}
 				{/* SSR-safe: children render only when map is loaded on client */}
 				{mapInstance && children}
 			</div>

@@ -141,7 +141,9 @@ try {
 		element.after(sample);
 		const marks = [...sample.querySelectorAll(".cv-bio-mark")].map((mark) => {
 			const text = document.createRange();
-			text.selectNodeContents(mark.querySelector(".cv-bio-mark-text"));
+			const icon = mark.querySelector("svg");
+			text.setStartAfter(icon);
+			text.setEndAfter(mark.lastChild);
 			// A note number may sit between the phrase and its punctuation.
 			let next = mark.nextSibling;
 			while (
@@ -158,21 +160,21 @@ try {
 				punctuation.setStart(next, 0);
 				punctuation.setEnd(next, 1);
 			}
-			return { text, icon: mark.querySelector("svg"), punctuation };
+			return { text, icon, punctuation };
 		});
 		const results = [];
 		const center = (rect) => rect.y + rect.height / 2;
 		for (let width = 260; width <= 940; width++) {
 			sample.style.width = `${width}px`;
 			for (const { text, icon, punctuation } of marks) {
-				const last = [...text.getClientRects()].at(-1);
+				const lines = [...text.getClientRects()];
 				const glyph = icon.getBoundingClientRect();
-				const sameLine = (rect) =>
-					Math.abs(center(rect) - center(glyph)) < glyph.height / 2;
+				const isOneLine = (a, b) =>
+					Math.abs(center(a) - center(b)) < glyph.height / 2;
 				if (
-					!sameLine(last) ||
+					!isOneLine(lines[0], glyph) ||
 					(!punctuation.collapsed &&
-						!sameLine(punctuation.getBoundingClientRect()))
+						!isOneLine(lines.at(-1), punctuation.getBoundingClientRect()))
 				) {
 					results.push([width, text.toString()]);
 				}
