@@ -124,6 +124,20 @@
 					"note": "Cut down to the characters of the site. No shape was changed."
 				},
 				{
+					"name": "마루 부리 (Maru Buri)",
+					"by": "© NAVER Corp. © NAVER Cultural Foundation Corp.",
+					"license": "SIL Open Font License 1.1",
+					"url": "https://hangeul.naver.com/fonts/search?f=maru",
+					"note": "Cut down to the Korean of the site, as KoreanSerif."
+				},
+				{
+					"name": "IBM Plex Sans KR",
+					"by": "Copyright © 2017 IBM Corp. with Reserved Font Name \"Plex\"",
+					"license": "SIL Open Font License 1.1",
+					"url": "https://github.com/IBM/plex",
+					"note": "Cut down to the Korean of the site, as KoreanSans."
+				},
+				{
 					"name": "悠哉字体 (Yozai)",
 					"by": "Copyright 2020, 2024 LXGW (https://github.com/lxgw/yozai-font). Copyright (c) 2021-03-07, Y.Oz (Y.OzVox) (http://yozvox.web.fc2.com), words containing \"Y.Oz\" or \"YOz\" are reserved as font names.",
 					"license": "SIL Open Font License 1.1",

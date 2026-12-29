@@ -1,5 +1,6 @@
-// Subset the Chinese faces and the hand of the margin without changing their
-// glyph outlines. Run `pnpm fonts:build` after adding Chinese text or a note. `--check` only reports gaps.
+// Subset the Chinese and Korean faces and the hand of the margin without changing
+// their glyph outlines. Run `pnpm fonts:build` after adding Chinese or Korean text
+// or a note. `--check` only reports gaps.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
@@ -24,6 +25,44 @@ const yozai = {
 	sha256: "05f50f252b45197d0d6148a4abc3e37c7cd4cfdf03c955b57c25d53d924f835f",
 	file: "node_modules/.cache/yozai/Yozai-Medium.ttf",
 };
+// Weight, address, checksum of the whole face.
+const plexKr = (name, sha256) => ({
+	url: `https://raw.githubusercontent.com/google/fonts/88729e1588acb77b1453390d2769f5a21bb22db1/ofl/ibmplexsanskr/IBMPlexSansKR-${name}.ttf`,
+	sha256,
+	file: `node_modules/.cache/korean/IBMPlexSansKR-${name}.ttf`,
+});
+const maruBuri = (name, sha256) => ({
+	url: `https://cdn.jsdelivr.net/npm/@kfonts/maruburi@0.1.0/src/MaruBuri-${name}.ttf`,
+	sha256,
+	file: `node_modules/.cache/korean/MaruBuri-${name}.ttf`,
+});
+const korean = {
+	"KoreanSerif-400": maruBuri(
+		"Regular",
+		"254abb4c131316e10a55e04495211f1df8cf68c9f58929375311a41af77c4b9b",
+	),
+	"KoreanSerif-700": maruBuri(
+		"Bold",
+		"092cb186de18d49adb55721257a63b33f0c9eebb3c7d495336082c3f1e7bdc0d",
+	),
+	"KoreanSans-400": plexKr(
+		"Regular",
+		"53750379270312368cf7641901f43a98dd892e3d9d5798cf25cdc245c85c71c0",
+	),
+	"KoreanSans-500": plexKr(
+		"Medium",
+		"4a7130f56ce50bf10f9d383f624e50bad2c80bebc63e51f4269ece2c7d919166",
+	),
+	"KoreanSans-600": plexKr(
+		"SemiBold",
+		"823c1956adf56c27c06b062725dfce23f266e4fd1366290f2957c8407482a817",
+	),
+	"KoreanSans-700": plexKr(
+		"Bold",
+		"9d82a8be5330f6d7b53121262867b402baca672eb69b852928f06d185d357f7d",
+	),
+};
+const koreanList = "app/fonts/Korean.txt";
 const hand = "app/fonts/MarginHand.woff2";
 const handList = "app/fonts/MarginHand.txt";
 const font = "app/fonts/KingHwaOldSong.woff2";
@@ -56,6 +95,23 @@ for (const file of [
 		if (char >= " ") sans.add(char);
 	}
 }
+
+// Every Korean syllable of the three languages of the site.
+const hangul = [
+	...new Set(
+		[
+			...["", ".zh", ".ja"].flatMap((locale) => [
+				`data/cv${locale}.toml`,
+				`data/statement${locale}.md`,
+				`messages/${locale.slice(1) || "en"}.json`,
+			]),
+			"lib/language-hint.json",
+			...["app", "components", "lib"].flatMap(walk),
+		].flatMap((file) => readFileSync(file, "utf8").match(/[ㄱ-ㆎ가-힣]/gu) ?? []),
+	),
+]
+	.sort()
+	.join("");
 
 // How long ago something was, which the browser says in its own words.
 const ago = new Intl.RelativeTimeFormat("zh", { numeric: "auto" });
@@ -176,6 +232,19 @@ if (process.argv.includes("--check")) {
 		);
 		process.exitCode = 1;
 	}
+	const [syllables, ...sums] = readFileSync(koreanList, "utf8").split(/\r?\n/);
+	const unsaid = [...hangul].filter((char) => !syllables.includes(char));
+	if (
+		unsaid.length ||
+		Object.keys(korean).some(
+			(name, index) => checksum(`app/fonts/${name}.woff2`) !== sums[index],
+		)
+	) {
+		console.error(
+			`The Korean faces need ${unsaid.join("") || "a new subset"}. Run pnpm fonts:build.`,
+		);
+		process.exitCode = 1;
+	}
 	if (!firstIsCurrent) {
 		console.error(
 			"The fonts of the first screen are old. Run pnpm fonts:build.",
@@ -183,7 +252,9 @@ if (process.argv.includes("--check")) {
 		process.exitCode = 1;
 	}
 	if (!process.exitCode)
-		console.log("Frex Sans GB and the hand of the margin are current.");
+		console.log(
+			"Frex Sans GB, the Korean faces and the hand of the margin are current.",
+		);
 	process.exit(process.exitCode ?? 0);
 }
 
@@ -232,6 +303,25 @@ run("python", [
 ]);
 writeFileSync(handList, [handText, checksum(hand), ""].join("\n"));
 console.log(`Wrote ${hand} with ${notes.size} characters.`);
+
+const koreanNow = existsSync(koreanList) ? readFileSync(koreanList, "utf8") : "";
+if (koreanNow.split(/\r?\n/)[0] !== hangul) {
+	const sums = [];
+	for (const [name, source] of Object.entries(korean)) {
+		const output = `app/fonts/${name}.woff2`;
+		// Changed copies must not carry the reserved names.
+		subset(
+			await original(source),
+			output,
+			hangul,
+			"--name-IDs=0,1,2,3,4,5,6,13,14",
+			"--obfuscate-names",
+		);
+		sums.push(checksum(output));
+	}
+	writeFileSync(koreanList, [hangul, ...sums, ""].join("\n"));
+	console.log(`Wrote the Korean faces with ${hangul.length} syllables.`);
+}
 
 const sansText = [...sans].sort().join("");
 const hashes = frexFiles.map((file) => {

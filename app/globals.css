@@ -1194,8 +1194,8 @@ html[lang|="ja"] body {
 
 .font-ko-serif {
 	font-family:
-		"Noto Serif CJK KR", "Noto Serif KR", "Source Han Serif KR", "Batang",
-		var(--font-spectral), serif;
+		var(--font-spectral), "Noto Serif KR", "Source Han Serif KR", "Batang",
+		serif;
 	font-feature-settings:
 		"liga" 1,
 		"calt" 1,

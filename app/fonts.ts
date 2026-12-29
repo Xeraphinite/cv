@@ -92,6 +92,46 @@ export const marginHand = localFont({
 	variable: "--font-margin-hand",
 });
 
+// Hangul only, in every language: Maru Buri stands among the serifs and IBM Plex
+// Sans KR among the sans faces. A page without Korean downloads neither. The files
+// hold only the syllables of the site, so `pnpm fonts:build` follows new Korean.
+// The sizes make a syllable look as large as a Chinese character beside it.
+const maruBuri = localFont({
+	src: [
+		{ path: "./fonts/KoreanSerif-400.woff2", weight: "400", style: "normal" },
+		{ path: "./fonts/KoreanSerif-700.woff2", weight: "700", style: "normal" },
+	],
+	declarations: [
+		{ prop: "unicode-range", value: "U+3131-318E, U+AC00-D7A3" },
+		{ prop: "size-adjust", value: "101%" },
+	],
+	adjustFontFallback: false,
+	display: "swap",
+	preload: false,
+});
+
+const ibmPlexSansKr = localFont({
+	src: [
+		{ path: "./fonts/KoreanSans-400.woff2", weight: "400", style: "normal" },
+		{ path: "./fonts/KoreanSans-500.woff2", weight: "500", style: "normal" },
+		{ path: "./fonts/KoreanSans-600.woff2", weight: "600", style: "normal" },
+		{ path: "./fonts/KoreanSans-700.woff2", weight: "700", style: "normal" },
+	],
+	declarations: [
+		{ prop: "unicode-range", value: "U+3131-318E, U+AC00-D7A3" },
+		{ prop: "size-adjust", value: "104%" },
+	],
+	adjustFontFallback: false,
+	display: "swap",
+	preload: false,
+});
+
+/** Every stack starts from these two, so Hangul joins all of them at once. */
+export const koreanVariables = {
+	"--font-spectral": `${spectral.style.fontFamily}, ${maruBuri.style.fontFamily}`,
+	"--font-ibm-plex-sans": `${ibmPlexSans.style.fontFamily}, ${ibmPlexSansKr.style.fontFamily}`,
+} as CSSProperties;
+
 // Google serves these in slices, so a page only downloads what it shows.
 const serifFamilies: Record<Locale, string[]> = {
 	en: [],

@@ -8,6 +8,7 @@ import {
 	fontVariables,
 	getSerifStylesheet,
 	japaneseSans,
+	koreanVariables,
 } from "@/app/fonts";
 import { createLocalizedPath, getDirection } from "@/lib/i18n-utils";
 import { type Locale, locales } from "@/i18n";
@@ -161,13 +162,14 @@ export default async function LocaleLayout({
 			</head>
 			<body
 				className={fontVariables}
-				style={
-					{
+				style={{
+					...koreanVariables,
+					...{
 						zh: firstScreen.variables,
 						ja: japaneseSans.variables,
 						en: undefined,
-					}[localeTyped]
-				}
+					}[localeTyped],
+				}}
 			>
 				<ForRobots locale={localeTyped} />
 				<NextIntlClientProvider locale={localeTyped} messages={messages}>

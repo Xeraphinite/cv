@@ -145,8 +145,8 @@ const config = {
 					"sans-serif",
 				],
 				"ko-serif": [
+					"var(--font-spectral)",
 					"Noto Serif KR",
-					"Spectral",
 					"Source Han Serif KR",
 					"Nanum Myeongjo",
 					"Batang",
