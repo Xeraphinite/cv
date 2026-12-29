@@ -177,7 +177,8 @@
 - A note is written by hand and signed in print: names and dates are in the serif, for stickers too. Names may hold any character, so the wall loads Noto Serif SC from Google Fonts. Messages to the visitor are in the sans.
 - The hand of the wall has to feel written in a hurry: joined strokes, a climb to the right, characters of different sizes. Round, tidy hands were refused for it. It is 851手書き雑フォント, set in motion by `scripts/build-wall-font.py`, with English and Hangul from 학교안심 더하기펜 (`public/fonts/hand/LICENSES.txt`).
 - Visitors write any character. The hand is therefore cut into slices in `public/fonts/hand`, and the browser loads only those that it shows. Check a new face for simplified, traditional and Cantonese characters, kana, accents and punctuation, and fill what it lacks with the face that looks closest.
-- The owner decides at `/zh/desk` (`desk.tsx`): let a piece up, take it down, or delete it. The page is in Chinese only, is not indexed, and no page links to it.
+- The owner decides at `/zh/desk` (`desk.tsx`). The page has the frame of the other pages, is in Chinese only, is not indexed, and no page links to it. The lamp (`lib/dot-model/lamp.ts`) is lit while something waits. The newest note lies large under it, and up to nine others wait small beside it: press one to see it first.
+- What is let up glides down to the wall, and what is taken down glides back. A piece can only be thrown away from the desk, never straight from the wall. There is no question first. The server hears of it after 8 seconds, with the next decision or when the page closes, and until then it can be put back (`desk-room.tsx`).
 - Class names here start with `cv-board`, `cv-wall`, `cv-slip`, `cv-sticky` or `cv-sticker`. `cv-note`, `cv-press` and `cv-sheet` belong to other parts of the site.
 
 ## Safari's Reader

@@ -8,11 +8,11 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { flushSync } from "react-dom";
 import type { Draft, Post } from "@/lib/board/post";
 import "./board.css";
 import { Composer } from "./composer";
 import { OwnPiece, Piece } from "./piece";
+import { rearrange } from "./rearrange";
 import { useDraft } from "./use-draft";
 
 export interface WallPage {
@@ -81,23 +81,6 @@ export function Place({
 	);
 }
 
-/** Lets every place glide to where it goes, when something new needs room. */
-function rearrange(change: () => void) {
-	const now = () => flushSync(change);
-	if (
-		!document.startViewTransition ||
-		window.matchMedia("(prefers-reduced-motion: reduce)").matches
-	) {
-		now();
-		return;
-	}
-	const root = document.documentElement;
-	root.dataset.wall = "moving";
-	document
-		.startViewTransition(now)
-		.finished.finally(() => delete root.dataset.wall);
-}
-
 export default function Wall({
 	first,
 	isTrial,
@@ -114,7 +97,7 @@ export default function Wall({
 
 	/** The piece stays, and an empty one comes after it. */
 	const add = (draft: Draft) =>
-		rearrange(() => {
+		void rearrange(() => {
 			setMine((now) => [
 				...now,
 				{ ...draft, id: -now.length - 1, at: Date.now() },

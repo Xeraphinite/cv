@@ -1463,6 +1463,10 @@ html {
 		animation: cv-title-stick 560ms cubic-bezier(0.23, 1, 0.32, 1);
 	}
 
+	& .cv-title-letter {
+		animation: cv-title-drop 560ms cubic-bezier(0.23, 1, 0.32, 1);
+	}
+
 	& .cv-title-tassel {
 		transform-origin: 184px 126px;
 		animation: cv-title-swing 800ms ease-in-out;
@@ -1577,6 +1581,14 @@ html {
 	from,
 	20% {
 		transform: rotate(-12deg) scale(1.12);
+	}
+}
+
+@keyframes cv-title-drop {
+	from,
+	20% {
+		transform: translateY(-1.75rem);
+		opacity: 0;
 	}
 }
 

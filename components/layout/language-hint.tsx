@@ -25,6 +25,8 @@ export function LanguageHint() {
 	const [offered, setOffered] = useState<Locale>();
 
 	useEffect(() => {
+		// The desk of the message wall is in Chinese only.
+		if (pathname.endsWith("/desk")) return;
 		try {
 			if (localStorage.getItem(STORAGE_KEY)) return;
 		} catch {
@@ -40,7 +42,7 @@ export function LanguageHint() {
 			if (wanted && wanted !== locale) setOffered(wanted);
 		}, DELAY_MS);
 		return () => window.clearTimeout(timer);
-	}, [locale]);
+	}, [locale, pathname]);
 
 	if (!offered || offered === locale) return null;
 	const { text, read, stay } = languageHint[offered];

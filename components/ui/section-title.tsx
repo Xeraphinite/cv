@@ -92,6 +92,17 @@ const icons = {
 			/>
 		</g>
 	),
+	// A letter drops into the tray.
+	waiting: (
+		<>
+			<path
+				className="cv-title-tone"
+				d="M216 160v48a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8v-48h36.7a8 8 0 0 1 5.6 2.3l19.4 19.4a8 8 0 0 0 5.6 2.3h41.4a8 8 0 0 0 5.6-2.3l19.4-19.4a8 8 0 0 1 5.6-2.3Z"
+			/>
+			<path d="M40 160h36.7a8 8 0 0 1 5.6 2.3l19.4 19.4a8 8 0 0 0 5.6 2.3h41.4a8 8 0 0 0 5.6-2.3l19.4-19.4a8 8 0 0 1 5.6-2.3H216M72 40H48a8 8 0 0 0-8 8v160a8 8 0 0 0 8 8h160a8 8 0 0 0 8-8V48a8 8 0 0 0-8-8h-24" />
+			<path className="cv-title-letter" d="M128 32v104M96 104l32 32 32-32" />
+		</>
+	),
 	// The sticker is pressed onto the wall.
 	wall: (
 		<g className="cv-title-sticker" fill="currentColor" stroke="none">

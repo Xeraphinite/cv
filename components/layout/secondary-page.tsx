@@ -31,7 +31,8 @@ export async function SecondaryPage({
 	title: string;
 	/** What the reader can do with the page as a whole. */
 	action?: ReactNode;
-	contents: ContentsEntry[];
+	/** A page without contents is a tool: nobody reads it to its end. */
+	contents?: ContentsEntry[];
 	back: string;
 	children: ReactNode;
 }) {
@@ -42,7 +43,9 @@ export async function SecondaryPage({
 			<main className="min-h-screen bg-transparent">
 				<div className="cv-container cv-container--margin pt-4 sm:pt-0 lg:pt-4 lg:pb-6">
 					{/* Outside the columns, so that it can stay at the top all the way. */}
-					<PageContents label={t("contents")} entries={contents} />
+					{contents ? (
+						<PageContents label={t("contents")} entries={contents} />
+					) : null}
 					<div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-10">
 						<StandingRail>
 							<div className="cv-rail pt-4 lg:sticky lg:top-4 lg:bottom-4 lg:flex lg:h-[calc(100vh-2rem)] lg:flex-col">
@@ -76,7 +79,9 @@ export async function SecondaryPage({
 
 						<ReadingText>
 							{children}
-							<PleadingMark lastUpdated={await getCVLastUpdated(locale)} />
+							{contents ? (
+								<PleadingMark lastUpdated={await getCVLastUpdated(locale)} />
+							) : null}
 						</ReadingText>
 					</div>
 				</div>

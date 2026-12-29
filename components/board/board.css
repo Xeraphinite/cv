@@ -1,7 +1,9 @@
 /* The message wall. Notes are sticky notes of white and grey paper. Stickers are
    white paper by day, and dark paper with light ink by night. */
 .cv-wall,
-.cv-studio {
+.cv-studio,
+.cv-desk,
+.cv-desk-state {
 	--hand:
 		"Wall Hand", var(--font-ibm-plex-sans), var(--font-frex-sans-gb),
 		var(--font-ibm-plex-sans-jp), sans-serif;
@@ -20,11 +22,11 @@
 	--gleam: 0.28;
 }
 
-:is(.cv-wall, .cv-studio):lang(ja) {
+:is(.cv-wall, .cv-studio, .cv-desk):lang(ja) {
 	--print: var(--font-spectral), "Zen Old Mincho", "Noto Serif SC", serif;
 }
 
-.dark :is(.cv-wall, .cv-studio) {
+.dark :is(.cv-wall, .cv-studio, .cv-desk) {
 	--sheet: #2d2c2b;
 	--slip: color-mix(in srgb, hsl(var(--background)), hsl(var(--foreground)) 9%);
 	--rim: rgb(255 255 255 / 0.13);
@@ -61,19 +63,19 @@
 }
 
 /* Something new needs room: each place glides to where it goes. */
-[data-wall="moving"] .cv-place > div {
+[data-moving] :is(.cv-place, .cv-desk-top, .cv-desk-others li) > div {
 	view-transition-name: var(--place);
 }
 
-[data-wall="moving"]::view-transition-old(root) {
+[data-moving]::view-transition-old(root) {
 	display: none;
 }
 
-[data-wall="moving"]::view-transition-new(root) {
+[data-moving]::view-transition-new(root) {
 	animation: none;
 }
 
-[data-wall="moving"]::view-transition-group(*) {
+[data-moving]::view-transition-group(*) {
 	animation-duration: 420ms;
 	animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -318,7 +320,7 @@
 }
 
 /* The name is signed in print, and leaves the turned corner free. */
-.cv-place figcaption {
+:is(.cv-place, .cv-desk) figcaption {
 	display: flex;
 	flex-wrap: wrap;
 	column-gap: 0.625rem;
@@ -454,7 +456,7 @@ button.cv-sticker:active {
 	transition: filter 200ms ease-out;
 }
 
-.cv-composer .cv-slip:focus-within > .cv-sticky-paper {
+:is(.cv-composer, .cv-desk) .cv-slip:focus-within > .cv-sticky-paper {
 	filter: drop-shadow(0 1px 1px rgb(var(--shade) / calc(10% * var(--off))))
 		drop-shadow(0 6px 9px rgb(var(--shade) / calc(8% * var(--off))));
 }
@@ -546,7 +548,7 @@ button.cv-sticker:active {
 	line-height: 1;
 }
 
-:is(.cv-own-text > textarea, .cv-board-name)::placeholder {
+:is(.cv-own-text > textarea, .cv-board-name, .cv-desk input)::placeholder {
 	color: hsl(var(--foreground) / 0.62);
 	opacity: 1;
 }
@@ -1120,7 +1122,7 @@ button.cv-sticker:active {
 	}
 }
 
-:is(.cv-wall, .cv-studio) :is(button, .cv-board-sign input):focus-visible,
+:is(.cv-wall, .cv-studio, .cv-desk) button:focus-visible,
 .cv-wall-more:focus-visible {
 	outline: 2px solid hsl(var(--ring));
 	outline-offset: 1px;
@@ -1137,41 +1139,227 @@ button.cv-sticker:active {
 	}
 }
 
-/* The desk of the owner. */
-.cv-desk {
+/* The desk of the owner. One note lies under the lamp, as large as it gets, with
+   the two things to do with it. The others wait beside it. */
+.cv-desk-table {
 	display: grid;
-	gap: 1rem;
+	gap: 2rem;
+	font-size: var(--cv-text);
+}
+
+.cv-desk-top {
 	width: 100%;
-	max-width: 52rem;
-	padding-block: 1.5rem 4rem;
+	max-width: 20rem;
+	margin-inline: auto;
 }
 
-.cv-desk > a {
-	justify-self: start;
-	font-size: 0.9375rem;
-	font-weight: 600;
-}
-
-.cv-desk > .cv-section-title {
-	margin: 1rem 0 0;
-}
-
-.cv-desk > p:empty {
-	display: none;
-}
-
-.cv-desk > .cv-board-sign {
-	max-width: 24rem;
-	margin: 0;
+.cv-desk-top > div:first-child {
+	container-type: inline-size;
+	padding-top: 0.625rem;
 }
 
 .cv-desk-tools {
 	display: flex;
-	flex-wrap: wrap;
-	gap: 0.25rem;
-	margin-top: 0.625rem;
+	gap: 0.5rem;
+	margin-top: 1.5rem;
 }
 
-.cv-desk-tools .cv-wall-more {
+.cv-desk-tools > button {
+	min-width: 5.5rem;
+	min-height: 2.75rem;
 	margin: 0;
+	touch-action: manipulation;
+	user-select: none;
+}
+
+.cv-desk-tools > .cv-board-post {
+	flex: 1;
+}
+
+/* Its line is always there, so that nothing below it moves. */
+.cv-desk-last {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 0.75rem;
+	min-height: 1.5rem;
+	margin-top: 0.75rem;
+	color: hsl(var(--foreground) / 0.72);
+	font-size: 0.875rem;
+	line-height: 1.5rem;
+}
+
+.cv-desk-last > button {
+	border-radius: 0.25rem;
+	color: hsl(var(--foreground));
+	font-weight: 600;
+	text-decoration: underline 1px hsl(var(--foreground) / 0.35);
+	text-underline-offset: 0.25em;
+}
+
+.cv-desk-others > p {
+	margin-bottom: 0.875rem;
+	color: hsl(var(--foreground) / 0.72);
+	font-size: 0.875rem;
+	line-height: 1.5rem;
+}
+
+.cv-desk-others > ul {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, 6rem);
+	gap: 1.25rem 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cv-desk-others li {
+	position: relative;
+	width: 6rem;
+	aspect-ratio: 1;
+	transition: scale 200ms var(--out);
+}
+
+/* As it is on the wall, only small. */
+.cv-desk-others li > div {
+	container-type: inline-size;
+	width: 15rem;
+	scale: 0.4;
+	transform-origin: 0 0;
+}
+
+.cv-desk-others figcaption {
+	display: none;
+}
+
+.cv-desk-others blockquote {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 5;
+}
+
+.cv-desk-others li > button {
+	position: absolute;
+	inset: -0.375rem;
+	border-radius: 0.75rem;
+	touch-action: manipulation;
+}
+
+.cv-desk-others li:has(> button:active) {
+	scale: 0.96;
+}
+
+.cv-desk .cv-desk-down {
+	margin-top: 0.5rem;
+	padding: 0.25rem 0.625rem;
+	color: hsl(var(--foreground) / 0.72);
+	font-size: 0.875rem;
+	font-weight: 500;
+}
+
+.cv-desk-more {
+	color: hsl(var(--foreground) / 0.72);
+	font-size: 0.875rem;
+}
+
+/* The key is written on a note as well. */
+.cv-desk-top .cv-slip:has(> input) {
+	justify-content: flex-start;
+	gap: 0.25em;
+}
+
+.cv-desk input {
+	width: 100%;
+	background: none;
+	color: inherit;
+	font: inherit;
+	outline: none;
+}
+
+.cv-desk-clear {
+	color: hsl(var(--foreground) / 0.72);
+}
+
+/* The lamp has some room around it, so it stands a little to the left. */
+.cv-desk-corner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1.25rem;
+	margin-left: -1.25rem;
+}
+
+.cv-desk-state {
+	display: grid;
+	flex: 1;
+	gap: 0.625rem;
+	min-width: 8rem;
+	font-size: 1.0625rem;
+}
+
+@media (min-width: 1024px) {
+	.cv-desk-corner {
+		display: block;
+		margin: 0;
+	}
+
+	.cv-desk-corner > .cv-model {
+		margin: -0.5rem 0 0 -1.25rem;
+	}
+}
+
+.cv-desk-state > p {
+	font-family: var(--hand);
+	line-height: 1.5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.cv-desk-others li:hover {
+		scale: 1.05;
+	}
+
+	/* Quiet until the pointer or the keyboard comes to the piece. */
+	.cv-desk .cv-desk-down {
+		opacity: 0;
+		transition:
+			opacity 150ms ease-out,
+			background-color 150ms ease-out;
+	}
+
+	.cv-place:is(:hover, :focus-within) > div > .cv-desk-down {
+		opacity: 1;
+	}
+}
+
+@media (min-width: 640px) {
+	.cv-desk-table {
+		grid-template-columns: 20rem minmax(0, 1fr);
+		gap: 3rem;
+	}
+
+	.cv-desk-top {
+		margin-inline: 0;
+	}
+
+	.cv-desk-others > p {
+		margin-top: 0.625rem;
+	}
+}
+
+/* What is thrown away falls off the desk. */
+[data-moving="desk"]::view-transition-old(*):only-child {
+	animation: cv-desk-fall 320ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes cv-desk-fall {
+	to {
+		transform: translateY(2.5rem) rotate(5deg);
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-desk-others li {
+		transition: none;
+	}
 }

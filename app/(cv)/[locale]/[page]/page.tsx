@@ -3,9 +3,10 @@ import "@fontsource/maple-mono/700.css";
 import "katex/dist/katex.min.css";
 import type { Metadata } from "next";
 import { getSerifStylesheet } from "@/app/fonts";
-import { Desk } from "@/components/board/desk";
+import { Desk, DeskCorner } from "@/components/board/desk";
+import { DeskRoom } from "@/components/board/desk-room";
+import { SecondaryPage as Frame } from "@/components/layout/secondary-page";
 import type { Locale } from "@/i18n";
-import { createLocalizedPath } from "@/lib/i18n-utils";
 import { AboutPage, aboutMetadata } from "./about-page";
 import { FullPage, fullMetadata } from "./full-page";
 
@@ -33,9 +34,16 @@ export default async function SecondaryPage({ params }: Props) {
 	const { locale, page } = await params;
 	if (page === "desk") {
 		return (
-			<main className="flex min-h-screen justify-center">
-				<Desk home={createLocalizedPath("/", locale as Locale)} />
-			</main>
+			<DeskRoom>
+				<Frame
+					locale={locale as Locale}
+					figure={<DeskCorner />}
+					title="留言板的桌子"
+					back="返回首页"
+				>
+					<Desk />
+				</Frame>
+			</DeskRoom>
 		);
 	}
 	// The local Chinese subsets have no symbols, which these longer texts use.

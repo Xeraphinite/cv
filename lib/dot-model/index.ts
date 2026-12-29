@@ -9,6 +9,7 @@ import { drums } from "./gitadora";
 import { keycap } from "./keycap";
 import { kick } from "./kick";
 import { kirby } from "./kirby";
+import { lamp } from "./lamp";
 import { djmax } from "./logos";
 import { type MarkName, mark, markNames } from "./marks";
 import { mathis, otome } from "./otome";
@@ -22,6 +23,7 @@ import { gpu, laptop, page, ship } from "./work";
 const drawn = {
 	// The site itself
 	keycap,
+	lamp,
 	// Papers
 	assembly,
 	sketch,
