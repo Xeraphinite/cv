@@ -1,8 +1,4 @@
-import "@fontsource/maple-mono/400.css";
-import "@fontsource/maple-mono/700.css";
-import "katex/dist/katex.min.css";
 import type { Metadata } from "next";
-import { getSerifStylesheet } from "@/app/fonts";
 import { Desk, DeskCorner } from "@/components/board/desk";
 import { DeskRoom } from "@/components/board/desk-room";
 import { SecondaryPage as Frame } from "@/components/layout/secondary-page";
@@ -46,19 +42,9 @@ export default async function SecondaryPage({ params }: Props) {
 			</DeskRoom>
 		);
 	}
-	// The local Chinese subsets have no symbols, which these longer texts use.
-	const symbols = locale === "zh" ? getSerifStylesheet(locale) : null;
-	return (
-		<>
-			{page === "about" ? (
-				<AboutPage locale={locale as Locale} />
-			) : (
-				<FullPage locale={locale as Locale} />
-			)}
-			{/* Not before the page: Next.js scrolls to the first thing in here. */}
-			{symbols ? (
-				<link rel="stylesheet" href={symbols} precedence="default" />
-			) : null}
-		</>
+	return page === "about" ? (
+		<AboutPage locale={locale as Locale} />
+	) : (
+		<FullPage locale={locale as Locale} />
 	);
 }

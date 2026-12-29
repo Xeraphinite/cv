@@ -1,4 +1,5 @@
 import "../../globals.css";
+import "@/components/layout/code-fonts";
 
 import { notFound } from "next/navigation";
 import { getMessages } from "next-intl/server";
@@ -6,16 +7,19 @@ import { NextIntlClientProvider } from "next-intl";
 import {
 	firstScreen,
 	fontVariables,
-	getSerifStylesheet,
-	japaneseSans,
-	koreanVariables,
+	japanese,
+	latin,
+	baseVariables,
 } from "@/app/fonts";
+import fontsAhead from "@/app/fonts/ahead.generated.json";
 import { createLocalizedPath, getDirection } from "@/lib/i18n-utils";
 import { type Locale, locales } from "@/i18n";
 import { appConfig } from "@/lib/config/app-config";
 import { CVFooter } from "@/components/layout/cv-footer";
 import { ForRobots } from "@/components/layout/for-robots";
 import { LanguageHint } from "@/components/layout/language-hint";
+import { FirstArrival } from "@/components/layout/first-arrival";
+import { FontsAhead } from "@/components/layout/fonts-ahead";
 import { SiteIcon } from "@/components/layout/site-icon";
 import { ThemeProvider } from "@/components/theme-provider";
 import { InteractionSoundProvider } from "@/components/sound-provider";
@@ -117,9 +121,6 @@ export default async function LocaleLayout({
 
 	const messages = await getMessages({ locale: localeTyped });
 	const direction = getDirection(localeTyped);
-	// The Chinese home page is covered by the two checked local subsets.
-	const serifStylesheet =
-		localeTyped === "zh" ? null : getSerifStylesheet(localeTyped);
 
 	return (
 		<html lang={localeTyped} dir={direction} suppressHydrationWarning>
@@ -135,6 +136,17 @@ export default async function LocaleLayout({
 						fetchPriority="low"
 					/>
 				))}
+				{latin.first.map((file) => (
+					<link
+						key={file}
+						rel="preload"
+						as="font"
+						type="font/woff2"
+						href={file}
+						crossOrigin=""
+					/>
+				))}
+				<style>{latin.css}</style>
 				{localeTyped === "zh" ? (
 					<>
 						<link
@@ -147,26 +159,33 @@ export default async function LocaleLayout({
 						<style>{firstScreen.css}</style>
 					</>
 				) : null}
-				{localeTyped === "ja" ? <style>{japaneseSans.css}</style> : null}
-				{serifStylesheet ? (
+				{/* The English name in the left column is this picture. */}
+				<link
+					rel="preload"
+					as="image"
+					href="/images/laura-english-title.svg"
+					crossOrigin=""
+				/>
+				{localeTyped === "ja" ? (
 					<>
-						<link href="https://fonts.googleapis.com" rel="preconnect" />
 						<link
+							rel="preload"
+							as="font"
+							type="font/woff2"
+							href={japanese.first}
 							crossOrigin=""
-							href="https://fonts.gstatic.com"
-							rel="preconnect"
 						/>
-						<link href={serifStylesheet} rel="stylesheet" />
+						<style>{japanese.css}</style>
 					</>
 				) : null}
 			</head>
 			<body
 				className={fontVariables}
 				style={{
-					...koreanVariables,
+					...baseVariables,
 					...{
 						zh: firstScreen.variables,
-						ja: japaneseSans.variables,
+						ja: japanese.variables,
 						en: undefined,
 					}[localeTyped],
 				}}
@@ -175,7 +194,9 @@ export default async function LocaleLayout({
 				<NextIntlClientProvider locale={localeTyped} messages={messages}>
 					<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
 						<InteractionSoundProvider>
+							<FirstArrival />
 							<SiteIcon />
+							<FontsAhead text={fontsAhead[localeTyped]} />
 							<div className="relative z-10">
 								{children}
 								<CVFooter className="lg:hidden" showPreferences />

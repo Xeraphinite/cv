@@ -22,6 +22,8 @@ export interface Part {
 	mesh: Mesh;
 	/** Ink added to the shading: 0 is white plaster, 0.75 nearly black, 2 solid. */
 	tone: number;
+	/** Stands beside the model, in the ink of the page: light in the dark theme. */
+	onPage?: boolean;
 	matrix?: Matrix;
 }
 
@@ -506,17 +508,20 @@ export function shade(frame: Frame, view: View) {
 		compose(spin, place(-pivot[0], 0, -pivot[2])),
 	);
 	const faces: Placed[] = [];
-	frame.parts.forEach(({ mesh, tone, matrix = identity }, part) => {
-		const world = compose(table, matrix);
-		for (const item of mesh) {
-			faces.push({
-				normal: unit(rotate(world, item.normal)),
-				loops: item.loops.map((loop) => loop.map((p) => move(world, p))),
-				tone,
-				part,
-			});
-		}
-	});
+	frame.parts.forEach(
+		({ mesh, tone: own, onPage, matrix = identity }, part) => {
+			const tone = onPage && dark ? -1 : own;
+			const world = compose(table, matrix);
+			for (const item of mesh) {
+				faces.push({
+					normal: unit(rotate(world, item.normal)),
+					loops: item.loops.map((loop) => loop.map((p) => move(world, p))),
+					tone,
+					part,
+				});
+			}
+		},
+	);
 
 	const camera: Camera = {
 		...look(eye(view.pitch)),

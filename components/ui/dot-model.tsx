@@ -98,6 +98,7 @@ export function DotModel({ scene, playing, side, className }: DotModelProps) {
 					if (disposed) return;
 					registry.current = scenes;
 					model.current = mountModel(target, surface, scenes[shown.current]);
+					target.dataset.ready = "";
 					model.current?.face(asked.current);
 					if (requested.current || target.matches(":focus-visible, :hover")) {
 						model.current?.play(true);

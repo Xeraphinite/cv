@@ -8,9 +8,11 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { addFaces } from "@/lib/add-faces";
 import type { Draft, Post } from "@/lib/board/post";
 import "./board.css";
 import { Composer } from "./composer";
+import { HandFace } from "./hand-face";
 import { OwnPiece, Piece } from "./piece";
 import { rearrange } from "./rearrange";
 import { useDraft } from "./use-draft";
@@ -26,12 +28,9 @@ const PRINT =
 
 /** The hand that can write whatever a visitor writes, in small slices. */
 export function WallHand() {
-	return (
-		<>
-			<link rel="stylesheet" href="/fonts/hand/hand.css" />
-			<link rel="stylesheet" href={PRINT} />
-		</>
-	);
+	useEffect(() => addFaces(PRINT), []);
+
+	return <HandFace />;
 }
 
 /** The wall has rows of one pixel, and a place takes as many as it is high. */

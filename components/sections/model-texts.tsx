@@ -15,6 +15,7 @@ import {
 	useState,
 	useSyncExternalStore,
 } from "react";
+import { HandFace } from "@/components/board/hand-face";
 import { DotModel, isSceneName } from "@/components/ui/dot-model";
 import { Icon, type IconifyIcon } from "@/components/ui/icon";
 import { MarkdownText } from "@/components/ui/markdown-text";
@@ -22,13 +23,14 @@ import { MediaCard } from "@/components/ui/media-card";
 import { New } from "@/components/ui/new-mark";
 import type { SupportedLocale } from "@/lib/config/app-config";
 import { mediaCards } from "@/lib/media-cards";
+import { languageOf } from "@/lib/speech";
 import { markNames, readMark } from "@/lib/dot-model/marks";
 import { KEPT_IN_READER } from "@/lib/reader";
 import { cn } from "@/lib/utils";
 import signs from "@/lib/skill-icons.generated.json";
 import type { ModelTexts as ModelTextsData } from "@/lib/types/cv";
 import { SkillItemBadge, type SkillItemBadgeData } from "./skill-item-badge";
-import { ReadingTip, useVoice, Zundamon } from "./voice";
+import { ReadingTip, SpokenLanguage, useVoice, Zundamon } from "./voice";
 
 const TAP_DURATION_MS = 2600;
 /** Long enough to move on to the next name without a detour. */
@@ -167,7 +169,12 @@ function Toy({
 
 	const isPhone = useIsPhone();
 	const greeting = GREETINGS[scenes[0]];
-	const { isSpeaking, part, voice } = useVoice(greeting?.audio ?? "");
+	const {
+		isSpeaking,
+		lang: spoken,
+		part,
+		voice,
+	} = useVoice(greeting?.audio ?? "");
 	const isPlaying = part !== undefined;
 	useEffect(() => {
 		if (greeting) stage?.speaks(scenes[0], isPlaying);
@@ -257,7 +264,8 @@ function Toy({
 			lang={greeting.lang}
 			points={isPhone}
 			reading={greeting.text}
-			speaks={isPlaying}
+			speaks={spoken}
+			isPlaying={isPlaying}
 			stays={isPhone && isSpeaking}
 		>
 			{name}
@@ -318,13 +326,14 @@ function Say({
 	word: string;
 }) {
 	const stage = useContext(StageContext);
-	const { isSpeaking, part, voice } = useVoice(audio);
+	const { isSpeaking, lang: spoken, part, voice } = useVoice(audio);
 
 	return (
 		<ReadingTip
 			lang={lang}
 			reading={word}
-			speaks={part !== undefined}
+			speaks={spoken}
+			isPlaying={part !== undefined}
 			stays={isSpeaking}
 		>
 			<span
@@ -363,7 +372,7 @@ function Greeting({ scene, speaks }: { scene: string; speaks: boolean }) {
 	return (
 		<>
 			{/* The hand of the message wall has all these characters. */}
-			<link rel="stylesheet" href="/fonts/hand/hand.css" />
+			<HandFace />
 			<p
 				className="cv-greeting"
 				lang={lang}
@@ -372,6 +381,7 @@ function Greeting({ scene, speaks }: { scene: string; speaks: boolean }) {
 			>
 				{audio ? <Zundamon /> : null}
 				{text}
+				{audio ? <SpokenLanguage lang={languageOf(audio)} /> : null}
 			</p>
 		</>
 	);

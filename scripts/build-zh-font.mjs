@@ -1,9 +1,10 @@
-// Subset the Chinese and Korean faces and the hand of the margin without changing
-// their glyph outlines. Run `pnpm fonts:build` after adding Chinese or Korean text
-// or a note. `--check` only reports gaps.
+// Subset the Chinese, Japanese and Korean faces and the hand of the margin without
+// changing their glyph outlines. Run `pnpm fonts:build` after adding Chinese,
+// Japanese or Korean text or a note. `--check` only reports gaps.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
+	copyFileSync,
 	existsSync,
 	mkdirSync,
 	readdirSync,
@@ -62,7 +63,51 @@ const korean = {
 		"9d82a8be5330f6d7b53121262867b402baca672eb69b852928f06d185d357f7d",
 	),
 };
+// Family, weight, name of the original, checksum of the whole face.
+const japanese = [
+	[
+		"Zen Old Mincho",
+		400,
+		"zenoldmincho/ZenOldMincho-Regular",
+		"4c051a78a21c4e8e9dccf1c754776d33f356b8cc6ef95d9b64761b9bae814b84",
+	],
+	[
+		"Zen Old Mincho",
+		700,
+		"zenoldmincho/ZenOldMincho-Bold",
+		"d6b95c1ff45c8dac153d28961e4c37d7d03b648330c71f884d124dc652a13c0d",
+	],
+	[
+		"IBM Plex Sans JP",
+		400,
+		"ibmplexsansjp/IBMPlexSansJP-Regular",
+		"372f8bba95f386856ae435dc0e69f08db1cac29bed513d99171a0ae2d307ba2a",
+	],
+	[
+		"IBM Plex Sans JP",
+		500,
+		"ibmplexsansjp/IBMPlexSansJP-Medium",
+		"1d09f5e25b19e54b2c55da70de58f9962512c3e07ed7c3e1c9bad77ace5c22e6",
+	],
+	[
+		"IBM Plex Sans JP",
+		600,
+		"ibmplexsansjp/IBMPlexSansJP-SemiBold",
+		"5985c29d2d5d444072915cf5874dc80e0a3f5fadbf14a9e3013a03a8fe6d7ff5",
+	],
+	[
+		"IBM Plex Sans JP",
+		700,
+		"ibmplexsansjp/IBMPlexSansJP-Bold",
+		"bd8a98b9b55c9ea3f0fa1ed094c15981788cc9a41b0357f4453014fd1d44da19",
+	],
+];
+const japaneseDir = "public/fonts/ja";
+const japaneseModule = "app/fonts/japanese.generated.ts";
 const koreanList = "app/fonts/Korean.txt";
+// How far a Korean face goes up, in parts of the em, so that a syllable stands as
+// high on the line as the characters beside it. `app/fonts.ts` sets the size.
+const koreanLift = { KoreanSerif: 0.065, KoreanSans: 0.045 };
 const hand = "app/fonts/MarginHand.woff2";
 const handList = "app/fonts/MarginHand.txt";
 const font = "app/fonts/KingHwaOldSong.woff2";
@@ -82,11 +127,10 @@ const wanted = new Set("，。、；：？！（）《》〈〉「」『』【�
 // Frex is also used in mixed-script names, language choices and side notes.
 // Include punctuation, kana, Latin and symbols wherever the original has them.
 const sans = new Set(wanted);
+const chinese = ["data/cv.zh.toml", "data/statement.zh.md", "messages/zh.json"];
 for (const file of [
 	"data/cv.toml",
-	"data/cv.zh.toml",
-	"data/statement.zh.md",
-	"messages/zh.json",
+	...chinese,
 	"lib/language-hint.json",
 	...["app", "components", "lib"].flatMap(walk),
 ]) {
@@ -95,6 +139,10 @@ for (const file of [
 		if (char >= " ") sans.add(char);
 	}
 }
+// A Japanese name in a Chinese text.
+for (const file of chinese)
+	for (const char of readFileSync(file, "utf8"))
+		if (/[ぁ-ゖァ-ー]/u.test(char)) wanted.add(char);
 
 // Every Korean syllable of the three languages of the site.
 const hangul = [
@@ -107,11 +155,74 @@ const hangul = [
 			]),
 			"lib/language-hint.json",
 			...["app", "components", "lib"].flatMap(walk),
-		].flatMap((file) => readFileSync(file, "utf8").match(/[ㄱ-ㆎ가-힣]/gu) ?? []),
+		].flatMap(
+			(file) => readFileSync(file, "utf8").match(/[ㄱ-ㆎ가-힣]/gu) ?? [],
+		),
 	),
 ]
 	.sort()
 	.join("");
+
+// Everything that the Japanese pages say, all kana, and the lines of the code that
+// hold Japanese.
+const kana = /[ぁ-ゖァ-ー]/u;
+const japaneseText = new Set(
+	"、。・「」『』（）〈〉《》【】！？：；〜～…—‐–’“”　々〆ー年月日時分秒週前後昨今間",
+);
+for (let code = 0x3041; code < 0x30ff; code++)
+	if (
+		/\p{Script_Extensions=Hiragana}|\p{Script_Extensions=Katakana}/u.test(
+			String.fromCharCode(code),
+		)
+	)
+		japaneseText.add(String.fromCharCode(code));
+for (const file of [
+	"data/cv.toml",
+	"data/cv.ja.toml",
+	"data/statement.ja.md",
+	"messages/ja.json",
+	"lib/language-hint.json",
+	...["app", "components", "lib"].flatMap(walk),
+]) {
+	const text = readFileSync(file, "utf8");
+	const lines =
+		file.endsWith(".ts") || file.endsWith(".tsx")
+			? text.split("\n").filter((line) => kana.test(line))
+			: [text];
+	// Latin comes from Spectral and IBM Plex Sans, Hangul from its own faces.
+	for (const char of lines.join(""))
+		if (char > "\u024f" && !/\p{Script=Hangul}/u.test(char))
+			japaneseText.add(char);
+}
+// The top of the home page comes first, in a small file: the lines break in another
+// place as soon as the face is there. Zen Old Mincho lacks 閩.
+const japaneseHome = parse(readFileSync("data/cv.ja.toml", "utf8"));
+const japaneseTop = new Set(
+	[
+		...JSON.stringify([
+			japaneseHome.hero.bio,
+			japaneseHome.news,
+			japaneseHome.making,
+		]),
+	].filter((char) => char !== "閩" && japaneseText.has(char)),
+);
+const japaneseKey = createHash("sha256")
+	.update(
+		JSON.stringify([
+			[...japaneseText].sort(),
+			[...japaneseTop].sort(),
+			"閩",
+			japanese,
+		]),
+	)
+	.digest("hex")
+	.slice(0, 16);
+const japaneseIsCurrent =
+	existsSync(japaneseModule) &&
+	readFileSync(japaneseModule, "utf8").includes(`// ${japaneseKey}\n`) &&
+	[
+		...readFileSync(japaneseModule, "utf8").matchAll(/url\((\/fonts[^)]+)\)/g),
+	].every(([, file]) => existsSync(join("public", file)));
 
 // How long ago something was, which the browser says in its own words.
 const ago = new Intl.RelativeTimeFormat("zh", { numeric: "auto" });
@@ -245,6 +356,10 @@ if (process.argv.includes("--check")) {
 		);
 		process.exitCode = 1;
 	}
+	if (!japaneseIsCurrent) {
+		console.error("The Japanese faces are old. Run pnpm fonts:build.");
+		process.exitCode = 1;
+	}
 	if (!firstIsCurrent) {
 		console.error(
 			"The fonts of the first screen are old. Run pnpm fonts:build.",
@@ -253,7 +368,7 @@ if (process.argv.includes("--check")) {
 	}
 	if (!process.exitCode)
 		console.log(
-			"Frex Sans GB, the Korean faces and the hand of the margin are current.",
+			"Frex Sans GB, the Japanese and Korean faces and the hand of the margin are current.",
 		);
 	process.exit(process.exitCode ?? 0);
 }
@@ -304,7 +419,9 @@ run("python", [
 writeFileSync(handList, [handText, checksum(hand), ""].join("\n"));
 console.log(`Wrote ${hand} with ${notes.size} characters.`);
 
-const koreanNow = existsSync(koreanList) ? readFileSync(koreanList, "utf8") : "";
+const koreanNow = existsSync(koreanList)
+	? readFileSync(koreanList, "utf8")
+	: "";
 if (koreanNow.split(/\r?\n/)[0] !== hangul) {
 	const sums = [];
 	for (const [name, source] of Object.entries(korean)) {
@@ -317,10 +434,76 @@ if (koreanNow.split(/\r?\n/)[0] !== hangul) {
 			"--name-IDs=0,1,2,3,4,5,6,13,14",
 			"--obfuscate-names",
 		);
+		run("python", [
+			"scripts/lift-font.py",
+			output,
+			String(koreanLift[name.split("-")[0]]),
+		]);
 		sums.push(checksum(output));
 	}
 	writeFileSync(koreanList, [hangul, ...sums, ""].join("\n"));
 	console.log(`Wrote the Korean faces with ${hangul.length} syllables.`);
+}
+
+if (!japaneseIsCurrent) {
+	rmSync(japaneseDir, { recursive: true, force: true });
+	mkdirSync(japaneseDir, { recursive: true });
+	const cut = (name, input, chars) => {
+		const draft = join(japaneseDir, "draft.woff2");
+		subset(
+			input,
+			draft,
+			[...chars].sort().join(""),
+			// Without the old and rare forms, which would double the files.
+			"--layout-features=ccmp,locl,mark,mkmk,kern,liga,calt,palt,halt,chws",
+			// Changed copies must not carry the reserved names.
+			"--name-IDs=0,1,2,3,4,5,6,13,14",
+			"--obfuscate-names",
+		);
+		const file = `${name}-${checksum(draft).slice(0, 8)}.woff2`;
+		renameSync(draft, join(japaneseDir, file));
+		return `/fonts/ja/${file}`;
+	};
+	const face = (family, weight, file, chars) =>
+		`@font-face{font-family:"${family}";font-weight:${weight};font-display:swap;src:url(${file})format("woff2")${
+			chars
+				? `;unicode-range:${[...chars].map((char) => `U+${char.codePointAt(0).toString(16)}`).join()}`
+				: ""
+		}}`;
+	const faces = [];
+	let first;
+	for (const [family, weight, name, sha256] of japanese) {
+		const kind = family.includes("Sans") ? "sans" : "serif";
+		const source = await original({
+			url: `https://raw.githubusercontent.com/google/fonts/88729e1588acb77b1453390d2769f5a21bb22db1/ofl/${name}.ttf`,
+			sha256,
+			file: `node_modules/.cache/japanese/${name.split("/")[1]}.ttf`,
+		});
+		if (kind === "serif" && weight === 400) {
+			// Of two faces that have a character, the one that is named later gives it.
+			const others = [...japaneseText].filter((char) => !japaneseTop.has(char));
+			faces.push(face(family, weight, cut("serif-400", source, others)));
+			first = cut("serif-400-first", source, japaneseTop);
+			faces.push(face(family, weight, first, japaneseTop));
+			const gap = cut("serif-400-gap", await original(kingHwa), "閩");
+			faces.push(face(family, weight, gap, "閩"));
+		} else {
+			const file = cut(`${kind}-${weight}`, source, japaneseText);
+			faces.push(face(family, weight, file));
+		}
+	}
+	copyFileSync("app/fonts/OFL-Japanese.txt", join(japaneseDir, "OFL.txt"));
+	writeFileSync(
+		japaneseModule,
+		[
+			"// Written by scripts/build-zh-font.mjs. Do not edit.",
+			`// ${japaneseKey}`,
+			`export const japaneseFirst = ${JSON.stringify(first)};`,
+			`export const japaneseFaces = ${JSON.stringify(faces.join(""))};`,
+			"",
+		].join("\n"),
+	);
+	console.log(`Wrote the Japanese faces with ${japaneseText.size} characters.`);
 }
 
 const sansText = [...sans].sort().join("");

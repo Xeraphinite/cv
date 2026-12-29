@@ -3,17 +3,20 @@ import type { Frame, Vec } from "./render";
 /**
  * What a scene shows depends on two numbers. `progress` follows the pointer
  * from 0 to 1 and back. `clock` counts seconds while the scene is running.
+ * A scene with a key gets a third one, `touch`: what a finger does to it.
  */
 export interface Scene {
 	/** The model turns around the vertical line through this point. */
 	center: Vec;
-	frame: (progress: number, clock: number) => Frame;
+	frame: (progress: number, clock: number, touch?: Touch) => Frame;
 	/** Seconds after which `clock` may stop with the picture at rest. */
 	period: number;
 	/** The progress at which it needs the most room. Its size is taken there. */
 	widest?: number;
 	/** Restart on every visit and always play to the end. */
 	once?: boolean;
+	/** It goes down under a finger, and turning it lets it go. */
+	isKey?: boolean;
 	/** For a block with something to read on each side. */
 	sides?: {
 		/** They stand around it at equal angles, counted to the right. */
@@ -21,6 +24,13 @@ export interface Scene {
 		/** The side that is turned to the front while the clock runs. */
 		at: (clock: number) => number;
 	};
+}
+
+export interface Touch {
+	/** 1 while it is held down. It springs back to 0, and a little over it. */
+	down: number;
+	/** The share of a second since it was let go, or 1 at rest. */
+	since: number;
 }
 
 /** Bare paper in any light. */

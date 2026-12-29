@@ -5,7 +5,7 @@ location = "札幌，北海道"
 affiliation = ["北海道大学", "Laboratory of Media Dynamics"]
 age = ""
 bio = """
-你好！我是<HandName text="郑恪悠" reading="Zhèng|Kè|yōu" audio="/audio/name-zh.txt" />，也叫 <SpokenName reading="セラフィナイト" audio="/audio/xeraphinite.txt">Xeraphinite</SpokenName>！
+你好！我是<HandName text="郑恪悠" reading="Zhèng|Kè|yōu" other="Zeng⁶ Kok³ Jau⁴" audio="/audio/name-zh.txt|/audio/name-yue.txt" />，也叫 <SpokenName reading="セラフィナイト" audio="/audio/xeraphinite.txt">Xeraphinite</SpokenName>！
 
 我现在是<BioMark effect="research">科研新手</BioMark>、<BioMark effect="drift">CJK 语言<wbr />漂流者</BioMark><SideNote n="1"><Flag of="china" />中文（zh-CN，母语）、<Flag of="hongKong" />粤语（zh-yue，母语）、<Flag of="unitedStates" />English（en-US）、<Flag of="japan" />日本語（ja-JP，日常会话）、<Flag of="southKorea" />한국어（ko-KR，基础）、<Flag of="china" />潮汕话（基础）。</SideNote>，兼<BioMark effect="craft">初级设计<wbr />工程师</BioMark>。不做研究、不折腾代码<SideNote n="2">喜欢用的编程语言：TypeScript/JavaScript、Python、Rust（maybe not）。</SideNote>的时候，我是个<BioMark effect="beat">音游狂人</BioMark>。目前在北海道大学 Laboratory of Media Dynamics 做研究生（research student）。
 

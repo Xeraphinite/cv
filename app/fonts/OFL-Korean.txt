@@ -1,8 +1,8 @@
 KoreanSerif: 마루 부리 (Maru Buri), © NAVER Corp. © NAVER Cultural Foundation Corp.
 KoreanSans: IBM Plex Sans KR, Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
 
-Both are cut down to the Korean of the site by scripts/build-zh-font.mjs. No shape
-was changed.
+Both are cut down to the Korean of the site by scripts/build-zh-font.mjs, and moved
+up on the line by scripts/lift-font.py. No shape was changed.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

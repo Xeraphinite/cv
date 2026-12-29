@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { FillIcon } from "@/components/ui/fill-icon";
+import { LinkPending } from "@/components/ui/link-pending";
 import { PleadingMark } from "@/components/sections/pleading-mark";
 import type { Locale } from "@/i18n";
 import { createLocalizedPath } from "@/lib/i18n-utils";
@@ -60,6 +61,7 @@ export async function SecondaryPage({
 											fill="mingcute:arrow-left-fill"
 										/>
 										{back}
+										<LinkPending />
 									</Link>
 									<h1 className="sr-only">{title}</h1>
 									{figure}

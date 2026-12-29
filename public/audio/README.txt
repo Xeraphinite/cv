@@ -37,6 +37,9 @@ where it has to fall. The Cantonese one was therefore cut from a whole sentence
 student, and nothing in it was set with Praat, which had made it sound like
 somebody else.
 
+"吃了吗？" was cut from 你好，吃了吗？ for the same reason. Alone it began far too
+high. Its pitch was not changed.
+
 Each file is an MP3 as a data URL, because download managers take over requests
 for .mp3. To use another recording:
 node -e "console.log('data:audio/mpeg;base64,' + require('fs').readFileSync('new.mp3', 'base64'))" > name-zh.txt

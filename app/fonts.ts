@@ -1,30 +1,22 @@
 import type { CSSProperties } from "react";
 import localFont from "next/font/local";
-import { IBM_Plex_Sans, IBM_Plex_Sans_JP, Spectral } from "next/font/google";
-import type { Locale } from "@/i18n";
 import { firstSans, firstSong, japaneseGap } from "./fonts/first.generated";
+import { japaneseFaces, japaneseFirst } from "./fonts/japanese.generated";
+import { latinFaces, latinFirst } from "./fonts/latin.generated";
 
-export const spectral = Spectral({
-	subsets: ["latin"],
-	weight: ["400", "500", "600", "700"],
-	style: ["normal", "italic"],
-	display: "swap",
-	variable: "--font-spectral",
-});
-
-export const ibmPlexSans = IBM_Plex_Sans({
-	subsets: ["latin"],
-	weight: ["400", "500", "600", "700"],
-	display: "swap",
-	variable: "--font-ibm-plex-sans",
-});
-
-export const ibmPlexSansJp = IBM_Plex_Sans_JP({
-	weight: ["400", "500", "600", "700"],
-	display: "swap",
-	preload: false,
-	variable: "--font-ibm-plex-sans-jp",
-});
+/**
+ * Spectral and IBM Plex Sans, for every language. The files are in the repository
+ * (`pnpm fonts:latin`), so a build never waits for Google. Until they are there,
+ * the text stands in a face of the computer that is made just as wide and high.
+ */
+export const latin = {
+	first: latinFirst,
+	css: [
+		latinFaces,
+		'@font-face{font-family:"Spectral Fallback";src:local("Times New Roman");ascent-override:96.46%;descent-override:42.17%;line-gap-override:0%;size-adjust:109.78%}',
+		'@font-face{font-family:"IBM Plex Sans Fallback";src:local("Arial");ascent-override:101.32%;descent-override:27.18%;line-gap-override:0%;size-adjust:101.17%}',
+	].join(""),
+};
 
 export const frexSansGb = localFont({
 	src: [
@@ -103,7 +95,7 @@ const maruBuri = localFont({
 	],
 	declarations: [
 		{ prop: "unicode-range", value: "U+3131-318E, U+AC00-D7A3" },
-		{ prop: "size-adjust", value: "101%" },
+		{ prop: "size-adjust", value: "96%" },
 	],
 	adjustFontFallback: false,
 	display: "swap",
@@ -119,32 +111,20 @@ const ibmPlexSansKr = localFont({
 	],
 	declarations: [
 		{ prop: "unicode-range", value: "U+3131-318E, U+AC00-D7A3" },
-		{ prop: "size-adjust", value: "104%" },
+		{ prop: "size-adjust", value: "101%" },
 	],
 	adjustFontFallback: false,
 	display: "swap",
 	preload: false,
 });
 
-/** Every stack starts from these two, so Hangul joins all of them at once. */
-export const koreanVariables = {
-	"--font-spectral": `${spectral.style.fontFamily}, ${maruBuri.style.fontFamily}`,
-	"--font-ibm-plex-sans": `${ibmPlexSans.style.fontFamily}, ${ibmPlexSansKr.style.fontFamily}`,
+/** Every stack starts from the first two, so Hangul joins all of them at once. */
+export const baseVariables = {
+	"--font-spectral": `Spectral, "Spectral Fallback", ${maruBuri.style.fontFamily}`,
+	"--font-ibm-plex-sans": `"IBM Plex Sans", "IBM Plex Sans Fallback", ${ibmPlexSansKr.style.fontFamily}`,
+	// Only the Japanese pages declare it.
+	"--font-ibm-plex-sans-jp": '"IBM Plex Sans JP"',
 } as CSSProperties;
-
-// Google serves these in slices, so a page only downloads what it shows.
-const serifFamilies: Record<Locale, string[]> = {
-	en: [],
-	zh: ["Noto+Serif+SC:wght@400;700"],
-	ja: ["Zen+Old+Mincho:wght@400;700"],
-};
-
-export function getSerifStylesheet(locale: Locale): string | null {
-	const families = serifFamilies[locale];
-	return families.length
-		? `https://fonts.googleapis.com/css2?family=${families.join("&family=")}&display=swap`
-		: null;
-}
 
 /** The Han characters of KingHwa OldSong, as in its `unicode-range` above. */
 const HAN =
@@ -171,18 +151,20 @@ export const firstScreen = {
 	} as CSSProperties,
 };
 
-/** Two characters of the Japanese pages that IBM Plex Sans JP lacks. */
-export const japaneseSans = {
-	css: `@font-face{font-family:"Japanese Gap";font-weight:500;font-display:swap;src:url(${japaneseGap})format("woff2");unicode-range:U+7CB5,U+95A9}`,
+/**
+ * Zen Old Mincho and IBM Plex Sans JP with the characters of the Japanese pages,
+ * and two characters that IBM Plex Sans JP lacks. Google sends the same faces in
+ * more than a hundred slices, with a list that holds up the first picture.
+ */
+export const japanese = {
+	first: japaneseFirst,
+	css: `${japaneseFaces}@font-face{font-family:"Japanese Gap";font-weight:500;font-display:swap;src:url(${japaneseGap})format("woff2");unicode-range:U+7CB5,U+95A9}`,
 	variables: {
-		"--font-ibm-plex-sans-jp": `${ibmPlexSansJp.style.fontFamily}, "Japanese Gap"`,
+		"--font-ibm-plex-sans-jp": `"IBM Plex Sans JP", "Japanese Gap"`,
 	} as CSSProperties,
 };
 
 export const fontVariables = [
-	spectral.variable,
-	ibmPlexSans.variable,
-	ibmPlexSansJp.variable,
 	frexSansGb.variable,
 	kingHwaOldSong.variable,
 	marginHand.variable,

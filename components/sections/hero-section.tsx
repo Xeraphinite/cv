@@ -17,18 +17,14 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { LinkPending } from "@/components/ui/link-pending";
 import { NotedLink } from "@/components/ui/tap-card";
 import {
 	HoverCard,
 	HoverCardContent,
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
-import {
-	ContactHoverCard,
-	ObfuscatedEmailLabel,
-	useContacts,
-} from "@/components/sections/contact-card";
-import { HeroLocation } from "@/components/sections/hero-location";
+import { ContactList } from "@/components/sections/contact-list";
 import { AnimatedHanziSignature } from "@/components/sections/animated-hanzi-signature";
 import { LauraTitle } from "@/components/sections/laura-title";
 import { ShareCard } from "@/components/sections/share-card";
@@ -49,12 +45,17 @@ const ENGLISH_NAME = {
 	audio: "/audio/name-en.txt",
 	reading: "/kəˈjoʊ kiː dʒʌŋ/",
 };
-const HANZI_NAME = { audio: "/audio/name-zh.txt" };
+const CANTONESE_READING = "Zeng⁶ Kok³ Jau⁴";
+/** The first press says it in Mandarin and the next one in Cantonese. */
+const HANZI_NAME = {
+	audio: "/audio/name-zh.txt|/audio/name-yue.txt",
+	other: CANTONESE_READING,
+};
 const HANZI_READING = "Zhèng|Kè|yōu";
 /** The Japanese reading comes from the Cantonese one, which follows it. */
 const KANJI_NAME = {
 	audio: "/audio/name-ja.txt /audio/name-yue.txt",
-	origin: "Zeng⁶ Kok³ Jau⁴",
+	other: CANTONESE_READING,
 };
 
 interface HeroSectionProps {
@@ -78,7 +79,6 @@ export function HeroSection({ data, locale }: HeroSectionProps) {
 	const { resolvedTheme } = useTheme();
 	const typographyClasses = getTypographyClasses(locale);
 	const fontClass = getFontClass(locale);
-	const contacts = useContacts();
 	const [portraitCardOpen, setPortraitCardOpen] = useState(false);
 
 	const formatAge = (ageString: string | number) => {
@@ -186,59 +186,7 @@ export function HeroSection({ data, locale }: HeroSectionProps) {
 
 						<TooltipProvider delayDuration={120}>
 							<div className="flex flex-col [&>*:not(:last-child)]:mb-3">
-								{data.location && <HeroLocation location={data.location} />}
-
-								{contacts.map((contact) => {
-									const { platform, href, external } = contact;
-									const content = (
-										<>
-											<div className="relative h-4 w-4">
-												<Icon
-													icon={contact.iconLine}
-													className="absolute inset-0 h-4 w-4 transition-opacity duration-200 group-hover:opacity-0"
-												/>
-												<Icon
-													icon={contact.icon}
-													className="absolute inset-0 h-4 w-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-												/>
-											</div>
-											<span className="break-all">
-												{platform === "email" ? (
-													<ObfuscatedEmailLabel email={contact.value} />
-												) : (
-													contact.label
-												)}
-											</span>
-										</>
-									);
-
-									return (
-										<ContactHoverCard
-											key={platform}
-											contact={contact}
-											side="top"
-										>
-											{href ? (
-												<a
-													href={href}
-													target={external ? "_blank" : undefined}
-													rel={external ? "noopener noreferrer" : undefined}
-													className="cv-contact-link group"
-												>
-													{content}
-												</a>
-											) : (
-												<span
-													className="cv-contact-link group"
-													tabIndex={0}
-													role="note"
-												>
-													{content}
-												</span>
-											)}
-										</ContactHoverCard>
-									);
-								})}
+								<ContactList location={data.location} />
 
 								<NotedLink
 									href={createLocalizedPath("/cv", locale as Locale)}
@@ -262,6 +210,7 @@ export function HeroSection({ data, locale }: HeroSectionProps) {
 											/>
 										</div>
 										<span>{t("full.title")}</span>
+										<LinkPending />
 									</Link>
 								</NotedLink>
 

@@ -33,6 +33,16 @@ export function mixWithOthers() {
 	if (audioSession) audioSession.type = "ambient";
 }
 
+/**
+ * The first speaker of a page takes a tenth of a second to open, and nothing can
+ * move in that time. So one is opened and closed at rest, and the one that the
+ * first press opens is there at once. Safari may hold it against the page.
+ */
+export function warmSpeaker() {
+	if (gainNow() && !("audioSession" in navigator))
+		void new AudioContext().close();
+}
+
 /** Plays a cue as loud as all the others, and as loud as the visitor wants. */
 export const playCue = (name: SoundName, share = 1) =>
 	play(name, { volume: share * gainNow() * (LEVELS[name] ?? OTHER) });

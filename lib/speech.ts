@@ -29,6 +29,21 @@ function load(address: string) {
 	return recording;
 }
 
+/** The name of a recording ends in its language: `student-ko.txt`. */
+const LANGUAGES: Record<string, string> = {
+	zh: "zh-CN",
+	yue: "zh-yue",
+	en: "en-US",
+	ja: "ja-JP",
+	ko: "ko-KR",
+	teochew: "zh-nan",
+	hokkien: "zh-nan",
+};
+
+/** What a recording speaks. Without an ending it is Japanese, like the voice. */
+export const languageOf = (address: string) =>
+	LANGUAGES[/-(\w+)\.txt$/.exec(address)?.[1] ?? "ja"];
+
 export function prepareSpeech(addresses: string[]) {
 	for (const address of addresses) load(address).catch(() => {});
 }

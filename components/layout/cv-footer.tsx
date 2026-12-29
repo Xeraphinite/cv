@@ -4,6 +4,7 @@ import clsx from "clsx";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { FillIcon } from "@/components/ui/fill-icon";
+import { LinkPending } from "@/components/ui/link-pending";
 import { NotedLink } from "@/components/ui/tap-card";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { Locale } from "@/i18n";
@@ -62,6 +63,7 @@ export function CVFooter({
 									className="h-3.5 w-3.5"
 								/>
 								{t("footer.aboutWebsite")}
+								<LinkPending />
 							</Link>
 						</NotedLink>
 						<VisitCount />

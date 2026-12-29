@@ -3,6 +3,12 @@
 /fonts/hand/*.woff2
   ! cache-control
   cache-control: public, max-age=31536000, immutable
+/fonts/latin/*.woff2
+  ! cache-control
+  cache-control: public, max-age=31536000, immutable
+/fonts/ja/*.woff2
+  ! cache-control
+  cache-control: public, max-age=31536000, immutable
 /fonts/first/*.woff2
   ! cache-control
   cache-control: public, max-age=31536000, immutable

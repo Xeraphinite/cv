@@ -74,6 +74,12 @@ export function mountModel(
 	let active = false;
 	let finished = false;
 	let grabbed = false;
+	let travelled = 0;
+	/** A key under a finger or under the space bar. */
+	let pressed = false;
+	let down = 0;
+	let downSpeed = 0;
+	let since = 1;
 	let request = 0;
 	let before = 0;
 	let tap = 0;
@@ -109,7 +115,7 @@ export function mountModel(
 
 	const draw = () => {
 		render(
-			scene.frame(progress, clock),
+			scene.frame(progress, clock, { down, since }),
 			{
 				width: canvas.width,
 				height: canvas.height,
@@ -183,6 +189,16 @@ export function mountModel(
 			turnTo(scene.sides.at(clock));
 		}
 
+		// It goes down with the finger and jumps when the finger leaves it.
+		if (pressed) {
+			down += (1 - down) * (1 - Math.exp(-38 * seconds));
+			downSpeed = 0;
+		} else {
+			downSpeed += (-down * 420 - downSpeed * 13) * seconds;
+			down += downSpeed * seconds;
+			since = Math.min(1, since + seconds);
+		}
+
 		if (!grabbed) {
 			yawSpeed += ((yawRest - yaw) * 14 - yawSpeed * 5.6) * seconds;
 			yaw += yawSpeed * seconds;
@@ -197,6 +213,9 @@ export function mountModel(
 			near(yawSpeed, 0) &&
 			near(pitch, pitchRest) &&
 			near(progress, goal) &&
+			near(down, pressed ? 1 : 0) &&
+			near(downSpeed, 0) &&
+			(pressed || since === 1) &&
 			(active ? finished : scene.period === 0 || clock === 0);
 		if (still) {
 			yaw = yawRest;
@@ -205,6 +224,8 @@ export function mountModel(
 			yawSpeed = 0;
 			pitchSpeed = 0;
 			progressSpeed = 0;
+			down = pressed ? 1 : 0;
+			downSpeed = 0;
 		}
 		draw();
 		request = still ? 0 : requestAnimationFrame(step);
@@ -213,6 +234,8 @@ export function mountModel(
 		if (calm.matches) {
 			progress = active && scene.period === 0 ? 1 : 0;
 			clock = 0;
+			down = pressed ? 1 : 0;
+			since = 1;
 			yaw = grabbed ? yaw : yawRest;
 			pitch = grabbed ? pitch : pitchRest;
 			draw();
@@ -232,6 +255,16 @@ export function mountModel(
 			}
 			wake();
 		}
+	};
+	const push = (on: boolean) => {
+		if (on === pressed || (on && !scene.isKey)) return;
+		pressed = on;
+		wake();
+	};
+	/** Lets the key go. `isTyped` says that it was a press and not a turn. */
+	const letGo = (isTyped: boolean) => {
+		if (pressed && isTyped) since = 0;
+		push(false);
 	};
 	const show = (next: () => Scene) => {
 		scene = next();
@@ -300,7 +333,6 @@ export function mountModel(
 	let lastX = 0;
 	let lastY = 0;
 	let lastTime = 0;
-	let travelled = 0;
 	let released = 0;
 	handle.addEventListener(
 		"pointerdown",
@@ -317,6 +349,7 @@ export function mountModel(
 			travelled = 0;
 			yawSpeed = 0;
 			pitchSpeed = 0;
+			push(true);
 			wake();
 		},
 		{ signal },
@@ -331,6 +364,7 @@ export function mountModel(
 			const y = event.pointerType === "touch" ? 0 : event.clientY - lastY;
 			const seconds = Math.max(0.004, (event.timeStamp - lastTime) / 1000);
 			travelled += Math.abs(x) + Math.abs(y);
+			if (travelled > 6) letGo(false);
 			yaw += x * drag;
 			pitch = Math.min(1.2, Math.max(0.12, pitch + y * drag * 0.7));
 			yawSpeed = yawSpeed * 0.6 + ((x * drag) / seconds) * 0.4;
@@ -350,6 +384,7 @@ export function mountModel(
 			return;
 		}
 		grabbed = false;
+		letGo(event.type === "pointerup");
 		released = event.timeStamp;
 		delete handle.dataset.grabbed;
 		if (event.timeStamp - lastTime > 90) {
@@ -368,7 +403,10 @@ export function mountModel(
 			pitchRest = restPitch;
 		}
 		announce(yawRest);
-		if (event.pointerType === "touch" && event.type === "pointerup") {
+		if (scene.isKey && event.pointerType === "touch" && travelled <= 6) {
+			// It has answered the finger already.
+			play(false);
+		} else if (event.pointerType === "touch" && event.type === "pointerup") {
 			playForTap();
 		} else if (event.pointerType === "touch") {
 			play(false);
@@ -406,14 +444,27 @@ export function mountModel(
 				pitchRest = restPitch;
 				announce(yawRest);
 			}
+			letGo(false);
 			play(false);
 			wake();
 		},
 		{ signal },
 	);
 	handle.addEventListener(
+		"keyup",
+		(event) => {
+			if (event.key === " " || event.key === "Enter") letGo(true);
+		},
+		{ signal },
+	);
+	handle.addEventListener(
 		"keydown",
 		(event) => {
+			if (scene.isKey && (event.key === " " || event.key === "Enter")) {
+				event.preventDefault();
+				push(true);
+				return;
+			}
 			if (!turns) return;
 			// The left key shows what is on the left of a block with sides.
 			const turn = scene.sides ? -wholeTurn / scene.sides.count : Math.PI / 12;

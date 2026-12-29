@@ -180,10 +180,15 @@
 					"note": "Only the word is on the site, printed in dots."
 				},
 				{
-					"name": "Noto Serif SC, Zen Old Mincho",
+					"name": "Zen Old Mincho",
+					"by": "Copyright 2021 The Zen Old Mincho Project Authors (https://github.com/googlefonts/zen-oldmincho)",
+					"license": "SIL Open Font License 1.1"
+				},
+				{
+					"name": "Noto Serif SC",
 					"license": "SIL Open Font License 1.1",
 					"url": "https://fonts.google.com/",
-					"note": "Google Fonts sends them. The site holds no copy."
+					"note": "Google Fonts sends it. The site holds no copy."
 				}
 			]
 		},

@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { SecondaryPage } from "@/components/layout/secondary-page";
 import { AnimatedHanziSignature } from "@/components/sections/animated-hanzi-signature";
+import { ContactsProvider } from "@/components/sections/contact-card";
+import { ContactList } from "@/components/sections/contact-list";
 import { CVMarkdown } from "@/components/sections/cv-markdown";
 import { FullCV, fullSectionsOf } from "@/components/sections/full-cv";
 import { LauraTitle } from "@/components/sections/laura-title";
@@ -10,6 +12,7 @@ import { PdfLink } from "@/components/sections/pdf-link";
 import type { Locale } from "@/i18n";
 import { appConfig } from "@/lib/config/app-config";
 import { getCVData, getCVLastUpdated } from "@/lib/load-cv-data";
+import { getVerifiedSocialProfileData } from "@/lib/social-profile-data";
 
 export async function fullMetadata(locale: Locale): Promise<Metadata> {
 	const t = await getTranslations({ locale, namespace: "full" });
@@ -46,7 +49,15 @@ export async function FullPage({ locale }: { locale: Locale }) {
 			}
 			title={t("title")}
 			action={
-				<PdfLink name={hero.name} locale={locale} lastUpdated={lastUpdated} />
+				<div className="mt-4 flex flex-col [&>*:not(:last-child)]:mb-3">
+					<ContactsProvider
+						hero={hero}
+						socialProfiles={getVerifiedSocialProfileData()}
+					>
+						<ContactList location={hero.location} />
+					</ContactsProvider>
+					<PdfLink name={hero.name} locale={locale} lastUpdated={lastUpdated} />
+				</div>
 			}
 			contents={fullSectionsOf(data).map((id) => ({
 				id,

@@ -2,7 +2,7 @@
 
 import { sounds, type SoundName } from "cuelume";
 import { type ReactNode, useEffect } from "react";
-import { mixWithOthers, playCue, playSoftly } from "@/lib/sound";
+import { mixWithOthers, playCue, playSoftly, warmSpeaker } from "@/lib/sound";
 
 const INTERACTIVE_SELECTOR =
 	'a[href], button, input, select, textarea, [role="button"], [role="link"], [role="menuitem"], [role="radio"], [role="slider"], [role="switch"], [role="tab"]';
@@ -51,6 +51,7 @@ export function InteractionSoundProvider({
 }) {
 	useEffect(() => {
 		mixWithOthers();
+		const warming = window.setTimeout(warmSpeaker, 1200);
 
 		const handlePointerDown = (event: PointerEvent) => {
 			if (event.button !== 0) return;
@@ -90,6 +91,7 @@ export function InteractionSoundProvider({
 		document.addEventListener("click", handleKeyboardActivation, true);
 
 		return () => {
+			window.clearTimeout(warming);
 			document.removeEventListener("pointerdown", handlePointerDown, true);
 			document.removeEventListener("pointerup", handlePointerUp, true);
 			document.removeEventListener("pointerover", handleHover, true);

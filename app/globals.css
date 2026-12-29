@@ -6,7 +6,8 @@
 
 @layer base {
 	:root {
-		--cv-page: 60 7% 97.4%;
+		/* The average of the paper, so that nothing changes when it arrives. */
+		--cv-page: 0 0% 97.5%;
 		--background: 0 0% 99%;
 		--foreground: 0 0% 11%;
 		--card: 0 0% 95%;
@@ -286,6 +287,160 @@ html.dark {
 	.cv-visit-count[data-late] {
 		opacity: 0;
 	}
+}
+
+/*
+ * The first page of a visit. On a slow line the paper is empty for a while, and
+ * then the whole text would stand there at once. So it comes out of the paper,
+ * the left column first. `first-arrival.tsx` ends this for the pages after it.
+ */
+@keyframes cv-arrive {
+	from {
+		opacity: 0;
+		translate: 0 var(--from, 0);
+	}
+}
+
+html:not([data-arrived]) :is(.cv-rail, .cv-section) {
+	animation: cv-arrive 420ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+
+html:not([data-arrived]) .cv-section {
+	animation-delay: 60ms;
+}
+
+html:not([data-arrived]) .cv-section:nth-of-type(2) {
+	animation-delay: 110ms;
+}
+
+html:not([data-arrived]) .cv-section:nth-of-type(n + 3) {
+	animation-delay: 160ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html:not([data-arrived]) .cv-section {
+		--from: 0.375rem;
+	}
+}
+
+/*
+ * Something that is still on its way: the screen that the models are printed
+ * with, before the ink. It waits a moment, so a fast line never shows it.
+ */
+.cv-awaited,
+.cv-model:not([data-ready])::before {
+	--dot: hsl(var(--foreground) / 0.5);
+	background:
+		radial-gradient(circle at center, var(--dot) 0.7px, transparent 1px) 0 0 /
+		4px 4px;
+	animation: cv-awaited 900ms ease-in-out 500ms infinite alternate backwards;
+}
+
+.cv-awaited {
+	display: inline-block;
+	width: 10.5rem;
+	max-width: 100%;
+	height: 0.75em;
+	border-radius: 0.25rem;
+}
+
+.cv-model:not([data-ready])::before {
+	content: "";
+	position: absolute;
+	inset: 12%;
+	mask: radial-gradient(closest-side, #000 25%, transparent);
+	pointer-events: none;
+}
+
+@keyframes cv-awaited {
+	from {
+		opacity: 0;
+	}
+
+	30% {
+		opacity: 0.3;
+	}
+
+	to {
+		opacity: 0.7;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-awaited,
+	.cv-model:not([data-ready])::before {
+		animation: cv-awaited 300ms ease-out 500ms both;
+	}
+}
+
+@media (scripting: none) {
+	.cv-awaited,
+	.cv-model::before {
+		display: none;
+	}
+}
+
+/* Behind a pressed link, while its page is on the way. */
+.cv-link-pending {
+	display: inline-flex;
+	gap: 0.1875rem;
+	width: 0;
+	overflow: visible;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.cv-link-pending i {
+	flex: none;
+	width: 0.1875rem;
+	height: 0.1875rem;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.cv-link-pending[data-pending] {
+	opacity: 1;
+	transition: opacity 160ms ease-out 180ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.cv-link-pending[data-pending] i {
+		animation: cv-link-pending 900ms ease-in-out infinite;
+	}
+
+	.cv-link-pending i:nth-child(2) {
+		animation-delay: 150ms;
+	}
+
+	.cv-link-pending i:nth-child(3) {
+		animation-delay: 300ms;
+	}
+}
+
+@keyframes cv-link-pending {
+	0%,
+	60%,
+	100% {
+		opacity: 0.25;
+	}
+
+	30% {
+		opacity: 1;
+		translate: 0 -0.125rem;
+	}
+}
+
+/* Text of the next page that only fetches its faces (`fonts-ahead.tsx`). */
+.cv-fonts-ahead {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	contain: strict;
+	pointer-events: none;
+	visibility: hidden;
 }
 
 /* The next page can be pressed at once. */
@@ -623,8 +778,46 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	}
 }
 
+/* The language she speaks, behind the reading. Behind a drawn one it comes only
+   with the voice, since the next press may speak another language. */
+.cv-spoken-language {
+	margin-inline-start: 0.375rem;
+	color: hsl(var(--foreground) / 0.62);
+	font-family: var(--font-ibm-plex-sans), sans-serif;
+	font-size: 0.6875rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+:is(.cv-hand-name, .cv-voiced) > .cv-spoken-language {
+	position: absolute;
+	left: 100%;
+	z-index: 32;
+	margin: 0 0 0 0.1875rem;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.cv-hand-name > .cv-spoken-language {
+	bottom: calc(100% - 0.125rem);
+}
+
+.cv-voiced > .cv-spoken-language {
+	bottom: calc(100% - 0.0625rem);
+}
+
+:is(.cv-hand-name, .cv-voiced):is([data-active], [data-playing])
+	> .cv-spoken-language {
+	opacity: 1;
+}
+
 /* She has moved up to the tooltip with the other reading. */
-.cv-hand-name[data-origin][data-origin] > .cv-zundamon.cv-zundamon {
+:is(.cv-hand-name, .cv-voiced)[data-other][data-other]
+> :is(.cv-zundamon.cv-zundamon, .cv-spoken-language),
+.cv-voiced[data-other][data-other]
+	.cv-hanzi-signature-reading[data-on-hover="true"] {
 	opacity: 0;
 	transition: none;
 }
@@ -634,7 +827,8 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.cv-hand-name > .cv-zundamon.cv-zundamon {
+	.cv-hand-name > .cv-zundamon.cv-zundamon,
+	:is(.cv-hand-name, .cv-voiced) > .cv-spoken-language {
 		transition: opacity 160ms ease-out;
 	}
 
@@ -710,12 +904,6 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .markdown-text-root {
 	.cv-voiced:hover .cv-hanzi-signature-reading[data-on-hover="true"] {
 		opacity: 1;
 	}
-}
-
-/* She has moved up to the tooltip with the other reading. */
-.cv-voiced[data-origin][data-origin] > .cv-zundamon.cv-zundamon {
-	opacity: 0;
-	transition: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2610,6 +2798,17 @@ html[lang] .cv-note .cv-note-number {
 	flex-shrink: 0;
 	object-fit: cover;
 	object-position: top;
+}
+
+/* Under the picture, until it is there. */
+.cv-hover-card-picture {
+	background:
+		radial-gradient(
+			circle at center,
+			hsl(var(--foreground) / 0.16) 0.7px,
+			transparent 1px
+		)
+		0 0 / 4px 4px;
 }
 
 /* The bird by the city wags its tail, three times and again after a rest. The

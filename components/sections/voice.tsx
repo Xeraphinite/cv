@@ -14,7 +14,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { prepareSpeech, speak } from "@/lib/speech";
+import { languageOf, prepareSpeech, speak } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 
 const TAP_DURATION_MS = 2600;
@@ -24,15 +24,19 @@ let close: (() => void) | undefined;
 /**
  * Zundamon says a name. `audio` holds the addresses of the recordings, with a
  * space between them, and they play one after the other. `part` counts them
- * while they sound. Spread `voice` on the element that is pressed. It must not
- * be a <button>, which Safari's Reader leaves out of the sentence.
+ * while they sound. After a bar comes what the next press says, and then it
+ * starts again: `turn` counts those. `lang` is the language she speaks. Spread
+ * `voice` on the element that is pressed. It must not be a <button>, which
+ * Safari's Reader leaves out of the sentence.
  */
 export function useVoice(audio: string) {
 	const [isTapped, setIsTapped] = useState(false);
 	const [part, setPart] = useState<number>();
+	const [turn, setTurn] = useState(0);
+	const next = useRef(0);
 	const timeout = useRef<number | undefined>(undefined);
 	const stop = useRef<(() => void) | undefined>(undefined);
-	const addresses = audio.split(" ");
+	const turns = audio.split("|").map((addresses) => addresses.split(" "));
 
 	useEffect(
 		() => () => {
@@ -42,7 +46,7 @@ export function useVoice(audio: string) {
 		[],
 	);
 
-	const prepare = () => prepareSpeech(addresses);
+	const prepare = () => prepareSpeech(turns.flat());
 
 	const say = () => {
 		close?.();
@@ -50,18 +54,23 @@ export function useVoice(audio: string) {
 			window.clearTimeout(timeout.current);
 			setIsTapped(false);
 		};
+		const now = next.current % turns.length;
+		next.current = now + 1;
+		setTurn(now);
 		setIsTapped(true);
 		timeout.current = window.setTimeout(
 			() => setIsTapped(false),
 			TAP_DURATION_MS,
 		);
-		stop.current = speak(addresses, setPart);
+		stop.current = speak(turns[now], setPart);
 	};
 
 	return {
 		/** She speaks, or somebody has just pressed the name. */
 		isSpeaking: isTapped || part !== undefined,
 		part,
+		turn,
+		lang: languageOf(turns[turn][part ?? 0]),
 		voice: {
 			role: "button",
 			tabIndex: 0,
@@ -137,9 +146,15 @@ export function Zundamon() {
 	);
 }
 
+/** The language that Zundamon speaks, behind the reading: [zh-CN]. */
+export function SpokenLanguage({ lang }: { lang: string }) {
+	return <span className="cv-spoken-language">[{lang}]</span>;
+}
+
 /**
  * What Zundamon says, in the tooltip that everything on the site has, with her
- * sign before the words. It opens like the others, and `stays` while she speaks.
+ * sign before the words and the language that she `speaks` after them. It opens
+ * like the others, and `stays` while she says it.
  * With `points={false}` it opens for nothing else.
  */
 export function ReadingTip({
@@ -149,14 +164,17 @@ export function ReadingTip({
 	reading,
 	side = "top",
 	speaks,
+	isPlaying,
 	stays,
 }: {
 	children: ReactNode;
+	/** Chooses the face for the words. */
 	lang?: string;
 	points?: boolean;
 	reading: string;
 	side?: "top" | "right";
-	speaks: boolean;
+	speaks: string;
+	isPlaying: boolean;
 	stays: boolean;
 }) {
 	const [isPointedAt, setIsPointedAt] = useState(false);
@@ -187,12 +205,13 @@ export function ReadingTip({
 					sideOffset={6}
 					collisionPadding={14}
 					aria-label={reading}
-					data-playing={speaks || undefined}
+					data-playing={isPlaying || undefined}
 				>
 					<Zundamon />
 					<span className="cv-tip-reading" lang={lang}>
 						{reading}
 					</span>
+					<SpokenLanguage lang={speaks} />
 				</TooltipContent>
 			</Tooltip>
 		</TooltipProvider>
@@ -201,44 +220,50 @@ export function ReadingTip({
 
 /**
  * A name in the sidebar that says itself. When its reading is a part of the
- * drawing, Zundamon stands before that. `origin` is the reading that the first
- * one comes from: it shows while the second recording of `audio` plays.
+ * drawing, Zundamon stands before that. `other` is the reading of the second
+ * recording of `audio`, and shows above the drawing while that one plays.
  */
 export function VoicedName({
 	audio,
 	children,
 	label,
 	reading,
-	origin,
+	other,
 	className,
 }: {
 	audio: string;
 	children: ReactNode;
 	label: string;
 	reading?: string;
-	origin?: string;
+	other?: string;
 	className?: string;
 }) {
-	const { isSpeaking, part, voice } = useVoice(audio);
-	const isOrigin = origin !== undefined && part === 1;
+	const { isSpeaking, lang, part, turn, voice } = useVoice(audio);
+	const isOther = other !== undefined && isSpeaking && turn + (part ?? 0) > 0;
 
 	return (
 		<ReadingTip
 			points={reading !== undefined}
-			reading={reading ?? origin ?? ""}
+			reading={reading ?? other ?? ""}
 			// Above the English name the signature is too close.
 			side={reading ? "right" : "top"}
-			speaks={part !== undefined}
-			stays={reading ? isSpeaking : isOrigin}
+			speaks={lang}
+			isPlaying={part !== undefined}
+			stays={reading ? isSpeaking : isOther}
 		>
 			<span
 				{...voice}
 				className={cn("cv-voiced", className)}
-				data-origin={isOrigin || undefined}
+				data-other={isOther || undefined}
 				aria-label={label}
 			>
 				{children}
-				{reading ? null : <Zundamon />}
+				{reading ? null : (
+					<>
+						<Zundamon />
+						<SpokenLanguage lang={lang} />
+					</>
+				)}
 			</span>
 		</ReadingTip>
 	);

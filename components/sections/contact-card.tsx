@@ -212,7 +212,7 @@ export function ObfuscatedEmailLabel({ email }: { email: string }) {
 		setDecoded(decodeEmailFromClient(encoded));
 	}, [encoded]);
 
-	return <>{decoded || "\u00a0"}</>;
+	return decoded || <span className="cv-awaited" />;
 }
 
 /** A person on another site: who, a line about them, some numbers and the way there. */

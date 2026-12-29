@@ -21,7 +21,7 @@ export function SpokenName({
 	children: string;
 	reading: string;
 }) {
-	const { isSpeaking, part, voice } = useVoice(audio);
+	const { isSpeaking, lang, part, voice } = useVoice(audio);
 	const isPlaying = part !== undefined;
 
 	// Seraph: the keycap in the tab gets a halo while the name is spoken.
@@ -32,7 +32,12 @@ export function SpokenName({
 	}, [isPlaying]);
 
 	return (
-		<ReadingTip reading={reading} speaks={isPlaying} stays={isSpeaking}>
+		<ReadingTip
+			reading={reading}
+			speaks={lang}
+			isPlaying={isPlaying}
+			stays={isSpeaking}
+		>
 			<span
 				{...voice}
 				className="cv-spoken-name cv-word cv-locale-sans font-medium"
